@@ -1,410 +1,410 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layers.png" alt="A diagram for Layered Architecture, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layers.png" alt="Діаграма для Layered Architecture у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Yet another layer of indirection\.* Don’t mix the business logic and implementation details\.
+*Yet another layer of indirection\.* Не змішуйте бізнес\-логіку з деталями реалізації\.
 
-<ins>Known as:</ins> Layers \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], Layered Architecture \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [LDDD](<Books referenced#lddd>)\], Multitier Architecture, and N\-tier Architecture \[[LDDD](<Books referenced#lddd>)\]\.
+<ins>Відомий як:</ins> Layers \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], Layered Architecture \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [LDDD](<Books referenced#lddd>)\], Multitier Architecture і N\-tier Architecture \[[LDDD](<Books referenced#lddd>)\]\.
 
-<ins>Structure:</ins> A component per level of abstractness\.
+<ins>Структура:</ins> компонент на кожен рівень абстрактності\.
 
-<ins>Type:</ins> System topology, implementation\.
+<ins>Тип:</ins> топологія системи, реалізація\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Rapid start for development | Quickly deteriorates as the project grows |
-| Easy debugging | Hard to develop with more than a few teams |
-| Good performance | Does not solve force conflicts between subdomains |
-| Development teams may specialize | Does not support aggressive optimizations |
-| Business logic is encapsulated |  |
-| Allows resolution of conflicting forces |  |
-| Deployment to dedicated hardware |  |
-| Layers with no business logic are reusable |  |
+| Швидкий старт розробки | Швидко деградує зі зростанням проєкту |
+| Просте налагодження | Важко розробляти більш ніж кількома командами |
+| Добра продуктивність | Не розв'язує force conflicts між піддоменами |
+| Команди розробки можуть спеціалізуватися | Не підтримує aggressive optimizations |
+| Бізнес\-логіка інкапсульована |  |
+| Дає змогу розв'язувати conflicting forces |  |
+| Розгортання на dedicated hardware |  |
+| Layers без бізнес\-логіки reusable |  |
 
-<ins>References:</ins> \[[POSA1](<Books referenced#posa1>)\] and \[[FSA](<Books referenced#fsa>)\] discuss layered software in depth; \[[DDD](<Books referenced#ddd>)\] promotes the layered style; most of the architectures in Herberto Graça’s [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) are layered\. The Wiki has a reasonably [good article](https://en.wikipedia.org/wiki/Multitier_architecture)\.
+<ins>Посилання:</ins> \[[POSA1](<Books referenced#posa1>)\] і \[[FSA](<Books referenced#fsa>)\] докладно обговорюють layered software; \[[DDD](<Books referenced#ddd>)\] просуває layered style; більшість архітектур у Herberto Graça [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) є layered\. У Wiki є доволі [добра стаття](https://en.wikipedia.org/wiki/Multitier_architecture)\.
 
-*Layering* a system creates interfaces between its levels of abstractness \(high\-level [use cases](#application-use-cases-or-integration), lower\-level [domain logic](#domain-business-rules-or-model), infrastructure\) while also retaining monolithic cohesiveness within each of the levels\. That allows both for easy debugging inside each individual layer \(no need to jump into another programming language or re\-attach the debugger to a remote server\) and enough flexibility to have a dedicated development team, tools, deployment, and scaling policies for each\. Though layered code is slightly better than that of [*Monolith*](<Monolith>), thanks to the separation of concerns, one of the upper \(business logic\) layers may nonetheless grow too large for efficient development\.
+*Layering* системи створює інтерфейси між її рівнями абстрактності \(high\-level [use cases](#application-use-cases-or-integration), lower\-level [domain logic](#domain-business-rules-or-model), infrastructure\), водночас зберігаючи monolithic cohesiveness усередині кожного рівня\. Це дає і просте налагодження всередині кожного окремого layer \(не потрібно стрибати в іншу мову програмування або заново під'єднувати debugger до remote server\), і достатню гнучкість для dedicated team, tools, deployment і scaling policies для кожного\. Хоча layered code трохи кращий за [*Monolith*](<Monolith>) завдяки separation of concerns, один із верхніх \(business logic\) layers усе одно може вирости надто великим для ефективної розробки\.
 
-Splitting a system into layers tends to resolve conflicts of forces between its abstract and optimized parts: the top\-level business logic changes rapidly and does not require much optimization \(as its methods are called infrequently\), thus it can be written in a high\-level programming language\. In contrast, infrastructure, which is called thousands of times per second, has stable workflows but must be thoroughly optimized and extremely well tested\.
+Поділ системи на layers схильний розв'язувати conflicts of forces між її abstract і optimized частинами: top\-level business logic швидко змінюється й не потребує великої оптимізації \(бо її methods викликають нечасто\), тож її можна писати високорівневою мовою програмування\. Натомість infrastructure, яку викликають тисячі разів на секунду, має стабільні workflows, але повинна бути ретельно оптимізована й надзвичайно добре протестована\.
 
-Many patterns have one or more of their layers split by subdomain, resulting in a layer of *services*\. That causes no penalties as long as the services are completely independent \(the original layer had zero coupling between its subdomains\), which happens if each of them deals with a separate subset of requests \(as in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\) or is choreographed by an upper layer \(as in [*Polyglot Persistence*](<Polyglot Persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture>) or [*Hierarchy*](<Hierarchy>)\) which boils down to the same “separate subset of subrequests” under the hood\. However, if the services which form a layer need to intercommunicate, you immediately get a whole set of troubles with debugging, sharing data, and performance characteristic of the [*Services*](<Services>) architecture\.
+Багато патернів мають один або кілька layers, поділених за піддоменами, що дає layer of *services*\. Це не створює штрафів, доки services повністю незалежні \(початковий layer мав нульову coupling між піддоменами\), що трапляється, якщо кожен із них працює з окремою підмножиною requests \(як у [*Backends for Frontends*](<Backends for Frontends (BFF)>)\) або choreographed верхнім layer \(як у [*Polyglot Persistence*](<Polyglot Persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture>) або [*Hierarchy*](<Hierarchy>)\), що фактично зводиться до тих самих “окремих підмножин subrequests”\. Однак якщо services, що утворюють layer, мають intercommunicate, ви одразу отримуєте весь набір проблем із налагодженням, sharing data і продуктивністю, характерний для архітектури [*Services*](<Services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Layers%20of%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Layers%20of%20Services.png" alt="Diagrams of Backends for Frontends and Services with Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Layers%20of%20Services.png" alt="Діаграми Backends for Frontends і Services з Polyglot Persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
-> Thanks to its substantial benefits and minor drawbacks, and the many evolutions it supports, *Layers* became the default architecture for starting new projects\. 
+> Завдяки суттєвим перевагам, малим недолікам і багатьом еволюціям, які він підтримує, *Layers* став типовою архітектурою для початку нових проєктів\.
 
-### Performance
+### Продуктивність
 
-The performance of a layered system is shaped by two factors:
+Продуктивність layered system формується двома чинниками:
 
-- Communication between layers is slower than within a layer\. Components of a layer may access each other’s data directly, while accessing another layer involves data transformation \(as interfaces tend to operate generic data structures\), serialization, and often IPC or networking\.
-- The frequency and granularity of events or actions increases as we move from the upper more abstract layers to lower\-level components that interface an OS or hardware\.
+- Комунікація між layers повільніша, ніж усередині layer\. Компоненти layer можуть напряму звертатися до даних один одного, тоді як доступ до іншого layer залучає трансформацію даних \(бо інтерфейси зазвичай працюють із generic data structures\), serialization і часто IPC або networking\.
+- Частота й granularity подій або дій зростає, коли ми рухаємося від верхніх, більш abstract layers до lower\-level components, що interface OS або hardware\.
 
 
-> An ideal component should be replaceable and reusable\. As soon as a component exposes details of its implementation, such as workflows or data types, in its interface, it becomes incompatible with other possible implementations, and its interface may even see major changes as the internals of the component evolve\. Therefore, well\-behaving components tend to have their interfaces written in most generic terms, which requires inputs to be transformed to their internal formats and thus penalizes performance\. 
+> Ідеальний компонент має бути replaceable і reusable\. Щойно компонент виставляє в інтерфейсі деталі своєї реалізації, як\-от workflows або data types, він стає несумісним з іншими можливими реалізаціями, а його інтерфейс може зазнати значних змін із розвитком внутрішності компонента\. Тому well\-behaving components зазвичай мають інтерфейси, описані найзагальнішими термінами, що потребує перетворення inputs у внутрішні формати й тим самим штрафує продуктивність\.
 
-There is a number of optimizations to skip interlayer calls:
+Є кілька оптимізацій, щоб пропускати interlayer calls:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-caching.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-caching.png" alt="Caching the latest known state of the system in its highest layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-caching.png" alt="Кешування останнього відомого стану системи в її найвищому layer." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Caching*: an upper layer tends to *model* \(cache last known state of\) the layers below it\. This way it can behave as if it knew the state of the whole system without querying the actual state from the hardware below all the layers\. Such an approach is universal for [*control software*](<Four kinds of software#control-real-time-hardware-input>)\. For example, a network monitoring suite shows you the last known state of all the components it observes without actually querying them – it is subscribed to notifications and remembers what each device has previously reported\.
+*Caching*: верхній layer схильний *моделювати* \(кешувати останній відомий стан\) layers під ним\. Так він може поводитися так, ніби знає стан усієї системи, не запитуючи actual state з hardware під усіма layers\. Такий підхід універсальний для [*control software*](<Four kinds of software#control-real-time-hardware-input>)\. Наприклад, network monitoring suite показує останній відомий стан усіх компонентів, за якими спостерігає, не запитуючи їх фактично: він підписаний на notifications і пам'ятає, що кожен device повідомляв раніше\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png" alt="Aggregation of events from hardware by the lowest layer of a layered system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-aggregation.png" alt="Aggregation подій від hardware найнижчим layer layered system." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Aggregation*: a lower layer collects multiple events before notifying the layer above it to avoid being overly chatty\. An example is an [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) field gateway that collects data from all the sensors in the building and sends it in a single report to the server\. Or consider a data transfer over a network where a low\-level driver collects multiple data packets that come from the hardware and sends an acknowledgement for each of them while waiting for a datagram or file transfer to complete\. It notifies its client only once when all the data has been collected and its integrity confirmed\.
+*Aggregation*: нижній layer збирає кілька подій перед повідомленням layer над ним, щоб не бути надто chatty\. Приклад — [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) field gateway, який збирає дані з усіх sensors у будівлі й надсилає їх одним report на server\. Або передавання даних мережею, де low\-level driver збирає кілька data packets від hardware й надсилає acknowledgement для кожного, чекаючи завершення datagram або file transfer\. Він повідомляє клієнта лише один раз, коли всі дані зібрані й integrity підтверджено\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-batching.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-batching.png" alt="Sending a batch of commands all the way down to the lowest layer of a system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-batching.png" alt="Надсилання batch commands аж до найнижчого layer системи." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Batching*: an upper layer forms a queue of commands and sends it as a single job to the layer below it\. This takes place in drivers for complex low\-level hardware, like printers, or in database access as *stored procedures*\. \[[POSA4](<Books referenced#posa4>)\] describes the approach as *Combined Method*, *Enumeration Method* and *Batch Method* patterns\. Programming languages and frameworks may implement *foreach* and *map/reduce* which allow for a single command to operate on multiple pieces of data\.
+*Batching*: верхній layer формує queue commands і надсилає її як одну job до layer під ним\. Це трапляється в drivers для складного low\-level hardware, як printers, або в database access як *stored procedures*\. \[[POSA4](<Books referenced#posa4>)\] описує цей підхід як патерни *Combined Method*, *Enumeration Method* і *Batch Method*\. Мови програмування й frameworks можуть реалізувати *foreach* і *map/reduce*, що дозволяють одній command працювати з кількома pieces of data\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-injection.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-injection.png" alt="Moving a part of the business logic from the highest layer to the lowest layer of the system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-injection.png" alt="Перенесення частини business logic з найвищого layer до найнижчого layer системи." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Strategy injection*: an upper layer installs an event handler \(hook or [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) into the lower layer\. The goal is for the hook to do basic pre\-processing, filtering, aggregation, and decision making to process the majority of events autonomously while escalating to the upper layer in exceptional or important cases\. That may help in such time\-critical domains as high\-frequency trading\.
+*Strategy injection*: верхній layer встановлює event handler \(hook або [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) у нижній layer\. Мета hook — виконувати базовий pre\-processing, filtering, aggregation і decision making, щоб обробляти більшість подій автономно, ескалюючи до верхнього layer лише exceptional або important cases\. Це може допомогти в time\-critical domains, таких як high\-frequency trading\.
 
-Layers can be scaled independently, as [exemplified](<Forces, asynchronicity, and distribution#distribution>) by common web applications that comprise a highly scalable and resource\-consuming frontend, somewhat scalable backend and unscalable data layer\. Another example is an OS \(lower layer\) that runs multiple user applications \(upper layer\)\.
+Layers можна масштабувати незалежно, як [показують](<Forces, asynchronicity, and distribution#distribution>) поширені web applications, що складаються з highly scalable і resource\-consuming frontend, somewhat scalable backend і unscalable data layer\. Інший приклад — OS \(нижній layer\), що запускає кілька user applications \(верхній layer\)\.
 
-### Dependencies
+### Залежності
 
-Usually an upper layer depends on the *API* \(application programming interface\) of the layer directly below it\. That makes sense as the lower the layer is, the more stable it tends to be: a user\-facing software gets updated on a daily or weekly basis while hardware drivers may not change for years\. As every update of a component may destabilize other components that depend on it, it is much more preferable for a quickly evolving component to depend on others instead of the other way round\.
+Зазвичай верхній layer залежить від *API* \(application programming interface\) layer безпосередньо під ним\. Це має сенс, бо чим нижчий layer, тим стабільніший він зазвичай: user\-facing software оновлюється щодня або щотижня, тоді як hardware drivers можуть не змінюватися роками\. Оскільки кожне оновлення компонента може дестабілізувати інші компоненти, які від нього залежать, значно краще, щоб компонент, який швидко розвивається, залежав від інших, а не навпаки\.
 
-Some domains, including embedded systems and telecom, require their lower layers to be polymorphic as they deal with varied hardware or communication protocols\. In that case an upper layer \(e\.g\. OS kernel\) defines a *service provider interface* \(*SPI*\) which is implemented by every variant of the lower layer \(e\.g\. a device driver\)\. That allows for a single implementation of the upper layer to be interoperable with any subclass of the lower layer\. Such an approach enables [*Plugins*](<Plugins>), [*Microkernel*](<Microkernel>), and [*Hexagonal Architecture*](<Hexagonal Architecture>)\. 
+Деякі домени, включно з embedded systems і telecom, потребують polymorphic нижчих layers, бо працюють із різним hardware або communication protocols\. У такому разі верхній layer \(наприклад OS kernel\) визначає *service provider interface* \(*SPI*\), який реалізує кожен варіант нижнього layer \(наприклад device driver\)\. Це дозволяє одній реалізації верхнього layer бути interoperable з будь\-яким підкласом нижнього layer\. Такий підхід уможливлює [*Plugins*](<Plugins>), [*Microkernel*](<Microkernel>) і [*Hexagonal Architecture*](<Hexagonal Architecture>)\.
 
-There may also be an [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) layer between your system’s SPI and an external API\. It is called *Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] / *Data Mapper* \[[PEAA](<Books referenced#peaa>)\], *OS Abstraction Layer* or *Platform Abstraction Layer / Hardware Abstraction Layer*, depending on what kind of component it adapts\.
+Також може бути layer [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) між SPI вашої системи й external API\. Його називають *Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\], [*Database Abstraction Layer*](https://en.wikipedia.org/wiki/Database_abstraction_layer) / *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] / *Data Mapper* \[[PEAA](<Books referenced#peaa>)\], *OS Abstraction Layer* або *Platform Abstraction Layer / Hardware Abstraction Layer*, залежно від того, який компонент він adapts\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Individual layers may depend on other layers' APIs, SPIs, or both. In the last case the layer between the SPI and API is an adapter." loading="lazy" width=89%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-1.png" alt="Окремі layers можуть залежати від APIs інших layers, SPIs або обох. В останньому випадку layer між SPI і API є adapter." loading="lazy" width=89%/>
 </a>
 </div>
 
-A layer can be *closed* \(*strict*\) or *open* \(*relaxed*\)\. A layer above a closed layer depends only on the closed layer right below it – it does not see through it\. Conversely, a layer above an open layer depends on both the open layer and the layer below it\. The open layer is transparent\. That helps keep a layer which encapsulates one or two subdomains small: if such a layer were closed, it would have to copy much of the interface of the layer below it just to pass the incoming requests which it does not handle through to the layer below\. The optimization of the open layer has a cost: the team that works on the layer above an open layer needs to learn two APIs which may have incompatible terminology\.
+Layer може бути *closed* \(*strict*\) або *open* \(*relaxed*\)\. Layer над closed layer залежить лише від closed layer безпосередньо під ним: він не бачить крізь нього\. І навпаки, layer над open layer залежить і від open layer, і від layer під ним\. Open layer прозорий\. Це допомагає тримати layer, який інкапсулює один або два subdomains, малим: якби такий layer був closed, йому довелося б копіювати значну частину інтерфейсу layer під ним лише для передавання incoming requests, які він не обробляє\. Оптимізація open layer має ціну: команда, що працює над layer над open layer, має вивчити два APIs, які можуть мати несумісну термінологію\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-2.png" alt="Dependencies for open and closed layers." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-2.png" alt="Залежності для open і closed layers." loading="lazy" width=93%/>
 </a>
 </div>
 
-If you ever need to *scale* \(run multiple instances of\) a layer, you may notice that a layer which sends requests naturally supports multiple instances, with the instance address being appended to each request so that its destination layer knows where to send the response\. On the other hand, if there are multiple instances of a layer you call into, you need a kind of [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) to dispatch requests among the instances\.
+Якщо вам колись потрібно *scale* \(запустити кілька instances\) layer, ви можете помітити, що layer, який надсилає requests, природно підтримує кілька instances: адреса instance додається до кожного request, щоб destination layer знав, куди надіслати response\. З іншого боку, якщо є кілька instances layer, який ви викликаєте, потрібен різновид [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>), щоб dispatch requests між instances\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-3.png" alt="A load balancer helps access multiple instances of a layer directly below it." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Layers-3.png" alt="Load balancer допомагає напряму звертатися до кількох instances layer під ним." loading="lazy" width=93%/>
 </a>
 </div>
 
-### Applicability
+### Застосовність
 
-*Layers* are <ins>good</ins> for:
+*Layers* <ins>добре підходять</ins> для:
 
-- *Small and medium\-sized projects\.* Separating the business logic from the low\-level code should be enough to work comfortably on codebases below 100 000 lines in size\.
-- *Specialized teams*\. You can have a team per layer: some people, who are proficient in optimization, work on the highly loaded infrastructure, while others talk to the customers and write the business logic\.
-- *Deployment to a specific hardware\.* Frontend instances run on client devices, a backend needs much RAM, the data layer demands a large HDD and security\. There is no way to unite them into a single generic component\.
-- *Flexible scaling\.* It is common to have hundreds or thousands of frontend instances being served by several backend processes that use a single database\.
-- *Real\-time systems*\. Hardware components and network events often need the software to respond within a set time limit\. This is achievable by separating the time\-critical code from normal priority calculations\. See [*Hexagonal Architecture*](<Hexagonal Architecture>) and [*Microkernel*](<Microkernel>) for improved solutions\.
-
-
-*Layers* are <ins>bad</ins> for:
-
-- *Large projects\.* You are still going to enter *monolithic hell* \[[MP](<Books referenced#mp>)\] if you reach 1 000 000 lines of code\.
-- *Low\-latency decision making*\. If your business logic needs to be applied in real time, you cannot tolerate the extra latency caused by the interlayer communication\.
+- *Малих і середніх проєктів\.* Відокремлення бізнес\-логіки від low\-level code має бути достатнім, щоб комфортно працювати з codebases до 100 000 рядків\.
+- *Спеціалізованих команд*\. Можна мати команду на layer: одні люди, сильні в optimization, працюють над highly loaded infrastructure, інші спілкуються з customers і пишуть business logic\.
+- *Розгортання на specific hardware\.* Frontend instances працюють на client devices, backend потребує багато RAM, data layer вимагає великого HDD і security\. Немає способу об'єднати їх в один generic component\.
+- *Гнучкого scaling\.* Звично мати сотні або тисячі frontend instances, які обслуговуються кількома backend processes, що використовують одну database\.
+- *Real\-time systems*\. Hardware components і network events часто потребують, щоб software відповідав у межах заданого time limit\. Це досяжно через відокремлення time\-critical code від normal priority calculations\. Див\. [*Hexagonal Architecture*](<Hexagonal Architecture>) і [*Microkernel*](<Microkernel>) для кращих рішень\.
 
 
-### Relations
+*Layers* <ins>погані</ins> для:
+
+- *Великих проєктів\.* Ви все одно ввійдете в *monolithic hell* \[[MP](<Books referenced#mp>)\], якщо досягнете 1 000 000 рядків коду\.
+- *Low\-latency decision making*\. Якщо бізнес\-логіка має застосовуватися в real time, ви не можете терпіти extra latency, спричинену interlayer communication\.
+
+
+### Зв'язки
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Layers.png" alt="Splitting a layer into services and splitting a service into layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Layers.png" alt="Поділ layer на services і поділ service на layers." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Layers*:
 
-- Can be applied to the internals of any module, for example, layering [*Services*](<Services>) results in [*Layered Services*](<Layered Services>)\.
-- Can be altered by [*Plugins*](<Plugins>) or extended with a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*Shared Repository*](<Shared Repository>) to form an extra layer\.
-- Can be implemented by [*Services*](<Services>) yielding layers of services present in [*Sandwich*](<Sandwich>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), or [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- May be closely related to [*Hexagonal Architecture*](<Hexagonal Architecture>) or the derived [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
-- A layer often serves as a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), and/or [*\(Shared\) Repository*](<Shared Repository>)\.
+- Можна застосувати до внутрішності будь\-якого module; наприклад, layering [*Services*](<Services>) дає [*Layered Services*](<Layered Services>)\.
+- Можна змінити через [*Plugins*](<Plugins>) або розширити [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>) та/або [*Shared Repository*](<Shared Repository>), щоб утворити додатковий layer\.
+- Можна реалізувати через [*Services*](<Services>), отримавши layers of services, наявні в [*Sandwich*](<Sandwich>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), [*Backends for Frontends*](<Backends for Frontends (BFF)>) або [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Може бути тісно пов'язаний із [*Hexagonal Architecture*](<Hexagonal Architecture>) або похідною [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
+- Layer часто служить як [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>) та/або [*\(Shared\) Repository*](<Shared Repository>)\.
 
 
-## Variants by isolation
+## Варіанти за ізоляцією
 
-There are [several grades](<Forces, asynchronicity, and distribution>) of layer isolation between unstructured [*Monolith*](<Monolith>) and distributed *Tiers*\. All of them are widely used in practice: each step adds its specific benefits and drawbacks to those of the previous stages until at some point it makes more sense to reject the next deal because its cons are too inconvenient for you\.
+Є [кілька ступенів](<Forces, asynchronicity, and distribution>) ізоляції layers між неструктурованим [*Monolith*](<Monolith>) і розподіленими *Tiers*\. Усі вони широко використовуються на практиці: кожен крок додає свої специфічні переваги й недоліки до попередніх етапів, аж доки в якийсь момент не стане розумніше відмовитися від наступної угоди, бо її мінуси надто незручні\.
 
 ### Synchronous layers, Layered Monolith
 
-First you separate the high\-level logic from low\-level implementation details\. Then draw interfaces between them\. The layers will still call each other directly, but at least the code has been sorted out into some kind of structure, and you can now employ two or three dedicated teams, one per layer\. The cost is quite low – it is that the newly created interfaces will stand in the way of aggressive performance optimization\.
+Спочатку ви відокремлюєте high\-level logic від low\-level implementation details\. Потім малюєте інтерфейси між ними\. Layers усе ще викликатимуть один одного напряму, але код принаймні впорядковано в певну структуру, і тепер можна залучити дві\-три dedicated teams, по одній на layer\. Ціна низька: новостворені інтерфейси заважатимуть aggressive performance optimization\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Structured code | Lost opportunities for optimization |
-| Two or three teams |  |
+| Структурований код | Втрачені можливості optimization |
+| Дві або три команди |  |
 
 ### Asynchronous layers
 
-For the next step you may decide to take will be to isolate the layers’ execution threads and data\. The layers will communicate only through in\-process messages, which are slower than direct calls and harder to debug, but now each layer can run at its own pace – a must for interactive systems\.
+Наступним кроком можна ізолювати execution threads і data layers\. Layers комунікуватимуть лише через in\-process messages, які повільніші за direct calls і важчі для налагодження, але тепер кожен layer може працювати у власному темпі — must для interactive systems\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
-| Two or three teams | Some troubles with debugging |
-| The layers may differ in latency |  |
+| Структурований код | Немає можливостей optimization |
+| Дві або три команди | Деякі труднощі з налагодженням |
+| Layers можуть відрізнятися latency |  |
 
 ### A process per layer
 
-Next, you may run each layer in a separate process\. You have to devise an efficient means of communication between them, but now the layers may differ in technologies, security, frequency of deployment, and even stability – the crash of one layer does not impact any of the others\. Moreover, you may scale each layer to make good use of the available CPU cores\. However, you will pay through even harder debugging, lower performance, and you will have to take care of error recovery, because if one of the components crashes, the others are likely to remain in an inconsistent state\.
+Далі можна запустити кожен layer в окремому process\. Потрібно спроєктувати ефективний спосіб комунікації між ними, але тепер layers можуть відрізнятися technologies, security, deployment frequency і навіть stability: crash одного layer не впливає на інші\. Крім того, можна scale кожен layer, щоб краще використати доступні ядра CPU\. Однак доведеться заплатити ще важчим налагодженням, нижчою продуктивністю й потребою подбати про error recovery, бо якщо один компонент падає, інші ймовірно лишаться в inconsistent state\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
-| Two or three teams | Troublesome debugging |
-| The layers may differ in latency | Some performance penalty |
-| The layers may differ in technologies | Error recovery must be addressed |
-| The layers are deployed independently |  |
+| Структурований код | Немає можливостей optimization |
+| Дві або три команди | Проблемне налагодження |
+| Layers можуть відрізнятися latency | Деякий performance penalty |
+| Layers можуть відрізнятися technologies | Потрібно вирішити error recovery |
+| Layers розгортаються незалежно |  |
 | Software security isolation |  |
 | Software fault isolation |  |
-| Limited scalability |  |
+| Обмежена scalability |  |
 
 ### Distributed tiers
 
-Finally, you may separate the hardware which the processes run on – going all out for distribution\. This allows you to fine\-tune the system configuration, run parts of the system close to its clients, and physically isolate the most secure components, with your scalability limited only by your budget\. The price is paid in latency and debugging experience\.
+Нарешті, можна відокремити hardware, на якому працюють processes, повністю перейшовши до distribution\. Це дає змогу fine\-tune конфігурацію системи, запускати частини системи близько до clients і фізично ізолювати найзахищеніші компоненти, а scalability буде обмежена лише бюджетом\. Ціна — latency і досвід налагодження\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Structured code | No opportunities for optimization |
-| Two or three teams | Even worse debugging |
-| The layers may differ in latency | Definite performance penalty |
-| The layers may differ in technologies | Error recovery must be addressed |
-| The layers are deployed independently |  |
-| Full security isolation |  |
-| Full fault isolation |  |
-| Full scalability |  |
-| Layers vary in hardware setup |  |
+| Структурований код | Немає можливостей optimization |
+| Дві або три команди | Ще гірше налагодження |
+| Layers можуть відрізнятися latency | Чіткий performance penalty |
+| Layers можуть відрізнятися technologies | Потрібно вирішити error recovery |
+| Layers розгортаються незалежно |  |
+| Повна security isolation |  |
+| Повна fault isolation |  |
+| Повна scalability |  |
+| Layers відрізняються hardware setup |  |
 | Deployment close to clients |  |
 
-## Variants of layer roles
+## Варіанти ролей layer
 
-Though the structure of every software system is unique, there is a common set of roles or functions that need to be covered by its code\. It is common wisdom that a piece of code should [*do one thing, and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), thus the code written to support the same kind of functionality tends to stick together and end up in a dedicated layer of a system\. This also helps your teams specialize and keeps their cognitive load low by limiting the amount of code they deal with, which allows for high productivity\.
+Хоча структура кожної software system унікальна, є спільний набір ролей або функцій, які має покривати її код\. Загальновідомо, що шматок коду має [*do one thing, and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), тому код, написаний для підтримки одного виду functionality, схильний триматися разом і зрештою опинятися в dedicated layer системи\. Це також допомагає командам спеціалізуватися й тримає їх cognitive load низьким, обмежуючи обсяг коду, з яким вони працюють, що забезпечує високу productivity\.
 
-That clarity of design, which separates technically different pieces, is opposed by a host of more pragmatic [*forces*](<Forces, asynchronicity, and distribution#requirements-and-forces>) that compel you to keep your code together:
+Цій ясності дизайну, яка розділяє технічно різні частини, протистоїть набір прагматичних [*forces*](<Forces, asynchronicity, and distribution#requirements-and-forces>), які змушують тримати код разом:
 
-- Performance can be easily optimized inside a component, while any communication between components will likely be much slower\.
-- If many distinct workflows traverse a set of components, those components require large interfaces which take much effort to design, implement, and support\. You may end up spending more time maintaining your perfect architecture than writing the business logic which earns money for the company\.
-- The more components you have, the harder it is to deploy them and keep them consistent, not to mention error recovery\. Moreover, as the number of system components increases, the big picture becomes elusive, and soon there is nobody who knows how to change the system if need arises\.
+- Performance легко оптимізувати всередині компонента, тоді як будь\-яка комунікація між компонентами, ймовірно, буде значно повільнішою\.
+- Якщо багато distinct workflows проходять через набір компонентів, цим компонентам потрібні великі інтерфейси, які потребують значних зусиль для проєктування, реалізації й підтримки\. Ви можете витрачати більше часу на підтримку ідеальної архітектури, ніж на написання бізнес\-логіки, яка заробляє гроші компанії\.
+- Чим більше компонентів, тим важче їх розгортати й підтримувати consistent, не кажучи про error recovery\. Крім того, зі зростанням кількості системних компонентів big picture стає невловимою, і скоро не залишається нікого, хто знає, як змінити систему за потреби\.
 
 
-Balancing the [cohesers and decouplers](<Cohesers and decouplers>) listed above results in coarse\-grained system components each of which covers several concerns, with some real\-world system compositions shown in the [Examples section](#examples) later in this chapter\. However, first we need to see which kinds of roles a system layer may incorporate:
+Балансування [cohesers and decouplers](<Cohesers and decouplers>), наведених вище, дає coarse\-grained system components, кожен із яких покриває кілька concerns; деякі real\-world compositions показано в [розділі прикладів](#examples) далі\. Але спершу потрібно побачити, які ролі може містити system layer:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layer%20Roles.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layer%20Roles.png" alt="A stack of layers: client or user, interface, application, domain, generic code, communication, data, and operating system and hardware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Layer%20Roles.png" alt="Stack layers: client або user, interface, application, domain, generic code, communication, data, operating system і hardware." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Interface \(API or UI\)
 
-If a system serves a human user or remote client software, there is a part of it, called an *interface*, that deals with communication and translation between the system’s internal data model and one convenient for its clients\.
+Якщо система обслуговує людину або remote client software, у ній є частина, звана *interface*, що займається комунікацією й translation між внутрішньою data model системи та моделлю, зручною для clients\.
 
-As an *interface* represents the system to its clients, it is a kind of [*Proxy*](<Proxy>) by definition \[[GoF](<Books referenced#gof>)\]\. If the client is another software system, the *interface* is called *Application Programming Interface* \(*API*\) and is likely to be implemented by a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which will receive a message through a well\-known protocol, check its correctness and authenticity of the sender, and forward the message’s payload to a layer below it\. In most cases it will also send response and notification messages by executing the converse tasks: translation from the system’s internal data format to something more convenient for its clients and sending the resulting message over a network protocol\.
+Оскільки *interface* представляє систему її clients, він за визначенням є різновидом [*Proxy*](<Proxy>) \[[GoF](<Books referenced#gof>)\]\. Якщо client — інша software system, *interface* називають *Application Programming Interface* \(*API*\) і, ймовірно, реалізують як [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який отримує message через well\-known protocol, перевіряє його коректність і authenticity sender, а payload message пересилає до layer нижче\. У більшості випадків він також надсилає response і notification messages, виконуючи зворотні tasks: translation із внутрішнього data format системи у щось зручніше для clients і надсилання отриманого message через network protocol\.
 
-When a system interacts with a human, it exposes another kind of *interface* – [*Human\-Machine Interface* \(*HMI*\) or *User Interface* \(*UI*\)](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\. The basics of its action are similar to the case of software\-to\-software interaction described above save that humans prefer visual or textual information instead of a highly structured Internet protocol\.
+Коли система взаємодіє з людиною, вона виставляє інший вид *interface* — [*Human\-Machine Interface* \(*HMI*\) або *User Interface* \(*UI*\)](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\. Основи його дії подібні до описаної вище software\-to\-software interaction, за винятком того, що люди віддають перевагу visual або textual information замість highly structured Internet protocol\.
 
-Another, less common kind of interface is called *Service Provider Interface* \(*SPI*\)\. It is declared by a system that relies on an external component and is implemented by that component’s authors to make it pluggable into the system\. *SPI*s are in use by [*Plugins*](<Plugins>) and [*Microkernel*](<Microkernel>) topologies, with device drivers being the best known example of pluggable components\.
+Ще один, менш поширений вид interface називається *Service Provider Interface* \(*SPI*\)\. Його оголошує система, що покладається на external component, а реалізують автори цього компонента, щоб зробити його pluggable into the system\. *SPI*s використовуються в топологіях [*Plugins*](<Plugins>) і [*Microkernel*](<Microkernel>), де device drivers — найвідоміший приклад pluggable components\.
 
-Other kinds of *Proxies* adapt a system to foreign interfaces:
+Інші види *Proxies* адаптують систему до чужих інтерфейсів:
 
-- An [*Anticorruption Layer* or *Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) translates between two software subsystems to loosen dependencies between them\.
-- A [*Hardware Abstraction Layer* or *Operating System Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) stands between a system and an underlying hardware or OS, respectively, to make the system portable\.
+- [*Anticorruption Layer* або *Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) перекладає між двома software subsystems, щоб послабити залежності між ними\.
+- [*Hardware Abstraction Layer* або *Operating System Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) стоїть між системою та underlying hardware або OS відповідно, щоб зробити систему portable\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Kinds.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Kinds.png" alt="A service wrapped with: a gateway with its API, a user interface, an Anticorruption Layer, a plugin and an Open Host Service with a Published Language." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Kinds.png" alt="Service, обгорнутий gateway з API, user interface, Anticorruption Layer, plugin і Open Host Service з Published Language." loading="lazy" width=100%/>
 </a>
 </div>
 
-A *Proxy* that implements an *interface* may reside in a dedicated layer \(and there may be multiple *Proxies* stacked together, for example, a *Gateway* behind a [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>)\) or be merged with a neighboring layer: for example, an [*API Gateway*](<Proxy#api-gateway>) fills the roles of both *interface* and [*application*](#application-use-cases-or-integration)\.
+*Proxy*, що реалізує *interface*, може жити в dedicated layer \(і може бути кілька *Proxies*, поставлених один за одним, наприклад *Gateway* за [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>)\) або бути об'єднаним із сусіднім layer: наприклад, [*API Gateway*](<Proxy#api-gateway>) виконує ролі і *interface*, і [*application*](#application-use-cases-or-integration)\.
 
-An interface layer can contain multiple components \(services, modules, or high\-level classes\) when the system below it supports several kinds of clients: a bank is likely to provide a web interface, a mobile application, and a SWIFT endpoint\. See [*Backends for Frontends*](<Backends for Frontends (BFF)>) for a detailed description\.
+Interface layer може містити кілька компонентів \(services, modules або high\-level classes\), коли система під ним підтримує кілька видів clients: банк, імовірно, надає web interface, mobile application і SWIFT endpoint\. Див\. [*Backends for Frontends*](<Backends for Frontends (BFF)>) для детального опису\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Derived.png" alt="Diagrams of an API Gateway and Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Interface%20-%20Derived.png" alt="Діаграми API Gateway і Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Application \(use cases or integration\)
 
-The *application* determines *what* a system does\. If it faces clients, the *application* runs client commands, called *use cases*, by executing chains of calls to its [*model*](#domain-business-rules-or-model) which knows *how* to do simple actions – the building blocks from which a use case consists\.
+*Application* визначає, *що* робить система\. Якщо вона звернена до clients, *application* виконує client commands, звані *use cases*, через ланцюжки викликів до свого [*model*](#domain-business-rules-or-model), який знає, *як* виконувати прості дії — building blocks, з яких складається use case\.
 
-For example, to transfer money between accounts, the *application* asks the *model* to:
+Наприклад, щоб переказати гроші між рахунками, *application* просить *model*:
 
-- Verify that the client is the owner of the account to be charged\.
-- Calculate the bank’s fee for the transfer\.
-- Subtract the amount to be transferred and the fee from the client’s account\.
-- Add the fee to the bank’s account\.
-- Tell the recipient’s bank to add the transferred amount to the target account\.
+- Перевірити, що клієнт є власником рахунку, з якого списують кошти\.
+- Обчислити комісію банку за переказ\.
+- Відняти суму переказу й комісію з рахунку клієнта\.
+- Додати комісію на рахунок банку\.
+- Повідомити банк отримувача, щоб він додав переказану суму на target account\.
 
 
-It is also responsible for dealing with any error that may occur in the process\. For example, if the target account does not exist or is blocked, the *application* will need to both refund the client and return a meaningful error message in the client’s preferred language\.
+Він також відповідає за роботу з будь\-якою помилкою, що може виникнути в процесі\. Наприклад, якщо target account не існує або заблокований, *application* має і повернути кошти клієнту, і повернути meaningful error message бажаною мовою клієнта\.
 
-Other software, called [*control systems*](<Four kinds of software#control-real-time-hardware-input>), is written to supervise hardware or software entities\. In that case there are no client requests or use cases – instead, the system reacts to signals from the components controlled\. It is the application layer which is responsible for the system’s behavior: if a smoke sensor detects fire, the application tells an alarm to sound\. This role is called *integration* – the system acts as a living organism, all its parts orderly moving in response to a stimulus perceived by a sense\.
+Інше software, зване [*control systems*](<Four kinds of software#control-real-time-hardware-input>), пишуть для нагляду за hardware або software entities\. У такому разі немає client requests або use cases; натомість система реагує на signals від керованих components\. Саме application layer відповідає за поведінку системи: якщо smoke sensor виявляє пожежу, application наказує alarm звучати\. Цю роль називають *integration*: система діє як живий організм, усі частини якого впорядковано рухаються у відповідь на stimulus, сприйнятий sense\.
 
-When an application resides in a dedicated layer, it is called an [*Orchestrator*](<Orchestrator>)\. Like the [*interface*](#interface-api-or-ui) layer, the *application* layer may also contain multiple components: the bank will likely have distinct applications for its clients and for its managers\. The corresponding pattern is also called [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(there is little distinction between [*Proxies*](<Proxy>) and *Orchestrators* in that topology\)\.
+Коли application живе в dedicated layer, його називають [*Orchestrator*](<Orchestrator>)\. Як і [*interface*](#interface-api-or-ui) layer, *application* layer може містити кілька компонентів: банк, імовірно, матиме окремі applications для clients і managers\. Відповідний патерн також називається [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(у цій топології між [*Proxies*](<Proxy>) і *Orchestrators* мало відмінностей\)\.
 
-Some systems lack the *application* role – they are structured as [*Pipelines*](<Pipeline>), so that whatever enters one end of the system passes through all its components and pops out, digested, at the end\. In that case it is the very structure of the system – the connections between its components – that drive the order of events\.
+Деякі системи не мають ролі *application*: вони структуровані як [*Pipelines*](<Pipeline>), тож усе, що входить з одного кінця системи, проходить через усі її компоненти й виходить, перетравлене, з іншого\. У такому разі саме структура системи — зв'язки між компонентами — керує порядком подій\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Application%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Application%20-%20Derived.png" alt="Backends for Frontends between a gateway and a monolithic service; a pipeline with use case logic hardwired into the graph of connections." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Application%20-%20Derived.png" alt="Backends for Frontends між gateway і monolithic service; pipeline з use case logic, жорстко вбудованою в graph connections." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Domain \(business rules or model\)
 
-The *domain* layer *models* the real\-world system which your software operates or emulates\. It contains rules that describe *how* to do anything that your clients may want or *how* the hardware which you control is expected to operate\.
+*Domain* layer *моделює* real\-world system, якою ваше software керує або яку емулює\. Він містить rules, що описують, *як* робити все, що можуть хотіти clients, або *як* має працювати hardware, яким ви керуєте\.
 
-Back to the banking example, the *domain* layer can:
+Повертаючись до банківського прикладу, *domain* layer може:
 
-- Find if an account is valid and who owns it\.
-- Calculate a fee\.
-- Add money to or subtract it from an account\.
-- Transfer money to another bank\.
+- Знайти, чи рахунок valid і хто ним володіє\.
+- Обчислити fee\.
+- Додати гроші на рахунок або відняти їх\.
+- Переказати гроші до іншого банку\.
 
 
-And it has some tricks up its sleeves to assure that nothing it does about money is ever lost, even if the network is disconnected or the hardware it runs on fails\.
+І має деякі tricks up its sleeves, щоб гарантувати, що нічого з того, що він робить із грошима, не буде втрачено, навіть якщо мережа від'єднається або hardware, на якому він працює, відмовить\.
 
-In most cases the *domain* layer is the largest one and it is the one which makes your software valuable for business because it actually *does* whatever your software is about\. It is also [the only layer in which OOP classes may model real\-world entities](http://tedfelix.com/software/jacobson1992.html)\.
+У більшості випадків *domain* layer найбільший; саме він робить software цінним для бізнесу, бо фактично *робить* те, заради чого існує software\. Це також [єдиний layer, у якому OOP classes можуть моделювати real\-world entities](http://tedfelix.com/software/jacobson1992.html)\.
 
-As the largest layer, the *domain* is the first among them to be subdivided:
+Як найбільший layer, *domain* першим поділяють:
 
-- The most common way is to partition it into *subdomains* – loosely coupled subsets of your system’s functionality – yielding [*Services*](<Services>) \(when other layers are fragmented along the same lines or replicated among the subdomain components\) or a [*Sandwich*](<Sandwich>)\.
-- Rare cases allow for [*hierarchical* decomposition](<Hierarchy>) where most components blend [*application*](#application-use-cases-or-integration) and *domain* roles\.
-- Last but not least, we can use separate *models* for making changes \(executing *commands*\) and for analytics \(running *queries*\), giving rise to [*Command Query Responsibility Segregation* \(*CQRS*\)](<Layered Services#command-query-responsibility-segregation-cqrs>)\. This makes sense because a command usually involves many fields of a single record \(database row\) while a query runs over select rows of all the records – they vary in how they access and treat the data\. It is common to have a record wrapped into an OOP class in the command model, while the query model, if it is not omitted completely, provides for direct access to the database\.
+- Найпоширеніший спосіб — partition його на *subdomains*, loosely coupled підмножини functionality системи, що дає [*Services*](<Services>) \(коли інші layers fragmented уздовж тих самих ліній або replicated між subdomain components\) або [*Sandwich*](<Sandwich>)\.
+- Рідкісні випадки дозволяють [*hierarchical* decomposition](<Hierarchy>), де більшість компонентів змішує ролі [*application*](#application-use-cases-or-integration) і *domain*\.
+- Нарешті, можна використовувати окремі *models* для внесення змін \(виконання *commands*\) і для analytics \(виконання *queries*\), що породжує [*Command Query Responsibility Segregation* \(*CQRS*\)](<Layered Services#command-query-responsibility-segregation-cqrs>)\. Це має сенс, бо command зазвичай залучає багато fields одного record \(database row\), тоді як query проходить вибраними rows усіх records; вони відрізняються тим, як отримують і обробляють дані\. Поширено мати record, обгорнутий в OOP class у command model, тоді як query model, якщо її не пропущено повністю, надає прямий доступ до database\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Domain%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Domain%20-%20Derived.png" alt="Diagrams of Services, Sandwich, Hierarchy, and Command-Query Responsibility Segregation." loading="lazy" width=74%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Domain%20-%20Derived.png" alt="Діаграми Services, Sandwich, Hierarchy і Command-Query Responsibility Segregation." loading="lazy" width=74%/>
 </a>
 </div>
 
 ### Generic code \(libraries and utilities\)
 
-*Generic code* is something unrelated to your business but still used by your logic: a graph traversal algorithm, an e\-mail server, or even a computer vision framework to identify duplicate user avatars\.
+*Generic code* — це щось не пов'язане з вашим бізнесом, але все ж використане вашою логікою: graph traversal algorithm, e\-mail server або навіть computer vision framework для виявлення duplicate user avatars\.
 
-In most cases *generic code* stays together with the [*domain*\-level code](#domain-business-rules-or-model) which calls it\. However, when the *domain* layer gets subdivided into services, there emerge [multiple options](<Sharing functionality or data among services>):
+У більшості випадків *generic code* лишається разом із [*domain*\-level code](#domain-business-rules-or-model), який його викликає\. Однак коли *domain* layer поділяють на services, з'являються [кілька варіантів](<Sharing functionality or data among services>):
 
-- If the *generic code* is not shared, it moves into the service that uses it\. See [*Services*](<Services>)\.
-- If it needs to be shared, it can be:
-  - Extracted into a dedicated service, as in [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
-  - Replicated as a [*Sidecar*](<Proxy#on-the-system-side-sidecar>) attached to every instance of each service that uses it\.
-  - Copied into the codebases of the services to allow each team to change it independently from other teams – see *Separate Ways* in \[[DDD](<Books referenced#ddd>)\]\.
+- Якщо *generic code* не shared, він переходить у service, який його використовує\. Див\. [*Services*](<Services>)\.
+- Якщо його потрібно shared, його можна:
+  - Винести в dedicated service, як у [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
+  - Реплікувати як [*Sidecar*](<Proxy#on-the-system-side-sidecar>), attached до кожного instance кожного service, який його використовує\.
+  - Скопіювати в codebases services, щоб кожна команда могла змінювати його незалежно від інших команд — див\. *Separate Ways* у \[[DDD](<Books referenced#ddd>)\]\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png" alt="Diagrams of Services, Service-Oriented Architecture, and Microservices with sidecars, with components that carry generic code highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png" alt="Діаграми Services, Service-Oriented Architecture і Microservices with sidecars, з components, що несуть generic code, виділеними." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Communication \(middleware\)
 
-If your system is comprised of multiple components, they need a way to communicate, which may be as simple as in\-process method calls or as complex as a [distributed consensus protocol](https://en.wikipedia.org/wiki/Paxos_(computer_science))\. The *communication infrastructure*, when used consistently throughout a system, makes a distinct virtual \(conjoining separately deployed nodes\) system layer, called [*Middleware*](<Middleware>)\.
+Якщо система складається з кількох компонентів, їм потрібен спосіб комунікувати — від простих in\-process method calls до складного [distributed consensus protocol](https://en.wikipedia.org/wiki/Paxos_(computer_science))\. *Communication infrastructure*, якщо використовується послідовно по всій системі, утворює окремий virtual \(що поєднує separately deployed nodes\) system layer, званий [*Middleware*](<Middleware>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Communication%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Communication%20-%20Derived.png" alt="Multiple instances of a communication library represented as a virtual middleware layer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Communication%20-%20Derived.png" alt="Кілька instances communication library, представлених як virtual middleware layer." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Data \(persistence\)
 
-Most systems but the simplest [*Pipelines*](<Pipeline>) are stateful – they remember something about their users or their environment:
+Більшість систем, крім найпростіших [*Pipelines*](<Pipeline>), stateful: вони щось пам'ятають про своїх users або environment:
 
-- A backend would usually *persist* useful facts to a *database* which makes a dedicated *persistence layer*\.
-- A [real\-time *control system*](<Four kinds of software#control-real-time-hardware-input>) does not have the leisure to access anything remote, therefore its state is embedded in\-memory into its [*domain* layer](#domain-business-rules-or-model)\.
-- Complex distributed frameworks that implement [*Actors*](<Services#actors>) or [*Space\-Based Architecture*](<Mesh#space-based-architecture>) both keep each service’s data inside the service’s memory for fast access and back all the changes to a persistent datastore to support failure recovery\.
+- Backend зазвичай *persist* корисні facts до *database*, яка утворює dedicated *persistence layer*\.
+- [Real\-time *control system*](<Four kinds of software#control-real-time-hardware-input>) не має розкоші звертатися до чогось remote, тому його state embedded in\-memory у [*domain* layer](#domain-business-rules-or-model)\.
+- Складні distributed frameworks, що реалізують [*Actors*](<Services#actors>) або [*Space\-Based Architecture*](<Mesh#space-based-architecture>), тримають data кожного service в memory цього service для fast access і водночас back усі changes у persistent datastore для failure recovery\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Derived.png" alt="Diagrams of a three-tier system, hierarchical control system, and Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Derived.png" alt="Діаграми three-tier system, hierarchical control system і Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-If the *persistence layer* becomes a system’s performance bottleneck, as it often does, one of [the cures](<Shared Repository#evolutions>) is using several specialized datastores, leading to [*Polyglot Persistence*](<Polyglot Persistence>)\.
+Якщо *persistence layer* стає bottleneck продуктивності системи, що часто трапляється, одним із [ліків](<Shared Repository#evolutions>) є використання кількох specialized datastores, що веде до [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png" alt="A load-balanced service over a database evolves into a monolith with two specialized databases or into a load-balanced stateless service over database replicas with a single leader." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png" alt="Load-balanced service над database еволюціонує в monolith із двома specialized databases або в load-balanced stateless service над database replicas з single leader." loading="lazy" width=100%/>
 </a>
 </div>
 
 ### Operating system and hardware
 
-Your software always runs on *hardware* and usually relies on an *operating system* \(*OS*\) for file and network access and memory management\. Even though many modern backends don’t care about such low\-level details and omit them on their diagrams, embedded or system software communicates with its *OS* or *hardware* directly, making the corresponding components indispensable parts of its topology\.
+Ваше software завжди працює на *hardware* і зазвичай покладається на *operating system* \(*OS*\) для доступу до files і network та memory management\. Хоча багато modern backends не зважають на такі low\-level details і опускають їх на діаграмах, embedded або system software напряму комунікує зі своєю *OS* або *hardware*, роблячи відповідні компоненти незамінними частинами топології\.
 
-Integrating multiple pieces of *hardware* into an intelligently behaving system is usually what [*control software*](<Four kinds of software#control-real-time-hardware-input>) is written for\. Such systems [often follow](<Four kinds of software#variants>) the [*Pedestal*](<Hexagonal Architecture#pedestal>), [*Actors*](<Services#class-like-actors>), or [*Hierarchy*](<Hierarchy>) architectures\.
+Інтеграція кількох pieces of *hardware* в інтелектуально поведінкову систему зазвичай є тим, заради чого пишуть [*control software*](<Four kinds of software#control-real-time-hardware-input>)\. Такі системи [часто дотримуються](<Four kinds of software#variants>) архітектур [*Pedestal*](<Hexagonal Architecture#pedestal>), [*Actors*](<Services#class-like-actors>) або [*Hierarchy*](<Hierarchy>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="Diagrams of control systems with the following architectures: monolithic, actors, Pedestal, hierarchical." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/4Kinds/Control%20-%20variants.png" alt="Діаграми control systems з такими architectures: monolithic, actors, Pedestal, hierarchical." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Examples
+## Приклади
 
-The notion of layering seems to be so natural to our minds that most known architectures are layered\. Not surprisingly, there are several approaches to assigning functionality to and naming the layers:
+Поняття layering здається настільки природним для нашого мислення, що більшість відомих архітектур layered\. Не дивно, що є кілька підходів до призначення functionality layers і їхніх назв:
 
-- [*ECB*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) distinguishes a client\-facing layer, use cases and domain logic\.
-- [*DDD*](#domain-driven-design-ddd-layers) adds the infrastructure layer\.
-- [*Tiers*](#three-tier-architecture) are distributed *Layers* that usually include frontend, backend and database\.
-- [Layering of an embedded system](#embedded-systems) often matches its supply chain\. 
+- [*ECB*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) розрізняє client\-facing layer, use cases і domain logic\.
+- [*DDD*](#domain-driven-design-ddd-layers) додає infrastructure layer\.
+- [*Tiers*](#three-tier-architecture) — розподілені *Layers*, що зазвичай включають frontend, backend і database\.
+- [Layering embedded system](#embedded-systems) часто відповідає його supply chain\.
 
 
 ### Entity\-Control\-Boundary \(ECB\), Entity\-Boundary\-Control \(EBC\), Boundary\-Control\-Entity \(BCE\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB.png" alt="The boundary, control and entity layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB.png" alt="Boundary, control і entity layers." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Entity\-Control\-Boundary*](https://en.wikipedia.org/wiki/Entity%E2%80%93control%E2%80%93boundary) \(*ECB*\) or other combinations of these words \(*EBC* and *BCE*\) designate a system composed of the following layers:
+[*Entity\-Control\-Boundary*](https://en.wikipedia.org/wiki/Entity%E2%80%93control%E2%80%93boundary) \(*ECB*\) або інші комбінації цих слів \(*EBC* і *BCE*\) позначають систему з таких layers:
 
-- *Boundary* – the layer which [interacts with the system’s *clients* or *users*](#interface-api-or-ui)\. See [*Proxy*](<Proxy>)\.
-- *Control* – the layer which [contains *use cases*](#application-use-cases-or-integration) – sequences of actions on the system’s internals that should be made to process a client’s request or respond to a user’s action\. See [*Orchestrator*](<Orchestrator>)\.
-- *Entity* – the bulk of the system’s business logic and data\.
+- *Boundary* — layer, який [взаємодіє з *clients* або *users* системи](#interface-api-or-ui)\. Див\. [*Proxy*](<Proxy>)\.
+- *Control* — layer, який [містить *use cases*](#application-use-cases-or-integration): послідовності дій над внутрішністю системи, які потрібно виконати, щоб обробити client request або відповісти на user action\. Див\. [*Orchestrator*](<Orchestrator>)\.
+- *Entity* — основна частина бізнес\-логіки й data системи\.
 
 
-A closer look at an *ECB* system may reveal a finer\-grained structure that resembles [*Backends for Frontends*](<Backends for Frontends (BFF)>) or [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) as each layer is composed of modules or objects:
+Ближчий погляд на *ECB* system може виявити finer\-grained structure, що нагадує [*Backends for Frontends*](<Backends for Frontends (BFF)>) або [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), бо кожен layer складається з modules або objects:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB%20as%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB%20as%20SOA.png" alt="The boundary, control and entity layers, each subdivided into several services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/ECB%20as%20SOA.png" alt="Boundary, control і entity layers, кожен поділений на кілька services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -412,201 +412,201 @@ A closer look at an *ECB* system may reveal a finer\-grained structure that rese
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="The four layers of Domain-Driven Design: presentation, application, domain, and infrastructure." loading="lazy" width=86%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="Чотири layers Domain-Driven Design: presentation, application, domain і infrastructure." loading="lazy" width=86%/>
 </a>
 </div>
 
-\[[DDD](<Books referenced#ddd>)\], a methodology for enterprise\-scale backend development, extends the more generic [*Entity\-Control\-Boundary*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) with a new *Infrastructure* layer responsible for [*communication*](#communication-middleware) and [*persistence*](#data-persistence) roles which don’t exist in most desktop applications\. Its layers are called:
+\[[DDD](<Books referenced#ddd>)\], методологія для enterprise\-scale backend development, розширює більш generic [*Entity\-Control\-Boundary*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) новим layer *Infrastructure*, відповідальним за ролі [*communication*](#communication-middleware) і [*persistence*](#data-persistence), яких немає в більшості desktop applications\. Його layers називаються:
 
-- *Presentation* \([*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) – the user\-facing component \(frontend, UI\)\. It should be highly responsive to the user's input\. See [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
-- *Application* \([*Integration*](#application-use-cases-or-integration), *Service*\) – the high\-level scenarios which build upon the API of the *domain* layer\. It should be easy to change and to deploy\. See [*Orchestrator*](<Orchestrator>)\.
-- *Domain* \([*Model*](#domain-business-rules-or-model), *Business Rules*\) – the bulk of the mid\- and low\-level business logic\. It should usually be well\-tested and performant\.
-- *Infrastructure* \(*Utility*, *Data Access*\) – the utility components devoid of business logic\. Their stability and performance is business\-critical but updates to their code are rare\.
-
-
-For example, an online banking system comprises:
-
-- the presentation layer which is its frontend; 
-- the application layer which implements sequences of steps for payment, card to card transfer, and viewing a client’s history of transactions;
-- the domain layer contains classes for various kinds of cards and accounts;
-- the infrastructure layer with a database and libraries for encryption and interbank communication\.
+- *Presentation* \([*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) — user\-facing component \(frontend, UI\)\. Він має бути highly responsive to user's input\. Див\. [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
+- *Application* \([*Integration*](#application-use-cases-or-integration), *Service*\) — high\-level scenarios, що будуються поверх API *domain* layer\. Його має бути легко змінювати й розгортати\. Див\. [*Orchestrator*](<Orchestrator>)\.
+- *Domain* \([*Model*](#domain-business-rules-or-model), *Business Rules*\) — основна частина mid\- і low\-level business logic\. Зазвичай має бути добре протестована й performant\.
+- *Infrastructure* \(*Utility*, *Data Access*\) — utility components без бізнес\-логіки\. Їхня stability і performance business\-critical, але updates їхнього коду рідкісні\.
 
 
-However in practice you are much more likely to encounter the derived [*DDD\-style Hexagonal Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>) than the original *DDD Layers*\.
+Наприклад, online banking system складається з:
+
+- presentation layer, який є його frontend;
+- application layer, що реалізує послідовності steps для payment, card to card transfer і перегляду history of transactions клієнта;
+- domain layer містить classes для різних видів cards і accounts;
+- infrastructure layer з database і libraries для encryption та interbank communication\.
+
+
+Однак на практиці ви значно частіше зустрінете похідну [*DDD\-style Hexagonal Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>), ніж оригінальні *DDD Layers*\.
 
 ### Three\-Tier Architecture
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Three-Tier.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Three-Tier.png" alt="Four instances of the presentation layer accessing two instances of the logic layer accessing a single database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Three-Tier.png" alt="Чотири instances presentation layer звертаються до двох instances logic layer, які звертаються до однієї database." loading="lazy" width=100%/>
 </a>
 </div>
 
-Here the focus lies with the distribution of the components over heterogeneous hardware \(*Tiers*\):
+Тут фокус — на розподілі компонентів по heterogeneous hardware \(*Tiers*\):
 
-- *Presentation* \([*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) tier – a user\-facing application which runs on a user’s hardware\. It is very scalable and responsive, but insecure\.
-- *Logic* \(*Backend*\) tier – the business logic which is deployed on the service provider’s side\. Its scalability is limited mostly by the funding committed, security is good but latency is high\.
-- *Data* \(*Database*\) tier – a service provider’s database which runs on a dedicated server\. It is not scalable but is very secure\.
+- *Presentation* \([*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) tier — user\-facing application, що працює на hardware користувача\. Він дуже scalable і responsive, але insecure\.
+- *Logic* \(*Backend*\) tier — business logic, розгорнута на боці service provider\. Її scalability переважно обмежена виділеним funding, security добра, але latency висока\.
+- *Data* \(*Database*\) tier — database service provider, що працює на dedicated server\. Вона не scalable, але дуже secure\.
 
 
-In this case the division into layers resolves the conflict between scalability, latency, security, and cost as discussed in detail in the [chapter on distribution](<Forces, asynchronicity, and distribution#distribution>)\.
+У цьому випадку поділ на layers розв'язує конфлікт між scalability, latency, security і cost, як докладно обговорено в [розділі про distribution](<Forces, asynchronicity, and distribution#distribution>)\.
 
-> *Tiers* don’t map to *Layers* directly\. For example, a protocol support library which is used for communication between services belongs to the lowest \(infrastructure\) layer but to the middle \(backend\) tier\. The discrepancy is rooted in different natures \([views of the *4\+1 model*](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model)\) of the patterns in question: *Layers* show the logical composition of the system while *Tiers* deal with its physical structure \(deployment\)\.
+> *Tiers* не мапляться на *Layers* напряму\. Наприклад, protocol support library, яку використовують для комунікації між services, належить до найнижчого \(infrastructure\) layer, але до середнього \(backend\) tier\. Розбіжність коріниться в різній природі \([views of the *4\+1 model*](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model)\) цих патернів: *Layers* показують logical composition системи, тоді як *Tiers* стосуються її physical structure \(deployment\)\.
 
 ### Embedded systems
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="An embedded system with the following pairs of layers: user interface and human-machine interface, software development kit and hardware abstraction layer, firmware and hardware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="Embedded system з такими парами layers: user interface і human-machine interface, software development kit і hardware abstraction layer, firmware і hardware." loading="lazy" width=100%/>
 </a>
 </div>
 
-Bare metal and micro\-OS systems which run on low\-end chips use a different terminology, which is not unified across domains\. A generic example involves:
+Bare metal і micro\-OS systems, що працюють на low\-end chips, використовують іншу термінологію, не уніфіковану між доменами\. Generic example містить:
 
-- *Presentation* – a UI engine used by the *HMI*\. It may be a third\-party library or come as a part of the *SDK*\.
-- [*Human\-Machine Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(*HMI* aka *MMI*\) – the UI and high\-level business logic for user scenarios, written by a [value\-added reseller](https://en.wikipedia.org/wiki/Value-added_reseller)\.
-- *Software Development Kit* \(*SDK*\) – the mid\-level business logic and device drivers, written by the [original equipment manufacturer](https://en.wikipedia.org/wiki/Original_equipment_manufacturer)\.
-- [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\) – the low\-level code that abstracts hardware registers to enable code reuse between hardware platforms\.
-- *Firmware of Hardware Components* – usually closed\-source binary pre\-programmed into chips by chipmakers\.
-- *Hardware* itself\.
+- *Presentation* — UI engine, який використовує *HMI*\. Він може бути third\-party library або входити до *SDK*\.
+- [*Human\-Machine Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(*HMI* aka *MMI*\) — UI і high\-level business logic для user scenarios, написані [value\-added reseller](https://en.wikipedia.org/wiki/Value-added_reseller)\.
+- *Software Development Kit* \(*SDK*\) — mid\-level business logic і device drivers, написані [original equipment manufacturer](https://en.wikipedia.org/wiki/Original_equipment_manufacturer)\.
+- [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\) — low\-level code, що abstracts hardware registers для reuse коду між hardware platforms\.
+- *Firmware of Hardware Components* — зазвичай closed\-source binary, pre\-programmed у chips chipmakers\.
+- Саме *Hardware*\.
 
 
-It is of note that in this approach the layers form strongly coupled pairs\. Each pair is implemented by a separate party of the supply chain, which is an extra force that shapes the system into layers\.
+Варто зазначити, що в цьому підході layers утворюють strongly coupled pairs\. Кожну пару реалізує окрема сторона supply chain, що є додатковою force, яка формує систему в layers\.
 
-An example of such a system can be found in an old mobile phone or a digital camera\.
+Приклад такої системи можна знайти у старому mobile phone або digital camera\.
 
-## Evolutions
+## Еволюції
 
-Layers are not without drawbacks which may force your system to evolve\. A summary of such evolutions is given below while more details can be found in [Appendix E](<Evolutions of architectures>)\.
+Layers мають недоліки, які можуть змусити систему еволюціонувати\. Нижче наведено підсумок таких еволюцій, а більше деталей можна знайти в [Appendix E](<Evolutions of architectures>)\.
 
-### [Evolutions that make more layers](<Evolutions of Layers that make more layers>)
+### [Еволюції, що створюють більше layers](<Evolutions of Layers that make more layers>)
 
-Not all the layered architectures are equally layered\. A [*Monolith*](<Monolith>) with a [*Proxy*](<Proxy>) or database has already stepped into the realm of *Layers* but is far from reaping all its benefits\. Such a system may continue its course in a few ways that were previously [discussed for *Monolith*](<Monolith#evolutions-to-layers>):
+Не всі layered architectures однаково layered\. [*Monolith*](<Monolith>) із [*Proxy*](<Proxy>) або database вже ступив у сферу *Layers*, але ще далекий від отримання всіх переваг\. Така система може продовжити рух кількома шляхами, які раніше [обговорювалися для *Monolith*](<Monolith#evolutions-to-layers>):
 
-- Employing a *database* \(if you don’t use one\) lets you rely on a thoroughly optimized state\-of\-the\-art subsystem for data processing and storage\.
-- [*Proxies*](<Proxy>) are similarly reusable generic modules to be added at will\.
-- Implementing an [*Orchestrator*](<Orchestrator>) on top of your system may improve programming experience and runtime performance for your clients\.
+- Використання *database* \(якщо ви її не використовуєте\) дає змогу покластися на ретельно оптимізовану state\-of\-the\-art subsystem для data processing і storage\.
+- [*Proxies*](<Proxy>) — такі самі reusable generic modules, які можна додавати за потреби\.
+- Реалізація [*Orchestrator*](<Orchestrator>) поверх системи може покращити programming experience і runtime performance для clients\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="A diagram of calls in a layered system. A single request from a client is translated by an Orchestrator into multiple calls to lower layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Діаграма calls у layered system. Один request від client перекладається Orchestrator на кілька calls до lower layers." loading="lazy" width=100%/>
 </a>
 </div>
 
-It is also common to:
+Також поширено:
 
-- Have the business logic divided into two layers\.
+- Ділити business logic на два layers\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png" alt="A backend is subdivided into application and domain layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20in%20Two.png" alt="Backend поділено на application і domain layers." loading="lazy" width=100%/>
 </a>
 </div>
 
-### [Evolutions that help large projects](<Evolutions of Layers that help large projects>)
+### [Еволюції, що допомагають великим проєктам](<Evolutions of Layers that help large projects>)
 
-The main drawback \(and benefit as well\) of *Layers* is that much or all of the business logic is kept together in one or two components\. That allows for easy debugging and fast development in the initial stages of the project but slows down and complicates work as the project grows in size \[[MP](<Books referenced#mp>)\]\. The only way for a growing project to survive and continue evolving at a reasonable speed is to divide its business logic into several smaller, [thus less complex](<Modules and complexity>), components that match subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. There are several options for such a change, with their applicability depending on the domain:
+Головний недолік \(і водночас перевага\) *Layers* — значна або вся бізнес\-логіка тримається разом в одному чи двох компонентах\. Це дає просте налагодження й швидку розробку на початкових етапах, але сповільнює й ускладнює роботу зі зростанням проєкту \[[MP](<Books referenced#mp>)\]\. Єдиний спосіб для growing project вижити й продовжувати еволюціонувати з прийнятною швидкістю — поділити бізнес\-логіку на кілька менших, [а отже менш складних](<Modules and complexity>), компонентів, що відповідають subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. Є кілька варіантів, застосовність яких залежить від домену:
 
-- In a [*Sandwich*](<Sandwich>) the middle layer with the main business logic is divided into [*Services*](<Services>) leaving the upper [*Orchestrator*](<Orchestrator>) and lower [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact for future evolutions\.
+- У [*Sandwich*](<Sandwich>) середній layer з основною бізнес\-логікою ділиться на [*Services*](<Services>), лишаючи верхній [*Orchestrator*](<Orchestrator>) і нижній [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) layers intact для майбутніх еволюцій\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="The domain layer is split into subdomain components, making a Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="Domain layer поділено на subdomain components, утворюючи Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Sometimes the business logic can be represented as a set of directed graphs which is known as [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
+- Іноді business logic можна представити як набір directed graphs, відомий як [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png" alt="A backend is subdivided into a pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png" alt="Backend поділено на pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-- If you are lucky, your domain makes a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- Якщо вам пощастило, ваш домен утворює [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Hierarchy.png" alt="The lower layers of a system are subdivided, resulting in a hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Hierarchy.png" alt="Lower layers системи поділено, утворюючи hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
-### [Evolutions that improve performance](<Evolutions of Layers to improve performance>)
+### [Еволюції, що покращують продуктивність](<Evolutions of Layers to improve performance>)
 
-There are several ways to improve the performance of a layered system\. One we have [already discussed for *Shards*](<Shards#evolutions-that-share-data>):
+Є кілька способів покращити performance layered system\. Один ми вже [обговорили для *Shards*](<Shards#evolutions-that-share-data>):
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates database і business logic та dynamically scales обидва\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="The database is migrated to a Data Grid, resulting in a scalable Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="Database мігрує до Data Grid, утворюючи scalable Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-Others are new:
+Інші нові:
 
-- Merging several layers improves latency by eliminating the communication overhead\.
+- Об'єднання кількох layers покращує latency, усуваючи communication overhead\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="The application and domain layers are merged." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Application і domain layers об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
-- [Scaling](<Shards>) some of the layers may improve throughput\.
+- [Scaling](<Shards>) деяких layers може покращити throughput\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="The application and domain layers are independently sharded." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Application і domain layers незалежно sharded." loading="lazy" width=100%/>
 </a>
 </div>
 
-- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized databases\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) — назва для використання кількох specialized databases\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="The database layer is subdivided into specialized databases, resulting in Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Database layer поділено на specialized databases, утворюючи Polyglot Persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
-### [Evolutions to gain flexibility](<Evolutions of Layers to gain flexibility>)
+### [Еволюції для здобуття гнучкості](<Evolutions of Layers to gain flexibility>)
 
-The last group of evolutions to consider is about making the system more adaptable\. We have already discussed the following [evolutions for *Monolith*](<Monolith#evolutions-with-plugins>):
+Остання група еволюцій — про те, як зробити систему адаптивнішою\. Ми вже обговорили такі [еволюції для *Monolith*](<Monolith#evolutions-with-plugins>):
 
-- The behavior of the system may be modified with [*Plugins*](<Plugins>)\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) allows for abstracting the business logic from the technologies used in the project\.
-- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
+- Поведінку системи можна змінювати через [*Plugins*](<Plugins>)\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) дає змогу абстрагувати бізнес\-логіку від технологій, використаних у проєкті\.
+- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) дозволяють кастомізувати логіку системи для кожного клієнта окремо\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Diagrams of Layers with plugins, Layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Діаграми Layers with plugins, Layers with scripts і Hexagonal Architecture з layered core." loading="lazy" width=100%/>
 </a>
 </div>
 
-There is one new evolution which modifies the upper \(*orchestration*\) layer:
+Є одна нова еволюція, яка змінює верхній \(*orchestration*\) layer:
 
-- The [orchestration layer](<Orchestrator>) may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the individual needs of several kinds of clients\.
+- [Orchestration layer](<Orchestrator>) можна поділити на [*Backends for Frontends*](<Backends for Frontends (BFF)>), щоб відповідати індивідуальним потребам кількох видів clients\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="The application layer is split into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="Application layer поділено на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+## Підсумок
 
-*Layered architecture* separates the high\-level logic from the low\-level details\. It is superior for medium\-sized projects as it supports rapid development by two or three teams, is flexible enough to resolve conflicting forces, and provides many options for further evolution, which will come in handy when the project grows in size and complexity\.
+*Layered architecture* відокремлює high\-level logic від low\-level details\. Вона краща для medium\-sized projects, бо підтримує швидку розробку двома або трьома командами, достатньо гнучка для розв'язання conflicting forces і дає багато варіантів подальшої еволюції, що стане в пригоді, коли проєкт виросте в розмірі та складності\.
 
-| \<\< [Shards](<Shards>) | ^ [Basic metapatterns](<Basic metapatterns>) ^ | [Services](<Services>) \>\> |
+| \<\< [Shards](<Shards>) | ^ [Базові метапатерни](<Basic metapatterns>) ^ | [Services](<Services>) \>\> |
 | --- | --- | --- |

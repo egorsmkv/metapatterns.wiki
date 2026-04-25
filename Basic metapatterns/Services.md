@@ -1,241 +1,241 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png" alt="A diagram for Services, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Services.png" alt="Діаграма для Services у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Divide and conquer\.* Gain flexibility through decoupling subdomains\.
+*Divide and conquer\.* Здобудьте гнучкість через decoupling піддоменів\.
 
-<ins>Known as:</ins> Services, Domain Services \[[FSA](<Books referenced#fsa>) and [SAHP](<Books referenced#sahp>), [but not](<Ambiguous patterns#domain-services>) [DDD](<Books referenced#ddd>)\], Modules \[[DDD](<Books referenced#ddd>)\]\.
+<ins>Відомий як:</ins> Services, Domain Services \[[FSA](<Books referenced#fsa>) and [SAHP](<Books referenced#sahp>), [but not](<Ambiguous patterns#domain-services>) [DDD](<Books referenced#ddd>)\], Modules \[[DDD](<Books referenced#ddd>)\]\.
 
-<ins>Structure:</ins> A component per subdomain\.
+<ins>Структура:</ins> компонент на піддомен\.
 
-<ins>Type:</ins> System topology\.
+<ins>Тип:</ins> топологія системи\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Supports large codebases | Global use cases are hard to debug |
-| Multiple development teams and technologies | Poor latency in global use cases |
-| Forces may vary by subdomain | No good way to share state between services |
-|  | The domain structure should never change |
+| Підтримує великі codebases | Глобальні use cases важко налагоджувати |
+| Кілька команд розробки й технологій | Погана latency у глобальних use cases |
+| Forces можуть відрізнятися за піддоменами | Немає доброго способу спільно використовувати стан між services |
+|  | Структура домену ніколи не повинна змінюватися |
 |  | Operational complexity |
 
-<ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] has a chapter on *Service\-Based Architecture*; \[[MP](<Books referenced#mp>)\] is dedicated to *Microservices*\.
+<ins>Посилання:</ins> \[[FSA](<Books referenced#fsa>)\] має розділ про *Service\-Based Architecture*; \[[MP](<Books referenced#mp>)\] присвячено *Microservices*\.
 
-Splitting a [*Monolith*](<Monolith>) by *subdomain* allows for mostly independent properties, development, and deployment of the resulting components \(distributed *services* or colocated *modules*\)\. However, for the system to benefit from the division, the subdomains must be loosely coupled and, ideally, of comparable size\. In that case the partitioning can reduce complexity of the project’s code by cutting accidental dependencies between the subdomains\. Moreover, if one of the resulting services grows unmanageably large, it can often be further partitioned by sub\-subdomains to form a [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\. This flexibility is paid for through the complexity and performance of use cases which involve multiple subdomains\. Another issue to remember is that boundaries between services are [nearly impossible](https://martinfowler.com/bliki/MonolithFirst.html) to move at later project stages as the services grow to vary in technologies and implementation styles, thus separation into services assumes perfect practical knowledge of the domain and relatively stable requirements\.
+Поділ [*Monolith*](<Monolith>) за *subdomain* дає переважно незалежні властивості, розробку й розгортання отриманих компонентів \(розподілених *services* або colocated *modules*\)\. Однак, щоб система отримала користь від поділу, піддомени мають бути loosely coupled і, в ідеалі, порівнянного розміру\. У такому разі partitioning може зменшити складність коду проєкту, відсікаючи accidental dependencies між піддоменами\. Крім того, якщо один з отриманих services виростає некеровано великим, його часто можна далі поділити за sub\-subdomains, утворивши [*Cell*](#cell-wso2-definition-service-of-services-domain-uber-definition-cluster)\. За цю гнучкість платять складністю і продуктивністю use cases, що залучають кілька піддоменів\. Ще одна проблема: межі між services [майже неможливо](https://martinfowler.com/bliki/MonolithFirst.html) перемістити на пізніх етапах проєкту, бо services починають відрізнятися технологіями й стилями реалізації; отже, поділ на services передбачає ідеальне практичне знання домену й відносно стабільні вимоги\.
 
-> [Research](https://www.qsm.com/team-size-can-be-key-successful-software-project) shows that when more than five programmers work on the same subject, their performance degrades\. Therefore, if we want our employees to be efficient, they should be grouped into small teams and each team should be given ownership of a dedicated component\.
+> [Дослідження](https://www.qsm.com/team-size-can-be-key-successful-software-project) показує, що коли над одним предметом працює понад п'ять програмістів, їхня продуктивність падає\. Тому, якщо ми хочемо, щоб працівники були ефективними, їх слід групувати в малі команди й давати кожній ownership над окремим компонентом\.
 
-### Performance
+### Продуктивність
 
-Interservice communication is relatively slow and resource\-consuming, therefore it should be kept to a minimum\.
+Interservice communication відносно повільна й ресурсомістка, тому її слід мінімізувати\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png" alt="Performance of Services is the best when the request is limited to a single service and the worst when the state of several services needs to be synchronized." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Services.png" alt="Продуктивність Services найкраща, коли запит обмежений одним service, і найгірша, коли потрібно синхронізувати стан кількох services." loading="lazy" width=100%/>
 </a>
 </div>
 
-The perfect case is when a single service has enough authority to answer a client’s request or process an event\. That case should not be that rare as a service covers a whole subdomain while subdomains are expected to be loosely coupled \(by definition\)\.
+Ідеальний випадок — коли один service має достатньо повноважень, щоб відповісти на запит клієнта або обробити подію\. Такий випадок не повинен бути рідкісним, бо service покриває цілий піддомен, а піддомени за визначенням очікуються loosely coupled\.
 
-Worse is when an event starts a chain reaction throughout the system, likely looping back a response to the original service or changing the target state of another controlled subsystem\.
+Гірше, коли подія запускає ланцюгову реакцію по всій системі, ймовірно повертаючи відповідь до початкового service або змінюючи target state іншої керованої підсистеми\.
 
-In the slowest scenario a service needs to synchronize its state with multiple other services, usually via *locks* and *distributed transactions*\.
+У найповільнішому сценарії service має синхронізувати свій стан із кількома іншими services, зазвичай через *locks* і *distributed transactions*\.
 
-Multiple [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of an individual service may be deployed to improve throughput of the system\. However, such a case will likely need a [*Middleware*](<Middleware>) or [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) to distribute interservice requests among the instances and a [*Shared Repository*](<Shared Repository>) to store and synchronize any non\-shardable \(accessed by several instances\) state\.
+Кілька [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) окремого service можна розгорнути, щоб покращити throughput системи\. Однак такий випадок, імовірно, потребуватиме [*Middleware*](<Middleware>) або [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) для розподілу interservice requests між instances і [*Shared Repository*](<Shared Repository>) для зберігання й синхронізації будь\-якого non\-shardable \(доступного кільком instances\) стану\.
 
-### Dependencies
+### Залежності
 
-When we see a service to *request* help from other services and then receive the results \(in a *confirmation* message\), that service [*orchestrates*](<Orchestration>) the services it uses\. Services often orchestrate each other because the subdomain a service is dedicated to is not independent of other subdomains\.
+Коли service *запитує* допомогу в інших services, а потім отримує результати \(у *confirmation* message\), цей service [*orchestrates*](<Orchestration>) services, які використовує\. Services часто orchestrate один одного, бо піддомен, якому присвячено service, не є незалежним від інших піддоменів\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png" alt="With request/confirm a service depends on whatever it uses." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-1.png" alt="У request/confirm service залежить від усього, що використовує." loading="lazy" width=100%/>
 </a>
 </div>
 
-Another way for services to communicate is [*choreography*](<Choreography>) – when a service sends a *command* or publishes a *notification* and does not expect any response\. This is characteristic of [*Pipelines*](<Pipeline>) which are covered in the next chapter\. Right now we should note that orchestration and choreography may be intermixed, in which case a service depends on all the services it uses or subscribes to\.
+Інший спосіб комунікації services — [*choreography*](<Choreography>): service надсилає *command* або публікує *notification* і не очікує відповіді\. Це характерно для [*Pipelines*](<Pipeline>), розглянутих у наступному розділі\. Зараз варто зазначити, що orchestration і choreography можуть змішуватися; у такому разі service залежить від усіх services, які він використовує або на які підписаний\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png" alt="With pub/sub a service depends on its notification sources." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-2.png" alt="У pub/sub service залежить від джерел своїх notifications." loading="lazy" width=100%/>
 </a>
 </div>
 
-If the system relies on notifications \(services publish *domain events*\), it is possible to avoid interservice *queries* \(pairs of a *read* request and confirmation with the data retrieved\) by aggregating data from notifications in a [*CQRS* \(or *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>), which can reside [in memory](https://martinfowler.com/bliki/MemoryImage.html) or in a database\. Views can be planted inside every service that needs data owned by other services or can be gathered into a dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\. Though the main goal of *CQRS Views* is to resolve distributed joins from databases of multiple services, they also help [remove dependencies](<Indirection in commands and queries#query-olap-systems>) in the code of services and optimize out interservice queries, simplifying APIs and improving performance\. Further examples will be discussed in the chapter on [*Polyglot Persistence*](<Polyglot Persistence>)\.
+Якщо система покладається на notifications \(services публікують *domain events*\), можна уникнути interservice *queries* \(пар *read* request і confirmation з отриманими даними\), агрегуючи дані з notifications у [*CQRS* \(або *materialized*\) *View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>), яка може жити [в пам'яті](https://martinfowler.com/bliki/MemoryImage.html) або в базі даних\. Views можна розмістити всередині кожного service, якому потрібні дані, що належать іншим services, або зібрати в окремий [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\. Хоча головна мета *CQRS Views* — розв'язати distributed joins із баз даних кількох services, вони також допомагають [прибрати залежності](<Indirection in commands and queries#query-olap-systems>) у коді services і оптимізувати interservice queries, спрощуючи APIs і покращуючи продуктивність\. Подальші приклади буде розглянуто в розділі про [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png" alt="A CQRS view breaks dependencies between services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-3.png" alt="CQRS view розриває залежності між services." loading="lazy" width=100%/>
 </a>
 </div>
 
-In general, a large service should wrap its dependencies with an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), following the ideas of [*Hexagonal Architecture*](<Hexagonal Architecture>)\. The layer consists of [*Adapters*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>)\] between the internal domain model of the service and the APIs of the components it uses\. The *Adapters* isolate the business logic from the external environment, granting that no change in the interface of an external service or library may ever take much work to support on the side of the team that writes our business logic as all the ensuing updates are limited to a small adapter\.
+Загалом великий service має обгортати свої залежності [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), дотримуючись ідей [*Hexagonal Architecture*](<Hexagonal Architecture>)\. Шар складається з [*Adapters*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>)\] між внутрішньою domain model service і APIs компонентів, які він використовує\. *Adapters* ізолюють бізнес\-логіку від зовнішнього середовища, гарантуючи, що жодна зміна інтерфейсу зовнішнього service або library не вимагатиме великої роботи від команди, яка пише нашу бізнес\-логіку, бо всі наступні оновлення обмежені малим adapter\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png" alt="Adapters isolate a service from its dependencies." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Services-4.png" alt="Adapters ізолюють service від його залежностей." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Applicability
+### Застосовність
 
-*Services* are <ins>good</ins> for:
+*Services* <ins>добре підходять</ins> для:
 
-- *Large projects\.* With multiple services developed independently, a project may grow well above 1 000 000 lines of code and still be comfortable to work on as every team needs to know only the medium\-sized component it owns\.
-- *Specialized teams\.* Each service would often be written and supported by a dedicated team that invests its time in learning its subdomain\. This way no one needs to have a detailed knowledge of the full set of requirements, which is next to impossible in large domains\.
-- *Varied forces*\. In system and embedded programming, components of wildly varying behaviors need to be managed\. Each of them is controlled by a dedicated service \(called *driver*\) which adapts to the specifics of the managed subsystem\.
-- *Flexible scaling\.* Some services may be under more load than others\. It makes sense to deploy multiple instances of heavily loaded services\.
-
-
-*Services* <ins>should be avoided</ins> in:
-
-- *Cohesive domains\.* If everything strongly depends on everything, any attempt to cut the knot with interfaces is going to [make things worse](<Modules and complexity#coupling-and-cohesion>) unless the project is already dying because of its huge codebase, in which case you have nothing to lose\.
-- *Unfamiliar domains*\. If you don’t understand the intricacies of the system you are going to build, you may [misalign the interfaces](https://martinfowler.com/bliki/MonolithFirst.html) and, by the time that the mistakes come to light, the architecture will be too hard to change \[[LDDD](<Books referenced#lddd>)\]\. The coupled *Services* you get may actually be worse than a [*Monolith*](<Monolith>)\.
-- *Quick start*\. It takes effort to design good interfaces and contracts for *Services* and managing multiple deployment units is not free of trouble\. Debugging will be an issue\.
-- *Low latency*\. If the system as a whole needs to react to events in real time, complex services should be avoided\. Nevertheless, an individual service can provide low latency for local use cases \(when a single service has enough authority to react to the incoming event\), wherefore [simple non\-blocking actors](#asynchronous-modules-modular-monolith-modulith-embedded-actors) are widely used in [control software](<Four kinds of software#control-real-time-hardware-input>)\.
+- *Великих проєктів\.* Із кількома services, що розробляються незалежно, проєкт може вирости значно понад 1 000 000 рядків коду й усе ще бути комфортним для роботи, бо кожній команді потрібно знати лише medium\-sized компонент, яким вона володіє\.
+- *Спеціалізованих команд\.* Кожен service часто пише й підтримує dedicated team, яка інвестує час у вивчення свого піддомену\. Так нікому не потрібно мати детальне знання всього набору вимог, що майже неможливо у великих доменах\.
+- *Різних forces*\. У system і embedded programming потрібно керувати компонентами з дуже різною поведінкою\. Кожен із них контролює dedicated service \(званий *driver*\), який адаптується до специфіки керованої підсистеми\.
+- *Гнучкого масштабування\.* Деякі services можуть бути під більшим навантаженням, ніж інші\. Має сенс розгортати кілька instances heavily loaded services\.
 
 
-### Relations
+*Services* <ins>варто уникати</ins> у:
+
+- *Cohesive domains\.* Якщо все сильно залежить від усього, будь\-яка спроба розрубати вузол інтерфейсами [погіршить ситуацію](<Modules and complexity#coupling-and-cohesion>), якщо проєкт уже не помирає від величезної codebase; у такому разі вам нічого втрачати\.
+- *Незнайомих доменах*\. Якщо ви не розумієте тонкощів системи, яку збираєтеся будувати, ви можете [неправильно вирівняти інтерфейси](https://martinfowler.com/bliki/MonolithFirst.html), і коли помилки проявляться, архітектуру буде надто важко змінити \[[LDDD](<Books referenced#lddd>)\]\. Coupled *Services*, які ви отримаєте, можуть бути гірші за [*Monolith*](<Monolith>)\.
+- *Швидкого старту*\. Проєктування добрих інтерфейсів і контрактів для *Services* потребує зусиль, а керування кількома deployment units не обходиться без проблем\. Налагодження також стане проблемою\.
+- *Низької latency*\. Якщо система загалом має реагувати на події в real time, складних services слід уникати\. Водночас окремий service може забезпечити low latency для локальних use cases \(коли один service має достатньо повноважень реагувати на вхідну подію\), тому [simple non\-blocking actors](#asynchronous-modules-modular-monolith-modulith-embedded-actors) широко використовують у [control software](<Four kinds of software#control-real-time-hardware-input>)\.
+
+
+### Зв'язки
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png" alt="Splitting an Orchestrator into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Services.png" alt="Поділ Orchestrator на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Division by subdomain can be applied to [*Layers*](<Layers>) to form [*Sandwich*](<Sandwich>) \(partial subdivision\) or [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(layers of services\); to [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), or [*API Gateway*](<Orchestrator#api-gateway>) to make [*Backends for Frontends*](<Backends for Frontends (BFF)>); to a [\(shared\) database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Services can be extended with a [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
-- Each service can be implemented by [*Layers*](<Layers>) \(making a [*layered service*](<Layered Services>)\), [*Hexagonal Architecture*](<Hexagonal Architecture>), or a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
+- Поділ за піддоменом можна застосувати до [*Layers*](<Layers>), щоб утворити [*Sandwich*](<Sandwich>) \(частковий поділ\) або [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(layers of services\); до [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>) або [*API Gateway*](<Orchestrator#api-gateway>), щоб створити [*Backends for Frontends*](<Backends for Frontends (BFF)>); до [\(shared\) database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), що дає [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Services можна розширити [*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>) або [*Shared Repository*](<Shared Repository>)\.
+- Кожен service можна реалізувати через [*Layers*](<Layers>) \(утворюючи [*layered service*](<Layered Services>)\), [*Hexagonal Architecture*](<Hexagonal Architecture>) або [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 
-## Variants by isolation
+## Варіанти за ізоляцією
 
-Division by subdomain is so commonplace and varied that no universal terminology emerged over the years\. Below is my summary, in no way complete, of several ways such systems vary\. Each section lists the well\-known architectures it applies to\.
+Поділ за піддоменом настільки поширений і різноманітний, що універсальна термінологія так і не з'явилася\. Нижче — мій неповний підсумок кількох способів, у які такі системи відрізняються\. Кожен розділ перелічує відомі архітектури, до яких він застосовується\.
 
-First and foremost, there are multiple grades between a cohesive [*Monolith*](<Monolith>) and distributed *Services*\. You should choose incrementally when to stop because the benefits of these next stages \(color\-coded below\) may not outweigh their drawbacks for your project\.
+Насамперед є кілька градацій між cohesive [*Monolith*](<Monolith>) і розподіленими *Services*\. Варто інкрементально обирати, коли зупинитися, бо переваги наступних етапів \(позначені кольорами нижче\) можуть не переважити їхні недоліки для вашого проєкту\.
 
-> I review here only the most common options while a few more esoteric architectures are found in [Volodymyr Pavlyshyn’s overview](https://volodymyrpavlyshyn.medium.com/monoliths-microlith-moduliths-self-contained-systems-a-system-of-systems-nano-services-cf3e9e1869c0)\. 
+> Тут я розглядаю лише найпоширеніші варіанти, тоді як ще кілька екзотичніших архітектур є в [огляді Volodymyr Pavlyshyn](https://volodymyrpavlyshyn.medium.com/monoliths-microlith-moduliths-self-contained-systems-a-system-of-systems-nano-services-cf3e9e1869c0)\.
 
 ### Synchronous modules: Modular Monolith \(Modulith\)
 
-The first stage to take when designing a large project is the division of the codebase into loosely coupled modules that match subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. If successful, that parallelizes development to a team per module while the entire application still runs in a single process, thus it stays easy to debug, the modules can share data, and any crash kills the whole system \(you don’t need to take care of partial failures\)\. You pay by establishing boundaries which will not be easy to move in the future\.
+Перший етап під час проєктування великого проєкту — поділ codebase на loosely coupled modules, що відповідають subdomains \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. Якщо це успішно, розробка паралелізується до команди на module, тоді як увесь застосунок усе ще працює в одному процесі, тож його легко налагоджувати, modules можуть спільно використовувати дані, а будь\-який crash валить усю систему \(не потрібно дбати про partial failures\)\. Плата — встановлення boundaries, які в майбутньому буде непросто перемістити\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Multi\-team development | Subdomain boundaries are settled |
+| Multi\-team development | Межі subdomain зафіксовані |
 
 ### Asynchronous modules: Modular Monolith \(Modulith\), Embedded [Actors](#actors)
 
-The next stage is separating the modules’ execution threads and data\. Each module becomes a kind of [*actor*](https://en.wikipedia.org/wiki/Actor_model) that communicates with other components through messaging\. Now your modules don’t block each other’s execution and you can [replay events](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/) at the cost of nightmarish debugging and no clean way to share data between or synchronize the state of the components\.
+Наступний етап — розділити execution threads і data модулів\. Кожен module стає різновидом [*actor*](https://en.wikipedia.org/wiki/Actor_model), що комунікує з іншими компонентами через messaging\. Тепер modules не блокують виконання один одного, і ви можете [replay events](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/) ціною кошмарного налагодження та відсутності чистого способу спільно використовувати дані або синхронізувати стан компонентів\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Multi\-team development | Subdomain boundaries are settled |
-| Event replay | No good way to share data or synchronize state |
-| Some independence of module qualities | Hard to debug |
+| Multi\-team development | Межі subdomain зафіксовані |
+| Event replay | Немає доброго способу спільно використовувати дані або синхронізувати стан |
+| Деяка незалежність qualities модулів | Важко налагоджувати |
 
 ### Multiple processes
 
-There is also the option of running system components as separate binaries which lets them vary in technologies, allows for granular updates, and addresses stability \(a web browser does not stop when one of its tabs crashes\)\. But it adds a whole dimension of error recovery and partially executed scenarios\. Moreover, divergency of technologies makes moving pieces of code between the services impossible\.
+Також можна запускати компоненти системи як окремі binaries, що дає їм змогу відрізнятися технологіями, дозволяє granular updates і покращує stability \(web browser не зупиняється, коли падає одна вкладка\)\. Але це додає цілий вимір error recovery і partially executed scenarios\. Крім того, divergency технологій робить перенесення шматків коду між services неможливим\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Multi\-team development | Subdomain boundaries are frozen |
-| Event replay | No good way to share data or synchronize state |
-| Independence of component qualities and technologies | Hard to debug |
-| Single\-component updates | Needs error recovery routines |
-| Software fault isolation | Data inconsistencies after partial crashes |
-| Limited granular scalability |  |
+| Multi\-team development | Межі subdomain заморожені |
+| Event replay | Немає доброго способу спільно використовувати дані або синхронізувати стан |
+| Незалежність qualities і технологій компонентів | Важко налагоджувати |
+| Single\-component updates | Потрібні routines для error recovery |
+| Ізоляція software faults | Data inconsistencies після partial crashes |
+| Обмежена granular scalability |  |
 
 ### Distributed runtime: Backend [Actors](#actors)
 
-Modern distributed [runtimes](https://en.wikipedia.org/wiki/Runtime_system) create a virtual namespace that may be deployed on a single machine or over a network\. They may redistribute running components over servers in a way to minimize network communication and may offer distributed debugging\. With [*Actors*](https://en.wikipedia.org/wiki/Actor_model), if one of them crashes, that generates a message to another actor which may decide on how to handle the error\. The convenience of using a runtime has the dark side of vendor lock\-in\.
+Сучасні розподілені [runtimes](https://en.wikipedia.org/wiki/Runtime_system) створюють virtual namespace, який можна розгорнути на одній машині або через мережу\. Вони можуть перерозподіляти запущені компоненти між серверами так, щоб мінімізувати network communication, і можуть пропонувати distributed debugging\. З [*Actors*](https://en.wikipedia.org/wiki/Actor_model), якщо один із них падає, це генерує message іншому actor, який може вирішити, як обробити помилку\. Зручність runtime має темний бік — vendor lock\-in\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Multi\-team development | Subdomain boundaries are frozen |
-| Event replay | No good way to share data or synchronize state |
-| Independence of component qualities ~and technologies~ | Hard to debug |
-| Single\-component updates | Needs error recovery routines |
-| Full fault isolation | ~Data inconsistencies after partial crashes~ |
-| Full dynamic granular scalability | Vendor lock\-in |
-|  | Moderate communication overhead |
-|  | Moderate performance overhead caused by the framework |
+| Multi\-team development | Межі subdomain заморожені |
+| Event replay | Немає доброго способу спільно використовувати дані або синхронізувати стан |
+| Незалежність qualities компонентів ~і технологій~ | Важко налагоджувати |
+| Single\-component updates | Потрібні routines для error recovery |
+| Повна fault isolation | ~Data inconsistencies після partial crashes~ |
+| Повна dynamic granular scalability | Vendor lock\-in |
+|  | Помірний communication overhead |
+|  | Помірний performance overhead, спричинений framework |
 
 ### Distributed services: Service\-Based Architecture, Space\-Based Architecture, Microservices
 
-Fully autonomous services run on dedicated servers or virtual machines\. This way you employ resources of multiple servers, but the communication between them is both unstable \(requests may be lost, reordered or duplicated\) and slow and debugging tends to be very hard\. [*Mesh*](<Mesh>)\-based \([*Microservices*](<Mesh#service-mesh>) and [*Space\-Based*](<Mesh#space-based-architecture>)\) architectures provide dynamic scaling under load\.
+Повністю автономні services працюють на dedicated servers або virtual machines\. Так ви використовуєте ресурси кількох серверів, але комунікація між ними і нестабільна \(requests можуть губитися, змінювати порядок або дублюватися\), і повільна, а налагодження зазвичай дуже важке\. Архітектури на основі [*Mesh*](<Mesh>) \([*Microservices*](<Mesh#service-mesh>) і [*Space\-Based*](<Mesh#space-based-architecture>)\) забезпечують dynamic scaling під навантаженням\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Multi\-team development | Subdomain boundaries are frozen |
-| Event replay | No ~good~ way to share data or synchronize state |
-| Independence of component qualities and technologies | Very hard to debug |
-| Single\-component updates | Needs error recovery routines |
-| Full fault isolation | Data inconsistencies after partial crashes |
-| Full \(dynamic for *Mesh*\) granular scalability | High communication overhead |
+| Multi\-team development | Межі subdomain заморожені |
+| Event replay | Немає ~доброго~ способу спільно використовувати дані або синхронізувати стан |
+| Незалежність qualities і технологій компонентів | Дуже важко налагоджувати |
+| Single\-component updates | Потрібні routines для error recovery |
+| Повна fault isolation | Data inconsistencies після partial crashes |
+| Повна \(dynamic для *Mesh*\) granular scalability | Високий communication overhead |
 
-## Variants by communication
+## Варіанти за комунікацією
 
-Services also differ in the way they communicate which influences some of their properties:
+Services також відрізняються способом комунікації, що впливає на деякі їхні властивості:
 
 ### Direct method calls
 
-When components run inside the same process and share execution threads, one component can call another\. That is blazingly fast and efficient, but you should take care to protect the module’s state from simultaneous access by multiple threads \(and yes, [*deadlocks*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) do happen in practice\)\. Moreover, it is hard to know what the module you call is going to call in its turn, while you are waiting on it – thus no matter how much you optimize your code, its performance depends on that of other components, often in subtle ways\.
+Коли компоненти працюють усередині одного процесу й спільно використовують execution threads, один компонент може викликати інший\. Це надзвичайно швидко й ефективно, але потрібно подбати про захист стану module від одночасного доступу кількох потоків \(і так, [*deadlocks*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) справді трапляються на практиці\)\. Крім того, важко знати, що викличе module, який ви викликаєте, поки ви на нього чекаєте; тому хоч як ви оптимізуєте код, його продуктивність залежить від інших компонентів, часто тонкими способами\.
 
 ### RPCs and commands \(request/confirm pairs\)
 
-If a service [calls into another service](https://en.wikipedia.org/wiki/Remote_procedure_call) or requests it to act and return results \(this is how method calls are implemented in distributed systems\) it has to store the state of the scenario it is executing for the duration of the call \(until the confirmation message is received\)\. That uses resources: the stored state is kept in RAM and the interruption and resumption of the execution wastes CPU cycles on context switch and on the resulting cache misses\. Blocked threads are especially heavy while coroutines or fibers are more lightweight but are still not free\.
+Якщо service [викликає інший service](https://en.wikipedia.org/wiki/Remote_procedure_call) або просить його діяти й повернути результати \(саме так method calls реалізуються в розподілених системах\), він має зберігати стан сценарію, який виконує, на час виклику \(доки не отримає confirmation message\)\. Це використовує ресурси: збережений стан тримається в RAM, а переривання й відновлення виконання витрачає CPU cycles на context switch і спричинені ним cache misses\. Blocked threads особливо важкі, тоді як coroutines або fibers легші, але теж не безкоштовні\.
 
-Another trouble with distributed systems comes from error recovery: if your component did not receive a timely response, you don’t know if your request was \(or is being, or will be\) executed by its target – and you need to be really careful about possible data corruption if you retry it and it is executed twice \[[MP](<Books referenced#mp>)\]\.
+Інша проблема distributed systems — error recovery: якщо ваш компонент не отримав відповідь вчасно, ви не знаєте, чи ваш request був \(або виконується, або буде\) виконаний ціллю; і потрібно бути дуже обережним щодо можливої data corruption, якщо повторити його, а він виконається двічі \[[MP](<Books referenced#mp>)\]\.
 
-> If a request is duplicated \(as a slow network, overloaded service, or lost confirmation may cause a retry\), it is important to make sure that the second \(or parallel\) execution of the request does not change the system’s data\. This is achieved either by using [*idempotent*](https://en.wikipedia.org/wiki/Idempotence#Computer_science_examples) logic \(which is based on assignment instead of increasing or decreasing values in place\), or by writing the id of the last processed message to the database \(and checking that the incoming message’s id is greater than the one found in the database\) \[[MP](<Books referenced#mp>)\]\.
+> Якщо request дублюється \(бо повільна мережа, перевантажений service або втрачена confirmation можуть спричинити retry\), важливо переконатися, що друге \(або паралельне\) виконання request не змінить дані системи\. Це досягається або використанням [*idempotent*](https://en.wikipedia.org/wiki/Idempotence#Computer_science_examples) logic \(заснованої на присвоєнні замість збільшення чи зменшення значень на місці\), або записом id останнього обробленого message до database \(і перевіркою, що id incoming message більший за знайдений у database\) \[[MP](<Books referenced#mp>)\]\.
 
-On the bright side, [*orchestration*](<Orchestration>) is human\- and debugger\-friendly as it keeps consecutive actions close together in the code\. Therefore, synchronous interaction is the default mode of communication in many projects\.
+Позитивний бік: [*orchestration*](<Orchestration>) зручна для людей і debugger, бо тримає послідовні дії поруч у коді\. Тому synchronous interaction є типовим режимом комунікації в багатьох проєктах\.
 
 ### Notifications \(pub/sub\) and shared data
 
-A service may do something, publish a notification or write results to a shared datastore for other services to process, and forget about the task as it has completed its role\. [*Choreography*](<Choreography>) is resource\-efficient, but you need to find and read multiple pieces of code which are spread out over several services to understand or debug the whole use case\.
+Service може щось зробити, опублікувати notification або записати результати до shared datastore для обробки іншими services і забути про завдання, бо свою роль він завершив\. [*Choreography*](<Choreography>) resource\-efficient, але для розуміння або налагодження всього use case потрібно знаходити й читати кілька шматків коду, розкиданих по кількох services\.
 
 ### \(inexact\) No communication
 
-Finally, some kinds of services, namely [*device drivers*](#inexact-device-drivers-pedestal) and [*Nanoservices*](#inexact-nanoservices-api-layer), never communicate with each other\. Strictly speaking, such services don’t make a system – instead, they are isolated *Monoliths* which are managed by a higher\-level component \(OS kernel for drivers, client or a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) for *Nanoservices*\)\.
+Нарешті, деякі види services, а саме [*device drivers*](#inexact-device-drivers-pedestal) і [*Nanoservices*](#inexact-nanoservices-api-layer), ніколи не комунікують між собою\. Строго кажучи, такі services не утворюють систему; натомість це ізольовані *Monoliths*, якими керує вищорівневий компонент \(OS kernel для drivers, client або [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) для *Nanoservices*\)\.
 
-Nevertheless, it is a fun fact that if the services don’t intercommunicate, the main drawbacks of the *Services* architecture disappear:
+Водночас цікавий факт: якщо services не комунікують між собою, головні недоліки архітектури *Services* зникають:
 
-- There is no slow and error\-prone interservice communication \(they never communicate\!\)\.
-- It’s not hard to debug multi\-service use cases \(there are no such scenarios\!\)\.
-- The services don’t corrupt data on crash \(there are no distributed transactions\)\.
+- Немає повільної й error\-prone interservice communication \(вони ніколи не комунікують\!\)\.
+- Не важко налагоджувати multi\-service use cases \(таких сценаріїв немає\!\)\.
+- Services не пошкоджують дані під час crash \(немає distributed transactions\)\.
 
 
-## Variants by size
+## Варіанти за розміром
 
-Last but not least, the simplest classification of subdomain\-separated components is by their size:
+Нарешті, найпростіша класифікація компонентів, розділених за піддоменами, — за їхнім розміром:
 
 ### Whole subdomain: [\(Sub\-\)Domain Services, Macroservices](<Sandwich#service-based-architecture>)
 
-Each *Domain Service* \[[FSA](<Books referenced#fsa>)\] \(*Macroservice*\) of [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) implements a whole subdomain\. It is the product of the full\-time work of a dedicated team\. A project is unlikely to have more than 10 of such services \(in part because the number of top\-level subdomains in any domain is usually limited\)\.
+Кожен *Domain Service* \[[FSA](<Books referenced#fsa>)\] \(*Macroservice*\) у [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) реалізує цілий піддомен\. Це продукт повної зайнятості dedicated team\. Проєкт навряд чи матиме понад 10 таких services \(частково тому, що кількість top\-level subdomains у будь\-якому домені зазвичай обмежена\)\.
 
 ### Part of a subdomain: [Microservices](#microservices)
 
-*Microservices* enthusiasts estimate the best size of a component of their architecture to be below a month of development by a single team\. That allows for a complete rewrite instead of refactoring in case the requirements change\. When a team completes one microservice it can start working on another, probably related, one while still maintaining its previous work\. A project is likely to contain from tens to few hundreds of microservices\.
+Прихильники *Microservices* оцінюють найкращий розмір компонента їхньої архітектури як менше місяця розробки однією командою\. Це дає змогу повністю переписати компонент замість refactoring, якщо вимоги зміняться\. Коли команда завершує один microservice, вона може почати працювати над іншим, імовірно спорідненим, усе ще підтримуючи попередній\. Проєкт, ймовірно, міститиме від десятків до кількох сотень microservices\.
 
 ### Class\-like: [Actors](#actors)
 
-An [*actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) is an object with a message\-based interface\. They are used correspondingly\. Though the size of an actor may vary, as does the size of an OOP class, it is still very likely to be written by a single programmer\.
+[*Actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) — це object з message\-based interface\. Їх використовують відповідно\. Хоча розмір actor може варіюватися, як і розмір OOP class, його все одно дуже ймовірно пише один програміст\.
 
 ### Single function: FaaS, Nanoservices
 
-A [*nanoservice*](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) is a single function \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service) \[[DDS](<Books referenced#dds>)\]\) usually deployed to a *serverless* provider\. Nanoservices are used as API method handlers or as building blocks for [*Pipelines*](<Pipeline>)\. 
+[*Nanoservice*](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) — це одна function \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service) \[[DDS](<Books referenced#dds>)\]\), зазвичай розгорнута до *serverless* provider\. Nanoservices використовують як handlers API methods або як building blocks для [*Pipelines*](<Pipeline>)\.
 
-## Variants by internal structure
+## Варіанти за внутрішньою структурою
 
-A service is not necessarily monolithic inside\. Because a service is encapsulated from its users by its interface, it can have any kind of internal structure\. The most common cases, which can be intermixed together, are:
+Service не обов'язково монолітний усередині\. Оскільки service інкапсульований від користувачів своїм інтерфейсом, він може мати будь\-яку внутрішню структуру\. Найпоширеніші випадки, які можна змішувати між собою:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png" alt="A monolithic service, layered service, hexagonal services, scaled service, and a Cell interconnected into a single system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Subtypes%20of%20Services.png" alt="Monolithic service, layered service, hexagonal services, scaled service і Cell, з'єднані в одну систему." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -243,255 +243,255 @@ A service is not necessarily monolithic inside\. Because a service is encapsulat
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png" alt="A diagram of a monolithic component." loading="lazy" width=27%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Monolithic.png" alt="Діаграма monolithic component." loading="lazy" width=27%/>
 </a>
 </div>
 
-A *monolithic service* is a service with no definite internal structure, probably small enough to allow for complete rewrite instead of refactoring – the ideal of proponents of [*Microservices*](#microservices)\. It is simple & stupid to implement but relies on external sources of persistent data\. For example, *device drivers* and [*Actors*](#actors) usually get their \(persisted\) configuration during initialization\. A monolithic backend service may receive all the data it needs in incoming requests, via a query to another service, or by reading it from a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+*Monolithic service* — це service без визначеної внутрішньої структури, ймовірно достатньо малий, щоб дозволити повне переписування замість refactoring — ідеал прихильників [*Microservices*](#microservices)\. Його simple & stupid реалізувати, але він покладається на зовнішні джерела persistent data\. Наприклад, *device drivers* і [*Actors*](#actors) зазвичай отримують свою \(persisted\) конфігурацію під час initialization\. Monolithic backend service може отримувати всі потрібні дані у вхідних requests, через query до іншого service або читаючи їх із [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 ### [Hexagonal](<Hexagonal Architecture>) service
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png" alt="A core connected to: a protocol adapter, a Database Abstraction Layer with a database behind it, and an adapter with a library behind it." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Hexagonal.png" alt="Core, з'єднаний із protocol adapter, Database Abstraction Layer із database позаду та adapter із library позаду." loading="lazy" width=100%/>
 </a>
 </div>
 
-A *hexagonal service* has its external dependencies isolated behind vendor\-agnostic interfaces\.
+*Hexagonal service* має зовнішні залежності, ізольовані за vendor\-agnostic interfaces\.
 
-This is a real\-world application of [*Hexagonal Architecture*](<Hexagonal Architecture>) which both ensures that the business logic does not depend on specific technologies and protects from vendor lock\-in\. It is highly recommended for long\-lived projects\.
+Це реальне застосування [*Hexagonal Architecture*](<Hexagonal Architecture>), яке одночасно гарантує, що бізнес\-логіка не залежить від конкретних технологій, і захищає від vendor lock\-in\. Дуже рекомендовано для довгоживучих проєктів\.
 
 ### [Scaled](<Shards>) service
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Stateless instances between a load balancer and a database; stateful shards behind a sharding proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Stateless instances між load balancer і database; stateful shards за sharding proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
-With *scaled services* there are multiple [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of a service\. In most cases they [*share a database*](<Shared Repository>) \(though sometimes the database may be [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) or [*replicated*](<Shards#persistent-copy-replica>) together with the service that uses it\) and get their requests through a [*Load Balancer* or *Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+У *scaled services* є кілька [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) service\. У більшості випадків вони [*спільно використовують database*](<Shared Repository>) \(хоча іноді database може бути [*sharded*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) або [*replicated*](<Shards#persistent-copy-replica>) разом із service, який її використовує\) і отримують requests через [*Load Balancer* або *Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 
 ### [Layered](<Layers>) service
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="The integration, core and database layers." loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="Integration, core і database layers." loading="lazy" width=84%/>
 </a>
 </div>
 
-A *layered service* is [divided into *layers*](<Layered Services#orchestrated-three-layered-services>)\. This approach is very common both with backend *\(micro\-\)services*, where at least the database is separated from the business logic, and with *device drivers* in system programming, where hardware\-specific low\-level interrupt handlers and register access are separated from the main logic and high\-level OS interface\.
+*Layered service* [поділено на *layers*](<Layered Services#orchestrated-three-layered-services>)\. Цей підхід дуже поширений і в backend *\(micro\-\)services*, де принаймні database відокремлена від бізнес\-логіки, і в *device drivers* у system programming, де hardware\-specific low\-level interrupt handlers і register access відокремлені від main logic та high\-level OS interface\.
 
-Layering provides all of the benefits from the [*Layers*](<Layers>) pattern, including support for [conflicting forces](<Forces, asynchronicity, and distribution>), which may manifest, for example, as the ability to deploy the database to a dedicated server in backend or as a very low latency in the hardware\-facing layer of a device driver\.
+Layering дає всі переваги патерна [*Layers*](<Layers>), включно з підтримкою [conflicting forces](<Forces, asynchronicity, and distribution>), що може проявлятися, наприклад, як можливість розгорнути database на dedicated server у backend або як дуже низька latency у hardware\-facing layer device driver\.
 
-Another benefit comes from the existence of the upper integration layer which may [orchestrate interactions with other services](<Orchestration#mutual-orchestration>), isolating the lower layers from external dependencies\.
+Ще одна перевага походить від існування верхнього integration layer, який може [orchestrate interactions with other services](<Orchestration#mutual-orchestration>), ізолюючи нижчі layers від зовнішніх залежностей\.
 
 ### [Cell](<Hexagonal Architecture#cell-cluster-domain>) \(WSO2 definition\) \(service of services\), Domain \(Uber definition\), Cluster
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Three subservices behind a Cell gateway. Two of them share a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Cell.png" alt="Три subservices за Cell gateway. Два з них спільно використовують database." loading="lazy" width=100%/>
 </a>
 </div>
 
-When a service is split into a set of subservices, it makes [a kind of *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) called [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(WSO2 name\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(Uber name\), or *Cluster* \[[DEDS](<Books referenced#deds>)\]\. All the incoming communication passes through a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) which encapsulates the *Cell* from its environment\. Outgoing communication may involve the *Cell Gateway* or dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\) A *Cell* may deploy its own [*Middleware*](<Middleware>) and/or [*share a database*](<Shared Repository>) among its components\. 
+Коли service розділяють на набір subservices, він утворює [різновид *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) під назвою [*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(назва WSO2\), [*Domain*](https://www.uber.com/blog/microservice-architecture/) \(назва Uber\) або *Cluster* \[[DEDS](<Books referenced#deds>)\]\. Уся вхідна комунікація проходить через [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який інкапсулює *Cell* від його середовища\. Вихідна комунікація може залучати *Cell Gateway* або dedicated [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*Anticorruption Layer* \[[DDD](<Books referenced#ddd>)\]\)\. *Cell* може розгорнути власний [*Middleware*](<Middleware>) та/або [*спільно використовувати database*](<Shared Repository>) між своїми компонентами\.
 
-[*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([according to WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md), as opposed to [Amazon's alias](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) for [*Shards*](<Shards>)\) appears when there is a need to recursively split a service, either because it grew too large or because it makes sense to use several incompatible technologies for its parts\. It may also be applied to group services if there are too many of them in the system\.
+[*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([за WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md), на відміну від [аліаса Amazon](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) для [*Shards*](<Shards>)\) з'являється, коли потрібно рекурсивно розділити service: або тому, що він виріс надто великим, або тому, що для його частин має сенс використовувати кілька несумісних технологій\. Його також можна застосувати для групування services, якщо їх у системі забагато\.
 
-[*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\) is a [*SOA*](<Service-Oriented Architecture (SOA)>)\-style layered system of *Cells*\.
+[*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) \(DOMA\) — це layered system у стилі [*SOA*](<Service-Oriented Architecture (SOA)>), побудована з *Cells*\.
 
-## Examples
+## Приклади
 
-*Services* are pervasive among advanced architectures which either build around a layer of services that contains the bulk of the business logic \([*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>) and [*Shared Repository*](<Shared Repository>)\) or use small services as an extension of the main monolithic component \([*PlugIns*](<Plugins>) and [*Hexagonal Architecture*](<Hexagonal Architecture>)\)\. [*Polyglot Persistence*](<Polyglot Persistence>), [*Backends for Frontends*](<Backends for Frontends (BFF)>) and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) go all out partitioning the system into interconnected layers of services\. [*Hierarchy*](<Hierarchy>) and [*Mesh*](<Mesh>) require the services to implement or use a polymorphic interface to simplify the components that manage them\.
+*Services* всюдисущі серед advanced architectures, які або будуються навколо шару services, що містить основну бізнес\-логіку \([*Proxy*](<Proxy>), [*Orchestrator*](<Orchestrator>), [*Middleware*](<Middleware>) і [*Shared Repository*](<Shared Repository>)\), або використовують малі services як розширення головного monolithic component \([*PlugIns*](<Plugins>) і [*Hexagonal Architecture*](<Hexagonal Architecture>)\)\. [*Polyglot Persistence*](<Polyglot Persistence>), [*Backends for Frontends*](<Backends for Frontends (BFF)>) і [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) повністю розкладають систему на взаємопов'язані layers of services\. [*Hierarchy*](<Hierarchy>) і [*Mesh*](<Mesh>) потребують, щоб services реалізували або використовували polymorphic interface для спрощення компонентів, які ними керують\.
 
-Examples of *Services* include:
+Приклади *Services*:
 
-- [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) with subdomain\-sized services which may share a database\.
-- Highly scalable, and usually smaller, [*Microservices*](#microservices)\.
-- [*Actors*](#actors) that are like classes with asynchronous interfaces\.
-- [*Nanoservices*](#inexact-nanoservices-api-layer) – stand\-alone functions deployed to a cloud\.
-- [*Device Drivers*](#inexact-device-drivers-pedestal) that interface hardware components inside an operating system\.
+- [*Service\-Based Architecture*](#service-based-architecture-sba-macroservices) із services розміру піддомену, які можуть спільно використовувати database\.
+- Highly scalable і зазвичай менші [*Microservices*](#microservices)\.
+- [*Actors*](#actors), схожі на класи з асинхронними інтерфейсами\.
+- [*Nanoservices*](#inexact-nanoservices-api-layer) — stand\-alone functions, розгорнуті в cloud\.
+- [*Device Drivers*](#inexact-device-drivers-pedestal), що interface hardware components всередині operating system\.
 
 
 ### [Service\-Based Architecture](<Sandwich#service-based-architecture>) \(SBA\), [Macroservices](#whole-subdomain-sub-domain-services-macroservices)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Three interconnected services, two of which share a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Три interconnected services, два з яких спільно використовують database." loading="lazy" width=100%/>
 </a>
 </div>
 
-This is the simplest use of *Services* where each subdomain gets a dedicated component\. A *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] or *Macroservices* tends to consist of a few coarse\-grained services, some of which may [*share a database*](<Shared Repository>) and thus have little direct communication\. An [*API Gateway*](<Orchestrator#api-gateway>) is often present as well, making the *SBA* a kind of [*Sandwich*](<Sandwich>)\.
+Це найпростіше використання *Services*, де кожен піддомен отримує dedicated component\. *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] або *Macroservices* зазвичай складається з кількох coarse\-grained services, деякі з яких можуть [*спільно використовувати database*](<Shared Repository>) і тому мають мало прямої комунікації\. Часто також присутній [*API Gateway*](<Orchestrator#api-gateway>), що робить *SBA* різновидом [*Sandwich*](<Sandwich>)\.
 
 ### Microservices
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Multiple instances of several services connected to their sidecars which are connected to a shared mesh engine. Instances of each service access its single database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Кілька instances кількох services, з'єднаних зі своїми sidecars, які з'єднані зі shared mesh engine. Instances кожного service звертаються до його single database." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Microservices* \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\] are usually smaller than components of *Service\-Based Architecture* and feature multiple services per subdomain with strict decoupling: no [*Shared Database*](<Shared Repository>), independent \(and often dynamic\) scaling and deployment\. Even [*orchestration*](<Orchestration>) and distributed transactions \([*Sagas*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)\) are considered to be a smell of bad design\.
+*Microservices* \[[MP](<Books referenced#mp>), [FSA](<Books referenced#fsa>)\] зазвичай менші за компоненти *Service\-Based Architecture* і мають кілька services на піддомен із суворим decoupling: без [*Shared Database*](<Shared Repository>), із незалежним \(і часто dynamic\) scaling та deployment\. Навіть [*orchestration*](<Orchestration>) і distributed transactions \([*Sagas*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)\) вважають ознакою поганого дизайну\.
 
-*Microservices* fit loosely coupled domains with parts which [vary drastically](https://medium.com/swlh/stop-this-microservices-madness-8e4e0695805b) in both forces and technologies\. Any attempt to use them for an unfamiliar domain is [calling for trouble](https://martinfowler.com/bliki/MonolithFirst.html)\. Some authors insist that the “micro\-” means that a microservice should not be larger in scope than a couple of weeks of work for a programming team\. That allows rewriting one from scratch instead of refactoring\. Others assert that too high a granularity makes everything [overcomplicated](https://dwmkerr.com/the-death-of-microservice-madness-in-2018/)\. Such a diversity of opinions may mean that the applicability and the very definition of *Microservices* varies from domain to domain\.
+*Microservices* підходять loosely coupled domains із частинами, які [радикально відрізняються](https://medium.com/swlh/stop-this-microservices-madness-8e4e0695805b) і forces, і technologies\. Будь\-яка спроба використати їх для незнайомого домену [накликає біду](https://martinfowler.com/bliki/MonolithFirst.html)\. Деякі автори наполягають, що “micro\-” означає, що microservice не повинен мати scope більший за кілька тижнів роботи programming team\. Це дає змогу переписати його з нуля замість refactoring\. Інші стверджують, що надто висока granularity робить усе [overcomplicated](https://dwmkerr.com/the-death-of-microservice-madness-in-2018/)\. Така різноманітність думок може означати, що застосовність і саме визначення *Microservices* відрізняються від домену до домену\.
 
-This architecture usually relies on a [*Service Mesh*](<Middleware#service-mesh>) for [*Middleware*](<Middleware>) where common functionality, like logging, is implemented in co\-located [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\. A layer of [*Orchestrators*](<Orchestrator>) \(called *Integration Microservices*\) [may be present](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md), resulting in [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) or [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+Ця архітектура зазвичай покладається на [*Service Mesh*](<Middleware#service-mesh>) для [*Middleware*](<Middleware>), де common functionality, наприклад logging, реалізована в colocated [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\. Шар [*Orchestrators*](<Orchestrator>) \(званий *Integration Microservices*\) [може бути присутнім](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md), що дає [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) або [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
-*Dynamically scaled* [*Pools*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) of service instances are common thanks to the elasticity of hosting in a cloud\. Extreme elasticity requires [*Space\-Based Architecture*](<Mesh#space-based-architecture>), which puts a [distributed in\-memory database](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) node in each *Sidecar*\.
+*Dynamically scaled* [*Pools*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) service instances поширені завдяки elasticity cloud hosting\. Extreme elasticity потребує [*Space\-Based Architecture*](<Mesh#space-based-architecture>), яка ставить вузол [distributed in\-memory database](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) у кожен *Sidecar*\.
 
-> Some authors [distinguish](https://medium.com/@ali.gelenler/architectural-styles-vs-architectural-patterns-7fab51713470) between *architectural patterns* and *architecture styles* \(*architectures*\) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\]\. The difference is similar to that between libraries and frameworks: you use a library or pattern \(e\.g\. division of a component into [*Layers*](<Layers>) or [*Services*](#)\) when you think that it will help your needs, but you build your entire system according to the rules of a framework or style \(such as *Microservices* or [*Enterprise SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\)\. This book does not accent that difference – instead, it boils down styles to combinations of patterns\.
+> Деякі автори [розрізняють](https://medium.com/@ali.gelenler/architectural-styles-vs-architectural-patterns-7fab51713470) *architectural patterns* і *architecture styles* \(*architectures*\) \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\]\. Різниця схожа на різницю між libraries і frameworks: ви використовуєте library або pattern \(наприклад поділ компонента на [*Layers*](<Layers>) або [*Services*](#)\), коли вважаєте, що це допоможе вашим потребам, але будуєте всю систему за правилами framework або style \(наприклад *Microservices* чи [*Enterprise SOA*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\)\. Ця книжка не акцентує цю різницю; натомість вона зводить styles до комбінацій patterns\.
 
 ### [Actors](<Mesh#actors>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png" alt="Actors running over an actor framework." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Actors.png" alt="Actors, що працюють поверх actor framework." loading="lazy" width=100%/>
 </a>
 </div>
 
-An [*actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) is an entity with private data and a public message queue\. They are like objects with the difference that actors communicate only by sending each other asynchronous messages\. The fact that a single execution thread may serve thousands of actors makes actor systems an extremely lightweight approach to asynchronous programming\. As an actor is usually single\-threaded, there is no place for *mutexes* and *deadlocks* in the code and it is possible to [replay events](https://martinfowler.com/eaaDev/EventSourcing.html)\. Non\-blocking [*Proactors*](<Monolith#proactor-one-thread-many-tasks>) are often used in [real\-time systems](<Four kinds of software#control-real-time-hardware-input>)\.
+[*Actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) — це сутність із private data і public message queue\. Вони схожі на objects, але actors комунікують лише надсиланням асинхронних messages\. Те, що один execution thread може обслуговувати тисячі actors, робить actor systems надзвичайно легким підходом до asynchronous programming\. Оскільки actor зазвичай single\-threaded, у коді немає місця для *mutexes* і *deadlocks*, а також можливо [replay events](https://martinfowler.com/eaaDev/EventSourcing.html)\. Non\-blocking [*Proactors*](<Monolith#proactor-one-thread-many-tasks>) часто використовують у [real\-time systems](<Four kinds of software#control-real-time-hardware-input>)\.
 
-*Actors* have long been used in telephony \(which is the domain where real\-time communication meets complex logic and low resources\) and with the invention of distributed runtime environments \(e\.g\. Erlang/OTP or Akka\) they found their place in messengers and banking which need to interconnect millions of users while providing personalized experience and history for everyone\. Every user gets an actor that represents them in the system by communicating both with other actors \(forming a kind of [*Mesh*](<Mesh>)\) and with the user’s client application\(s\)\.
+*Actors* давно використовують у telephony \(домені, де real\-time communication зустрічається зі складною логікою й малими ресурсами\), а з винайденням distributed runtime environments \(наприклад Erlang/OTP або Akka\) вони знайшли місце в messengers і banking, яким потрібно з'єднувати мільйони користувачів і забезпечувати кожному personalized experience та history\. Кожен користувач отримує actor, що представляє його в системі, комунікуючи і з іншими actors \(утворюючи різновид [*Mesh*](<Mesh>)\), і з клієнтськими застосунками користувача\.
 
-If we apply a bit of generalization, we can deduce that any server or backend service is an actor because its data cannot be accessed from outside and asynchronous IP packets are its only means of communication\. Services of [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) closely match this definition\.
+Якщо трохи узагальнити, можна вивести, що будь\-який server або backend service є actor, бо його data недоступні ззовні, а asynchronous IP packets — єдиний засіб комунікації\. Services [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) близько відповідають цьому визначенню\.
 
-> A [*deadlock*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) happens when several threads in a system wait for each other to release unique resources they have each taken\. As no thread involved in the *deadlock* can continue its operation, the system cannot complete its task\. A single\-threaded actor cannot *deadlock* because it does not contain multiple threads in the first place\.
+> [*Deadlock*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) відбувається, коли кілька потоків у системі чекають один на одного, щоб звільнити унікальні ресурси, які кожен уже захопив\. Оскільки жоден потік, залучений у *deadlock*, не може продовжити роботу, система не може завершити завдання\. Single\-threaded actor не може *deadlock*, бо в ньому із самого початку немає кількох потоків\.
 
 ### \(inexact\) [Nanoservices](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) \(API layer\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png" alt="Nanoservices dedicated to Get and Post methods between a client and a shared database." loading="lazy" width=82%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices%20-%20API%20Layer.png" alt="Nanoservices для Get і Post methods між client і shared database." loading="lazy" width=82%/>
 </a>
 </div>
 
-Though *Nanoservices* are defined by their size \(a single function\), not system topology, I want to mention a specific application from Diego Zanon’s book *Building Serverless Web Applications*\. That example is interesting because it comprises a single layer of isolated functions \(each providing a single API method\) which may share functionality by including code from a common repository\. As nanoservices of this kind never interact directly \([they rely](<Shared data>) on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) instead\) the common drawbacks of *Services* \(poor debugging and high latency\) don’t apply to them\.
+Хоча *Nanoservices* визначаються своїм розміром \(одна function\), а не system topology, я хочу згадати конкретний приклад із книжки Diego Zanon *Building Serverless Web Applications*\. Він цікавий тим, що містить один layer ізольованих functions \(кожна надає один API method\), які можуть спільно використовувати functionality, включаючи код зі спільного repository\. Оскільки nanoservices такого типу ніколи не взаємодіють напряму \([вони покладаються](<Shared data>) на [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) натомість\), типові недоліки *Services* \(погане налагодження й висока latency\) до них не застосовуються\.
 
 ### \(inexact\) [Device Drivers](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [Pedestal](<Hexagonal Architecture#pedestal>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Applications call a System Call Interface which dispatches their requests to device drivers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Applications викликають System Call Interface, який dispatches їхні requests до device drivers." loading="lazy" width=100%/>
 </a>
 </div>
 
-An operating system must run efficiently with an unpredictable combination of hardware components, any of which can come from different manufacturers\. It is impossible to know all the combinations beforehand\. Thus it builds a [*Pedestal*](https://alistair.cockburn.us/hexagonal-architecture) by employing one service \(called [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\) per hardware device\. A driver *adapts* a manufacturer\- and model\-specific hardware interface to the generic interface of the OS *kernel*, allowing for the kernel to operate the hardware it controls without the detailed knowledge of the model\. Internally, a driver is usually [*layered*](<Layers#embedded-systems>):
+Операційна система має ефективно працювати з непередбачуваною комбінацією hardware components, кожен із яких може походити від різних виробників\. Неможливо знати всі комбінації заздалегідь\. Тому вона будує [*Pedestal*](https://alistair.cockburn.us/hexagonal-architecture), використовуючи один service \(званий [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\) на hardware device\. Driver *adapts* manufacturer\- and model\-specific hardware interface до generic interface OS *kernel*, дозволяючи kernel працювати з керованим hardware без детального знання моделі\. Усередині driver зазвичай [*layered*](<Layers#embedded-systems>):
 
-- The lowest layer, called the [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\), provides a model\-independent interface for a whole family of devices from a manufacturer\. 
-- The next layer of a driver is likely to contain manufacturer\-specific algorithms for efficient use of the hardware\.
-- The third layer, if present, is probably busy with high\-level tasks which are common for all devices of the given type and may be implemented by the kernel programmers\.
+- Найнижчий layer, званий [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\), надає model\-independent interface для цілої родини devices від виробника\.
+- Наступний layer driver, імовірно, містить manufacturer\-specific algorithms для ефективного використання hardware\.
+- Третій layer, якщо присутній, імовірно займається high\-level tasks, спільними для всіх devices цього типу, які можуть реалізувати kernel programmers\.
 
 
-The whole system of kernel, drivers, and user applications comprises the [*Microkernel*](<Microkernel>) architecture which bridges resource consumers and resource providers\. As the drivers don’t need to coordinate themselves \(this is done by the kernel\), they don’t really make a system of *Services* and thus don’t have the corresponding drawbacks\.
+Уся система kernel, drivers і user applications утворює архітектуру [*Microkernel*](<Microkernel>), яка з'єднує resource consumers і resource providers\. Оскільки drivers не повинні координуватися між собою \(це робить kernel\), вони насправді не утворюють систему *Services* і тому не мають відповідних недоліків\.
 
-## Evolutions
+## Еволюції
 
-*Services* are subject to a wide array of evolutions, just like the other basic metapatterns\. These are summarized below and detailed in [Appendix E](<Evolutions of architectures>)\.
+*Services* мають широкий спектр еволюцій, як і інші базові метапатерни\. Нижче наведено підсумок; деталі — в [Appendix E](<Evolutions of architectures>)\.
 
-### [Evolutions that restructure services](<Evolutions of Services that restructure services>)
+### [Еволюції, що реструктурують services](<Evolutions of Services that restructure services>)
 
-*Services* work well when each service matches a subdomain and is developed by a single team\. If those premises change, you’ll need to restructure the services:
+*Services* добре працюють, коли кожен service відповідає піддомену й розробляється однією командою\. Якщо ці припущення змінюються, services потрібно реструктурувати:
 
-- A new feature request may emerge outside of any of the existing subdomains, creating a new service, or a service may grow too large to be developed by a single team, calling for division\.
+- Новий feature request може з'явитися поза всіма наявними піддоменами, створюючи новий service, або service може вирости надто великим для однієї команди, що вимагатиме поділу\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="A service is split in half." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Service поділено навпіл." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Two services may become so strongly coupled that they fare better if merged together, or the entire system may need to be glued back into a [*Monolith*](<Monolith>) if the domain knowledge changes or if interservice communication strongly degrades performance\.
+- Два services можуть стати настільки strongly coupled, що їм краще об'єднатися, або всю систему може знадобитися склеїти назад у [*Monolith*](<Monolith>), якщо domain knowledge змінюється або interservice communication сильно погіршує продуктивність\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Two services are merged." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Два services об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) to reduce operational complexity\.
+- Або coupled services можна згрупувати в co\-deployed [*Cells*](<Hexagonal Architecture#cell-cluster-domain>), щоб зменшити operational complexity\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into Cells, reducing their interdependencies." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services згруповано в Cells, що зменшує їхні interdependencies." loading="lazy" width=100%/>
 </a>
 </div>
 
-### [Evolutions that add layers](<Evolutions of Services that add layers>)
+### [Еволюції, що додають шари](<Evolutions of Services that add layers>)
 
-The most common modifications of a system of *Services* involve supplementary system\-wide layers which compensate for the inability of the services to [share](<Sharing functionality or data among services>) anything among themselves:
+Найпоширеніші модифікації системи *Services* залучають додаткові system\-wide layers, які компенсують нездатність services [спільно використовувати](<Sharing functionality or data among services>) щось між собою:
 
-- A [*Middleware*](<Middleware>) tracks all the deployed service instances\. It mediates the communication between them and may manage their scaling and failure recovery\.
+- [*Middleware*](<Middleware>) відстежує всі розгорнуті service instances\. Він mediates комунікацію між ними й може керувати scaling та failure recovery\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="The communication aspect of services can be covered by a dedicated middleware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="Communication aspect services може покриватися dedicated middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
-- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) of a [*Service Mesh*](<Middleware#service-mesh>) make a virtual layer of shared libraries for the [*Microservices*](#microservices) it hosts\.
+- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) [*Service Mesh*](<Middleware#service-mesh>) утворюють virtual layer shared libraries для [*Microservices*](#microservices), які він hosts\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Scaled services reside on a shared layer of sidecars which is placed on top of a shared mesh engine. All instances of each service access the service's database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Scaled services reside на shared layer sidecars, розміщеному поверх shared mesh engine. Усі instances кожного service звертаються до database цього service." loading="lazy" width=100%/>
 </a>
 </div>
 
-- A [*Shared Database*](<Shared Repository>) simplifies the initial phases of development and interservice communication and enables the use of *Services* in [data\-centric domains](<Shared data>)\.
+- [*Shared Database*](<Shared Repository>) спрощує початкові фази розробки й interservice communication та дозволяє використовувати *Services* у [data\-centric domains](<Shared data>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="The data of individual services is merged into a shared repository." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Дані individual services об'єднано у shared repository." loading="lazy" width=100%/>
 </a>
 </div>
 
-- [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
+- [*Proxies*](<Proxy>) стоять між системою та її clients і дбають про shared aspects, які інакше потрібно було б реалізувати в кожному service\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Generic aspects of services move to a shared proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Generic aspects services переходять до shared proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
-- An [*Orchestrator*](<Orchestrator>) is the single place where the high\-level logic of all use cases resides\.
+- [*Orchestrator*](<Orchestrator>) — єдине місце, де живе high\-level logic усіх use cases\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="The application logic is extracted from individual services into a shared orchestrator." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Application logic винесено з individual services у shared orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Transforming *Services* into a [*Sandwich*](<Sandwich>) greatly simplifies their integration\.
+- Перетворення *Services* на [*Sandwich*](<Sandwich>) значно спрощує їхню інтеграцію\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="The application and data parts of services are separated from the domain logic and merged into system-wide layers, resulting in a Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Application і data parts services відокремлено від domain logic і об'єднано в system-wide layers, утворюючи Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Evolutions of individual services
+### Еволюції окремих services
 
-Each service starts as either a [*Monolith*](<Monolith>) or as [*Layers*](<Layers>) and may undergo the corresponding evolutions:
+Кожен service починається або як [*Monolith*](<Monolith>), або як [*Layers*](<Layers>) і може пройти відповідні еволюції:
 
-- [*Layers*](<Layers>) help to reuse third\-party components \(e\.g\. a database\), organize the code, support conflicting forces and the upper layer of the service may [orchestrate other services](<Orchestration#mutual-orchestration>)\.
-- [*Sandwich*](<Sandwich>) or [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) subdivide the code into smaller components and allow for the deployment of  multiple teams\.
-- A service may use a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) or a load balancing [*Middleware*](<Middleware>) to scale\. Its [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) usually rely on a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) for persistence\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) may be used inside a service to improve the performance of its data layer\.
-- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) help reconstruct the state of other services from *event sourcing*\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) isolates the business logic of the service from external dependencies\.
-- In rare cases [*Plugins*](<Plugins>) or [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) help to vary the behavior of a service\.
+- [*Layers*](<Layers>) допомагають повторно використовувати third\-party components \(наприклад database\), організувати код, підтримати conflicting forces, а верхній layer service може [orchestrate other services](<Orchestration#mutual-orchestration>)\.
+- [*Sandwich*](<Sandwich>) або [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) ділять код на менші компоненти й дозволяють deployment кількома командами\.
+- Service може використовувати [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або load balancing [*Middleware*](<Middleware>) для scaling\. Його [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) зазвичай покладаються на [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) для persistence\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) або [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) можна використати всередині service для покращення продуктивності data layer\.
+- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) або [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) допомагають реконструювати стан інших services з *event sourcing*\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) ізолює бізнес\-логіку service від зовнішніх залежностей\.
+- У рідкісних випадках [*Plugins*](<Plugins>) або [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) допомагають варіювати поведінку service\.
 
 
-## Summary
+## Підсумок
 
-*Services* deal with large projects by dividing them into subdomain\-aligned components of smaller sizes which can be handled by dedicated teams\. These may vary in technologies and quality attributes\. However, services have a hard time cooperating in anything, from sharing data to debugging, and come with an innate performance penalty\. There are a few options halfway between [*Monolith*](<Monolith>) and *Distributed Services* that have milder benefits and drawbacks\.
+*Services* працюють із великими проєктами, ділячи їх на менші компоненти, вирівняні за піддоменами, якими можуть займатися dedicated teams\. Вони можуть відрізнятися технологіями й quality attributes\. Однак services важко співпрацюють у всьому: від спільного використання даних до налагодження, і мають вроджений performance penalty\. Є кілька проміжних варіантів між [*Monolith*](<Monolith>) і *Distributed Services*, які мають м'якші переваги й недоліки\.
 
-| \<\< [Layers](<Layers>) | ^ [Basic metapatterns](<Basic metapatterns>) ^ | [Pipeline](<Pipeline>) \>\> |
+| \<\< [Layers](<Layers>) | ^ [Базові метапатерни](<Basic metapatterns>) ^ | [Pipeline](<Pipeline>) \>\> |
 | --- | --- | --- |

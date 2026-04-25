@@ -1,210 +1,210 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="A diagram for Pipeline, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Pipeline.png" alt="Діаграма для Pipeline у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Never return\.* Push your data through a chain of processors\.
+*Ніколи не повертайся\.* Проштовхуйте дані крізь ланцюжок обробників\.
 
-<ins>Known as:</ins> Pipeline \[[DDS](<Books referenced#dds>)\]\.
+<ins>Відомий як:</ins> Pipeline \[[DDS](<Books referenced#dds>)\]\.
 
-<ins>Structure:</ins> A component per step of data processing\.
+<ins>Структура:</ins> компонент на кожен крок обробки даних\.
 
-<ins>Type:</ins> System topology\.
+<ins>Тип:</ins> топологія системи\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| It is very easy to add or replace components | Becomes too complex when the number of scenarios grows |
-| Multiple development teams and technologies | Poor latency |
-| Good scalability | Significant communication overhead |
-| The components can be reused | Error handling may be non\-trivial |
-| The components can be tested in isolation |  |
+| Дуже легко додавати або замінювати компоненти | Стає надто складним, коли кількість сценаріїв зростає |
+| Кілька команд розробки й технологій | Погана latency |
+| Добра масштабованість | Значні накладні витрати на комунікацію |
+| Компоненти можна повторно використовувати | Обробка помилок може бути нетривіальною |
+| Компоненти можна тестувати ізольовано |  |
 
-<ins>References:</ins> *Pipes and Filters* are defined in \[[POSA1](<Books referenced#posa1>)\] and are the foundation for part 3 \(Derived Data\) of \[[DDIA](<Books referenced#ddia>)\]\. \[[DDS](<Books referenced#dds>)\] has an overview of all kinds of *Pipelines* in general while \[[FSA](<Books referenced#fsa>)\] has a chapter on *Event\-Driven Architecture*\. \[[DEDS](<Books referenced#deds>)\] is dedicated to *Event\-Driven Architecture*\. The \[[SAHP](<Books referenced#sahp>)\] chapter on *Data Mesh* was written by the pattern’s author\. \[[EIP](<Books referenced#eip>)\] is a whole book about distributed *Pipelines*\.
+<ins>Посилання:</ins> *Pipes and Filters* визначено в \[[POSA1](<Books referenced#posa1>)\], і вони є основою для частини 3 \(Derived Data\) у \[[DDIA](<Books referenced#ddia>)\]\. У \[[DDS](<Books referenced#dds>)\] наведено огляд усіх різновидів *Pipelines* загалом, а \[[FSA](<Books referenced#fsa>)\] має розділ про *Event\-Driven Architecture*\. \[[DEDS](<Books referenced#deds>)\] присвячено *Event\-Driven Architecture*\. Розділ \[[SAHP](<Books referenced#sahp>)\] про *Data Mesh* написаний автором патерна\. \[[EIP](<Books referenced#eip>)\] — ціла книжка про розподілені *Pipelines*\.
 
-*Pipeline* is a variation of [*Services*](<Services>) with no user sessions \[[DDS](<Books referenced#dds>)\], a unidirectional data flow, and often a single message type per communication channel \(which thus becomes a *data stream*\)\. As processed data does not return to the module that requested processing, there is no common concept of request ownership or high\-level \([*integration*, *application*](<Layers#application-use-cases-or-integration>)\) business logic, which is instead defined by the graph of connections between the components\. On the one hand, as all the services involved are equal and know nothing about each other \(their interfaces are often limited to a single entry point\), it is very easy to reshape the overall algorithm\. On the other hand, the system lacks the abstractness dimension, thus any new use case builds a separate pipeline which may easily turn the architecture into a mess of thousands of intrinsically interrelated pieces when the number of scenarios grows\. Moreover, error handling requires dedicated pipelines that roll back changes to the system’s state which had been committed by earlier steps of a failed use case\.
+*Pipeline* — це варіація [*Services*](<Services>) без користувацьких сесій \[[DDS](<Books referenced#dds>)\], з односпрямованим потоком даних і часто з одним типом повідомлень на кожен канал комунікації \(який у такому разі стає *data stream*\)\. Оскільки оброблені дані не повертаються до модуля, що запросив обробку, тут немає спільного поняття власності над запитом або високорівневої \([*integration*, *application*](<Layers#application-use-cases-or-integration>)\) бізнес\-логіки; натомість її визначає граф зв'язків між компонентами\. З одного боку, оскільки всі задіяні сервіси рівноправні й нічого не знають один про одного \(їхні інтерфейси часто обмежені однією точкою входу\), загальний алгоритм дуже легко перебудувати\. З іншого боку, системі бракує виміру абстрактності, тому кожен новий сценарій використання будує окремий pipeline, і архітектура може легко перетворитися на хаос із тисяч внутрішньо взаємопов'язаних частин, коли кількість сценаріїв зростає\. Крім того, обробка помилок потребує окремих pipelines, які відкочують зміни стану системи, вже зафіксовані попередніми кроками невдалого сценарію\.
 
-### Performance
+### Продуктивність
 
-Because any task for a pipeline is likely to involve all \(or most of, if branched\) its steps, there is no way to optimize away communication\. Therefore, latency tends to be high\. However, as pipeline components are often stateless, multiple instances of individual services or entire pipelines can run in parallel, making *Pipeline* a highly scalable architecture\.
+Оскільки будь\-яке завдання для pipeline, ймовірно, залучає всі \(або більшість, якщо він розгалужений\) його кроки, неможливо оптимізувати комунікацію так, щоб вона зникла\. Тому latency зазвичай висока\. Однак компоненти pipeline часто stateless, тож кілька екземплярів окремих сервісів або цілих pipelines можуть працювати паралельно, роблячи *Pipeline* дуже масштабованою архітектурою\.
 
-Another point to observe is that a local pipeline naturally spreads the load among the available CPU cores \(by using one thread per component\) without any explicit locks or thread synchronization\. 
+Ще один момент: локальний pipeline природно розподіляє навантаження між доступними ядрами CPU \(використовуючи один потік на компонент\) без явних locks або синхронізації потоків\.
 
-### Dependencies
+### Залежності
 
-There are three ways to build communication in a pipeline, each with different dependencies:
+Є три способи побудувати комунікацію в pipeline, і кожен має інші залежності:
 
-- *Commands* make each service depend on the services it sends messages to\. It is easy to add a new input to such a pipeline\.
-- With *publish/subscribe* each service depends on the services it subscribes to\. That case favors downstream branching with multiple consumers\.
-- Services may share a *message schema*, in which case all of them depend on it, not on each other\. That allows for reshuffling the services\.
+- *Commands* змушують кожен сервіс залежати від сервісів, яким він надсилає повідомлення\. До такого pipeline легко додати новий вхід\.
+- У *publish/subscribe* кожен сервіс залежить від сервісів, на які він підписаний\. Цей випадок сприяє downstream\-розгалуженню з кількома споживачами\.
+- Сервіси можуть спільно використовувати *message schema*; у такому разі всі вони залежать від неї, а не один від одного\. Це дає змогу переставляти сервіси місцями\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands cause downstream dependencies. Notifications cause upstream dependencies. If a shared message schema is used, every component depends on the shared message." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands спричиняють downstream-залежності. Notifications спричиняють upstream-залежності. Якщо використовується спільна message schema, кожен компонент залежить від спільного повідомлення." loading="lazy" width=100%/>
 </a>
 </div>
 
-See the [*Choreography* chapter](<Choreography>) for more detailed discussion\.
+Див\. докладніше обговорення в розділі [*Choreography*](<Choreography>)\.
 
-### Applicability
+### Застосовність
 
-*Pipeline* is <ins>good</ins> for:
+*Pipeline* <ins>добре підходить</ins> для:
 
-- *Experimental algorithms\.* This architecture allows for the data processing steps both to be tested in isolation and connected into complex systems without changing the existing code\.
-- *Easy scaling\.* Pipelines tend to evenly saturate all the available CPU cores without any need for custom schedulers\. Stateless services can run distributed, thus the *Pipeline*’s scalability is limited only by its data channels\.
-- *Tailoring projects*\. Many pipeline components are abstract enough to be easily reused, greatly reducing the cost of serial development of customized projects once the company builds a collection of common reusable services\.
-
-
-*Pipeline* <ins>does not work</ins> for:
-
-- *High number of use cases\.* The number of components and their interactions is going to be roughly proportional to the number of supported use cases and will easily overwhelm any developer or architect if new scenarios are added over time\.
-- *Complex use cases*\. Any conditional logic written as two or three lines of code with [*orchestration*](<Orchestration>) is likely to need a separate pipeline and dedicated services with [*choreography*](<Choreography>)\. Errors and corner cases are remarkably difficult to handle \[[FSA](<Books referenced#fsa>)\]\.
-- *Low latency*\. Every step of a data packet along its journey between services takes time, not in the least because of data serialization\. Moreover, the next service in the chain may still be busy processing previous data packets or its activation involves the OS scheduler\.
+- *Експериментальних алгоритмів\.* Ця архітектура дає змогу тестувати кроки обробки даних ізольовано й з'єднувати їх у складні системи без зміни наявного коду\.
+- *Простого масштабування\.* Pipelines зазвичай рівномірно насичують усі доступні ядра CPU без потреби в custom schedulers\. Stateless сервіси можуть працювати розподілено, тож масштабованість *Pipeline* обмежена лише його каналами даних\.
+- *Tailoring projects*\. Багато компонентів pipeline достатньо абстрактні, щоб їх було легко повторно використовувати, що значно знижує вартість послідовної розробки кастомізованих проєктів після того, як компанія побудує набір спільних reusable сервісів\.
 
 
-### Relations
+*Pipeline* <ins>не працює</ins> для:
+
+- *Великої кількості сценаріїв використання\.* Кількість компонентів та їхніх взаємодій буде приблизно пропорційною кількості підтримуваних сценаріїв і легко перевантажить будь\-якого розробника або архітектора, якщо з часом додавати нові сценарії\.
+- *Складних сценаріїв використання*\. Будь\-яка умовна логіка, яка з [*orchestration*](<Orchestration>) записується двома\-трьома рядками коду, з [*choreography*](<Choreography>) ймовірно потребуватиме окремого pipeline та спеціальних сервісів\. Помилки й крайові випадки обробляти надзвичайно складно \[[FSA](<Books referenced#fsa>)\]\.
+- *Низької latency*\. Кожен крок пакета даних на його шляху між сервісами займає час, не в останню чергу через серіалізацію даних\. Крім того, наступний сервіс у ланцюжку може все ще обробляти попередні пакети даних або його активація залучає планувальник ОС\.
+
+
+### Зв'язки
 
 *Pipeline*:
 
-- Is a kind of [*Services*](<Services>) with unidirectional communication and often a single input method\.
-- Is [involved](<Pipelines in architectural patterns>) in [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* with derived databases](<Polyglot Persistence#examples-with-derived-storage>), and [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
-- Can be extended with a [*Proxy*](<Proxy>), [*Middleware*](<Middleware>), or [*Shared Repository*](<Shared Repository>)\.
+- Є різновидом [*Services*](<Services>) з односпрямованою комунікацією і часто одним вхідним методом\.
+- [Залучений](<Pipelines in architectural patterns>) у [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>), [*Polyglot Persistence* із derived databases](<Polyglot Persistence#examples-with-derived-storage>) та [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
+- Може бути розширений за допомогою [*Proxy*](<Proxy>), [*Middleware*](<Middleware>) або [*Shared Repository*](<Shared Repository>)\.
 
 
-## Variants by scheduling
+## Варіанти за плануванням виконання
 
-A pipeline may be either always active or just run once in a while:
+Pipeline може бути або постійно активним, або запускатися лише час від часу:
 
 ### Stream processing, Nearline system
 
-*Stream processing* \[[DDIA](<Books referenced#ddia>)\] is when the pipeline components \(*jobs, processors, filters, services* – whatever you prefer to call them\) are actively waiting for input and process each incoming item immediately\. This results in *near\-real\-time* \(*nearline*\) latency \[[DDIA](<Books referenced#ddia>)\] but the pipeline will then always use resources, even when there is nothing for it to process\.
+*Stream processing* \[[DDIA](<Books referenced#ddia>)\] — це коли компоненти pipeline \(*jobs, processors, filters, services* — як вам зручніше їх називати\) активно очікують на вхід і обробляють кожен елемент одразу після надходження\. Це дає *near\-real\-time* \(*nearline*\) latency \[[DDIA](<Books referenced#ddia>)\], але pipeline тоді постійно використовує ресурси, навіть коли йому нічого обробляти\.
 
 ### Batch processing, Offline system
 
-*Batch processing* \[[DDIA](<Books referenced#ddia>), [DDS](<Books referenced#dds>)\] happens when a batch of input items is first collected into storage, and then the pipeline is run \(often on a schedule\) to process it\. Such a mode of action is called *offline* \[[DDIA](<Books referenced#ddia>)\] as the processing results are delayed\. However, the company saves on resources because the pipeline is only active for brief periods of time\.
+*Batch processing* \[[DDIA](<Books referenced#ddia>), [DDS](<Books referenced#dds>)\] відбувається, коли batch вхідних елементів спочатку збирають у сховищі, а потім pipeline запускають \(часто за розкладом\), щоб його обробити\. Такий режим дії називають *offline* \[[DDIA](<Books referenced#ddia>)\], бо результати обробки затримуються\. Натомість компанія економить ресурси, оскільки pipeline активний лише короткі проміжки часу\.
 
-## Examples
+## Приклади
 
-*Pipelines* can be local or distributed, linear or branched \(usually trees, but cycles may happen in practice\), they may utilize a feedback engine to keep the throughput of all their components uniform by slowing down faster steps or scaling out slower ones\. In some systems *pipes* \(channels\) or *filters* \(services\) persist data\. *Pipes* may store the processed data in files or databases to enable error recovery and [*event sourcing*](https://microservices.io/patterns/data/event-sourcing.html)\. Filters may need to read or write to a database, which is often [*shared*](<Shared Repository>), if the data processing relies on the system’s state\. Moreover, transferring data through a pipe may be implemented as anything ranging from a method call on the next filter to a pub/sub framework\.
+*Pipelines* можуть бути локальними або розподіленими, лінійними або розгалуженими \(зазвичай деревами, хоча на практиці трапляються й цикли\); вони можуть використовувати feedback engine, щоб тримати throughput усіх компонентів рівномірним, сповільнюючи швидші кроки або масштабуючи повільніші\. У деяких системах *pipes* \(канали\) або *filters* \(сервіси\) зберігають дані\. *Pipes* можуть зберігати оброблені дані у файлах або базах даних, щоб забезпечити відновлення після помилок і [*event sourcing*](https://microservices.io/patterns/data/event-sourcing.html)\. Filters можуть читати з бази даних або писати до неї; така база часто [*спільна*](<Shared Repository>), якщо обробка даних спирається на стан системи\. Крім того, передавання даних через pipe може бути реалізоване будь\-чим: від виклику методу наступного filter до pub/sub framework\.
 
-Such a variety of options enables the use of pipelines in a wide range of domains\. Notwithstanding, there are a few mainstream types of *Pipeline* architectures:
+Така різноманітність варіантів дає змогу використовувати pipelines у широкому спектрі доменів\. Водночас є кілька основних типів архітектур *Pipeline*:
 
-- [*Pipes and Filters*](#pipes-and-filters-workflow-system) for local processing of data streams\.
-- Distributed and usually branched [*Choreographed Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\.
-- [*Data Mesh*](#data-mesh) which builds a reporting pipeline for analytical data\.
-- Extremely elastic [*Pipelined Nanoservices*](#function-as-a-service-faas-nanoservices-pipelined)\.
+- [*Pipes and Filters*](#pipes-and-filters-workflow-system) для локальної обробки потоків даних\.
+- Розподілена й зазвичай розгалужена [*Choreographed Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\.
+- [*Data Mesh*](#data-mesh), що будує reporting pipeline для аналітичних даних\.
+- Надзвичайно еластичні [*Pipelined Nanoservices*](#function-as-a-service-faas-nanoservices-pipelined)\.
 
 
 ### Pipes and Filters, Workflow System
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png" alt="A pipeline chaining: source, three filters, and sink." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Pipes%20and%20Filters.png" alt="Pipeline, що з'єднує source, три filters і sink." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Pipes and Filters* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] usually name a linear local system which obtains data with its *source*, passes the data through a chain of *filters*, connected by *pipes*, and outputs it via a *sink*\. The entire *pipeline* may run as a single process to avoid the overhead of data serialization\. It may range from a Unix shell script which passes file contents through a series of utilities to a hardware pipeline for image processing in a video [camera](<Four kinds of software#camera>)\. The filters tend to be single\-purpose \(handle one type of payload\) and stateless\. In some cases a filter may use dedicated hardware \(for encryption or audio/video processing\)\. The entire pipeline often operates a single data format \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\)\.
+*Pipes and Filters* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] зазвичай називають лінійну локальну систему, яка отримує дані через свій *source*, передає їх крізь ланцюжок *filters*, з'єднаних *pipes*, і виводить через *sink*\. Увесь *pipeline* може працювати як один процес, щоб уникнути накладних витрат на серіалізацію даних\. Він може варіюватися від Unix shell script, що передає вміст файлу через серію утиліт, до hardware pipeline для обробки зображень у відео[камері](<Four kinds of software#camera>)\. Filters зазвичай одноцільові \(обробляють один тип payload\) і stateless\. У деяких випадках filter може використовувати спеціалізоване hardware \(для шифрування або обробки audio/video\)\. Увесь pipeline часто працює з одним форматом даних \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\)\.
 
-Though most commonly a filter waits for data to appear in its input pipe, processes it, and pushes the result to its output pipe, thus allowing for multiple filters to run in parallel, some implementations may let the source push the data through the entire pipeline all the way to the sink, with each filter directly calling the next filter in the line or, alternatively, the sink can pull the data by making direct upstream calls \[[POSA1](<Books referenced#posa1>)\]\. The last two approaches remove the need for pipes but are then limited to using a single CPU core\.
+Хоча найчастіше filter чекає на появу даних у своєму input pipe, обробляє їх і проштовхує результат до output pipe, дозволяючи кільком filters працювати паралельно, деякі реалізації можуть дати source змогу проштовхувати дані через увесь pipeline аж до sink, коли кожен filter напряму викликає наступний filter у ланцюжку; або, навпаки, sink може тягнути дані, роблячи прямі upstream\-виклики \[[POSA1](<Books referenced#posa1>)\]\. Останні два підходи прибирають потребу в pipes, але тоді обмежуються використанням одного ядра CPU\.
 
-*Workflow* \[[DDIA](<Books referenced#ddia>), [DDS](<Books referenced#dds>)\] is a more modern name for similar stepwise processing which often stores intermediate results in a file or database and may run distributed\. However, the same word generally describes the sequence of high\-level steps in a use case \[[PEAA](<Books referenced#peaa>)\], and is another name for [*application* or *integration* logic](<Layers#application-use-cases-or-integration>)\.
+*Workflow* \[[DDIA](<Books referenced#ddia>), [DDS](<Books referenced#dds>)\] — сучасніша назва для схожої покрокової обробки, яка часто зберігає проміжні результати у файлі або базі даних і може працювати розподілено\. Однак це саме слово зазвичай описує послідовність високорівневих кроків у сценарії використання \[[PEAA](<Books referenced#peaa>)\] і є ще однією назвою для [*application* або *integration* logic](<Layers#application-use-cases-or-integration>)\.
 
-Examples: Unix shell pipes, processing of video streams, many types of hardware\.
+Приклади: Unix shell pipes, обробка відеопотоків, багато типів hardware\.
 
 ### Choreographed \(Broker Topology\) Event\-Driven Architecture \(EDA\), Event Collaboration
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture as a branched pipeline built from a group of services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture як розгалужений pipeline, побудований із групи сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Event\-Driven Architecture* \(*EDA*\) means that the system is built of services which use events to communicate in a non\-blocking way\. The idea is similar to the [actor model](https://en.wikipedia.org/wiki/Actor_model) of telecom and embedded programming\. Thus, *EDA* itself does not define anything about the structure of the system \(except that it is not [*monolithic*](<Monolith>)\)\.
+*Event\-Driven Architecture* \(*EDA*\) означає, що система побудована із сервісів, які використовують події для неблокувальної комунікації\. Ідея схожа на [actor model](https://en.wikipedia.org/wiki/Actor_model) у telecom та embedded programming\. Тож сама *EDA* нічого не визначає про структуру системи \(крім того, що вона не [*монолітна*](<Monolith>)\)\.
 
-In practice, there are [two kinds](https://theburningmonk.com/2020/08/choreography-vs-orchestration-in-the-land-of-serverless/) of *Event\-Driven Architectures*:
+На практиці є [два різновиди](https://theburningmonk.com/2020/08/choreography-vs-orchestration-in-the-land-of-serverless/) *Event\-Driven Architectures*:
 
-- [*Choreographed*](<Choreography>) */ Broker Topology* / [*Event Collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Books referenced#deds>)\] – the events are notifications \(usually via publish/subscribe\) and the services form tree\-like structures, matching our definition of *Pipeline*\.
-- [*Orchestrated*](<Orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) – the events are request/confirmation pairs and usually there is a single entity that drives a use case by sending requests and receiving confirmations\. Such a system corresponds to our [*Services*](<Services>) metapattern with the supervisor being an [*Orchestrator*](<Orchestrator>), discussed in a separate chapter\.
-
-
-An ordinary *Choreographed Event\-Driven Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [DDS](<Books referenced#dds>)\] is built as a set of subdomain services \(similar to those of the parent [*Services*](<Services>) metapattern\)\. Each of the services subscribes to notifications from other services which it uses as action/data inputs and produces notifications that other services may rely on\. For example, an email service may subscribe to error notifications from other services in the system to let the users know about troubles that occur while processing their orders\. It will also subscribe to the user data service’s add/edit/delete notifications to keep its user contact database updated\.
-
-This example shows several differences from a typical *Pipes and Filters* implementation:
-
-- The system supports multiple use cases \(e\.g\. user registration and order processing\)\.
-- A service has several entry points \(the email service involves an order error handler and user created handler\)\.
-- A notification that a service produces may have many subscribers or no subscribers \(nobody needs to act on our sending an email to a user\)\.
+- [*Choreographed*](<Choreography>) */ Broker Topology* / [*Event Collaboration*](https://martinfowler.com/eaaDev/EventCollaboration.html) \[[DEDS](<Books referenced#deds>)\] — події є notifications \(зазвичай через publish/subscribe\), а сервіси утворюють tree\-like структури, що відповідає нашому визначенню *Pipeline*\.
+- [*Orchestrated*](<Orchestration>) */ Mediator Topology* / [*Request\-Response Collaboration*](https://martinfowler.com/eaaDev/RequestResponseCollaboration.html) — події є парами request/confirmation, і зазвичай є одна сутність, яка веде сценарій використання, надсилаючи запити й отримуючи підтвердження\. Така система відповідає нашому метапатерну [*Services*](<Services>), де supervisor є [*Orchestrator*](<Orchestrator>); його розглянуто в окремому розділі\.
 
 
-Those points translate to difference in structure: while *Pipes and Filters* is usually a linear chain of components, *EDA* entails multiple branched \(and sometimes looped\) event flow graphs over a single set of subdomain services\.
+Звичайна *Choreographed Event\-Driven Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>), [DDS](<Books referenced#dds>)\] будується як набір піддоменних сервісів \(подібних до сервісів батьківського метапатерна [*Services*](<Services>)\)\. Кожен сервіс підписується на notifications від інших сервісів, які використовує як input для дій або даних, і створює notifications, на які можуть спиратися інші сервіси\. Наприклад, email service може підписатися на error notifications від інших сервісів системи, щоб повідомляти користувачам про проблеми, які виникають під час обробки їхніх замовлень\. Він також підпишеться на add/edit/delete notifications сервісу даних користувачів, щоб підтримувати свою базу контактів актуальною\.
 
-Pipelined *Event\-Driven Architecture* \(often boosted with [event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)\) works well for highly loaded systems of moderate size, but larger projects are likely to grow prohibitively complex graphs of event flows and service dependencies\. The architecture’s scalability is limited by the services’ databases and the pub/sub framework employed\.
+Цей приклад показує кілька відмінностей від типової реалізації *Pipes and Filters*:
 
-*Event\-Driven Architecture* may involve a [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) as a user\-facing event source and sink and a [*Middleware*](<Middleware>) for an application\-wise pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) or [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) are used if it is important to know the state of requests that are being processed by the pipeline\.
+- Система підтримує кілька сценаріїв використання \(наприклад, реєстрацію користувача й обробку замовлення\)\.
+- Сервіс має кілька точок входу \(email service містить order error handler і user created handler\)\.
+- Notification, яке створює сервіс, може мати багато підписників або не мати жодного \(нікому не потрібно реагувати на наше надсилання email користувачу\)\.
 
-Examples: high performance web services\.
+
+Ці пункти перетворюються на відмінність у структурі: якщо *Pipes and Filters* зазвичай є лінійним ланцюжком компонентів, то *EDA* передбачає кілька розгалужених \(а іноді й зациклених\) графів потоку подій поверх одного набору піддоменних сервісів\.
+
+Pipelined *Event\-Driven Architecture* \(часто підсилена [event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)\) добре працює для високонавантажених систем помірного розміру, але більші проєкти, ймовірно, виростять надмірно складні графи потоків подій і залежностей сервісів\. Масштабованість архітектури обмежена базами даних сервісів і використаним pub/sub framework\.
+
+*Event\-Driven Architecture* може містити [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) як user\-facing джерело й приймач подій та [*Middleware*](<Middleware>) для application\-wide pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) або [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) використовують, якщо важливо знати стан запитів, які обробляє pipeline\.
+
+Приклади: high performance web services\.
 
 ### Data Mesh
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh builds an extra graph of services that stream and process analytical data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png" alt="Data Mesh будує додатковий граф сервісів, які stream-ять і обробляють аналітичні дані." loading="lazy" width=100%/>
 </a>
 </div>
 
-First and foremost, [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\] is not a [*Mesh*](<Mesh>), but rather a *Pipeline*\. This architecture applies [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) on the system level: it separates the interfaces and channels through which the services change their state \(matching *commands* or [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) of *CQRS*\) and the ones used to retrieve their data \(similar to *queries* or [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. That results in two overlapping subsystems, *operational* and *analytical*, that share most of their nodes\.
+Передусім [*Data Mesh*](https://martinfowler.com/articles/data-mesh-principles.html) \[[LDDD](<Books referenced#lddd>), [SAHP](<Books referenced#sahp>)\] — це не [*Mesh*](<Mesh>), а радше *Pipeline*\. Ця архітектура застосовує [*CQRS*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) на рівні системи: вона розділяє інтерфейси й канали, через які сервіси змінюють свій стан \(відповідають *commands* або [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) у *CQRS*\), і ті, що використовуються для отримання їхніх даних \(подібні до *queries* або [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\)\. У результаті виникають дві підсистеми, що перекриваються, — *operational* і *analytical*, які мають більшість спільних вузлів\.
 
-The *operational system* is an ordinary [*Microservices*](<Services#microservices>) or [*Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\. 
+*Operational system* — це звичайні [*Microservices*](<Services#microservices>) або [*Event\-Driven Architecture*](#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration)\.
 
-The *analytical system* contains *Data Product Quanta* \(*DPQ*\) – services that provide convenient access \(streaming, replaying, and possibly querying\) to parts of the system’s data\. The *DPQs* are assembled into a graph akin to *Event\-Driven Architecture*\. There are three kinds of *DPQs* \[[SAHP](<Books referenced#sahp>)\]:
+*Analytical system* містить *Data Product Quanta* \(*DPQ*\) — сервіси, що надають зручний доступ \(streaming, replaying і, можливо, querying\) до частин даних системи\. *DPQs* збираються в граф, подібний до *Event\-Driven Architecture*\. Є три види *DPQs* \[[SAHP](<Books referenced#sahp>)\]:
 
-- A *source\-aligned \(native\) DPQ* \(*sDPQ*\) is coupled to an operational service and streams \(or provides queries into\) its data\. It is likely to be implemented as a [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
-- An *aggregate DPQ* \(*aDPQ*\) merges and transforms inputs from several sources \(*sDPQs* or other *aDPQs*\)\. It is similar to a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\.
-- A *fit\-for\-purpose \(custom\-made\) DPQ* \(*fDPQ*\) is an end\-user \(leaf application\) of the *Data Mesh*’s data\. It may collect a dataset for machine learning or let a business analyst do their research\. *fDPQs* tend to be short\-lived one\-off components\.
+- *Source\-aligned \(native\) DPQ* \(*sDPQ*\) прив'язаний до operational service і stream\-ить \(або надає queries до\) його даних\. Ймовірно, його реалізують як [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
+- *Aggregate DPQ* \(*aDPQ*\) об'єднує й трансформує inputs із кількох джерел \(*sDPQs* або інших *aDPQs*\)\. Він схожий на [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>)\.
+- *Fit\-for\-purpose \(custom\-made\) DPQ* \(*fDPQ*\) — це end\-user \(leaf application\) даних *Data Mesh*\. Він може зібрати dataset для machine learning або дати бізнес\-аналітику змогу провести дослідження\. *fDPQs* зазвичай короткоживучі одноразові компоненти\.
 
 
-There is a pragmatic option to allow an operational service to resort to the analytical system’s *DPQs* to query other services’ data instead of messaging them directly or implementing a [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) and subscribing it to events that flow in the operational system\.
+Є прагматичний варіант: дозволити operational service звертатися до *DPQs* аналітичної системи, щоб запитувати дані інших сервісів замість прямого messaging до них або реалізації [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) і підписування її на події operational system\.
 
 ### Function as a Service \(FaaS\), [Nanoservices](<Sandwich#nanoservices>) \(pipelined\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Many Nanoservices access a shared database to implement CRUD functionality." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Nanoservices.png" alt="Багато Nanoservices звертаються до спільної бази даних, щоб реалізувати CRUD-функціональність." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*nanoservice*](<Services#single-function-faas-nanoservices>) is, literally, a [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Books referenced#dds>)\] – a stateless \(thus perfectly scalable\) component with a single input\. They can run in proprietary cloud [*Middleware*](<Middleware>) over a [*Shared Database*](<Shared Repository>) and are [chained into pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/), one per use case\. The code complexity stays low, but as the project grows, the integration will quickly turn into a nightmare of hundreds or thousands of interconnected services\.
+[*Nanoservice*](<Services#single-function-faas-nanoservices>) — це буквально [function as a service](https://en.wikipedia.org/wiki/Function_as_a_service) \(*FaaS*\) \[[DDS](<Books referenced#dds>)\]: stateless \(а отже, ідеально масштабований\) компонент з одним входом\. Вони можуть працювати у proprietary cloud [*Middleware*](<Middleware>) поверх [*Shared Database*](<Shared Repository>) і [з'єднуватися в pipelines](https://increment.com/software-architecture/the-rise-of-nanoservices/), по одному на сценарій використання\. Складність коду залишається низькою, але зі зростанням проєкту інтеграція швидко перетвориться на кошмар із сотень або тисяч взаємопов'язаних сервісів\.
 
-*Nanoservices* are good for rapid development of small elastic \(dynamically scalable\) applications\. The supported load is limited by the *Shared Database*, and the project evolvability is limited by the complexity of scenarios\. As any use case is going to involve many asynchronous steps, latency is not a strong side of *Nanoservices*\.
+*Nanoservices* добре підходять для швидкої розробки малих еластичних \(динамічно масштабованих\) застосунків\. Підтримуване навантаження обмежене *Shared Database*, а evolvability проєкту — складністю сценаріїв\. Оскільки будь\-який сценарій використання залучатиме багато асинхронних кроків, latency не є сильною стороною *Nanoservices*\.
 
-## [Evolutions](<Evolutions of a Pipeline>)
+## [Еволюції](<Evolutions of a Pipeline>)
 
-*Pipeline* [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Filters can be added, split in two, merged, or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(a pub/sub or pipeline framework\), a [*Shared Repository*](<Shared Repository>) \(which may be a database or a file system\), or [*Proxies*](<Proxy>)\.
+*Pipeline* [успадковує свій набір еволюцій від *Services*](<Services#evolutions>)\. Filters можна додавати, ділити навпіл, об'єднувати або замінювати\. Багато систем використовують [*Middleware*](<Middleware>) \(pub/sub або pipeline framework\), [*Shared Repository*](<Shared Repository>) \(базу даних або файлову систему\) чи [*Proxies*](<Proxy>)\.
 
-There are a couple of [pipeline\-specific evolutions](<Evolutions of a Pipeline>), with more details provided in [Appendix E](<Evolutions of architectures>):
+Є кілька [pipeline\-specific evolutions](<Evolutions of a Pipeline>), докладніше описаних у [Appendix E](<Evolutions of architectures>):
 
-- The first service of the *Pipeline* can be promoted to a [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks the status updates for every request it handles\.
+- Перший сервіс *Pipeline* можна підвищити до [*Front Controller*](<Orchestrator#inexact-front-controller>), який відстежує status updates для кожного оброблюваного запиту\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a Front Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Перший сервіс pipeline підписується на notifications від інших сервісів і таким чином стає Front Controller." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Adding an [*Orchestrator*](<Orchestrator>) turns a *Pipeline* into normal [*Services*](<Services>)\. As the high\-level business logic moves into the orchestration layer, the filters don’t need to interact directly, therefore the inter\-filter communication channels disappear and the system becomes identical to *Orchestrated Services*\.
+- Додавання [*Orchestrator*](<Orchestrator>) перетворює *Pipeline* на звичайні [*Services*](<Services>)\. Коли високорівнева бізнес\-логіка переходить до orchestration layer, filters більше не повинні взаємодіяти напряму, тому канали inter\-filter communication зникають, а система стає ідентичною до *Orchestrated Services*\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Додавання orchestrator перетворює pipeline на Orchestrated Services." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+## Підсумок
 
-A *Pipeline* represents a data processing algorithm as a sequence of steps\. It not only subdivides the system’s code into smaller components but is also very flexible: its parts are easy to add, remove, or replace\. Multiple use cases can be built over the same set of services\. Scalability is good\. Event replay helps with debugging\. However, its operational complexity restricts the architecture to smaller domains with a limited number of scenarios\.
+*Pipeline* представляє алгоритм обробки даних як послідовність кроків\. Він не лише ділить код системи на менші компоненти, а й є дуже гнучким: його частини легко додавати, видаляти або замінювати\. Кілька сценаріїв використання можна побудувати поверх одного набору сервісів\. Масштабованість добра\. Event replay допомагає з налагодженням\. Однак операційна складність обмежує цю архітектуру меншими доменами з обмеженою кількістю сценаріїв\.
 
-| \<\< [Services](<Services>) | ^ [Basic metapatterns](<Basic metapatterns>) ^ | [Extension metapatterns](<Extension metapatterns>) \>\> |
+| \<\< [Services](<Services>) | ^ [Базові метапатерни](<Basic metapatterns>) ^ | [Extension metapatterns](<Extension metapatterns>) \>\> |
 | --- | --- | --- |

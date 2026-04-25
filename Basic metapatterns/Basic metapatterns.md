@@ -1,64 +1,64 @@
-Basic [metapatterns](<Metapatterns>) are both common stand\-alone architectures and building blocks for more complex systems\. They include the single\-component *Monolithic* architecture and the results of its division along each of the [coordinate axes](<Metapatterns#the-system-of-coordinates>), namely *abstractness*, *subdomain*, and *sharding*:
+Базові [метапатерни](<Metapatterns>) є водночас поширеними самостійними архітектурами й будівельними блоками для складніших систем\. Вони охоплюють однокомпонентну *монолітну* архітектуру та результати її поділу вздовж кожної з [координатних осей](<Metapatterns#the-system-of-coordinates>), а саме *абстрактності*, *піддомену* та *шардингу*:
 
 ### [Monolith](<Monolith>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="A diagram of Monolith, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Діаграма Monolith із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Monolith*](<Monolith>) is a single\-component system, the simplest possible architecture\. It is easy to write but hard to evolve and maintain\.
+[*Monolith*](<Monolith>) — це однокомпонентна система, найпростіша можлива архітектура\. Її легко написати, але важко розвивати й підтримувати\.
 
-*<ins>Includes</ins>*: Reactor, Proactor, and Half\-Sync/Half\-Async\.
+*<ins>Охоплює</ins>*: Reactor, Proactor і Half\-Sync/Half\-Async\.
 
 ### [Shards](<Shards>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="A diagram of Shards, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Діаграма Shards із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Shards*](<Shards>) are multiple instances of a [*Monolith*](<Monolith>)\. They are scalable but usually require an external component for coordination\.
+[*Shards*](<Shards>) — це кілька екземплярів [*Monolith*](<Monolith>)\. Вони масштабовані, але зазвичай потребують зовнішнього компонента для координації\.
 
-*<ins>Includes</ins>*: Shards and Amazon Cells, Replicas, Pool of Stateless Instances, and Create on Demand\.
+*<ins>Охоплює</ins>*: Shards і Amazon Cells, Replicas, Pool of Stateless Instances та Create on Demand\.
 
 ### [Layers](<Layers>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="A diagram of Layered Architecture, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Діаграма Layered Architecture із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Layers*](<Layers>) contain one component per level of abstraction\. The layers may vary in technologies and forces and scale individually\.
+[*Layers*](<Layers>) містять по одному компоненту на кожен рівень абстракції\. Шари можуть відрізнятися технологіями й forces та масштабуватися окремо\.
 
-*<ins>Includes</ins>*: Layers and Tiers\.
+*<ins>Охоплює</ins>*: Layers і Tiers\.
 
 ### [Services](<Services>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="A diagram of Services, with explanations." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Діаграма Services із поясненнями." loading="lazy" width=93%/>
 </a>
 </div>
 
-[*Services*](<Services>) divide a system into subdomains, often resulting in parts of comparable size assignable to dedicated teams\. However, a system of *Services* is hard to synchronize or debug\.
+[*Services*](<Services>) ділять систему на піддомени, часто утворюючи частини порівнянного розміру, які можна доручити окремим командам\. Однак систему з *Services* важко синхронізувати або налагоджувати\.
 
-*<ins>Includes</ins>*: Service\-Based Architecture, Modular Monolith \(Modulith\), Microservices, Device Drivers, and Actors\.
+*<ins>Охоплює</ins>*: Service\-Based Architecture, Modular Monolith \(Modulith\), Microservices, Device Drivers і Actors\.
 
 ### [Pipeline](<Pipeline>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="A diagram of Pipeline, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Діаграма Pipeline із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*Pipeline*](<Pipeline>) is a kind of [*Services*](<Services>) with unidirectional flow\. Each service implements a single step of data processing\. The system is flexible but may grow out of control\. 
+[*Pipeline*](<Pipeline>) — це різновид [*Services*](<Services>) з односпрямованим потоком\. Кожен сервіс реалізує один крок обробки даних\. Система гнучка, але може вийти з\-під контролю\.
 
-*<ins>Includes</ins>*: Pipes and Filters, Choreographed Event\-Driven Architecture, and Data Mesh\.
+*<ins>Охоплює</ins>*: Pipes and Filters, Choreographed Event\-Driven Architecture і Data Mesh\.
 
-| \<\< [Comparison of communication styles](<Comparison of communication styles>) | ^ [Home](<Home>) ^ | [Monolith](<Monolith>) \>\> |
+| \<\< [Порівняння стилів комунікації](<Comparison of communication styles>) | ^ [Головна](<Home>) ^ | [Monolith](<Monolith>) \>\> |
 | --- | --- | --- |
