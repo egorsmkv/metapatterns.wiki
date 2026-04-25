@@ -1,0 +1,1 @@
+[CC BY](https://creativecommons.org/licenses/by/4.0/) [Денис Полторак](https://www.linkedin.com/in/denyspoltorak/). Редактор: Lars Noodén. Завантажити книгу можна з [Leanpub](https://leanpub.com/metapatterns) або [GitHub](https://github.com/denyspoltorak/metapatterns). Згенеровано за допомогою [odt2wiki](https://github.com/denyspoltorak/odt2wiki).
