@@ -1,164 +1,178 @@
-> This chapter is loosely based on [A Philosophy of Software Design](https://blog.pragmaticengineer.com/a-philosophy-of-software-design-review/) by John Ousterhout and [my article](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3)\.
+> Цей розділ вільно спирається на [A Philosophy of Software Design](https://blog.pragmaticengineer.com/a-philosophy-of-software-design-review/) Джона Устерхута та [мою статтю](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3)\.
 
-Any software system which we encounter is very likely to be too complex to comprehend all at once – the human mind is incapable of discerning a large number of entities and their relations \[[DDD](<Books referenced#ddd>)\]\. It tends to simplify reality by building abstractions: as soon as we define the many shiny pieces of metal, glass and rubber as a ‘car’ we can identify ‘highways’, ‘parking spaces’ and ‘passengers’ – we live in a world of the abstractions which we create\. In the same way the software we write is built of services, processes, files, classes, procedures – modules that conceal the swarm of bits and pieces which we are powerless against\. Let’s reflect on that\.
+Будь-яка програмна система, з якою ми стикаємося, дуже ймовірно, надто складна, щоб осягнути її всю одразу: людський розум не здатний розрізняти велику кількість сутностей та їхніх зв'язків \[[DDD](<Books referenced#ddd>)\]\. Він схильний спрощувати реальність, будуючи абстракції: щойно ми визначаємо багато блискучих шматків металу, скла й гуми як «автомобіль», ми можемо впізнавати «шосе», «паркомісця» й «пасажирів» — ми живемо у світі абстракцій, які самі створюємо\. Так само програмне забезпечення, яке ми пишемо, складається із сервісів, процесів, файлів, класів, процедур — модулів, що приховують рій дрібних частин, проти яких ми безсилі\. Поміркуймо над цим\.
 
-## Concepts and complexity
+<a id="concepts-and-complexity"></a>
 
-Any system is comprised of *concepts* – notions defined in terms of other concepts\. For example, if you are implementing a phonebook, you deal with *first* and *last names*, *numbers*, *sorting*, and *search*, which one must always keep in mind for any phonebook\-related development task – just because requirements for the phonebook are described in terms of those concepts and their relations\.
+## Поняття і складність
 
-In the code high\-level concepts are embodied as services, modules or directories while lower\-level concepts match to classes, API methods or source files\.
+Будь-яка система складається з *понять* — уявлень, визначених через інші поняття\. Наприклад, якщо ви реалізуєте телефонну книгу, ви маєте справу з *іменами* й *прізвищами*, *номерами*, *сортуванням* і *пошуком*, які завжди потрібно тримати в голові для будь-якої задачі розробки, пов'язаної з телефонною книгою, просто тому, що вимоги до неї описані через ці поняття та їхні зв'язки\.
 
-Concepts are important because it is their number \(or the number of the corresponding classes and methods\) that defines the *complexity* of a system – the cognitive load which developers of the system face\. If the programmers grasp the behavior of a component they work on in detail they tend to [become extremely productive](https://www.quora.com/What-are-some-habits-of-10x-programmers) and are often able to find [simple solutions for seemingly complex tasks](https://realmensch.org/2017/08/25/the-parable-of-the-two-programmers/)\. Otherwise the development is slow and requires extensive testing because the programmers are [unsure of how their changes affect the system’s behavior](https://news.ycombinator.com/item?id=18442941)\.
+У коді високорівневі поняття втілюються як сервіси, модулі або директорії, тоді як нижчорівневі поняття відповідають класам, методам API або вихідним файлам\.
+
+Поняття важливі, бо саме їхня кількість \(або кількість відповідних класів і методів\) визначає *складність* системи — когнітивне навантаження, з яким стикаються її розробники\. Якщо програмісти детально розуміють поведінку компонента, над яким працюють, вони зазвичай [стають надзвичайно продуктивними](https://www.quora.com/What-are-some-habits-of-10x-programmers) і часто здатні знаходити [прості розв'язання для на перший погляд складних задач](https://realmensch.org/2017/08/25/the-parable-of-the-two-programmers/)\. Інакше розробка повільна й потребує широкого тестування, бо програмісти [не впевнені, як їхні зміни впливають на поведінку системи](https://news.ycombinator.com/item?id=18442941)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Complexity represented as the number of interconnected nodes." loading="lazy" width=52%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-1.png" alt="Складність, представлена як кількість взаємопов'язаних вузлів." loading="lazy" width=52%/>
 </a>
 
-Figure 1: Complexity correlates with the number of entities\.
+Рисунок 1: Складність корелює з кількістю сутностей\.
 
 </div>
 
-## Modules, encapsulation and bounded context
+<a id="modules-encapsulation-and-bounded-context"></a>
 
-Let’s return to our example\. As you implement the phonebook you find out that sorting and search are way more complex than you originally thought\. Once you prepare to enter the international market you are in [deep trouble](https://en.wikipedia.org/wiki/Alphabetical_order#Language-specific_conventions)\. Some telephony providers send 7\-digit numbers, others use 10 digits, still others – 13 digits \(with either “\+” or “0” for the first character\)\. German has “ß” which is identical to “ss” while Japanese uses two alphabets simultaneously\. Once you start reading standards, implementing all the weird behavior and responding to user complaints you feel that your phonebook implementation is drowning in the unrelated logic of foreign alphabets’ special cases\. You need *encapsulation*\.
+## Модулі, інкапсуляція та обмежений контекст
 
-Enter *modules*\. A module wraps several concepts, effectively hiding them from external users, and exposes a simplified view of its contents \[[DDD](<Books referenced#ddd>)\]\. Introducing modules splits a complex system into several, usually less complex, parts\.
+Повернімося до нашого прикладу\. Реалізуючи телефонну книгу, ви виявляєте, що сортування й пошук значно складніші, ніж здавалося спочатку\. Щойно ви готуєтеся вийти на міжнародний ринок, у вас [серйозні проблеми](https://en.wikipedia.org/wiki/Alphabetical_order#Language-specific_conventions)\. Одні телефонні провайдери надсилають 7-значні номери, інші використовують 10 цифр, ще інші — 13 цифр \(із «\+» або «0» як першим символом\)\. У німецькій є «ß», що дорівнює «ss», а японська використовує два алфавіти одночасно\. Коли ви починаєте читати стандарти, реалізовувати всю дивну поведінку й відповідати на скарги користувачів, ви відчуваєте, що реалізація телефонної книги тоне в непов'язаній логіці особливих випадків чужих алфавітів\. Вам потрібна *інкапсуляція*\.
+
+З'являються *модулі*\. Модуль обгортає кілька понять, фактично приховуючи їх від зовнішніх користувачів, і відкриває спрощений погляд на свій вміст \[[DDD](<Books referenced#ddd>)\]\. Введення модулів ділить складну систему на кілька, зазвичай менш складних, частин\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="A module hides a cluster of the original nodes but creates new interface nodes which add to the complexity of the modules that use them." loading="lazy" width=66%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-2.png" alt="Модуль приховує кластер початкових вузлів, але створює нові вузли інтерфейсу, що додають складності модулям, які їх використовують." loading="lazy" width=66%/>
 </a>
 
-Figure 2: Dividing a system into modules, bounded contexts highlighted\.
+Рисунок 2: Поділ системи на модулі з виділеними bounded contexts\.
 
 </div>
 
-This diagram has several important points to note:
+У цій діаграмі є кілька важливих моментів:
 
-- Modules create new concepts for their *public APIs*\.
-- The API entry points add to the complexity of *both* the owner module and its clients\.
-- The total number of concepts in the system has increased \(from 18 to 22\) but the highest complexity in the system has dropped \(from 18 to 15\)\.
+- Модулі створюють нові поняття для своїх *публічних API*\.
+- Точки входу API додають складності *і* модулю-власнику, *і* його клієнтам\.
+- Загальна кількість понять у системі зросла \(з 18 до 22\), але найбільша складність у системі зменшилася \(з 18 до 15\)\.
 
 
-Here we see how introducing modularity applies the [divide and conquer](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm) approach to lessen the cognitive load of working on any part of a system at the cost of a small increase in the total amount of work to be done\.
+Тут ми бачимо, як введення модульності застосовує підхід [divide and conquer](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm), щоб зменшити когнітивне навантаження під час роботи над будь-якою частиною системи ціною невеликого збільшення загального обсягу роботи\.
 
-In our phonebook example the peculiarities \(including case sensitivity\) of the locale\-aware string comparison and alphabetical sorting of contact names should better be kept behind a simple string comparison interface to relieve the programmer of the phonebook engine of the complexity of supporting foreign languages\.
+У прикладі з телефонною книгою особливості \(включно з чутливістю до регістру\) locale-aware порівняння рядків і алфавітного сортування імен контактів краще тримати за простим інтерфейсом порівняння рядків, щоб звільнити програміста рушія телефонної книги від складності підтримки іноземних мов\.
 
-Modules represent *bounded contexts* \[[DDD](<Books referenced#ddd>)\] – areas of the knowledge about a system that operate distinct sets of terms\. In the case of phonebook the *collation* and *case sensitivity* do not matter for the phonebook engine – they are defined only in the context of language support\. On the other hand, *matching a contact by number* is not defined in the language support module – that term exists only in the phonebook engine\. It is the complexity of the current bounded context that a programmer struggles with\.
+Модулі представляють *bounded contexts* \[[DDD](<Books referenced#ddd>)\] — області знання про систему, які оперують окремими наборами термінів\. У випадку телефонної книги *collation* і *case sensitivity* не мають значення для рушія телефонної книги — вони визначені лише в контексті мовної підтримки\. З іншого боку, *зіставлення контакту за номером* не визначене в модулі мовної підтримки: цей термін існує лише в рушії телефонної книги\. Саме зі складністю поточного bounded context і бореться програміст\.
 
-Apart from dividing the problem into simpler subproblems, modules open the path to a few extra benefits:
+Окрім поділу проблеми на простіші підпроблеми, модулі відкривають шлях до кількох додаткових переваг:
 
-- *Code reuse*\. A well\-written module that implements something generic may be used in multiple projects\.
-- *Division of labor*\. Once a system is split into modules and each module is assigned one or more programmers, development is efficiently parallelized\.
-- *High\-level concepts*\. Some cases allow for merging several concepts of the original problem into higher\-level aggregates, further reducing the complexity:
+- *Повторне використання коду*\. Добре написаний модуль, що реалізує щось загальне, можна використати в кількох проєктах\.
+- *Поділ праці*\. Коли систему поділено на модулі й кожен модуль призначено одному або кільком програмістам, розробка ефективно паралелізується\.
+- *Високорівневі поняття*\. У деяких випадках можна об'єднати кілька понять початкової проблеми у високорівневі агрегати, ще більше зменшивши складність:
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Some of the interface nodes are grouped to lower the complexity." loading="lazy" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-3.png" alt="Деякі вузли інтерфейсу згруповано, щоб знизити складність." loading="lazy" width=64%/>
 </a>
 
-Figure 3: Merged two API concepts in the green module\.
+Рисунок 3: Два поняття API об'єднано в зеленому модулі\.
 
 </div>
 
-For example, the original definition of a phonebook contained *first name* and *last name*\. Once we separate the language support into a dedicated module, we may find out that various locales differ in the way they represent contacts: some \(USA\) use ‘first name \+ last name’ while others \(Japan\) need ‘last name \+ first name’\. If we want to abstract ourselves from that detail, we should use a new concept of *full name* which conjoins first and last names in a locale\-specific way\. Such a change actually simplifies some of the phonebook’s representation logic and code as it replaces two concepts with one\.
+Наприклад, початкове визначення телефонної книги містило *ім'я* та *прізвище*\. Коли ми відокремимо мовну підтримку в окремий модуль, можемо виявити, що різні локалі по-різному представляють контакти: одні \(США\) використовують «ім'я \+ прізвище», а інші \(Японія\) потребують «прізвище \+ ім'я»\. Якщо ми хочемо абстрагуватися від цієї деталі, слід використати нове поняття *повного імені*, яке поєднує ім'я та прізвище способом, специфічним для локалі\. Така зміна насправді спрощує частину логіки й коду представлення телефонної книги, бо замінює два поняття одним\.
 
-## Coupling and cohesion
+<a id="coupling-and-cohesion"></a>
 
-We need to learn a couple of new concepts in order to use modules efficiently:
+## Зв'язність і згуртованість
 
-*Coupling* is a measure of the number \(density\) of connections between modules relative to the modules’ sizes\.
+Щоб ефективно використовувати модулі, нам потрібно вивчити ще кілька понять:
 
-*Cohesion* is a measure of the number \(density\) of connections inside a module relative to the module’s size\.
+*Зв'язність* — це міра кількості \(щільності\) зв'язків між модулями відносно розмірів модулів\.
 
-The rule of thumb is to aim for *low coupling and high cohesion*, meaning that each module should encapsulate a cluster of related \(intensely interacting\) concepts \[[DDD](<Books referenced#ddd>)\]\. This is how we have split the system in figures 2 and 3\. Now let’s see what happens if we violate the rules:
+*Згуртованість* — це міра кількості \(щільності\) зв'язків усередині модуля відносно розміру модуля\.
+
+Практичне правило — прагнути *низької зв'язності й високої згуртованості*, тобто кожен модуль має інкапсулювати кластер пов'язаних \(інтенсивно взаємодіючих\) понять \[[DDD](<Books referenced#ddd>)\]\. Саме так ми поділили систему на рисунках 2 і 3\. Тепер подивімося, що станеться, якщо порушити правила:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Subdividing a complex module with many internal connections results in two complex modules because many new interface nodes are created." loading="lazy" width=75%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-4.png" alt="Поділ складного модуля з багатьма внутрішніми зв'язками дає два складні модулі, бо створюється багато нових вузлів інтерфейсу." loading="lazy" width=75%/>
 </a>
 
-Figure 4: The upper modules are tightly coupled\.
+Рисунок 4: Верхні модулі сильно зв'язані\.
 
 </div>
 
-Splitting a cohesive module \(a cluster of concepts that interact with each other\) yields two strongly coupled modules\. That’s what we wanted, except that each of the new modules is nearly as complex as the original one\. Meaning, that we now face two hard tasks instead of one\. Also, the system’s performance may be poor because communication between modules is rarely optimal, and we’ve got too much of that\.
+Поділ згуртованого модуля \(кластера понять, що взаємодіють між собою\) дає два сильно зв'язані модулі\. Це саме те, чого ми хотіли, але кожен із нових модулів майже такий самий складний, як початковий\. Тобто тепер перед нами дві складні задачі замість однієї\. Крім того, продуктивність системи може бути низькою, бо комунікація між модулями рідко оптимальна, а її стало забагато\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Merging loosely coupled modules only marginally reduces the overall number of nodes in the system." loading="lazy" width=64%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-5.png" alt="Об'єднання слабко зв'язаних модулів лише незначно зменшує загальну кількість вузлів у системі." loading="lazy" width=64%/>
 </a>
 
-Figure 5: The lower module has low cohesion\.
+Рисунок 5: Нижній модуль має низьку згуртованість\.
 
 </div>
 
-What happens if we put several clusters of concepts in the same module? Nothing too evil happens with small modules – the module gets a higher complexity than each of its constituents, but lower than their sum\. In practice, multiple unrelated functions are often gathered in a ‘utils’ or ‘tools’ file or directory to alleviate *operational complexity*\.
+Що станеться, якщо покласти кілька кластерів понять в один модуль? Нічого надто поганого не станеться з малими модулями: модуль отримає більшу складність, ніж кожна його складова, але меншу, ніж їхня сума\. На практиці кілька непов'язаних функцій часто збирають у файл або директорію `utils` чи `tools`, щоб зменшити *операційну складність*\.
 
-## Development and operational complexity
+<a id="development-and-operational-complexity"></a>
 
-What we discussed above is *structural* or *development complexity* – the number of concepts and rules inside a bounded context\. However, we also need to understand operations and components of the system as a whole, leading to *operational* or *integration complexity*:
+## Складність розробки й експлуатаційна складність
 
-- Does this new requirement fit into an existing module or does it call for writing a dedicated one?
-- Which libraries with known security vulnerabilities do we use?
-- Is there any way to cut our cloud services cost?
-- 1% of requests time out\. Would you please investigate that?
-- My team needs to implement this and that\. Do we have something fit for reuse?
-- What the \*\*\*\* is [that global variable](https://news.ycombinator.com/item?id=18442941) about?
-- Do we really need this code in production?
-- I need to change the behavior of that shared component a little bit\. Any objections?
+Те, що ми обговорювали вище, — це *структурна* або *складність розробки*: кількість понять і правил усередині bounded context\. Однак нам також потрібно розуміти операції та компоненти системи загалом, що веде до *експлуатаційної* або *інтеграційної складності*:
+
+- Чи вписується ця нова вимога в наявний модуль, чи потребує написання окремого?
+- Які бібліотеки з відомими безпековими вразливостями ми використовуємо?
+- Чи є спосіб зменшити вартість наших хмарних сервісів?
+- 1% запитів завершується тайм-аутом\. Можете дослідити це?
+- Моїй команді потрібно реалізувати це й те\. Чи маємо щось придатне для повторного використання?
+- Що, в біса, означає [та глобальна змінна](https://news.ycombinator.com/item?id=18442941)?
+- Чи справді нам потрібен цей код у production?
+- Мені потрібно трохи змінити поведінку того спільного компонента\. Є заперечення?
 
 
-When there are hundreds or thousands of modules deployed nobody knows the answers\. That’s similar to the case of one needing to do something in Linux: hundreds of tools are pre\-installed and thousands more are available as packages, but the only real way forward is first searching the web for your needs, then trying two or three recipes from the results to see which one fits your setup\. Unfortunately, Google does not index your company’s code\.
+Коли розгорнуто сотні або тисячі модулів, ніхто не знає відповідей\. Це схоже на ситуацію, коли потрібно щось зробити в Linux: сотні інструментів уже встановлені, ще тисячі доступні як пакети, але єдиний реальний шлях уперед — спершу пошукати в інтернеті те, що вам потрібно, а потім спробувати два-три рецепти з результатів і подивитися, який підходить вашому середовищу\. На жаль, Google не індексує код вашої компанії\.
 
-## Composition of modules
+<a id="composition-of-modules"></a>
 
-A module may encapsulate not only individual concepts, but even other modules\. That is not surprising as an OOP class is a kind of module – it also has public methods and private members\. Hiding a module inside another one removes it from the global scope, decreasing the operational complexity of the system – now it is not the system’s architect’s responsibility but the responsibility of the maintainer of the outer module who cares about the inner module\. On one hand, that builds a manageable hierarchy in both the organization and the code\. On the other hand, code reuse and many optimizations become nearly impossible as internal modules are hardly known organization\-wide:
+## Композиція модулів
+
+Модуль може інкапсулювати не лише окремі поняття, а й інші модулі\. Це не дивно, бо клас ООП — теж різновид модуля: він також має публічні методи та приватні члени\. Приховування модуля всередині іншого прибирає його з глобальної області видимості, зменшуючи експлуатаційну складність системи: тепер це не відповідальність архітектора системи, а відповідальність мейнтейнера зовнішнього модуля, який дбає про внутрішній модуль\. З одного боку, це будує керовану ієрархію і в організації, і в коді\. З іншого боку, повторне використання коду й багато оптимізацій стають майже неможливими, бо внутрішні модулі майже не відомі на рівні всієї організації:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="When a module is hidden inside another module, there is no clear way to expose it to external clients." loading="lazy" width=58%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-6.png" alt="Коли модуль приховано всередині іншого модуля, немає очевидного способу відкрити його зовнішнім клієнтам." loading="lazy" width=58%/>
 </a>
 
-Figure 6: Composition of modules prevents reuse\.
+Рисунок 6: Композиція модулів перешкоджає повторному використанню\.
 
 </div>
 
-If the functionality of our internal module is needed by our clients, we have two bad options to choose from:
+Якщо функціональність нашого внутрішнього модуля потрібна нашим клієнтам, ми маємо два погані варіанти на вибір:
 
-## Forwarding and duplication
+<a id="forwarding-and-duplication"></a>
+
+## Переспрямування і дублювання
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="The interface of the internal module is duplicated in the interface of the wrapping module." loading="lazy" width=59%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-7.png" alt="Інтерфейс внутрішнього модуля дублюється в інтерфейсі модуля-обгортки." loading="lazy" width=59%/>
 </a>
 
-Figure 7: Forwarding the API of an internal module\.
+Рисунок 7: Переспрямування API внутрішнього модуля\.
 
 </div>
 
-We can add the API of a module which we encapsulate to our public API and forward its calls to the internal module\. However, that increases the complexity and lowers the cohesion of our module – now each client of our module is also exposed to the details of the methods of the module we have encapsulated even if they are not interested in using it\.
+Ми можемо додати API модуля, який інкапсулюємо, до нашого публічного API і переспрямовувати його виклики до внутрішнього модуля\. Однак це збільшує складність і знижує згуртованість нашого модуля: тепер кожен клієнт нашого модуля також бачить деталі методів інкапсульованого модуля, навіть якщо не зацікавлений у його використанні\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="The internal module itself is duplicated outside of the module which wraps it." loading="lazy" width=78%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/Modules-8.png" alt="Сам внутрішній модуль дублюється поза модулем, який його обгортає." loading="lazy" width=78%/>
 </a>
 
-Figure 8: Duplicating an internal module\.
+Рисунок 8: Дублювання внутрішнього модуля\.
 
 </div>
 
-Another bad option is to let the clients that need a module which we encapsulate duplicate it and own the copies as their own submodules\. This relieves us of any shared responsibility, lets us modify and misuse our internals in any way we like, but violates [a couple](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)) [of rules](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) of common sense\.
+Інший поганий варіант — дозволити клієнтам, яким потрібен модуль, що ми інкапсулюємо, дублювати його й володіти копіями як власними підмодулями\. Це звільняє нас від будь-якої спільної відповідальності, дозволяє змінювати й неправильно використовувати наші внутрішні частини як завгодно, але порушує [кілька](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)) [правил](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) здорового глузду\.
 
-Both approaches, namely keeping all the modules in the global scope and encapsulating utility modules through composition, found their place in history \[[FSA](<Books referenced#fsa>)\]\. [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) was based on the idea of reuse but fell prey to the complexity of its [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) which had to account for all the interactions \(API methods\) in the system\. In response, the [*Microservices*](<Services#microservices>) approach turned the tide in the opposite direction: its proponents disallowed sharing any resources or code between services to enforce their decoupling\.
+Обидва підходи, а саме тримання всіх модулів у глобальній області видимості й інкапсуляція утилітарних модулів через композицію, знайшли своє місце в історії \[[FSA](<Books referenced#fsa>)\]\. [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) базувалася на ідеї повторного використання, але стала жертвою складності своєї [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>), яка мала враховувати всі взаємодії \(методи API\) у системі\. У відповідь підхід [*Microservices*](<Services#microservices>) розвернув хвилю в протилежний бік: його прихильники заборонили спільне використання будь-яких ресурсів або коду між сервісами, щоб примусово розв'язати їх\.
 
-## Summary
+<a id="summary"></a>
 
-*Complexity* is the number of *concepts* and their relations which one must remember to work efficiently\. A *module* hides some of the concepts from its users but creates new concepts \(its *interface*\)\. *Coupling* is the measure of dependencies between the modules, while *cohesion* is the same for the concepts inside a module\. We prefer *low coupling and high cohesion* to group related things together\.
+## Підсумок
 
-Having too many modules causes trouble for the system’s maintainers\. A module may contain other modules\. When a client wants to use a submodule, the wrapping module may extend its interface to forward client’s requests to the submodule or the client may deploy a copy of the submodule for its own use\. Both approaches gave rise to prominent architectures\.
+*Складність* — це кількість *понять* і їхніх зв'язків, які потрібно пам'ятати, щоб ефективно працювати\. *Модуль* приховує частину понять від своїх користувачів, але створює нові поняття \(свій *інтерфейс*\)\. *Зв'язність* — міра залежностей між модулями, тоді як *згуртованість* — те саме для понять усередині модуля\. Ми віддаємо перевагу *низькій зв'язності й високій згуртованості*, щоб групувати пов'язані речі разом\.
+
+Занадто багато модулів створює проблеми для мейнтейнерів системи\. Модуль може містити інші модулі\. Коли клієнт хоче використати підмодуль, модуль-обгортка може розширити свій інтерфейс, щоб переспрямовувати запити клієнта до підмодуля, або клієнт може розгорнути копію підмодуля для власного використання\. Обидва підходи породили помітні архітектури\.
 
 | \<\< [Foundations of software architecture](<Foundations of software architecture>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>) \>\> |
 | --- | --- | --- |

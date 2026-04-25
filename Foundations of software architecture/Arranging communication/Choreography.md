@@ -1,122 +1,130 @@
-Another integration option, named *choreography* after seemingly spontaneous interactions between dancers, is to build a [*Pipeline*](<Pipeline>) to pass every client’s request through a chain of components:
+Інший варіант інтеграції, названий *хореографією* за аналогією з нібито спонтанними взаємодіями танцівників, — побудувати [*Pipeline*](<Pipeline>), щоб пропускати кожен клієнтський запит через ланцюжок компонентів:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png" alt="After a monolith is subdivided into services, the services are assembled into a pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Pipeline.png" alt="Після поділу моноліту на сервіси їх збирають у pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-In that case there is no owner for *workflows* – each request is just a data packet which is transformed multiple times as it passes through the *Pipeline*\. Debugging is mostly limited to reading logs as there is no dedicated component to connect to for single\-step execution of a use case\. Nor is there a single piece of code to define each of the system\-wide scenarios – their logic emerges from the graph of event channels that connect services and from messages that each involved event handler sends\. Consistency of the services’ states is the responsibility of the services themselves as there is none supervising them\.
+У цьому випадку немає власника *workflows*: кожен запит — це просто пакет даних, який багато разів трансформується, проходячи через *Pipeline*\. Налагодження здебільшого обмежене читанням логів, бо немає окремого компонента, до якого можна під'єднатися для покрокового виконання сценарію використання\. Також немає єдиного фрагмента коду, що визначає кожен із системних сценаріїв: їхня логіка виникає з графа каналів подій, які з'єднують сервіси, і з повідомлень, які надсилає кожен залучений обробник подій\. Узгодженість станів сервісів є відповідальністю самих сервісів, бо ніхто їх не наглядає\.
 
-On the bright side, there is no communication overhead caused by response messages as there are no responses – the processing cost is one message per service, half of the cost for an orchestrated architecture\. Still, messages in choreographed systems tend to be longer than those used with [orchestration](<Orchestration>) as each message needs to carry the entire request’s state – there is no [*Orchestrator*](<Orchestrator>) to own the state and distribute parts of the payload among involved services\.
+Світлий бік у тому, що немає комунікаційних накладних витрат від повідомлень-відповідей, бо відповідей немає: вартість обробки становить одне повідомлення на сервіс, тобто половину вартості оркестрованої архітектури\. Водночас повідомлення в хореографованих системах зазвичай довші, ніж в [оркестрації](<Orchestration>), бо кожне повідомлення має нести весь стан запиту: немає [*Orchestrator*](<Orchestrator>), який володіє станом і розподіляє частини payload між залученими сервісами\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="A request collects data from every service in a pipeline as it passes those services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Enricher.png" alt="Запит збирає дані від кожного сервісу в pipeline, проходячи крізь ці сервіси." loading="lazy" width=100%/>
 </a>
 </div>
 
-Latency may also be suboptimal as parallelizing execution of a request is easier said than done because there is no place \(*Aggregator* \[[EIP](<Books referenced#eip>)\]\) to collect multiple related messages, which also means that there is no associated cost in resources \(RAM and CPU time\) for storing their fragments\. Please note that an *Aggregator*, when added, starts orchestrating the system – it stands between the client and services and meddles with the traffic and logic\. It spends resources to store the received messages for aggregation, and the messages start forming request/confirm pairs – which are characteristic of orchestration\.
+Затримка також може бути неоптимальною, бо розпаралелити виконання запиту легше сказати, ніж зробити: немає місця \(*Aggregator* \[[EIP](<Books referenced#eip>)\]\), де можна зібрати кілька пов'язаних повідомлень, а це також означає, що немає пов'язаної вартості ресурсів \(RAM і CPU time\) для зберігання їхніх фрагментів\. Зверніть увагу: коли додається *Aggregator*, він починає оркеструвати систему — стоїть між клієнтом і сервісами та втручається в трафік і логіку\. Він витрачає ресурси на зберігання отриманих повідомлень для агрегації, а повідомлення починають утворювати пари запит/підтвердження, характерні для оркестрації\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="An Orchestrator can run subrequests in parallel which is impossible for a sequential pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Not%20Parallel.png" alt="Orchestrator може виконувати підзапити паралельно, що неможливо для послідовного pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-Still another trouble with choreography comes from its weakness in error processing\. When a service in the middle of a request processing pipeline encounters an error, it cannot generate its normal output to be sent further downstream\. One option is to fill in a null \(or error\) value but then each receiver of the message should remember to check for null and know how to deal with an error\. Another way is adding a dedicated error channel for each service to push failed requests into, but that complicates the whole system’s structure\. Moreover, a failure in the middle of processing a request may cause the services to end up with inconsistent data if no special attention \(a new kind of request to compensate the original one\) is paid to roll back the partial change\. Please note that all of that is conveniently handled by an *Orchestrator*\.
+Ще одна проблема хореографії походить із її слабкості в обробці помилок\. Коли сервіс посеред pipeline обробки запиту стикається з помилкою, він не може згенерувати свій нормальний вихід, який треба надіслати далі вниз за потоком\. Один варіант — заповнити null \(або значення помилки\), але тоді кожен отримувач повідомлення має пам'ятати про перевірку на null і знати, як працювати з помилкою\. Інший спосіб — додати окремий канал помилок для кожного сервісу, щоб відправляти туди невдалі запити, але це ускладнює структуру всієї системи\. Крім того, збій посеред обробки запиту може залишити сервіси з неузгодженими даними, якщо не приділити спеціальної уваги відкочуванню часткової зміни \(новим типом запиту, який компенсує початковий\)\. Зверніть увагу, що все це зручно обробляється *Orchestrator*\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Rollback of changes done by services arranged into a pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Error.png" alt="Відкочування змін, зроблених сервісами, організованими в pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Early response
+<a id="early-response"></a>
 
-The ordinary mode of action for a pipeline – sending the final results of processing to the client – requires either for the tail of the pipeline to send data to its head or for existence of a stateful intermediate component – [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) – to receive the client’s request, forward it to the head of the pipeline, wait on the pipeline’s tail for the result of processing, and return it to the client\. That is necessary because a client would usually open a single connection which is impossible to share between multiple services, namely the \(receiving\) head and \(sending\) tail of the pipeline\.
+## Рання відповідь
+
+Звичайний режим роботи pipeline — надсилання кінцевих результатів обробки клієнтові — потребує або щоб хвіст pipeline надсилав дані його голові, або щоб існував проміжний компонент зі станом, [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який приймає клієнтський запит, пересилає його в голову pipeline, чекає результат обробки на хвості pipeline і повертає його клієнтові\. Це необхідно, бо клієнт зазвичай відкриває одне з'єднання, яке неможливо розділити між кількома сервісами, а саме між \(приймальною\) головою та \(відправним\) хвостом pipeline\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="The component that receives a client request should send back the response. It can be a dedicated Gateway or the first service of a looped pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png" alt="Компонент, який приймає клієнтський запит, має надіслати відповідь назад. Це може бути окремий Gateway або перший сервіс зацикленого pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-The gateway, if used, may parallelize processing of [scatter or gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html) requests by turning into an [*API Gateway*](<Orchestrator#api-gateway>) which is a kind of *Orchestrator*\. Which means that the system changes its paradigm from choreography to orchestration\.
+Gateway, якщо його використати, може розпаралелити обробку запитів [scatter або gather](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/scatter-gather.html), перетворившись на [*API Gateway*](<Orchestrator#api-gateway>), який є різновидом *Orchestrator*\. Це означає, що система змінює свою парадигму з хореографії на оркестрацію\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="An API Gateway runs subrequests in parallel while a pipeline runs them consecutively by passing a message through a chain of services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Gateway%20to%20API%20Gateway.png" alt="API Gateway виконує підзапити паралельно, тоді як pipeline виконує їх послідовно, передаючи повідомлення ланцюжком сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
-It is possible to avoid both adding a *Gateway* and having the cyclic dependency if clients don’t immediately need the final results of processing their requests\. In such a case the service which receives the original request does its \(first\) step of processing, sends the response to the client, and then notifies services down the pipeline\. Though such a use case seems to be unlikely, it happens in real life, for example, with pizza delivery\. As soon as a buyer fills in their contact details and pays for the food, the order can be confirmed and forwarded to the kitchen\. When it is ready it’s forwarded to the delivery, and finally the physical goods appear at the buyer’s door\.
+Можна уникнути і додавання *Gateway*, і циклічної залежності, якщо клієнтам не потрібні кінцеві результати обробки їхніх запитів негайно\. У такому разі сервіс, який приймає початковий запит, виконує свій \(перший\) крок обробки, надсилає відповідь клієнтові, а потім повідомляє сервіси далі за pipeline\. Хоча такий сценарій здається малоймовірним, він трапляється в реальному житті, наприклад у доставці піци\. Щойно покупець заповнює контактні дані й оплачує їжу, замовлення можна підтвердити та передати на кухню\. Коли воно готове, його передають у доставку, і зрештою фізичний товар з'являється біля дверей покупця\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="The first service of a pipeline responds to the client immediately while forwarding the client's request to other services, which will eventually produce the result." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Early%20Response.png" alt="Перший сервіс pipeline негайно відповідає клієнтові, водночас пересилаючи клієнтський запит іншим сервісам, які зрештою створять результат." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Early response* allows for choreography to shine in its purest form: with extensibility, high performance, but also high latency\. A similar approach may be used in [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>) \(aka *Macroservices*\) [for communication between the services](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(*bounded contexts*\) if they only need to notify each other of events without waiting for responses\.
+*Рання відповідь* дозволяє хореографії проявитися в найчистішій формі: з розширюваністю, високою продуктивністю, але також великою затримкою\. Подібний підхід можна використати в [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>) \(також *Macroservices*\) [для комунікації між сервісами](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \(*bounded contexts*\), якщо їм потрібно лише повідомляти одне одного про події, не чекаючи відповідей\.
 
-## Dependencies
+<a id="dependencies"></a>
 
-A pipeline may be built with downstream or upstream dependencies or with a shared schema\.
+## Залежності
 
-If services communicate through commands, each service depends on all the direct destinations of its commands as it must know each of the APIs which it uses\. This mode of communication is mostly used with [*Actors*](<Services#class-like-actors>) that power embedded, telecom, messengers, and some banking systems\. Downstream dependencies make it easy to add input chains \(upstream services that deal with new hardware or external components\) although changing anything at the output end of the pipeline is going to break the input parts that send messages to the component changed\.
+Pipeline можна побудувати з downstream- або upstream-залежностями чи зі спільною схемою\.
+
+Якщо сервіси спілкуються командами, кожен сервіс залежить від усіх прямих адресатів своїх команд, бо має знати кожен API, який використовує\. Такий режим комунікації здебільшого застосовується з [*Actors*](<Services#class-like-actors>), на яких працюють вбудовані, телекомунікаційні, месенджерні та деякі банківські системи\. Downstream-залежності полегшують додавання вхідних ланцюжків \(upstream-сервісів, що працюють з новим апаратним забезпеченням або зовнішніми компонентами\), хоча будь-яка зміна на вихідному кінці pipeline ламатиме вхідні частини, які надсилають повідомлення до зміненого компонента\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Adding an upstream component in a command-based pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Додавання upstream-компонента в command-based pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-Upstream dependencies come from the [publish/subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern) model where each service broadcasts notifications about what it has done to any interested subscriber\. This way of building systems engines [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) which is used in high\-load backends\. Extending or truncating an already implemented request processing tree is as easy as adding or removing subscribers to existing events but the creation of a new event source will require changes in the downstream components\. The easy addition of downstream branches supports new customer experiences and analytical features which business is hungry for\.
+Upstream-залежності походять із моделі [publish/subscribe](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern), де кожен сервіс транслює повідомлення про те, що він зробив, усім зацікавленим підписникам\. Такий спосіб побудови систем приводить у дію [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), яку використовують у високонавантажених бекендах\. Розширити або обрізати вже реалізоване дерево обробки запитів так само легко, як додати або прибрати підписників на наявні події, але створення нового джерела подій потребуватиме змін у downstream-компонентах\. Легке додавання downstream-гілок підтримує нові клієнтські досвіди й аналітичні функції, яких прагне бізнес\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Downstream services are easily added to a pub/sub pipeline, turning it into a tree." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Upstream%20Dependencies.png" alt="Downstream-сервіси легко додаються до pub/sub pipeline, перетворюючи його на дерево." loading="lazy" width=100%/>
 </a>
 </div>
 
-The final option is for the entire pipeline to use a uniform message format \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\) which often contains one dedicated field per service involved\. This way a service depends only on the message header \(with the list of the fields and a record id\) and the format of the single field it reads \(stores data\) or writes \(retrieves data as *Content Enricher* \[[EIP](<Books referenced#eip>)\]\)\. That works well with system\-wide queries but binds all the services to the schema of the message in a way similar to accessing a shared database \(to be discussed [below](<Shared data>)\)\. Such an architecture decouples the services to the extent that any of them can be freely added or removed, together with the message field\(s\) it fills or reads\.
+Останній варіант — уся pipeline використовує уніфікований формат повідомлень \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\), який часто містить одне окреме поле на кожен залучений сервіс\. Так сервіс залежить лише від заголовка повідомлення \(зі списком полів та record id\) і формату єдиного поля, яке він читає \(зберігає дані\) або записує \(отримує дані як *Content Enricher* \[[EIP](<Books referenced#eip>)\]\)\. Це добре працює для системних запитів, але прив'язує всі сервіси до схеми повідомлення способом, подібним до доступу до спільної бази даних \(це розглядається [нижче](<Shared data>)\)\. Така архітектура розв'язує сервіси настільки, що будь-який із них можна вільно додати або прибрати разом із полем\(ями\) повідомлення, які він заповнює або читає\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Each component depends on the message header and the message field(s) it accesses." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png" alt="Кожен компонент залежить від заголовка повідомлення та поля/полів повідомлення, до яких звертається." loading="lazy" width=100%/>
 </a>
 </div>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="A service in a pipeline with a shared message format can be replaced with another service if the message fields which it uses are also replaced." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Add%20Remove%20with%20Shared%20Message.png" alt="Сервіс у pipeline зі спільним форматом повідомлення можна замінити іншим сервісом, якщо також замінити поля повідомлення, які він використовує." loading="lazy" width=100%/>
 </a>
 </div>
 
-A peculiar feature of choreography is the ability to cut and cross\-link pipelines with compatible interfaces by changing a single service \(or even system configuration if you build it with communication channels\)\. That gives it a lot of flexibility – as long as you can comprehend all the dependencies \(and channels\) in the system, which becomes non\-trivial as it grows\.
+Особлива риса хореографії — можливість розрізати й перехресно з'єднувати pipelines із сумісними інтерфейсами, змінивши один сервіс \(або навіть конфігурацію системи, якщо ви будуєте її через канали комунікації\)\. Це дає їй багато гнучкості — доки ви здатні осягнути всі залежності \(і канали\) у системі, що стає нетривіальним у міру її зростання\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Cross-linking independent pipelines by establishing new data or event streams." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cross-link%20Pipeline.png" alt="Перехресне з'єднання незалежних pipelines шляхом встановлення нових потоків даних або подій." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Multi\-choreography
+<a id="multi-choreography"></a>
 
-It is very common for a service to participate in multiple pipelines, especially if it owns a database – as there should be a use case which fills in the data and at least one other scenario which reads from that database\. Each pipeline makes the service depend on one or more interfaces it communicates with, which often belong to multiple services, coupling components of the system and making it impair future structural changes\.
+## Мультихореографія
+
+Дуже часто сервіс бере участь у кількох pipelines, особливо якщо він володіє базою даних: має бути сценарій використання, який заповнює дані, і принаймні ще один сценарій, який читає з цієї бази даних\. Кожна pipeline змушує сервіс залежати від одного або кількох інтерфейсів, з якими він спілкується; ці інтерфейси часто належать кільком сервісам, зв'язуючи компоненти системи й ускладнюючи майбутні структурні зміни\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="A set of services participates in multiple pipelines." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Multi-choreography.png" alt="Набір сервісів бере участь у кількох pipelines." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+<a id="summary"></a>
 
-Overall, choreography seems to be a lightweight approach that prioritizes throughput over latency and is suitable for highly\-loaded scenarios of limited complexity\. However, a choreographed system will likely become unintelligible if it is made to support more than a few use cases\.
+## Підсумок
 
-There is a decent [overview from Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography)\.
+Загалом хореографія здається легковаговим підходом, що віддає перевагу пропускній здатності над затримкою і підходить для високонавантажених сценаріїв обмеженої складності\. Однак хореографована система, ймовірно, стане незрозумілою, якщо змусити її підтримувати більше ніж кілька сценаріїв використання\.
+
+Є непоганий [огляд від Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography)\.
 
 | \<\< [Orchestration](<Orchestration>) | ^ [Arranging communication](<Arranging communication>) ^ | [Shared data](<Shared data>) \>\> |
 | --- | --- | --- |

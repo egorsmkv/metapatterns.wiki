@@ -1,27 +1,27 @@
-We have briefly discussed three approaches to communication: orchestration, choreography, and shared data\. Let’s recall when it makes sense to use each of them\.
+Ми коротко розглянули три підходи до комунікації: оркестрацію, хореографію та спільні дані\. Згадаймо, коли має сенс використовувати кожен із них\.
 
-[*Orchestration*](<Orchestration>) is built around [use cases](<Layers#application-use-cases-or-integration>)\. They are easy to program and add, no matter how complex they become\. Thus, if your \(sub\)domain is coupled, or your understanding of it is still evolving, this is the way to go, as you will be able to change the high\-level logic in any imaginable way because you express it as convenient imperative code\.
+[*Orchestration*](<Orchestration>) будується навколо [сценаріїв використання](<Layers#application-use-cases-or-integration>)\. Їх легко програмувати й додавати, якими б складними вони не ставали\. Тож якщо ваш \(під\)домен зв'язний або ваше розуміння його ще розвивається, це правильний шлях: ви зможете змінювати високорівневу логіку будь-яким уявним способом, бо виражаєте її зручним імперативним кодом\.
 
-[*Shared data*](<Shared data>) is all about… er… domain data\. If you really \(believe that you\) know your domain, and it deals with coupled data – this is your chance\. You may even add in an *Orchestrator* if there are use cases that involve multiple subdomains\. The business logic is going to be easy to extend while changes to the data schema are sure to cause havoc\.
+[*Shared data*](<Shared data>) — це все про… гм… доменні дані\. Якщо ви справді \(вважаєте, що\) знаєте свій домен і він має справу зі зв'язаними даними, це ваш шанс\. Ви навіть можете додати *Orchestrator*, якщо є сценарії використання, що охоплюють кілька піддоменів\. Бізнес-логіку буде легко розширювати, тоді як зміни в схемі даних напевно спричинять хаос\.
 
-[*Choreography*](<Choreography>) pays off for weakly coupled domains with a few simple use cases\. It has good performance and flexibility, but lacks the expressive power of orchestration and becomes very messy as the number of tasks and components grows\. It works best with independent teams and delayed processing – when users do not wait for the immediate results of their actions\.
+[*Choreography*](<Choreography>) окупається для слабко зв'язаних доменів із кількома простими сценаріями використання\. Вона має добру продуктивність і гнучкість, але їй бракує виразної сили оркестрації, і вона стає дуже заплутаною, коли кількість задач і компонентів зростає\. Найкраще вона працює з незалежними командами та відкладеною обробкою — коли користувачі не чекають негайних результатів своїх дій\.
 
-There is advice [from Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) and \[[DEDS](<Books referenced#deds>)\] which makes perfect sense: use choreography for communication between *bounded contexts* \(subdomains\) but revert to orchestration \(or maybe shared data\) inside each context\. Indeed, subdomains are likely to be loosely coupled while most user requests don’t traverse subdomain boundaries – which kindles hope that their interactions are few and not time\-critical\. If we follow the advice, we get [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([WSO2 definition](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\), which collects the best of two worlds: orchestration and/or shared data for strongly coupled parts and choreography between them\.
+Є порада [від Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) і \[[DEDS](<Books referenced#deds>)\], яка цілком слушна: використовуйте хореографію для комунікації між *bounded contexts* \(піддоменами\), але повертайтеся до оркестрації \(або, можливо, спільних даних\) усередині кожного контексту\. Справді, піддомени, ймовірно, слабко зв'язані, а більшість користувацьких запитів не перетинає меж піддоменів — це дає надію, що їхні взаємодії нечисленні й не критичні за часом\. Якщо дотримуватися цієї поради, ми отримуємо [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \([визначення WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md)\), яка поєднує найкраще з двох світів: оркестрацію та/або спільні дані для сильно зв'язаних частин і хореографію між ними\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png" alt="A diagram of the Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Cell-Based%20Architecture.png" alt="Діаграма Cell-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-By the way, you could have noticed a few odd cases:
+До речі, ви могли помітити кілька дивних випадків:
 
-- An [*Orchestrator*](<Orchestrator>) in a [control system](<Four kinds of software#control-real-time-hardware-input>) does not run scenarios and its mode of action resembles choreography\.
-- A choreographed system may use a [shared message format](<Shared Repository#inexact-stamp-coupling>), which makes it resemble a system with shared data, even though no shared database is present\.
-- A shared database may be used to [implement messaging](<Shared Repository#persistent-event-log-shared-event-store>) for an orchestrated or choreographed system, effectively becoming a [*Middleware*](<Middleware>)\.
+- [*Orchestrator*](<Orchestrator>) у [системі керування](<Four kinds of software#control-real-time-hardware-input>) не виконує сценарії, а його спосіб дії нагадує хореографію\.
+- Хореографована система може використовувати [спільний формат повідомлень](<Shared Repository#inexact-stamp-coupling>), через що вона нагадує систему зі спільними даними, хоча спільної бази даних немає\.
+- Спільну базу даних можна використати, щоб [реалізувати messaging](<Shared Repository#persistent-event-log-shared-event-store>) для оркестрованої або хореографованої системи, фактично перетворивши її на [*Middleware*](<Middleware>)\.
 
 
-That likely means that our distinction between the modes of communication is a bit artificial and there may be a yet unknown deeper model to look for\.
+Це, ймовірно, означає, що наше розрізнення режимів комунікації дещо штучне, і, можливо, варто шукати ще невідому глибшу модель\.
 
 | \<\< [Shared data](<Shared data>) | ^ [Arranging communication](<Arranging communication>) ^ | [Basic metapatterns](<Basic metapatterns>) \>\> |
 | --- | --- | --- |

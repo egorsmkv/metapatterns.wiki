@@ -1,126 +1,140 @@
-Sharing a database is the greatest sin when you architect [*Microservices*](<Services#microservices>) yet [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) is built around shared data\. How do these approaches coexist? Do *Microservices* make any sense if blatantly violating their rules still results in successful projects?
+Спільна база даних — найбільший гріх, коли ви архітектурно проєктуєте [*Microservices*](<Services#microservices>), але [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) побудована навколо спільних даних\. Як ці підходи співіснують? Чи мають *Microservices* якийсь сенс, якщо відверте порушення їхніх правил усе одно приводить до успішних проєктів?
 
-Another programming paradox holds a clue\. There was C\. Then there came C\+\+ to kill C\. Then we’ve got Rust to kill C\+\+\. Now we have C, C\+\+, and Rust, all of them alive and kickin’\.
+Інший програмістський парадокс дає підказку\. Був C\. Потім з'явився C\+\+, щоб убити C\. Потім ми отримали Rust, щоб убити C\+\+\. Тепер маємо C, C\+\+ і Rust, і всі вони живі та бадьорі\.
 
-## Technologies are specialized
+<a id="technologies-are-specialized"></a>
 
-When a new technology emerges, it must show its superiority over existing mature methods\. In most cases that is achieved by specialization\. Is a car superior to a donkey? It depends\. Probably yes, when there are good roads, plenty of gas and spare parts\. A car is narrowly specialized, thus some areas have successfully adopted cars, while others still rely on donkeys\.
+## Технології спеціалізовані
 
-The same holds true for programming languages and architectures\. C is good when you work close to hardware and need complete control over whatever happens in the system\. C\+\+ is great at partitioning business logic, but it lost the simplicity of its predecessor\. Rust will likely shine in communication libraries, which are often targeted by hackers, though we have yet to see its wide adoption\. Hence the usefulness \(and choice\) of a tool or programming language depends on the circumstances\.
+Коли з'являється нова технологія, вона має показати свою перевагу над наявними зрілими методами\. У більшості випадків це досягається спеціалізацією\. Чи автомобіль кращий за віслюка? Залежить\. Мабуть, так, коли є добрі дороги, багато пального і запчастин\. Автомобіль вузько спеціалізований, тому одні сфери успішно перейшли на автомобілі, а інші досі покладаються на віслюків\.
 
-Let’s turn our attention to your average code\. It often mixes together:
+Те саме справедливо для мов програмування й архітектур\. C добрий, коли ви працюєте близько до апаратного забезпечення і потребуєте повного контролю над усім, що відбувається в системі\. C\+\+ добре підходить для поділу бізнес-логіки, але втратив простоту свого попередника\. Rust, імовірно, проявить себе в комунікаційних бібліотеках, які часто стають ціллю хакерів, хоча його широкого впровадження ми ще не побачили\. Отже, корисність \(і вибір\) інструмента або мови програмування залежить від обставин\.
 
-- *Object\-oriented* programming that divides the application into a tree of loosely interacting pieces\.
-- *Functional* programming, with the output of one function becoming the input to another, [method chaining](https://en.wikipedia.org/wiki/Method_chaining) included\.
-- *Procedural* programming, where multiple functions access the same set of data, which also happens inside classes whose many methods operate their private data members\.
+Звернімо увагу на типовий код\. Він часто змішує:
+
+- *Об'єктно-орієнтоване* програмування, яке ділить застосунок на дерево частин, що слабко взаємодіють\.
+- *Функціональне* програмування, де вихід однієї функції стає входом іншої, включно з [method chaining](https://en.wikipedia.org/wiki/Method_chaining)\.
+- *Процедурне* програмування, де кілька функцій звертаються до того самого набору даних; це також трапляється всередині класів, чиї численні методи працюють із приватними data members\.
 
 
-Each [programming paradigm](https://en.wikipedia.org/wiki/Programming_paradigm) fits its own kind of tasks\. Moreover, the same three approaches reemerge at the system level:
+Кожна [парадигма програмування](https://en.wikipedia.org/wiki/Programming_paradigm) пасує до власного типу задач\. Ба більше, ті самі три підходи знову з'являються на рівні системи:
 
-## Object\-oriented \(centralized, shared nothing\) paradigm – orchestration
+<a id="object-oriented-centralized-shared-nothing-paradigm-orchestration"></a>
 
-Almost every software project is too complex for a programmer to keep all the details of its requirements and implementation in their mind\. Notwithstanding, those details must be written down and run as code\.
+## Об'єктно-орієнтована \(централізована, shared nothing\) парадигма — оркестрація
 
-The good old way out of the trouble is called [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. The global task is divided into several subtasks, and each subtask is subdivided again and again – till the resulting pieces are either simple enough to solve directly or [too messy](<Modules and complexity>) to allow for further subdivision\. Basically, we need to split our domain’s *control*, *logic*, and *data* into a single hierarchy of moderately sized components\.
+Майже кожен програмний проєкт надто складний, щоб програміст міг утримати в голові всі деталі його вимог і реалізації\. Попри це, ці деталі потрібно записати й запустити як код\.
 
-We have heard a lot about keeping *logic and data* together: an object \(or actor, or module, or service – no matter what you call it\) must own its data to assure its consistency and hide the complexity of the component’s internals from its users\. If the encapsulation of an object's data is violated, the object’s code can neither trust nor restructure it\. On the other hand, if the data is bound to the logic that deals with it, the entire thing becomes a useful black box one does not need to look into to operate\.
+Старий добрий вихід із цієї проблеми називається [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. Глобальна задача ділиться на кілька підзадач, і кожна підзадача знову й знову ділиться далі — доки отримані частини або не стають достатньо простими для прямого розв'язання, або [надто заплутаними](<Modules and complexity>) для подальшого поділу\. По суті, нам потрібно розділити *керування*, *логіку* й *дані* нашого домену в єдину ієрархію компонентів помірного розміру\.
 
-Adding *control* to the blend is more subtle, but no less crucial than the encapsulation discussed above\. If an object commands another thing to do something, it must receive the result of the delegated action to know how to proceed with its own task\. Returning control after the action is conducted enables separation of high\-level supervising \(orchestration, integration\) logic from low\-level algorithms which it drives, adding depth to the structure\.
+Ми багато чули про те, що *логіку й дані* слід тримати разом: об'єкт \(або actor, або модуль, або сервіс — як би ви це не називали\) має володіти своїми даними, щоб гарантувати їхню узгодженість і приховати складність внутрішнього устрою компонента від його користувачів\. Якщо інкапсуляцію даних об'єкта порушено, код об'єкта не може ні довіряти цим даним, ні реструктуризувати їх\. З іншого боку, якщо дані прив'язані до логіки, яка з ними працює, усе разом стає корисною чорною скринькою, в яку не потрібно заглядати, щоб нею користуватися\.
+
+Додавання *керування* до цієї суміші тонше, але не менш важливе за описану вище інкапсуляцію\. Якщо об'єкт наказує іншій сутності щось зробити, він має отримати результат делегованої дії, щоб знати, як продовжити власну задачу\. Повернення керування після виконання дії дає змогу відокремити високорівневу наглядову \(оркестраційну, інтеграційну\) логіку від низькорівневих алгоритмів, якими вона керує, додаючи структурі глибини\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png" alt="A diagram of an object-oriented system built through composition." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented.png" alt="Діаграма об'єктно-орієнтованої системи, побудованої через композицію." loading="lazy" width=100%/>
 </a>
 </div>
 
-The ability to address complex domains by reducing the whole to self\-contained pieces makes object\-oriented design ubiquitous\. This paradigm, when applied to distributed systems, gives birth to [*Microservices*](<Services#microservices>), [*Orchestrated Services*](<Orchestrator>), and [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
+Здатність працювати зі складними доменами, зводячи ціле до самодостатніх частин, робить об'єктно-орієнтований дизайн повсюдним\. Коли цю парадигму застосовують до розподілених систем, вона породжує [*Microservices*](<Services#microservices>), [*Orchestrated Services*](<Orchestrator>) і [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png" alt="Diagrams of: Microservices, Orchestrated Services, and Service-Oriented Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Object-oriented%20-%20Variants.png" alt="Діаграми: Microservices, Orchestrated Services і Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Functional \(decentralized, streaming\) paradigm – choreography
+<a id="functional-decentralized-streaming-paradigm-choreography"></a>
 
-Sometimes you don’t need that level of fine\-tuning for the behavior of the system you build – it operates as an [assembly line](https://en.wikipedia.org/wiki/Assembly_line) with high throughput and little variance: its logic is made of steps that resemble work stations along a [conveyor belt](https://en.wikipedia.org/wiki/Conveyor_belt) through which identically structured pieces of data flow, just like goods on the belt\. In that case there is very little to control: if an item is good, it goes further, otherwise it just falls off the line\. Here the *control* resides in the graph of connections*,* the [domain *logic*](<Layers#domain-business-rules-or-model>) is subdivided, while the *data* is copied between the components\.
+## Функціональна \(децентралізована, streaming\) парадигма — хореографія
+
+Іноді вам не потрібен такий рівень точного налаштування поведінки системи, яку ви будуєте: вона працює як [конвеєрна лінія](https://en.wikipedia.org/wiki/Assembly_line) з високою пропускною здатністю й малою варіативністю\. Її логіка складається з кроків, схожих на робочі станції вздовж [стрічкового конвеєра](https://en.wikipedia.org/wiki/Conveyor_belt), через який течуть однаково структуровані частини даних, так само як товари на стрічці\. У такому разі контролювати майже нічого: якщо елемент добрий, він іде далі, інакше просто випадає з лінії\. Тут *керування* міститься в графі зв'язків*,* [доменна *логіка*](<Layers#domain-business-rules-or-model>) поділена, а *дані* копіюються між компонентами\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="A diagram of a pipeline with components implementing steps of data processing." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="Діаграма pipeline з компонентами, що реалізують кроки обробки даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-Functional or pipelined design is famous for its simplicity and high performance as the majority of processing steps can be scaled\. However, its straightforward application lacks the depth needed for handling complex processes, which would translate into webs of relations between hundreds of functions present at the same level of design\. It is also inefficient for choose\-your\-own\-adventure\-style \([*control*](<Four kinds of software#control-real-time-hardware-input>)\) systems where too many too short conveyor belts would be required, negating the paradigm’s benefits\. And it may not be the right tool for making small changes in large sets of data as you’ll likely need to copy the whole dataset between the constituent functions\.
+Функціональний або pipeline-дизайн відомий своєю простотою й високою продуктивністю, бо більшість кроків обробки можна масштабувати\. Однак його прямолінійне застосування не має глибини, потрібної для роботи зі складними процесами, які перетворилися б на павутину зв'язків між сотнями функцій на одному рівні дизайну\. Він також неефективний для систем у стилі choose-your-own-adventure \([*керування*](<Four kinds of software#control-real-time-hardware-input>)\), де знадобилося б забагато надто коротких конвеєрів, що нівелювало б переваги парадигми\. І це може бути неправильний інструмент для малих змін у великих наборах даних, бо вам, імовірно, доведеться копіювати весь dataset між складовими функціями\.
 
-In distributed systems the functional paradigm is disguised as [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), [*Data Mesh*](<Pipeline#data-mesh>), and various [batch or stream](<Pipeline#variants-by-scheduling>) processing \[[DDIA](<Books referenced#ddia>)\] [*Pipelines*](<Pipeline#pipes-and-filters-workflow-system>)\.
+У розподілених системах функціональна парадигма маскується як [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), [*Data Mesh*](<Pipeline#data-mesh>) і різні [batch або stream](<Pipeline#variants-by-scheduling>) processing \[[DDIA](<Books referenced#ddia>)\] [*Pipelines*](<Pipeline#pipes-and-filters-workflow-system>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png" alt="Diagrams of Event-Driven Architecture and Data Mesh." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png" alt="Діаграми Event-Driven Architecture і Data Mesh." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Procedural \(data\-centric\) paradigm – shared data
+<a id="procedural-data-centric-paradigm-shared-data"></a>
 
-The final approach is integration through data\. There are cases where the domain data and business logic differ in structure – you cannot divide your project into objects because each of the many pieces of its logic needs to access several \(seemingly unrelated\) parts of its data\.
+## Процедурна \(data\-centric\) парадигма — спільні дані
+
+Останній підхід — інтеграція через дані\. Є випадки, коли доменні дані й бізнес-логіка відрізняються за структурою: ви не можете поділити проєкт на об'єкти, бо кожна з багатьох частин його логіки має звертатися до кількох \(на перший погляд непов'язаних\) частин його даних\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png" alt="A diagram of a procedural system where logic and data make independent hierarchies." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric.png" alt="Діаграма процедурної системи, де логіка й дані утворюють незалежні ієрархії." loading="lazy" width=100%/>
 </a>
 </div>
 
-In the data\-centric paradigm *logic* and *data* are structured independently\. In procedural programming, like in object\-oriented paradigm, *control* is implemented inside the logic, making the logic layer hierarchical \([*orchestrated*](<Orchestration>)\)\. Another, much less common, option relies on [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] to provide data change notifications, resulting in decentralized \([*choreographed*](<Choreography>)\) application logic:
+У data-centric парадигмі *логіка* й *дані* структуруються незалежно\. У процедурному програмуванні, як і в об'єктно-орієнтованій парадигмі, *керування* реалізоване всередині логіки, що робить шар логіки ієрархічним \([*оркестрованим*](<Orchestration>)\)\. Інший, значно менш поширений, варіант покладається на [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\], щоб надавати сповіщення про зміну даних, у результаті чого прикладна логіка стає децентралізованою \([*хореографованою*](<Choreography>)\):
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Components of a data-centric system rely on data change notifications." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Компоненти data-centric системи покладаються на сповіщення про зміну даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-The data\-centric approach works well for moderately\-sized projects with a stable data model \(like reservation of seats in trains or game of chess\)\. The best\-known distributed data\-centric architectures include [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
+Data-centric підхід добре працює для проєктів середнього розміру зі стабільною моделлю даних \(наприклад, бронювання місць у потягах або гра в шахи\)\. Найвідоміші розподілені data-centric архітектури включають [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Diagrams for Services with a shared database and Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Діаграми для Services with a shared database і Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Composite cases
+<a id="composite-cases"></a>
 
-The three programming paradigms tend to collaborate:
+## Складені випадки
 
-- An ordinary class is object\-oriented on the outside but procedural inside: each of its methods can access any of its private data members\. Moreover, code inside methods may chain function calls, locally applying the functional paradigm\.
-- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) tends to use [*choreography*](<Choreography>) \(pub/sub\) between [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) and [*orchestration*](<Orchestration>) or communication via a [*shared database*](<Shared data>) inside them \[[DEDS](<Books referenced#deds>)\]\.
-- A system of [*Services*](<Services>) \(or [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) may be integrated through both [*Orchestrator*](<Orchestrator>) and [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(or *processing grid* and [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), respectively\), see [*Sandwich*](<Sandwich>)\.
+Три парадигми програмування зазвичай співпрацюють:
 
-
-## Reality is more complex
-
-We have reviewed a few cases directly supported by common programming languages\. However, there is a wide variety of possible combinations of \(at least\) the following dimensions, each making a unique programming paradigm:
-
-- Synchronous \(method calls\) vs asynchronous \(messaging\), with closely related:
-  - Imperative vs reactive\.
-  - Blocking vs non\-blocking\.
-- Centralized \(orchestrated\) vs decentralized \(choreographed\) flow\.
-- Shared data \(tuple space\) vs [shared nothing](https://en.wikipedia.org/wiki/Shared-nothing_architecture) \(messaging\)\.
-- Commands \(actors\) vs notifications \(agents\)\.
-- One\-to\-one \(channels\) vs many\-to\-one \(mailboxes\) vs one\-to\-many \(multicast\) vs many\-to\-many \(gossip\) communication\.
+- Звичайний клас є об'єктно-орієнтованим зовні, але процедурним усередині: кожен із його методів може звертатися до будь-якого приватного data member\. Крім того, код усередині методів може ланцюжити виклики функцій, локально застосовуючи функціональну парадигму\.
+- [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) зазвичай використовує [*хореографію*](<Choreography>) \(pub/sub\) між [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) і [*оркестрацію*](<Orchestration>) або комунікацію через [*спільну базу даних*](<Shared data>) усередині них \[[DEDS](<Books referenced#deds>)\]\.
+- Система [*Services*](<Services>) \(або [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\) може інтегруватися через [*Orchestrator*](<Orchestrator>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(або *processing grid* і [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) відповідно\), див\. [*Sandwich*](<Sandwich>)\.
 
 
-Some of the combinations look impossible or impractical, others are narrowly specialized thus uncommon, while many more are commonplace\. Discussing all of them would require insights from people who have used them in practice and that would take a dedicated book\.
+<a id="reality-is-more-complex"></a>
 
-## Summary
+## Реальність складніша
 
-We have deconstructed the most common programming paradigms into their driving forces and shown how those forces shape distributed architectures:
+Ми розглянули кілька випадків, прямо підтриманих поширеними мовами програмування\. Однак існує велика кількість можливих комбінацій \(принаймні\) таких вимірів, кожна з яких утворює унікальну парадигму програмування:
 
-- An object\-oriented system relies on hierarchical decomposition of a complex domain, just like [*SOA*](<Service-Oriented Architecture (SOA)>) and [*Orchestrated*](<Orchestrator>) *\(*[*Micro*](<Services#microservices>)*\-\)*[*Services*](<Services>) do\.
-- Functional programming streams data through a sequence of transformations, which is the idea behind [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Data Mesh*](<Pipeline#data-mesh>)\.
-- Procedural style lets any piece of logic access the entire project’s data, resembling [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) and [*Services*](<Services>) *with a* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- Синхронна \(виклики методів\) проти асинхронної \(messaging\), із близько пов'язаними:
+  - Імперативна проти реактивної\.
+  - Блокувальна проти неблокувальної\.
+- Централізований \(оркестрований\) проти децентралізованого \(хореографованого\) потоку\.
+- Спільні дані \(tuple space\) проти [shared nothing](https://en.wikipedia.org/wiki/Shared-nothing_architecture) \(messaging\)\.
+- Команди \(actors\) проти сповіщень \(agents\)\.
+- Комунікація one-to-one \(channels\) проти many-to-one \(mailboxes\) проти one-to-many \(multicast\) проти many-to-many \(gossip\)\.
 
 
-Now let’s examine each of these approaches in depth:
+Деякі комбінації виглядають неможливими або непрактичними, інші вузько спеціалізовані й тому нечасті, а багато інших є буденними\. Обговорення всіх них потребувало б інсайтів від людей, які використовували їх на практиці, і для цього знадобилася б окрема книга\.
+
+<a id="summary"></a>
+
+## Підсумок
+
+Ми розклали найпоширеніші парадигми програмування на їхні рушійні сили й показали, як ці сили формують розподілені архітектури:
+
+- Об'єктно-орієнтована система покладається на ієрархічну декомпозицію складного домену, так само як це роблять [*SOA*](<Service-Oriented Architecture (SOA)>) і [*Orchestrated*](<Orchestrator>) *\(*[*Micro*](<Services#microservices>)*\-\)*[*Services*](<Services>)\.
+- Функціональне програмування пропускає дані через послідовність трансформацій, і саме ця ідея лежить в основі [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) та [*Data Mesh*](<Pipeline#data-mesh>)\.
+- Процедурний стиль дозволяє будь-якій частині логіки звертатися до всіх даних проєкту, нагадуючи [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) і [*Services*](<Services>) *with a* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+
+
+Тепер розгляньмо кожен із цих підходів докладно:
 
 | \<\< [Arranging communication](<Arranging communication>) | ^ [Arranging communication](<Arranging communication>) ^ | [Orchestration](<Orchestration>) \>\> |
 | --- | --- | --- |

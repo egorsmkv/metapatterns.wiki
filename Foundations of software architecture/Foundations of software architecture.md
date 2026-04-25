@@ -1,24 +1,18 @@
-This part defines some ideas which are used throughout the book:
+Ця частина визначає кілька ідей, які використовуються в усій книзі:
 
-- [Complexity](<Modules and complexity>) and its relation to modules, coupling and cohesion\.
-- [Forces](<Forces, asynchronicity, and distribution>) \(non\-functional requirements\), their conflicts, and how those are resolved through asynchronous communication and distribution of system components\.
-- Different [kinds of software systems](<Four kinds of software>): [control](<Four kinds of software#control-real-time-hardware-input>), [interactive](<Four kinds of software#interactive-soft-real-time-user-input>), [streaming](<Four kinds of software#streaming-continuous-raw-data-input>), and [computational](<Four kinds of software#computational-single-run-user-input>)\.
-- [Communication paradigms](<Arranging communication>): [orchestration](<Orchestration>), [choreography](<Choreography>) and [shared data](<Shared data>)\.
+- [Складність](<Modules and complexity>) програмного забезпечення зазвичай перевищує те, з чим може впоратися окрема людина, тому системи розкладають на модулі\.
+- [Сили](<Forces, asynchronicity, and distribution>) — це вимоги й обмеження, які формують архітектуру\.
+- Різні [види програмних систем](<Four kinds of software>): [керування](<Four kinds of software#control-real-time-hardware-input>), [інтерактивні](<Four kinds of software#interactive-soft-real-time-user-input>), [streaming](<Four kinds of software#streaming-continuous-raw-data-input>) і [обчислювальні](<Four kinds of software#computational-single-run-user-input>)\.
+- [Парадигми комунікації](<Arranging communication>): [оркестрація](<Orchestration>), [хореографія](<Choreography>) і [спільні дані](<Shared data>)\.
 
+Можете сміливо пропустити \(або швидко переглянути\) цю частину й повертатися до неї, коли зустрінете незнайоме поняття\.
 
-Please feel free to skip \(through\) it as you probably know most of them quite well\.
-
-## Contents:
+## Зміст:
 
 - [Modules and complexity](<Modules and complexity>)
 - [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
 - [Four kinds of software](<Four kinds of software>)
 - [Arranging communication](<Arranging communication>)
-  - [Programming and architectural paradigms](<Programming and architectural paradigms>)
-  - [Orchestration](<Orchestration>)
-  - [Choreography](<Choreography>)
-  - [Shared data](<Shared data>)
-  - [Comparison of communication styles](<Comparison of communication styles>)
 
 | \<\< [Metapatterns](<Metapatterns>) | ^ [Home](<Home>) ^ | [Modules and complexity](<Modules and complexity>) \>\> |
 | --- | --- | --- |

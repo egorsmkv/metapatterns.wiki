@@ -1,14 +1,16 @@
-As a project grows, it tends to become subdivided into services, modules, or whatever you call the components that match its subdomains \(or *bounded contexts*, if you prefer the \[[DDD](<Books referenced#ddd>)\] convention\)\. Still, there remain system\-wide use cases that require collaboration from many or all of the system’s parts – otherwise the components don’t make a single system\. Let’s see how they can be integrated\.
+Коли проєкт зростає, він зазвичай ділиться на сервіси, модулі або як би ви не називали компоненти, що відповідають його піддоменам \(або обмеженим контекстам, якщо вони невеликі\):
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png" alt="A monolithic system is subdivided into several services but it is an open question how the resulting components should be integrated." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Monolith%20to%20Services.png" alt="Моноліт, поділений на сервіси." loading="lazy" width=100%/>
 </a>
 </div>
 
-As integration is not unique to distributed systems – it is present even in smaller programs that need to make data, functions, and classes work together – we’ll take a look at programming and architectural paradigms next\.
+Однак системні сценарії використання потребують співпраці між кількома такими сервісами, тож нам потрібен спосіб організувати їхню комунікацію\.
 
-## Contents:
+Оскільки інтеграція не є унікальною для розподілених систем, ми почнемо з розгляду знайомих парадигм програмування, а потім застосуємо ті самі ідеї до архітектури\.
+
+## Зміст:
 
 - [Programming and architectural paradigms](<Programming and architectural paradigms>)
 - [Orchestration](<Orchestration>)

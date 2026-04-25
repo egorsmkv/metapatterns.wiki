@@ -1,90 +1,98 @@
-The final approach is integration through shared data \([*Shared Repository*](<Shared Repository>)\):
+Останній підхід — інтеграція через спільні дані \([*Shared Repository*](<Shared Repository>)\):
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="After a monolith is subdivided into services, a shared database is used to integrate the services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Services%20to%20Shared%20Data.png" alt="Після поділу моноліту на сервіси для їх інтеграції використовується спільна база даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-The shared data is a “blackboard” available for each service to read from and write to\. It is passive \(as controlled by the services\) and does not contain any logic except for the data schema, which represents a part of the domain knowledge\. That makes communication through shared data the antipode of [orchestration](<Orchestration>), which also features a shared component, [*Orchestrator*](<Orchestrator>), which is, however, active \(controls services\) and contains business logic, not data\.
+Спільні дані — це «дошка», доступна кожному сервісу для читання й запису\. Вони пасивні \(бо керуються сервісами\) і не містять жодної логіки, окрім схеми даних, яка представляє частину доменного знання\. Це робить комунікацію через спільні дані антиподом [оркестрації](<Orchestration>), яка також має спільний компонент, [*Orchestrator*](<Orchestrator>), але він активний \(керує сервісами\) і містить бізнес-логіку, а не дані\.
 
-Shared data can be used for storage, messaging, or both:
+Спільні дані можна використовувати для зберігання, messaging або для обох:
 
-## Storage
+<a id="storage"></a>
 
-The most common case of shared data is storage \(usually a database, sometimes a file system\) for a \(sub\)domain that has functionally independent services which operate on a common dataset\. For example, a ticket purchase service and a ticket refund service share a database of ticket details\. The ticket purchase service reads in the available seats and fills in ticket data for purchases\. The ticket refund service should be able to find all tickets bought by a user and delete the user data from seats refunded\. The only communication between the purchase and refund services is the shared database of tickets or seats, so that one of them sees the changes made by the other the next time it reads the data\.
+## Зберігання
+
+Найпоширеніший випадок спільних даних — сховище \(зазвичай база даних, іноді файлова система\) для \(під\)домену, який має функціонально незалежні сервіси, що працюють зі спільним набором даних\. Наприклад, сервіс купівлі квитків і сервіс повернення квитків спільно використовують базу даних деталей квитків\. Сервіс купівлі квитків читає доступні місця й заповнює дані квитка для покупок\. Сервіс повернення квитків має вміти знаходити всі квитки, куплені користувачем, і видаляти дані користувача з повернених місць\. Єдина комунікація між сервісами купівлі та повернення — спільна база даних квитків або місць, тож один із них бачить зміни, зроблені іншим, наступного разу, коли читає дані\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="Both purchase and refund services see and edit the entire system's data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Purchase%20and%20Return.png" alt="І сервіси купівлі, і сервіси повернення бачать та редагують усі дані системи." loading="lazy" width=100%/>
 </a>
 </div>
 
-With this model the services don’t depend on each other – instead, they depend on the shared \(domain\) data format and the database technology\. Thus, it is easy to add, modify, or remove services but hard to change the shared data structure or, especially, the database vendor\.
+У цій моделі сервіси не залежать один від одного — натомість вони залежать від спільного \(доменного\) формату даних і технології бази даних\. Тому легко додавати, змінювати або видаляти сервіси, але важко змінювати структуру спільних даних і особливо постачальника бази даних\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png" alt="Each service depends only on the shared database." loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20-%20Dependencies.png" alt="Кожен сервіс залежить лише від спільної бази даних." loading="lazy" width=92%/>
 </a>
 </div>
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png" alt="Adding a service to a system integrated through shared data does not require changes to other services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Data%20add%20a%20Service.png" alt="Додавання сервісу до системи, інтегрованої через спільні дані, не потребує змін в інших сервісах." loading="lazy" width=100%/>
 </a>
 </div>
 
-Services usually need to coordinate their actions\. Commonly, services with a shared database rely on a messaging [*Middleware*](<Middleware>) for communication\. Users of our ticketing system will want to be notified \(through email, SMS or an instant message\) when a free seat that they are interested in appears\. We’re not going to complicate either of the existing services by integration with instant messengers, so we will create a new notification service, which must track each returned ticket to see if any user wants to buy it\. This is easily implemented by the return service publishing and the notification service subscribing to a ticket return event, mixing in a bit of choreography into our data\-centric backend\.
+Сервісам зазвичай потрібно координувати свої дії\. Найчастіше сервіси зі спільною базою даних покладаються на messaging [*Middleware*](<Middleware>) для комунікації\. Користувачі нашої квиткової системи захочуть отримувати сповіщення \(email, SMS або миттєвим повідомленням\), коли з'являється вільне місце, яке їх цікавить\. Ми не ускладнюватимемо жоден із наявних сервісів інтеграцією з месенджерами, тому створимо новий сервіс сповіщень, який має відстежувати кожен повернений квиток, щоб перевірити, чи не хоче якийсь користувач його купити\. Це легко реалізувати так: сервіс повернення публікує подію повернення квитка, а сервіс сповіщень підписується на неї, домішуючи трохи хореографії в наш data-centric бекенд\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="A diagram of a ticketing service whose components use direct messaging to intercommunicate." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20to%20Notification.png" alt="Діаграма квиткового сервісу, компоненти якого використовують прямий messaging для взаємної комунікації." loading="lazy" width=100%/>
 </a>
 </div>
 
-Another case is found with data processing pipelines where an element may periodically read new files from a folder or new records from a database table to avoid implementing notifications\. This increases latency and may cause a little CPU load when the system is idle, but is perfectly ok for long\-running calculations\.
+Інший випадок трапляється в pipelines обробки даних, де елемент може періодично читати нові файли з папки або нові записи з таблиці бази даних, щоб уникнути реалізації сповіщень\. Це збільшує затримку й може спричиняти невелике навантаження на CPU, коли система простоює, але цілком нормально для довготривалих обчислень\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png" alt="Stepwise processing of a batch of files." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20files.png" alt="Покрокова обробка пакета файлів." loading="lazy" width=100%/>
 </a>
 </div>
 
-Finally, there is the rarely used option of an external [*Scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) which selects the services which should run based on the data available\. This is known as the [*Blackboard* pattern](<Shared Repository#blackboard>) and [something similar](<Monolith#inexact-reactor-with-extractors-phased-processing>) happens in 3D game engines\. The *Scheduler* \(which is an [*Orchestrator*](<Orchestrator>), by the way\) is needed when CPU \(or GPU or RAM\) resources are much lower than what the services would consume if all of them ran in parallel, thus they must be given priorities, and the priorities change based on the context which is regularly estimated from the system’s data\.
+Нарешті, є рідко вживаний варіант зовнішнього [*Scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>), який обирає сервіси для запуску на основі доступних даних\. Це відоме як патерн [*Blackboard*](<Shared Repository#blackboard>), і [щось подібне](<Monolith#inexact-reactor-with-extractors-phased-processing>) відбувається в 3D-ігрових рушіях\. *Scheduler* \(який, до речі, є [*Orchestrator*](<Orchestrator>)\) потрібен, коли ресурси CPU \(або GPU чи RAM\) значно менші за те, що споживали б сервіси, якби всі запускалися паралельно; тому їм потрібно задавати пріоритети, а ці пріоритети змінюються залежно від контексту, який регулярно оцінюється за даними системи\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Components of the Blackboard Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Blackboard.png" alt="Компоненти Blackboard Architecture." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="messaging"></a>
 
 ## Messaging
 
-The other, not as obvious, use case for shared data is messaging, which is implemented by the sender writing to a \(shared\) queue \(or log\) while the recipient is waiting to read from it\. Queues can be used for any kind of messages: request/confirm pairs, commands, or notifications\. Each service may have a dedicated queue \(either input for commands mode or output for notifications\), a pair of queues \(messages from the service’s output are duplicated by an underlying distributed [*Middleware*](<Middleware>) to input queues of their destinations\), or there may be a queue per communication channel, or a single queue for the entire system \(or a global queue per message priority\) with each message carrying destination id \(for commands\) or topic \(for notifications\)\.
+Інший, не такий очевидний, сценарій використання спільних даних — messaging, який реалізується тим, що відправник записує до \(спільної\) черги \(або журналу\), а отримувач чекає, щоб прочитати з неї\. Черги можна використовувати для будь-яких повідомлень: пар запит/підтвердження, команд або сповіщень\. Кожен сервіс може мати окрему чергу \(вхідну для режиму команд або вихідну для сповіщень\), пару черг \(повідомлення з виходу сервісу дублюються нижчим розподіленим [*Middleware*](<Middleware>) у вхідні черги їхніх адресатів\), або може бути черга на кожен канал комунікації, чи одна черга для всієї системи \(або глобальна черга на кожен пріоритет повідомлень\), де кожне повідомлення несе destination id \(для команд\) або topic \(для сповіщень\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Diagrams for: a queue per service, separate input and output queues, a queue per channel, and a single system queue." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Queues.png" alt="Діаграми для: черги на сервіс, окремих вхідних і вихідних черг, черги на канал і єдиної системної черги." loading="lazy" width=100%/>
 </a>
 </div>
 
-The use of shared data for messaging turns our datastore into a [*Middleware*](<Middleware>)\. The dependencies are identical to [those in choreography](<Choreography#dependencies>) – each service depends on the APIs of its destinations for commands or its sources for notifications\.
+Використання спільних даних для messaging перетворює наше сховище даних на [*Middleware*](<Middleware>)\. Залежності ідентичні до [залежностей у хореографії](<Choreography#dependencies>): кожен сервіс залежить від API своїх адресатів для команд або своїх джерел для сповіщень\.
 
-There should be a means for the recipient of a message to know about its arrival so that it starts processing the input\. Usually a messaging *Middleware* implements a receive\(\) method for the service to block on\. However, very low latency applications, like [HFT](https://en.wikipedia.org/wiki/High-frequency_trading), may [busy\-wait](https://en.wikipedia.org/wiki/Busy_waiting) by repeatedly re\-reading the shared memory so that the service starts processing the incoming data immediately on its arrival, bypassing the OS scheduler\. This is the fastest means of communication available in software\.
+Потрібен спосіб, щоб отримувач повідомлення дізнався про його прибуття й почав обробляти вхід\. Зазвичай messaging *Middleware* реалізує метод receive\(\), на якому сервіс блокується\. Однак застосунки з дуже малою затримкою, наприклад [HFT](https://en.wikipedia.org/wiki/High-frequency_trading), можуть [busy\-wait](https://en.wikipedia.org/wiki/Busy_waiting), багаторазово перечитуючи спільну пам'ять, щоб сервіс почав обробляти вхідні дані одразу після їх прибуття, оминаючи планувальник ОС\. Це найшвидший засіб комунікації, доступний у програмному забезпеченні\.
 
-## Full\-featured
+<a id="full-featured"></a>
 
-Finally, some \(usually distributed\) datastores implement data change notifications\. That allows for the services to communicate through the datastore in real\-time, removing both the need for an additional *Middleware* and interdependencies for the services\. Such a system follows the [*Shared Repository*](<Shared Repository>) pattern of \[[POSA4](<Books referenced#posa4>)\] which was rectified as [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\. In our example, the available seats notification service subscribes to changes in the seats data in the database – this way it does not need to be aware of the existence of other services at all\. We can also move the email notifications logic of the ticket purchase service into a separate component which would track purchases in the database and send a printable version of each newly acquired ticket to the buyer’s email address which can be found in the ticket details in the database\.
+## Повнофункціональний варіант
+
+Нарешті, деякі \(зазвичай розподілені\) сховища даних реалізують сповіщення про зміну даних\. Це дозволяє сервісам спілкуватися через сховище даних у реальному часі, прибираючи і потребу в додатковому *Middleware*, і взаємозалежності між сервісами\. Така система відповідає патерну [*Shared Repository*](<Shared Repository>) із \[[POSA4](<Books referenced#posa4>)\], який був уточнений як [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\. У нашому прикладі сервіс сповіщень про доступні місця підписується на зміни в даних місць у базі даних — так йому взагалі не потрібно знати про існування інших сервісів\. Ми також можемо винести логіку email-сповіщень із сервісу купівлі квитків в окремий компонент, який відстежуватиме покупки в базі даних і надсилатиме придатну для друку версію кожного щойно придбаного квитка на email-адресу покупця, знайдену в деталях квитка в базі даних\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="A diagram of a ticketing service whose components rely on database notifications." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Notification%20inside%20the%20DB.png" alt="Діаграма квиткового сервісу, компоненти якого покладаються на сповіщення бази даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+<a id="summary"></a>
 
-Communication through shared data is best suited for data\-centric domains \(for example, ticket purchase\)\. It allows for the services to be unaware of each other’s existence, just as they are with orchestration, but the structure of the domain data becomes hard to change as it is referenced all over the code\. Shared data may also be used to implement messaging\.
+## Підсумок
+
+Комунікація через спільні дані найкраще підходить для data-centric доменів \(наприклад, купівлі квитків\)\. Вона дозволяє сервісам не знати про існування один одного, так само як і в оркестрації, але структуру доменних даних стає важко змінювати, бо на неї посилаються по всьому коду\. Спільні дані також можна використовувати для реалізації messaging\.
 
 | \<\< [Choreography](<Choreography>) | ^ [Arranging communication](<Arranging communication>) ^ | [Comparison of communication styles](<Comparison of communication styles>) \>\> |
 | --- | --- | --- |
