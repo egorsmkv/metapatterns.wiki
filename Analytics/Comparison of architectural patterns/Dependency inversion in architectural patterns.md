@@ -1,65 +1,65 @@
-I am no fan of [*SOLID*](https://en.wikipedia.org/wiki/SOLID) – to the extent of being unable to remember what those five letters mean – thus I was really surprised to notice that one of its principles, namely [*dependency inversion*](https://en.wikipedia.org/wiki/Dependency_inversion_principle), is quite common with architectural patterns, which means that it is way more generic than *OOP* it is promoted for\.
+Я не фанат [*SOLID*](https://en.wikipedia.org/wiki/SOLID) — аж до того, що не можу запам'ятати, що означають ці п'ять літер, — тому був справді здивований, коли помітив, що один із його принципів, а саме [*dependency inversion*](https://en.wikipedia.org/wiki/Dependency_inversion_principle), доволі поширений в архітектурних патернах\. Це означає, що він значно generic, ніж *OOP*, для якого його просувають\.
 
-Let’s see how dependency inversion is used on system level\.
+Подивімося, як dependency inversion використовують на system level\.
 
-## Patterns that build around it
+## Патерни, побудовані навколо нього
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-1.png" alt="Plugins depend on the core's SPIs. There are multiple versions of plugins. Adapters of Hexagonal Architecture depend on both the core's SPIs and APIs of the adapted components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-1.png" alt="Plugins залежать від SPIs core. Є кілька versions plugins. Adapters Hexagonal Architecture залежать і від SPIs core, і від APIs adapted components." loading="lazy" width=100%/>
 </a>
 </div>
 
-Both [*Plugins*](<Plugins>) and the derived [*Hexagonal Architecture*](<Hexagonal Architecture>) rely on dependency inversion for the same reason – to protect the *core*, which contains the bulk of the code, from variability in the external components it uses\. The *core* operates interfaces \([*SPI*](https://en.wikipedia.org/wiki/Service_provider_interface)s\) which it defines so that it may not care whatever is behind an interface\.
+І [*Plugins*](<Plugins>), і похідна [*Hexagonal Architecture*](<Hexagonal Architecture>) покладаються на dependency inversion з тієї самої причини: щоб захистити *core*, який містить основну частину коду, від variability зовнішніх компонентів, які він використовує\. *Core* оперує інтерфейсами \([*SPI*](https://en.wikipedia.org/wiki/Service_provider_interface)s\), які сам визначає, щоб йому було байдуже, що стоїть за інтерфейсом\.
 
-It is the nature of the polymorphic components that distinguishes the patterns:
+Патерни відрізняє природа polymorphic components:
 
-- [*Plugins*](<Plugins>) allow for small pieces of code, typically contributed by outside developers, to provide customizable parts of the system’s algorithms and decision making\. Oftentimes the core team has no idea of how many diverse plugins will be written for their product\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) is about breaking dependency of the core on external libraries or services by employing [*adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\. Each adapter depends both on the core’s SPI and on the API of the component which it adapts\. As interfaces and contracts vary among vendors and even versions of software, which we want to be interchangeable, we need adapters to wrap the external components to make them look identical to our core\. Besides, [*stub* or *mock*](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub) adapters help develop and test the core in isolation\.
+- [*Plugins*](<Plugins>) дають small pieces of code, зазвичай contributed by outside developers, змогу надавати customizable parts системних algorithms і decision making\. Часто core team не має уявлення, скільки різноманітних plugins буде написано для їхнього product\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) розриває dependency core на external libraries або services через [*adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\. Кожен adapter залежить і від SPI core, і від API компонента, який adapts\. Оскільки interfaces і contracts відрізняються між vendors і навіть versions software, які ми хочемо зробити interchangeable, нам потрібні adapters, щоб обгорнути external components і зробити їх однаковими для core\. Крім того, [*stub* або *mock*](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub) adapters допомагають розробляти й тестувати core ізольовано\.
 
 
-## Patterns that often rely on it
+## Патерни, що часто на нього покладаються
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="In an operating system, device drivers depend on the kernel's SPIs. In a hierarchy, child nodes depend on their parent's SPI. Cell-Based Architecture uses adapters to break dependencies between Cells." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="В operating system device drivers залежать від SPIs kernel. В hierarchy child nodes залежать від SPI parent. Cell-Based Architecture використовує adapters, щоб розірвати dependencies між Cells." loading="lazy" width=100%/>
 </a>
 </div>
 
-A few more metapatterns tend to use this approach to earn its benefits, even though dependency inversion is not among their integral features:
+Ще кілька метапатернів схильні використовувати цей підхід, щоб отримати його переваги, хоча dependency inversion не є їхньою integral feature:
 
-- [*Microkernel*](<Microkernel>), yet another metapattern derived from [*Plugins*](<Plugins>), distributes resources of *providers* among *consumers*\. Polymorphism is crucial for some of its variants, including [*Operating System*](<Microkernel#operating-system>), but may rarely benefit others, such as [*Software Framework*](<Microkernel#software-framework-pluggable-component-framework>)\.
-- [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) distributes responsibility over a tree of components\. If the nodes of the tree are polymorphic, they are easier to operate, and there is dependency inversion\. However, in practice, a parent node may often be strongly coupled to the types of its children and access them directly\.
-- In another kind of [*Hierarchy*](<Hierarchy>), namely [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(aka *Services of Services*\), each [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) [may employ](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) a [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and outbound [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) or [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) to isolate its business logic from the environment – just like its parent [*Hexagonal Architecture*](<Hexagonal Architecture>) does for a monolithic core\.
+- [*Microkernel*](<Microkernel>), ще один метапатерн, похідний від [*Plugins*](<Plugins>), розподіляє resources *providers* між *consumers*\. Polymorphism критичний для деяких його варіантів, включно з [*Operating System*](<Microkernel#operating-system>), але рідко корисний для інших, таких як [*Software Framework*](<Microkernel#software-framework-pluggable-component-framework>)\.
+- [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) розподіляє responsibility по дереву компонентів\. Якщо nodes дерева polymorphic, ними легше керувати, і виникає dependency inversion\. Однак на практиці parent node часто може бути strongly coupled до types своїх children і звертатися до них напряму\.
+- В іншому виді [*Hierarchy*](<Hierarchy>), а саме [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(aka *Services of Services*\), кожна [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) [може використовувати](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) і outbound [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>), щоб ізолювати свою business logic від environment — так само, як її батьківська [*Hexagonal Architecture*](<Hexagonal Architecture>) робить це для monolithic core\.
 
 
-## Patterns that may use it
+## Патерни, що можуть його використовувати
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Standard APIs are used between frontend and backend, and backend and database. CQRS views and adapters protect a service from dependencies on other services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Standard APIs використовуються між frontend і backend, а також backend і database. CQRS views і adapters захищають service від dependencies на інші services." loading="lazy" width=100%/>
 </a>
 </div>
 
-Finally, two basic architectures, [*Layers*](<Layers>) and [*Services*](<Services>), may resort to something similar to dependency inversion to decouple their constituents:
+Нарешті, дві базові архітектури, [*Layers*](<Layers>) і [*Services*](<Services>), можуть звертатися до чогось схожого на dependency inversion, щоб decouple свої складові:
 
-- We often see a higher layer to depend on and a lower layer to implement a standardized interface, like POSIX or SQL, to achieve *interoperability* with other implementations \(which is yet another wording for polymorphism\)\.
-- A service may follow the concept of [*Hexagonal Architecture*](<Hexagonal Architecture>) by using an [*Anti\-Corruption Layer*](<Services#dependencies>) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) as [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) that protect it from changes in other system components\.
-
-
-## Summary
-
-Many architectural patterns employ dependency inversion by adding:
-
-- an *interface* to enable polymorphism of their lower\-level components or 
-- [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) to protect a component from changes in its dependencies\.
+- Ми часто бачимо, як higher layer залежить від standardized interface, а lower layer реалізує його, наприклад POSIX або SQL, щоб досягти *interoperability* з іншими реалізаціями \(що є ще одним формулюванням polymorphism\)\.
+- Service може дотримуватися концепції [*Hexagonal Architecture*](<Hexagonal Architecture>), використовуючи [*Anti\-Corruption Layer*](<Services#dependencies>) або [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) як [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), які захищають його від змін в інших компонентах системи\.
 
 
-The two approaches apply in different circumstances:
+## Підсумок
 
-- If you can enforce your rules of the game on the suppliers of the external components, you merely *define an SPI*, and expect the suppliers to implement and obey it\.
-- If the suppliers are independent and it is your side that adapts to their rules, you should *add Adapters* to translate between your lovely SPI and their whimsical APIs\.
+Багато архітектурних патернів застосовують dependency inversion, додаючи:
+
+- *interface*, щоб уможливити polymorphism їхніх lower\-level components, або
+- [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), щоб захистити компонент від змін у його dependencies\.
 
 
-| \<\< [Pipelines in architectural patterns](<Pipelines in architectural patterns>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Indirection in commands and queries](<Indirection in commands and queries>) \>\> |
+Ці два підходи застосовуються за різних обставин:
+
+- Якщо ви можете нав'язати свої правила гри постачальникам external components, ви просто *define an SPI* і очікуєте, що suppliers його реалізують і дотримуватимуться\.
+- Якщо suppliers незалежні, а саме ваш бік адаптується до їхніх правил, слід *додати Adapters*, щоб перекладати між вашим прекрасним SPI і їхніми примхливими APIs\.
+
+
+| \<\< [Pipelines в архітектурних патернах](<Pipelines in architectural patterns>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Indirection у commands і queries](<Indirection in commands and queries>) \>\> |
 | --- | --- | --- |

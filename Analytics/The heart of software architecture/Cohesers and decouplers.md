@@ -1,81 +1,81 @@
-Any project carries many constraints \(*forces*\), some of which want for certain parts of its code to be kept together \(*cohesive*\) while others push to have them torn apart \(*decoupled*\)\. Their balance and the resulting optimal architecture is very fluid as each of the forces in action depends on the current circumstances, the project’s history and its expected evolution\.
+Будь\-який проєкт має багато constraints \(*forces*\), частина яких хоче, щоб певні частини його code трималися разом \(*cohesive*\), тоді як інші штовхають до їх розділення \(*decoupled*\)\. Їхній баланс і resulting optimal architecture дуже плинні, бо кожна force в дії залежить від поточних обставин, історії проєкту та очікуваної еволюції\.
 
-## Code structure and the level of pain
+## Структура коду й рівень болю
 
-Let’s explore how a force influences the structure of a project\. Consider the *clarity of code* which determines *development velocity*:
+Дослідимо, як force впливає на структуру проєкту\. Розгляньмо *clarity of code*, що визначає *development velocity*:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="A chart that shows that unstructured code is the least painful solution for a tiny project while something large is unbearable if not decomposed into services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Chart показує, що unstructured code є найменш болючим рішенням для tiny project, тоді як щось велике нестерпне, якщо не decomposed into services." loading="lazy" width=100%/>
 </a>
 </div>
 
-When you have 10 lines of business logic, you are likely to write them down as a simple script\. Separating them into classes or deploying 5 services, each running 2 lines of code, is an overkill which would make the complexity of your infrastructure much higher than that of the task on hand\.
+Коли у вас 10 lines of business logic, ви, ймовірно, запишете їх як simple script\. Розділяти їх на classes або розгортати 5 services, кожен із 2 lines of code, — overkill, який зробить complexity вашої infrastructure значно вищою за complexity task at hand\.
 
-At 100 lines of code you are likely to be more comfortable with procedures or even classes to divide the code into, as keeping everything together starts to hurt\. You switch from the most cohesive implementation to another one, decoupled to an extent\. Though the latter is more complex at its core, it allows for less painful growth because it encompasses smaller components\.
+На 100 lines of code вам, імовірно, буде комфортніше з procedures або навіть classes для поділу code, бо тримати все разом уже починає боліти\. Ви переходите від найбільш cohesive implementation до іншої, певною мірою decoupled\. Хоч остання складніша в core, вона дозволяє менш болісне зростання, бо охоплює менші components\.
 
-A file of 5 000 lines is hard to read – you need to separate it into modules, each of which contains classes, which contain methods, which contain the code\. You are building yet another level of the hierarchy to keep the number of items in each piece \(lines in a method, methods in a class, classes in a module\) comfortably small\.
+Файл на 5 000 lines важко читати: потрібно розділити його на modules, кожен із яких містить classes, які містять methods, які містять code\. Ви будуєте ще один level of hierarchy, щоб кількість items у кожній частині \(lines у method, methods у class, classes у module\) лишалася комфортно малою\.
 
-At about 100 000 lines you may start considering further separation of your project into services – as, you know, there are merge conflicts, or it takes a while to compile and test the whole codebase… anyway, at that point very few people comprehend the whole thing in detail, thus the benefits of having the entire codebase co\-located \([*monorepo*](https://en.wikipedia.org/wiki/Monorepo)\) are diminishing while new drawbacks emerge\.
+На приблизно 100 000 lines можна почати розглядати подальший поділ проєкту на services: адже є merge conflicts, або compilation і testing усієї codebase займають час… у будь\-якому разі на цьому етапі дуже мало людей детально розуміє все, тому переваги co\-located усієї codebase \([*monorepo*](https://en.wikipedia.org/wiki/Monorepo)\) зменшуються, а нові недоліки з'являються\.
 
-## Building a hierarchy
+## Побудова hierarchy
 
-As we see from the example above, code clarity favors *cohesiveness* \(everything together\) for smaller codebases but *decoupling* \(parts separated with narrow interfaces\) for larger projects\. We can state that the direction the force under review \(clarity\) pushes us in depends on the project’s size\. That is not a unique case – many forces work this way, resulting in the famous [*Monolith* vs *Microservices* complexity diagram](https://martinfowler.com/bliki/MicroservicePremium.html)\.
+Як видно з прикладу вище, code clarity сприяє *cohesiveness* \(усе разом\) для менших codebases, але *decoupling* \(частини розділені narrow interfaces\) для більших проєктів\. Можна сказати, що напрям, у якому нас штовхає розглянута force \(clarity\), залежить від розміру проєкту\. Це не унікальний випадок: багато forces працюють саме так, що й дає відому [діаграму complexity *Monolith* vs *Microservices*](https://martinfowler.com/bliki/MicroservicePremium.html)\.
 
-Such a behavior is common for forces and, by the way, it is also the case with editing sorted data\. Array is the most efficient data structure for a small collection \(up to about 1 000 elements\) while anything larger requires a hash map or [B\-tree](https://en.wikipedia.org/wiki/B-tree) \(hierarchy of arrays\)\. Just as a database splits oversized arrays because they are too slow to edit, the human mind is inefficient with large collections of similar items and wants them to be restructured into a hierarchy\. When we look into a service, we see only the classes it contains\. When we examine a class, we check the list of its methods, not those of surrounding classes\. And when we open a method, we try to understand how its lines of code work together\. This is the way humans fight complexity – by selecting a segment at one level of abstraction and ignoring everything around\.
+Така поведінка типова для forces і, до речі, трапляється також під час редагування sorted data\. Array — найефективніша data structure для малої collection \(до приблизно 1 000 elements\), тоді як для більшої потрібні hash map або [B\-tree](https://en.wikipedia.org/wiki/B-tree) \(hierarchy of arrays\)\. Так само як database ділить oversized arrays, бо їх надто повільно edit, людський розум неефективний із великими collections подібних items і хоче реструктурувати їх у hierarchy\. Коли ми дивимося всередину service, бачимо лише classes, які він містить\. Коли досліджуємо class, перевіряємо list of methods, а не methods surrounding classes\. А коли відкриваємо method, намагаємося зрозуміти, як його lines of code працюють разом\. Так люди борються зі complexity: вибирають segment на одному level of abstraction і ігнорують усе довкола\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="The hierarchical decomposition of logic into methods of classes in a service is compared to that of data in a B-tree." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Hierarchy.png" alt="Hierarchical decomposition logic на methods of classes у service порівнюється з decomposition data у B-tree." loading="lazy" width=100%/>
 </a>
 </div>
 
-A hierarchy inherently adds some inconvenience – traversing levels of a B\-tree slows down operations, and a project with many files takes time to grasp – which is why we avoid deep hierarchies in smaller projects \(or datasets\) – but that is still a very low cost for having any individual component \(a method, class or module in a project; an array in a B\-tree\) stay reasonably small and simple thanks to the distribution of the overall complexity \(or data\) over the hierarchy\.
+Hierarchy inherently додає певну незручність: traversing levels B\-tree сповільнює operations, а проєкт із багатьма files потребує часу для grasp\. Саме тому ми уникаємо deep hierarchies у менших проєктах \(або datasets\), але це все одно дуже низька ціна за те, щоб кожен individual component \(method, class або module у проєкті; array у B\-tree\) лишався достатньо малим і простим завдяки розподілу overall complexity \(або data\) по hierarchy\.
 
 ## Bidirectional forces
 
-Among the forces that prefer decomposing a project into segments of certain size are:
+Серед forces, які надають перевагу decomposing проєкту на segments певного розміру:
 
-- *Clarity* – as discussed above\.
-- *Development velocity* – programmers are [very productive](https://realmensch.org/2018/05/04/we-are-all-10x-developers/) when they know their code and don’t waste their time on communication\. Still, there is a productivity limit for a single person, and if you want your project to be developed faster than that, you need to divide it among several teams, sacrificing individual performance for brute force\.
-- *Latency* – it is poor for a distributed system, but is not much better for a large monolith that may deadlock\. Ideally, you should separate the latency\-critical part into a dedicated small component placed close to the input and output hardware\.
-- *Throughput* – on one hand, interservice communication is suboptimal because of the associated networking and serialization\. On the other hand, there is a limit for a single server’s performance as more powerful hardware is too expensive\. It is cheaper to install several commodity servers and accept a communication penalty than keep the entire system running on a single high\-end machine to avoid networking\.
-- *Security* – a single process is easier to audit and secure than a system of services\. However, as a service grows, it may develop multiple interfaces and assimilate many libraries\. Eventually, protecting that mishmash becomes much harder than creating a secure perimeter around a distributed system\.
+- *Clarity* — як обговорено вище\.
+- *Development velocity* — programmers [дуже продуктивні](https://realmensch.org/2018/05/04/we-are-all-10x-developers/), коли знають свій code і не витрачають час на communication\. Проте є межа productivity для однієї людини, і якщо ви хочете, щоб проєкт розроблявся швидше, потрібно розділити його між кількома teams, пожертвувавши individual performance заради brute force\.
+- *Latency* — погана для distributed system, але не набагато краща для large monolith, який може deadlock\. В ідеалі latency\-critical part слід відокремити в dedicated small component, розміщений близько до input і output hardware\.
+- *Throughput* — з одного боку, interservice communication suboptimal через networking і serialization\. З іншого боку, є межа performance одного server, бо потужніше hardware надто дороге\. Дешевше встановити кілька commodity servers і прийняти communication penalty, ніж тримати всю систему на одному high\-end machine, щоб уникнути networking\.
+- *Security* — один process легше audit і secure, ніж систему services\. Однак коли service росте, він може розвинути кілька interfaces і assimilate багато libraries\. Зрештою захистити цей mishmash стає значно важче, ніж створити secure perimeter навколо distributed system\.
 
 
 ## Cohesers
 
-Other forces predominantly push you towards merging all your code and data together:
+Інші forces переважно штовхають до об'єднання всього code і data:
 
-- *Debuggability* – it is hard to debug a distributed system\. You need to investigate logs and attach your debugger to several services which may be written in different programming languages\. Debugging a single process, even 10 MLoC in size, is almost always easier \(except when it is undocumented\)\.
-- *Data consistency* – when everything runs in a single thread, you don’t have to care about data races, lost packets, or [idempotence](https://dev.to/woovi/idempotence-what-is-and-how-to-implement-4bmc)\. The [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) is on your side\.
-- *Data analysis* – it is hard to collect data from multiple sources\. You cannot use SQL joins\. However, at some point in the distant future, you may still reach the performance limit of your single database, in theory making data analysis a kind of bidirectional force\.
+- *Debuggability* — distributed system важко налагоджувати\. Потрібно досліджувати logs і під'єднувати debugger до кількох services, які можуть бути написані різними programming languages\. Налагоджувати single process, навіть розміром 10 MLoC, майже завжди легше \(крім випадків, коли він undocumented\)\.
+- *Data consistency* — коли все працює в одному thread, не треба дбати про data races, lost packets або [idempotence](https://dev.to/woovi/idempotence-what-is-and-how-to-implement-4bmc)\. [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) на вашому боці\.
+- *Data analysis* — важко збирати data з кількох sources\. Не можна використовувати SQL joins\. Проте колись у далекому майбутньому можна досягти performance limit вашої single database, теоретично зробивши data analysis різновидом bidirectional force\.
 
 
 ## Decouplers
 
-And there are forces that try to keep your code fragmented:
+А є forces, які намагаються тримати code fragmented:
 
-- *Variability* – if your project needs to satisfy many [conflicting requirements](<Forces, asynchronicity, and distribution>), it is very hard to achieve that with a uniform codebase running in a single process\.
-- *Location* – you may need to run parts of your system on [its end users’ devices](<Forces, asynchronicity, and distribution#distribution>), in [regional data centers](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>), or even on [specialized hardware](<Microkernel#autosar-classic-platform>)\.
-- *Organizational structure* – according to [Conway’s law](https://en.wikipedia.org/wiki/Conway%27s_law), forcing everyone to work on a shared component is among the top team performance killers, especially when time zone differences are involved\.
+- *Variability* — якщо проєкт має задовольнити багато [conflicting requirements](<Forces, asynchronicity, and distribution>), цього дуже важко досягти з uniform codebase, що працює в одному process\.
+- *Location* — вам може знадобитися запускати частини системи на [devices кінцевих users](<Forces, asynchronicity, and distribution#distribution>), у [regional data centers](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) або навіть на [specialized hardware](<Microkernel#autosar-classic-platform>)\.
+- *Organizational structure* — згідно з [Conway’s law](https://en.wikipedia.org/wiki/Conway%27s_law), примушування всіх працювати над shared component належить до головних killers team performance, особливо за наявності time zone differences\.
 
 
 ## Expansion and contraction
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="A monolith transforming into Layered Services, whose application layers partially merge and domain layers split, only to finally glue into Layers with multiple databases." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Monolith перетворюється на Layered Services, чиї application layers частково merge, а domain layers split, щоб зрештою склеїтися в Layers із кількома databases." loading="lazy" width=100%/>
 </a>
 </div>
 
-As was [discussed previously](<Architecture and product life cycle>), when you start a project by building a [PoC](https://en.wikipedia.org/wiki/Proof_of_concept#Software_development) or prototype, you have little code and need to move quickly\. Most of the *decouplers* are not there and the *bidirectional forces* favor cohesion, thus you don’t waste your time on extra interfaces or fine\-grained services\. You don’t have multiple teams to fall prey to Conway’s law\.
+Як [обговорювалося раніше](<Architecture and product life cycle>), коли ви починаєте проєкт із побудови [PoC](https://en.wikipedia.org/wiki/Proof_of_concept#Software_development) або prototype, у вас мало code і потрібно рухатися швидко\. Більшості *decouplers* ще немає, а *bidirectional forces* сприяють cohesion, тому ви не витрачаєте час на extra interfaces або fine\-grained services\. У вас немає кількох teams, які можуть стати жертвою Conway’s law\.
 
-As soon as the prototype is approved, it’s time to prepare for iterative development of a project which nobody comprehends in advance\. Requirements will change many a time\. Libraries and frameworks may not work as expected\. External services may die or change\. Your team members may leave or, worse, be eager to try a newer technology\. You need all the flexibility in the world, and the flexibility comes through decoupling\. But you also rely on your speed to remain ahead of competitors, therefore you cannot go too far because decoupling is not free\. You try to imagine what may change in the future and prepare by isolating the would\-be affected parts with well\-defined interfaces\.
+Щойно prototype approved, час готуватися до iterative development проєкту, який ніхто не розуміє наперед\. Requirements змінюватимуться багато разів\. Libraries і frameworks можуть працювати не так, як очікувалося\. External services можуть померти або змінитися\. Члени команди можуть піти або, гірше, прагнути спробувати новішу technology\. Вам потрібна вся flexibility у світі, а flexibility приходить через decoupling\. Але ви також покладаєтеся на speed, щоб залишатися попереду competitors, тому не можна зайти надто далеко: decoupling не безкоштовний\. Ви намагаєтеся уявити, що може змінитися в майбутньому, і підготуватися, ізолювавши would\-be affected parts well\-defined interfaces\.
 
-As your software matures, the flow of changes slows down and the business becomes more predictable or, rather, more familiar\. You observe that some of the interfaces which you’ve added have never been put to real use – they just make the project more complex – you pay for decoupling without earning its benefits\. Others have been found to be too restrictive and were removed\. Thus the system begins to contract, burning the flexibility it no longer needs while also growing in directions that were not originally expected\.
+Коли software дозріває, потік змін сповільнюється, а бізнес стає більш predictable або, радше, більш familiar\. Ви бачите, що деякі interfaces, які додали, ніколи реально не використовувалися: вони лише роблять проєкт складнішим; ви платите за decoupling, не отримуючи його переваг\. Інші виявилися надто restrictive і були removed\. Так система починає contract, спалюючи flexibility, яка більше не потрібна, і водночас ростучи в напрямах, яких спочатку не очікували\.
 
-Finally, you move to the support phase\. The best programmers leave for more active projects\. Whoever replaces them does not know the code\. The remaining flexibility decomposes in favor of quick hackarounds\. What remains is an ugly cohesive [evolutionary\-shaped mess](http://www.laputan.org/mud/), created through generations of ad\-hoc patches\.
+Нарешті, ви переходите до support phase\. Найкращі programmers ідуть до активніших проєктів\. Ті, хто їх замінює, не знають code\. Залишкова flexibility decomposes на користь quick hackarounds\. Те, що лишається, — потворний cohesive [evolutionary\-shaped mess](http://www.laputan.org/mud/), створений поколіннями ad\-hoc patches\.
 
-| \<\< [The heart of software architecture](<The heart of software architecture>) | ^ [The heart of software architecture](<The heart of software architecture>) ^ | [Deconstructing patterns](<Deconstructing patterns>) \>\> |
+| \<\< [Серце software architecture](<The heart of software architecture>) | ^ [Серце software architecture](<The heart of software architecture>) ^ | [Deconstructing patterns](<Deconstructing patterns>) \>\> |
 | --- | --- | --- |

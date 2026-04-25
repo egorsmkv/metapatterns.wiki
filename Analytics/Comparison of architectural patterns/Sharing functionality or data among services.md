@@ -1,60 +1,60 @@
-Architectural patterns manifest several ways of sharing functionality or data among their components\. Let’s consider a basic example: calls to two pieces of business logic need to be logged, while the logger is doing something more complex than mere console prints\. The business logic also needs to access a system\-wide counter\.
+Архітектурні патерни проявляють кілька способів спільного використання функціональності або даних між своїми компонентами\. Розгляньмо базовий приклад: виклики двох частин бізнес\-логіки потрібно логувати, причому logger робить щось складніше за прості console prints\. Бізнес\-логіці також потрібен доступ до system\-wide counter\.
 
 ## Direct call
 
-The simplest way to use a shared functionality \(aspect\) is to call the module which implements it directly\. This is possible if the users and the provider of the aspect reside in the same process, as in a [*Monolith*](<Monolith>) or module\-based \(single application\) [*Layers*](<Layers>)\.
+Найпростіший спосіб використати shared functionality \(aspect\) — напряму викликати module, який її реалізує\. Це можливо, якщо users і provider aspect живуть в одному process, як у [*Monolith*](<Monolith>) або module\-based \(single application\) [*Layers*](<Layers>)\.
 
-Sharing data inside a process is similar, but usually requires some kind of protection, like an [RW lock](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock), around it to serialize access from multiple threads\.
+Sharing data всередині process схожий, але зазвичай потребує певного захисту, наприклад [RW lock](https://en.wikipedia.org/wiki/Readers%E2%80%93writer_lock), щоб серіалізувати доступ із кількох threads\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png" alt="A logger and counter accessible for direct calls inside a monolith or in an infrastructure layer of Layered Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DirectCall.png" alt="Logger і counter, доступні для direct calls усередині monolith або в infrastructure layer Layered Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Make a dedicated service
+## Зробити dedicated service
 
-In a distributed system you can place the functionality or data to share into a separate service to be accessed over the network, yielding [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) for shared utilities or a [*Shared Repository*](<Shared Repository>) / [*Polyglot Persistence*](<Polyglot Persistence>) for shared data\.
+У distributed system функціональність або дані для shared use можна розмістити в окремому service, доступному мережею; це дає [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) для shared utilities або [*Shared Repository*](<Shared Repository>) / [*Polyglot Persistence*](<Polyglot Persistence>) для shared data\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="A shared logger deployed as a service in Service-Oriented Architecture. A shared counter deployed as a stand-alone shared database in Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-DedicatedService.png" alt="Shared logger, розгорнутий як service у Service-Oriented Architecture. Shared counter, розгорнутий як stand-alone shared database у Polyglot Persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Delegate the aspect
+## Делегувати aspect
 
-A less obvious solution is [delegating](https://datatracker.ietf.org/doc/html/rfc1925) our needs to another layer of the system\. To continue our example of logging, a [*Proxy*](<Proxy>) may log user requests and a [*Middleware*](<Middleware>) – interservice communication\. In many cases one of these generic components is configurable to record all calls to the methods which we need to log – with no changes to the code\!
+Менш очевидне рішення — [делегувати](https://datatracker.ietf.org/doc/html/rfc1925) наші потреби іншому layer системи\. Продовжуючи приклад із logging: [*Proxy*](<Proxy>) може логувати user requests, а [*Middleware*](<Middleware>) — interservice communication\. У багатьох випадках один із цих generic components можна сконфігурувати записувати всі calls до methods, які нам потрібно логувати, без змін у коді\!
 
-In a similar way a service may [behave as a function](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>): receive all the data it needs in an input message and send back all its work as an output – and let the database access remain the responsibility of its caller\.
+Подібно service може [поводитися як function](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>): отримувати всі потрібні дані у вхідному message і надсилати всю свою роботу як output, лишаючи database access відповідальністю caller\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png" alt="Message loggers in a proxy and middleware. A request counter in a gateway of a pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Delegate.png" alt="Message loggers у proxy і middleware. Request counter у gateway pipeline." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Replicate it
+## Реплікувати
 
-Finally, each user of a component can get its own replica\. This is done implicitly in [*Shards*](<Shards>) and explicitly in a [*Service Mesh*](<Mesh#service-mesh>) of [*Microservices*](<Services#microservices>) for libraries or [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) of [*Space\-Based Architecture*](<Mesh#space-based-architecture>) for data\.
+Нарешті, кожен user компонента може отримати власну replica\. Це робиться неявно в [*Shards*](<Shards>) і явно в [*Service Mesh*](<Mesh#service-mesh>) [*Microservices*](<Services#microservices>) для libraries або [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) [*Space\-Based Architecture*](<Mesh#space-based-architecture>) для data\.
 
-Another case of replication is importing the same code in multiple services, which happens in [single\-layer *Nanoservices*](<Services#inexact-nanoservices-api-layer>)\.
+Інший випадок replication — імпорт того самого code у кілька services, що трапляється в [single\-layer *Nanoservices*](<Services#inexact-nanoservices-api-layer>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Replicated loggers in each instance of a service in Shards, in code imported by every Nanoservice, and in sidecars of Microservices. A replicated counter in a Data Grid." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Replicated loggers у кожному instance service у Shards, у code, imported кожним Nanoservice, і в sidecars Microservices. Replicated counter у Data Grid." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+## Підсумок
 
-There are four basic ways to share functionality or data in a system:
+Є чотири базові способи shared use функціональності або даних у системі:
 
-- Deploy everything together – messy but fast and simple\.
-- Place the component in question into a shared service to be accessed over the network – slow and less reliable\.
-- Let another layer of the system both implement and use the needed function on your behalf – easy but generic, thus it may not always fit your code’s needs\.
-- Make a copy of the component for each of its users – fast, reliable, but the copies are hard to keep in sync\.
+- Розгорнути все разом — messy, але швидко й просто\.
+- Помістити потрібний компонент у shared service, доступний мережею — повільно й менш надійно\.
+- Дати іншому layer системи реалізувати й використати потрібну function від вашого імені — легко, але generic, тому не завжди відповідає потребам вашого коду\.
+- Зробити копію компонента для кожного його user — швидко й надійно, але копії важко тримати синхронізованими\.
 
 
-| \<\< [Comparison of architectural patterns](<Comparison of architectural patterns>) | ^ [Comparison of architectural patterns](<Comparison of architectural patterns>) ^ | [Pipelines in architectural patterns](<Pipelines in architectural patterns>) \>\> |
+| \<\< [Порівняння архітектурних патернів](<Comparison of architectural patterns>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Pipelines в архітектурних патернах](<Pipelines in architectural patterns>) \>\> |
 | --- | --- | --- |

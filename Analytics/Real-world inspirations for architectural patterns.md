@@ -1,315 +1,315 @@
-As architectural patterns are usually technology\-independent, they must mostly be shaped by the foundational principles of software engineering\. And because the same principles are likely at work at every level of a software system, we may expect similar structures to appear on many levels of software, given similar circumstances – which is not always attainable, for the system\-wide scope \(which means that there are multiple clients and libraries\) and distributed nature \(which deals with faults of individual components\) of many patterns of system architecture don’t have direct counterparts in smaller single\-process software\. Thus we expect to observe a fractal nature for the more generic patterns while narrowly specialized ones are present at only one or two scopes of software design\.
+Оскільки архітектурні патерни зазвичай technology\-independent, їх мають переважно формувати foundational principles software engineering\. А оскільки ті самі principles, імовірно, працюють на кожному рівні software system, можна очікувати, що за подібних обставин подібні structures з'являтимуться на багатьох рівнях software\. Це не завжди досяжно, бо system\-wide scope \(тобто наявність multiple clients і libraries\) та distributed nature \(робота з faults окремих components\) багатьох patterns system architecture не мають прямих відповідників у меншому single\-process software\. Тому ми очікуємо fractal nature для більш generic patterns, тоді як narrowly specialized ones присутні лише в одному чи двох scopes software design\.
 
-Another thought to consider is that it’s not in human nature to invent something new – we are much more adept in imitating and combining whatever we see around us\. That is why it’s so hard to find a genuine xenopsychology in literature or movies – to the extent that the eponymous Alien is just an overgrown [parasitoid wasp](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Hence there is another pathway to pursue – identifying the patterns which we know from software engineering in the world around us, as the authors of \[[POSA2](<Books referenced#posa2>)\] did decades ago\.
+Ще одна думка: людині не властиво invent something new; ми значно краще імітуємо й комбінуємо те, що бачимо довкола\. Саме тому так важко знайти genuine xenopsychology у literature або movies, аж до того, що однойменний Alien — лише переросла [parasitoid wasp](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Звідси інший шлях: виявляти patterns, які ми знаємо з software engineering, у світі довкола нас, як автори \[[POSA2](<Books referenced#posa2>)\] робили decades ago\.
 
-Let’s go\!
+Рушаймо\!
 
-## [Basic metapatterns](<Basic metapatterns>)
+## [Базові метапатерни](<Basic metapatterns>)
 
-The [basic patterns](<Basic metapatterns>) lay the foundation for any system by paving ways to *divide* it into components to *conquer* its [complexity](<Modules and complexity>)\. We are going to observe them all around:
+[Базові патерни](<Basic metapatterns>) закладають фундамент будь\-якої system, прокладаючи способи *divide* її на components, щоб *conquer* її [complexity](<Modules and complexity>)\. Ми спостерігатимемо їх довкола:
 
 ### [Monolith](<Monolith>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="A diagram of Monolith, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Monolith.png" alt="Діаграма Monolith із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Monolith*](<Monolith>) means encapsulation – we use the thing without looking inside:
+[*Monolith*](<Monolith>) означає encapsulation: ми використовуємо річ, не заглядаючи всередину:
 
-- You interact with your dog \(or your smartphone\) through their interface without thinking of their internals\.
-- A function exposes its name, arguments and, probably, some comments\. The implementation is hidden from its users\.
-- An object has a list of public methods\.
-- A module or a library exports several functions for use by its clients\.
-- A program is configured through its command line parameters and managed through its [CLI](https://en.wikipedia.org/wiki/Command-line_interface)\. We don’t care how the Linux utilities \(e\.g\. *top* or *cat*\) work – we just run them\.
-- A whole distributed system may be hidden behind a web page in your browser – and you never imagine its complexity unless you have worked on something of a kind\.
+- Ви взаємодієте зі своїм собакою \(або смартфоном\) через їхній interface, не думаючи про internals\.
+- Function exposes своє name, arguments і, можливо, comments\. Implementation прихована від users\.
+- Object має list of public methods\.
+- Module або library exports кілька functions для використання clients\.
+- Program configured через command line parameters і managed через [CLI](https://en.wikipedia.org/wiki/Command-line_interface)\. Нам байдуже, як працюють Linux utilities \(наприклад *top* або *cat*\): ми просто їх запускаємо\.
+- Ціла distributed system може бути прихована за web page у browser, і ви навіть не уявляєте її complexity, якщо не працювали над чимось подібним\.
 
 
 ### [Shards](<Shards>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="A diagram of Shards, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shards.png" alt="Діаграма Shards із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Shards*](<Shards>) is about having multiple instances of something, which often differ in their data:
+[*Shards*](<Shards>) — про наявність кількох instances чогось, які часто відрізняються data:
 
-- A company employs many programmers to accelerate development of its projects\.
-- Carrying two mobile phones from different operators fits this pattern as well\.
-- This is how they make modern processors more powerful: by adding more cores, not by running them faster\.
-- Objects in OOP are the perfect example of having multiple instances that vary in their data\.
-- Running several shells in Linux is a kind of sharding\.
-- A client application of a multi\-user online game is a shard\.
+- Company employs багато programmers, щоб прискорити development своїх projects\.
+- Носити два mobile phones від різних operators також відповідає цьому pattern\.
+- Так роблять modern processors потужнішими: додають cores, а не змушують їх працювати faster\.
+- Objects в OOP — ідеальний приклад multiple instances, що відрізняються data\.
+- Запуск кількох shells у Linux — різновид sharding\.
+- Client application multi\-user online game — це shard\.
 
 
 ### [Layers](<Layers>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="A diagram of Layered Architecture, with explanations." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Layers.png" alt="Діаграма Layered Architecture із поясненнями." loading="lazy" width=95%/>
 </a>
 </div>
 
-[*Layers*](<Layers>) is the separation of responsibilities between external and internal components:
+[*Layers*](<Layers>) — це separation of responsibilities між external і internal components:
 
-- In winter we wear soft clothes on our body, a warm sweater over them, and a wind\-proof jacket as the external layer\.
-- An object comprises high\-level public methods, low\-level privates, and data\.
-- An OS has a UI which runs over user\-space software over an OS kernel over device drivers over the hardware\.
-- Your web browser executes a frontend which communicates to a backend which uses a database\.
+- Узимку ми носимо soft clothes на тілі, warm sweater поверх них і wind\-proof jacket як external layer\.
+- Object складається з high\-level public methods, low\-level privates і data\.
+- OS має UI, що працює над user\-space software над OS kernel над device drivers над hardware\.
+- Ваш web browser виконує frontend, який communicates to backend, який uses database\.
 
 
 ### [Services](<Services>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="A diagram of Services, with explanations." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Services.png" alt="Діаграма Services із поясненнями." loading="lazy" width=95%/>
 </a>
 </div>
 
-[*Services*](<Services>) boil down to composition and [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns):
+[*Services*](<Services>) зводяться до composition і [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns):
 
-- We have legs, arms, and other specialized members\.
-- A gadget contains specialized chips for activities it supports\.
-- \[[GoF](<Books referenced#gof>)\] advocates for an object to incorporate smaller objects \(composition over inheritance\)\.
-- Applications often delegate parts of their logic to specialized modules or libraries\.
-- An OS dedicates a driver for each piece of hardware installed\. Moreover, it provides many tools to its users – instead of tackling all the user needs within the kernel\.
-- \[[DDD](<Books referenced#ddd>)\] describes the way to subdivide a large system into loosely coupled components\.
+- Ми маємо legs, arms та інші specialized members\.
+- Gadget містить specialized chips для activities, які підтримує\.
+- \[[GoF](<Books referenced#gof>)\] радить object incorporating smaller objects \(composition over inheritance\)\.
+- Applications часто delegate частини своєї logic specialized modules або libraries\.
+- OS виділяє driver для кожного installed hardware\. Крім того, вона надає users багато tools замість того, щоб вирішувати всі user needs усередині kernel\.
+- \[[DDD](<Books referenced#ddd>)\] описує спосіб subdivide large system на loosely coupled components\.
 
 
 ### [Pipeline](<Pipeline>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="A diagram of Pipeline, with explanations." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Pipeline.png" alt="Діаграма Pipeline із поясненнями." loading="lazy" width=95%/>
 </a>
 </div>
 
-[*Pipeline*](<Pipeline>) is about the stepwise transformation of data:
+[*Pipeline*](<Pipeline>) — про stepwise transformation data:
 
-- The pattern got its name from real\-world plumbing\.
-- You’ll see similar arrangements in [cellular metabolism](https://en.wikipedia.org/wiki/Metabolism)\.
-- It is the basis for [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
-- Linux command line tools are often skillfully composed into pipelines\.
-- Hardware is full of pipelines: from [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) and [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) to audio and video processing\.
-- Finally, a UI wizard passes its users through a series of screens\.
+- Pattern отримав назву від real\-world plumbing\.
+- Схожі arrangements можна побачити в [cellular metabolism](https://en.wikipedia.org/wiki/Metabolism)\.
+- Це основа [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
+- Linux command line tools часто майстерно composed into pipelines\.
+- Hardware повне pipelines: від [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) і [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) до audio і video processing\.
+- Нарешті, UI wizard проводить users через series of screens\.
 
 
 ## [Extension metapatterns](<Extension metapatterns>)
 
-An [extension pattern](<Extension metapatterns>) encapsulates one or two aspects of the system’s implementation\. It may appear only on design levels which have those particular aspects:
+[Extension pattern](<Extension metapatterns>) інкапсулює один або два aspects implementation system\. Він може з'явитися лише на design levels, які мають ці конкретні aspects:
 
 ### [Middleware](<Middleware>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="A diagram of Services with a middleware, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Middleware.png" alt="Діаграма Services with middleware із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*Middleware*](<Middleware>) abstracts scaling and/or intercommunication:
+[*Middleware*](<Middleware>) abstracts scaling та/або intercommunication:
 
-- The network of post offices is a middleware – you push the letter into a mailbox and it automagically appears at its destination’s door\.
-- A [bus depot](https://en.wikipedia.org/wiki/Bus_depot) may mean a bus garage which deploys as many buses as needed to service the traffic or a bus station where people come to have a ride, regardless of the exact vehicle model they’ll take\.
-- Hardware is full of another kind of [buses](https://en.wikipedia.org/wiki/Bus_(computing)) that unify means of communication\.
-- TCP and UDP sockets hide the details of the underlying network\.
-- A distributed [actor framework](<Services#actors>) allows an actor to address another actor without knowing where it is deployed\.
+- Мережа post offices — це middleware: ви кидаєте letter у mailbox, і він automagically з'являється біля дверей destination\.
+- [Bus depot](https://en.wikipedia.org/wiki/Bus_depot) може означати bus garage, що deploys as many buses as needed для traffic, або bus station, куди люди приходять за ride незалежно від exact vehicle model\.
+- Hardware повне іншого виду [buses](https://en.wikipedia.org/wiki/Bus_(computing)), що unify means of communication\.
+- TCP і UDP sockets приховують details underlying network\.
+- Distributed [actor framework](<Services#actors>) дозволяє actor address іншого actor, не знаючи, де він deployed\.
 
 
 ### [Shared Repository](<Shared Repository>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="A diagram of Services with a shared repository, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Діаграма Services with shared repository із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*Shared Repository*](<Shared Repository>) provides data storage and/or data change notifications:
+[*Shared Repository*](<Shared Repository>) надає data storage та/або data change notifications:
 
-- Everybody in the room may use a ~black~whiteboard to express and exchange their ideas\.
-- An Internet forum works in a similar way – people post their arguments there for others to see them and get notified on answers\.
-- RAM and CPU caches are kinds of shared repositories\. CPU caches are [kept synchronized through notifications](https://en.wikipedia.org/wiki/Cache_coherency_protocols_(examples))\.
-- [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] is about getting notified when a shared object changes\.
-- Services or service instances may share a database\.
+- Усі в кімнаті можуть використовувати ~black~whiteboard, щоб виражати й обмінюватися ideas\.
+- Internet forum працює схожим способом: люди post arguments there, щоб інші їх бачили й отримували notifications про answers\.
+- RAM і CPU caches — різновиди shared repositories\. CPU caches [kept synchronized through notifications](https://en.wikipedia.org/wiki/Cache_coherency_protocols_(examples))\.
+- [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] — про getting notified, коли shared object changes\.
+- Services або service instances можуть share database\.
 
 
 ### [Proxy](<Proxy>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="A diagram of Services with a proxy, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Proxy.png" alt="Діаграма Services with proxy із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-A [*Proxy*](<Proxy>) isolates a system from its environment by translating between internal and external protocols and/or implementing generic aspects of communication:
+[*Proxy*](<Proxy>) ізолює system від environment, перекладаючи між internal і external protocols та/або реалізуючи generic aspects communication:
 
-- You may need a translator to understand foreign people or have a secretary to deal with routine tasks\. A local guide combines both roles\.
-- An adapter makes several hardware plugs \(or software frameworks\) compatible\.
-- Your Wi\-Fi router is a proxy between your laptop and the Internet\.
-- A compiler is a kind of proxy between source code and bytecode\.
+- Вам може знадобитися translator, щоб розуміти foreign people, або secretary для routine tasks\. Local guide поєднує обидві roles\.
+- Adapter робить кілька hardware plugs \(або software frameworks\) compatible\.
+- Ваш Wi\-Fi router — proxy між laptop і Internet\.
+- Compiler — різновид proxy між source code і bytecode\.
 
 
 ### [Orchestrator](<Orchestrator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="A diagram of Services with an orchestrator, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Orchestrator.png" alt="Діаграма Services with orchestrator із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-An [*Orchestrator*](<Orchestrator>) integrates several components by implementing high\-level use cases and/or keeping them in sync:
+[*Orchestrator*](<Orchestrator>) інтегрує кілька components, реалізуючи high\-level use cases та/або тримаючи їх in sync:
 
-- A taxi driver orchestrates his car’s internals\.
-- A [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] provides a high\-level interface for a system while a [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\] integrates a system by spreading changes initiated by the system’s components\.
-- A linker composes a working program out of disjunct modules\.
+- Taxi driver orchestrates internals свого car\.
+- [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] надає high\-level interface для system, тоді як [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\] integrates system, spreading changes, initiated by system components\.
+- Linker composes working program із disjunct modules\.
 
 
 ### [Sandwich](<Sandwich>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="A diagram of Sandwich Architecture, with explanations." loading="lazy" width=91%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Sandwich.png" alt="Діаграма Sandwich Architecture із поясненнями." loading="lazy" width=91%/>
 </a>
 </div>
 
-In [*Sandwich*](<Sandwich>) a varied and segmented layer with the most valuable code is operated and held in place by other, cohesive layers:
+У [*Sandwich*](<Sandwich>) varied і segmented layer із найціннішим code operated і held in place іншими, cohesive layers:
 
-- A sandwich is an obvious example\.  
-- This is how we make down jackets and thermal insulation in general\.
-- A [cell membrane](https://en.wikipedia.org/wiki/Cell_membrane) which includes many transporters and receptors looks like that\.
+- Sandwich — очевидний приклад\.
+- Так ми робимо down jackets і thermal insulation загалом\.
+- [Cell membrane](https://en.wikipedia.org/wiki/Cell_membrane), що містить багато transporters і receptors, виглядає саме так\.
 
 
 ## [Fragmented metapatterns](<Fragmented metapatterns>)
 
-A [fragmented pattern](<Fragmented metapatterns>) uses small specialized components to approach a case which is hard to resolve with more generic means\. The high degree of specialization leads to even fewer examples:
+[Fragmented pattern](<Fragmented metapatterns>) використовує малі specialized components для випадку, який важко розв'язати generic means\. Високий ступінь specialization веде до ще меншої кількості examples:
 
 ### [Polyglot Persistence](<Polyglot Persistence>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png" alt="A diagram of Services with Polyglot Persistence, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Polyglot%20Persistence.png" alt="Діаграма Services with Polyglot Persistence із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple containers for data:
+[*Polyglot Persistence*](<Polyglot Persistence>) — про наявність multiple containers for data:
 
-- A warehouse or a cargo ship has dedicated storage areas with extra facilities for combustible, toxic, and frozen goods\.
-- A computer has CPU caches, RAM, flash, and hard drives for temporary or permanent data storage\.
-- There are map, list, and array – each with its pros and cons\. A large class would often use two or three kinds of containers and not without reason\.
+- Warehouse або cargo ship має dedicated storage areas з extra facilities для combustible, toxic і frozen goods\.
+- Computer має CPU caches, RAM, flash і hard drives для temporary або permanent data storage\.
+- Є map, list і array, кожен зі своїми pros and cons\. Large class часто використовуватиме two or three kinds containers і не без причини\.
 
 
 ### [Backends for Frontends](<Backends for Frontends (BFF)>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png" alt="A diagram of Services with Backends for Frontends, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Backends%20for%20Frontends.png" alt="Діаграма Services with Backends for Frontends із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Backends for Frontends*](<Backends for Frontends (BFF)>) is about treating different kinds of clients individually:
+[*Backends for Frontends*](<Backends for Frontends (BFF)>) — про індивідуальне ставлення до різних kinds of clients:
 
-- A bank is likely to reserve a couple of employees to serve rich clients\.
-- A Wi\-Fi router has many management interfaces: web, mobile application, CLI, and probably [TR\-069](https://en.wikipedia.org/wiki/TR-069)\.
-- A multiplayer game may provide desktop and mobile client applications\.
+- Bank, імовірно, reserve кілька employees для rich clients\.
+- Wi\-Fi router має багато management interfaces: web, mobile application, CLI і, мабуть, [TR\-069](https://en.wikipedia.org/wiki/TR-069)\.
+- Multiplayer game може надавати desktop і mobile client applications\.
 
 
 ### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png" alt="A diagram of Service-Oriented Architecture, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Service-Oriented%20Architecture.png" alt="Діаграма Service-Oriented Architecture із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*SOA*](<Service-Oriented Architecture (SOA)>) applies OOP techniques, including component reuse, to deal with complex systems:
+[*SOA*](<Service-Oriented Architecture (SOA)>) застосовує OOP techniques, включно з component reuse, для роботи зі complex systems:
 
-- That’s what you have inside your car\. Many of its internals rely on the car’s battery for power supply instead of having a small battery installed inside every component\.
-- Cities are built in the same way – schools, markets, and railways serve multiple houses\.
-- It’s the same with user space of operating systems: there is a shared UI framework which interfaces with as\-many\-as\-needed applications, each of which calls shared libraries \(DLLs\)\.
+- Саме це є всередині вашого car\. Багато його internals покладаються на battery car для power supply замість small battery inside every component\.
+- Cities built так само: schools, markets і railways serve multiple houses\.
+- Те саме з user space operating systems: є shared UI framework, який interfaces with as\-many\-as\-needed applications, кожен із яких calls shared libraries \(DLLs\)\.
 
 
 ### [Hierarchy](<Hierarchy>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="A diagram of Hierarchy, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hierarchy.png" alt="Діаграма Hierarchy із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Hierarchy*](<Hierarchy>) distributes system’s complexity over multiple levels:
+[*Hierarchy*](<Hierarchy>) розподіляє complexity system по multiple levels:
 
-- This is how large companies and armies are managed\.
-- Large projects [are made](<Cohesers and decouplers#building-a-hierarchy>) of services which contain modules which contain classes which contain methods\.
+- Так керують large companies і armies\.
+- Large projects [складаються](<Cohesers and decouplers#building-a-hierarchy>) із services, які містять modules, які містять classes, які містять methods\.
 
 
 ## [Implementation metapatterns](<Implementation metapatterns>)
 
-An [implementation pattern](<Implementation metapatterns>) highlights the peculiar internal arrangements of a component\. Such patterns are deeply specialized:
+[Implementation pattern](<Implementation metapatterns>) підсвічує peculiar internal arrangements компонента\. Такі patterns глибоко specialized:
 
 ### [Plugins](<Plugins>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="A diagram of Plugins Architecture, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Plugins.png" alt="Діаграма Plugins Architecture із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Plugins*](<Plugins>) make a component’s behavior flexible through delegating its parts to small external additions:
+[*Plugins*](<Plugins>) роблять behavior компонента flexible, делегуючи його parts малим external additions:
 
-- This is how we use tools for our work – a man becomes a digger when given a shovel\.
-- [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] is the thing\.
+- Так ми використовуємо tools для роботи: man стає digger, коли йому дають shovel\.
+- [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] — саме це\.
 
 
 ### [Hexagonal Architecture](<Hexagonal Architecture>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png" alt="A diagram of Hexagonal Architecture, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Hexagonal%20Architecture.png" alt="Діаграма Hexagonal Architecture із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Hexagonal Architecture*](<Hexagonal Architecture>) protects the internals of a system from its environment:
+[*Hexagonal Architecture*](<Hexagonal Architecture>) захищає internals system від environment:
 
-- A drill or a screwdriver has replaceable bits\.
-- A living cell is encapsulated by its [membrane](https://en.wikipedia.org/wiki/Cell_membrane) and relies on [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) for interactions with its environment\. [A kind of *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) was named after it\.
-- [*OS Abstraction Layer* and *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in embedded systems or [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) in \[[DDD](<Books referenced#ddd>)\] are all about that\.
-- The [*impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) of functional programming is closely related\. In both cases the core of the system cannot change anything outside of itself directly \(any external communication relies on *adapters*\) and it is [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
+- Drill або screwdriver має replaceable bits\.
+- Living cell encapsulated своєю [membrane](https://en.wikipedia.org/wiki/Cell_membrane) і покладається на [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) для interactions with environment\. [Різновид *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) назвали на її честь\.
+- [*OS Abstraction Layer* і *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) в embedded systems або [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) у \[[DDD](<Books referenced#ddd>)\] — усе про це\.
+- [*Impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) у functional programming тісно пов'язаний\. В обох випадках core system не може напряму змінювати нічого outside itself \(будь\-яка external communication relies on *adapters*\), і він [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
 
 
 ### [Microkernel](<Microkernel>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="A diagram of Microkernel, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Microkernel.png" alt="Діаграма Microkernel із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Microkernel*](<Microkernel>) shares the goods of resource providers among resource users:
+[*Microkernel*](<Microkernel>) shares goods resource providers among resource users:
 
-- It’s like a bank that takes money from the rich to distribute them among the poor\.
-- This is what an OS is for\. Its scheduler shares the CPU, the memory subsystem shares RAM, while the device drivers provide access to the peripherals\.
-- Cloud services are based on sharing computation resources among clients\.
+- Це як bank, який бере money from the rich, щоб розподілити їх among the poor\.
+- Саме для цього існує OS\. Її scheduler shares CPU, memory subsystem shares RAM, а device drivers provide access to peripherals\.
+- Cloud services базуються на sharing computation resources among clients\.
 
 
 ### [Mesh](<Mesh>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="A diagram of Services over a mesh, with explanations." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Mesh.png" alt="Діаграма Services over mesh із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Mesh*](<Mesh>) is like grassroots movements – self\-organizing and survival through redundancy:
+[*Mesh*](<Mesh>) схожий на grassroots movements: self\-organizing і survival through redundancy:
 
-- Ants and bees are small, autonomous, and efficient\. Their strength comes from their numbers\.
-- Road networks and power grids don’t collapse if some of their components are damaged as they are highly redundant\.
-- Torrents, mobile communications, and the Internet infrastructure are known for their robustness\.
+- Ants і bees малі, autonomous і efficient\. Їхня сила походить із кількості\.
+- Road networks і power grids не collapse, якщо деякі components damaged, бо вони highly redundant\.
+- Torrents, mobile communications і Internet infrastructure відомі robustness\.
 
 
-## Summary
+## Підсумок
 
-Architectural patterns have parallels in the natural world, our society and/or different levels of computer hardware and software\. Learning about them helps us feel the driving forces behind patterns and be more flexible and creative in using the patterns we know and devising new ones\.
+Архітектурні патерни мають parallels у natural world, society та/або різних рівнях computer hardware і software\. Знання про них допомагає відчути driving forces за patterns і бути гнучкішими й креативнішими у використанні відомих patterns і створенні нових\.
 
-| \<\< [Architecture and product life cycle](<Architecture and product life cycle>) | ^ [Analytics](<Analytics>) ^ | [The heart of software architecture](<The heart of software architecture>) \>\> |
+| \<\< [Архітектура й життєвий цикл продукту](<Architecture and product life cycle>) | ^ [Analytics](<Analytics>) ^ | [Серце software architecture](<The heart of software architecture>) \>\> |
 | --- | --- | --- |

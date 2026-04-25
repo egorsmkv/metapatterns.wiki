@@ -1,152 +1,152 @@
-Imagine a dungeon with dragons\. It is made of halls connected by tunnels\. Each hall is *cohesive*\. Tunnels are narrow interfaces that *decouple* them\. A hall is amorphous – it can have any shape but it cannot open to another hall except through a tunnel – such are the rules of the game\. The tunnels both restrict the freedom of the halls and interconnect them\.
+Уявіть підземелля з драконами\. Воно складається із залів, з'єднаних тунелями\. Кожен зал *cohesive*\. Тунелі — narrow interfaces, які *decouple* їх\. Зал аморфний: він може мати будь\-яку форму, але не може відкриватися до іншого залу інакше як через тунель — такі rules of the game\. Тунелі одночасно обмежують свободу залів і з'єднують їх\.
 
-## SOLID principles
+## Принципи SOLID
 
-If *cohesion* and *decoupling* dictate software architecture, they should surface in its principles\. Let’s take a look at [SOLID](https://en.wikipedia.org/wiki/SOLID):
+Якщо *cohesion* і *decoupling* диктують software architecture, вони мають проявлятися в її principles\. Погляньмо на [SOLID](https://en.wikipedia.org/wiki/SOLID):
 
-- The *single responsibility principle*, also known as [*do one thing and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), is a general advice for keeping unrelated functionality decoupled\.
-- The *open\-closed principle* and *Liskov substitution principle* decouple the logic of the parent class or the code that uses it, respectively, from the functionality of its subclasses\.
-- The *interface segregation principle* decouples independent parts of an object’s interface\.
-- The *dependency inversion principle* decouples an object’s users from its implementation\.
-
-
-Please beware that each of those principles in and of themselves involves decoupling which is not free – your software may end up having too many moving parts and strict rules to remain easy to read and support\.
-
-> When we choose between cohesion and decoupling, we choose between a single component and a pair of components connected through a constraint rule\. The more decoupling, the more components and rules we have to handle\. Sooner, rather than later, the number of individual components and rules will overwhelm any developer\.
-
-## Gang of Four patterns
-
-Let’s now discuss something more practical, namely the \[[GoF](<Books referenced#gof>)\] [patterns](https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_type) which seem to be ingenious but hacky ways for rearranging the roles in your code\. They override ordinary OOP rules, which is useful when you need extra flexibility\. For example, the *creational patterns* interfere with the normally cohesive *select type – create – initialize – use* sequence of operating an object\.
-
-Some patterns provide a basic decoupling:
-
-- [*Adapter*](https://refactoring.guru/design-patterns/adapter) translates between two interacting components so that they may evolve independently\.
-- [*Observer*](https://refactoring.guru/design-patterns/observer) decouples an event from the reactions it causes by registering handlers at runtime\.
-- [*Chain of Responsibility*](https://refactoring.guru/design-patterns/chain-of-responsibility) separates method invocation from method execution\. A client’s calling a method of an object runs the corresponding method of another object\.
+- *Single responsibility principle*, також відомий як [*do one thing and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), — загальна порада тримати unrelated functionality decoupled\.
+- *Open\-closed principle* і *Liskov substitution principle* decouple logic parent class або code, що його використовує, відповідно від functionality subclasses\.
+- *Interface segregation principle* decouples independent parts interface object\.
+- *Dependency inversion principle* decouples users object від його implementation\.
 
 
-Others break the functionality or data of a class into two or more parts, juggling them at runtime:
+Майте на увазі, що кожен із цих principles сам по собі передбачає decoupling, який не є безкоштовним: ваше software може отримати забагато moving parts і strict rules, щоб лишатися простим для читання й підтримки\.
 
-- [*Proxy*](https://refactoring.guru/design-patterns/proxy) separates an object’s representation from its implementation, enabling lazy loading or remote access\.
-- [*Flyweight*](https://refactoring.guru/design-patterns/flyweight) segregates an immutable data member of a class to save memory by merging multiple instances of identical data\.
-- [*Strategy*](https://refactoring.guru/design-patterns/strategy) and [*Decorator*](https://refactoring.guru/design-patterns/decorator) decouple a dimension of an object’s functionality to allow runtime changes in or composition of the object's behavior, respectively\. 
-- [*State*](https://refactoring.guru/design-patterns/state) separates an object’s behavior into multiple classes based on the object’s state\.
-- [*Template Method*](https://refactoring.guru/design-patterns/template-method) decouples several aspects of a class’s behavior from its main algorithm and envelops variations of those aspects into subclasses\.
-- [*Bridge*](https://refactoring.guru/design-patterns/bridge) separates a high\-level hierarchy of classes from their low\-level implementation details which may comprise an orthogonal hierarchy\.
-- [*Memento*](https://refactoring.guru/design-patterns/memento) decouples the lifetime of an object’s state from the object itself\.
+> Коли ми обираємо між cohesion і decoupling, ми обираємо між одним компонентом і парою компонентів, з'єднаних constraint rule\. Що більше decoupling, то більше components і rules потрібно обробляти\. Рано чи пізно кількість individual components і rules перевантажить будь\-якого developer\.
 
+## Патерни Gang of Four
 
-On the other hand, a few patterns gather separate components together:
+Тепер обговорімо щось практичніше, а саме \[[GoF](<Books referenced#gof>)\] [patterns](https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_type), які здаються ingenious, але hacky способами переставити roles у вашому code\. Вони перевизначають звичайні OOP rules, що корисно, коли потрібна extra flexibility\. Наприклад, *creational patterns* втручаються в зазвичай cohesive послідовність *select type – create – initialize – use* під час роботи з object\.
 
-- [*Command*](https://refactoring.guru/design-patterns/command) collects all the data required to call a method\.
-- [*Mediator*](https://refactoring.guru/design-patterns/mediator) is a cohesive implementation of multi\-object use cases\.
-- [*Composite*](https://refactoring.guru/design-patterns/composite) and [*Facade*](https://refactoring.guru/design-patterns/facade) represent multiple objects as a cohesive entity\. A *Composite* broadcasts a call to its interface to every object it contains while a *Facade* [orchestrates](<Orchestration>) the wrapped subsystem\.
-- [*Abstract Factory*](https://refactoring.guru/design-patterns/abstract-factory) and [*Builder*](https://refactoring.guru/design-patterns/builder) encapsulate *type selection* and *initialization* for several related hierarchies, so that the client code gets objects from a set of consistent types\. On top of that, a *Builder* cross\-links the objects it creates into a cohesive subsystem, which is returned to the *builder*’s client as a whole\.
+Деякі patterns забезпечують базовий decoupling:
+
+- [*Adapter*](https://refactoring.guru/design-patterns/adapter) перекладає між двома interacting components, щоб вони могли еволюціонувати незалежно\.
+- [*Observer*](https://refactoring.guru/design-patterns/observer) decouples event від reactions, які він спричиняє, реєструючи handlers at runtime\.
+- [*Chain of Responsibility*](https://refactoring.guru/design-patterns/chain-of-responsibility) відокремлює method invocation від method execution\. Виклик method object клієнтом запускає відповідний method іншого object\.
 
 
-The remaining patterns pick an aspect or two of an object’s behavior and move them elsewhere:
+Інші розбивають functionality або data class на дві чи більше частин і жонглюють ними at runtime:
 
-- [*Iterator*](https://refactoring.guru/design-patterns/iterator) moves the code for traversal of a container’s elements from the container’s clients into the container’s implementation, decoupling its clients from the iteration algorithm\.
-- [*Visitor*](https://refactoring.guru/design-patterns/visitor) collects actions that a client needs to perform on each kind of object in a hierarchy, decoupling them from the classes that constitute the hierarchy\.
-- *Interpreter* decouples client scenarios from the rest of the system by having them written in a dedicated language and run in a protected environment\.
-- [*Prototype*](https://refactoring.guru/design-patterns/prototype) binds the *type selection* and *initialization* together and decouples them from the object *creation*\.
-- [*Singleton*](https://refactoring.guru/design-patterns/singleton) binds the *creation* and *initialization* of a global object to every call of its methods\.
-- [*Factory Method*](https://refactoring.guru/design-patterns/factory-method) decouples the *initialization* from *type selection* and hides both from the class’s users\.
+- [*Proxy*](https://refactoring.guru/design-patterns/proxy) відокремлює representation object від implementation, уможливлюючи lazy loading або remote access\.
+- [*Flyweight*](https://refactoring.guru/design-patterns/flyweight) відокремлює immutable data member class, щоб економити memory через merge кількох instances identical data\.
+- [*Strategy*](https://refactoring.guru/design-patterns/strategy) і [*Decorator*](https://refactoring.guru/design-patterns/decorator) decouple dimension functionality object, щоб дозволити runtime changes або composition поведінки object відповідно\.
+- [*State*](https://refactoring.guru/design-patterns/state) розділяє behavior object на кілька classes на основі state object\.
+- [*Template Method*](https://refactoring.guru/design-patterns/template-method) decouples кілька aspects поведінки class від його main algorithm і wraps variations цих aspects у subclasses\.
+- [*Bridge*](https://refactoring.guru/design-patterns/bridge) відокремлює high\-level hierarchy classes від їхніх low\-level implementation details, які можуть містити orthogonal hierarchy\.
+- [*Memento*](https://refactoring.guru/design-patterns/memento) decouples lifetime state object від самого object\.
 
 
-As we see, every \[[GoF](<Books referenced#gof>)\] pattern boils down to binding \(making *cohesive*\) and/or separating \(*decoupling*\) some kind of functionality or responsibilities\.
+З іншого боку, кілька patterns збирають окремі components разом:
 
-## Architectural metapatterns
+- [*Command*](https://refactoring.guru/design-patterns/command) збирає всі data, потрібні для виклику method\.
+- [*Mediator*](https://refactoring.guru/design-patterns/mediator) — cohesive implementation multi\-object use cases\.
+- [*Composite*](https://refactoring.guru/design-patterns/composite) і [*Facade*](https://refactoring.guru/design-patterns/facade) представляють multiple objects як cohesive entity\. *Composite* транслює call до свого interface кожному object, який містить, тоді як *Facade* [orchestrates](<Orchestration>) wrapped subsystem\.
+- [*Abstract Factory*](https://refactoring.guru/design-patterns/abstract-factory) і [*Builder*](https://refactoring.guru/design-patterns/builder) інкапсулюють *type selection* і *initialization* для кількох related hierarchies, щоб client code отримував objects з набору consistent types\. Крім того, *Builder* cross\-links створені objects у cohesive subsystem, який повертається client *builder* як ціле\.
 
-Finally, let’s close the book by iterating over the metapatterns and looking into their roots through the lens of unification and separation\.
+
+Решта patterns вибирає aspect або два поведінки object і переносить їх в інше місце:
+
+- [*Iterator*](https://refactoring.guru/design-patterns/iterator) переносить code for traversal elements container з clients container в implementation container, decoupling його clients від iteration algorithm\.
+- [*Visitor*](https://refactoring.guru/design-patterns/visitor) збирає actions, які client має виконати над кожним kind of object у hierarchy, decoupling їх від classes, що утворюють hierarchy\.
+- *Interpreter* decouples client scenarios від решти системи, записуючи їх dedicated language і запускаючи в protected environment\.
+- [*Prototype*](https://refactoring.guru/design-patterns/prototype) binds *type selection* і *initialization* разом та decouples їх від object *creation*\.
+- [*Singleton*](https://refactoring.guru/design-patterns/singleton) binds *creation* і *initialization* global object до кожного call його methods\.
+- [*Factory Method*](https://refactoring.guru/design-patterns/factory-method) decouples *initialization* від *type selection* і приховує обидва від users class\.
+
+
+Як бачимо, кожен патерн \[[GoF](<Books referenced#gof>)\] зводиться до binding \(роблення *cohesive*\) та/або separating \(*decoupling*\) певної functionality або responsibilities\.
+
+## Архітектурні метапатерни
+
+Нарешті, завершіть книжку ітерацією метапатернами й поглядом на їхні корені крізь призму unification і separation\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Diagrams of Monolith, Shards, Layers, Services, and Pipeline, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Діаграми Monolith, Shards, Layers, Services і Pipeline з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
 </a>
 </div>
 
-[Basic architectures](<Basic metapatterns>):
+[Базові архітектури](<Basic metapatterns>):
 
-- [*Monolith*](<Monolith>) keeps everything together for quick and dirty projects:
-  - Total *cohesiveness* results in low latency, cost\-efficient performance, and easy debugging\.
-- [*Shards*](<Shards>) slice a large\-scale application into multiple instances:
-  - *Decoupling* the instances enables scaling but sacrifices consistency of shared data\.
-- [*Layers*](<Layers>) separate the high\-level code from low\-level implementation:
-  - *Cohesion* within a layer makes it easy to implement and debug\.
-  - *Decoupled* layers may vary in technologies and properties but are somewhat slower and hard to debug in\-depth\.
-- [*Services*](<Services>) divide a complex system into subdomains:
-  - *Cohesiveness* of a service keeps it simple and efficient when it does not need to consult with other services\.
-  - *Decoupling* enables development of larger codebases by multiple specialized teams but global use cases become complicated\.
-- [*Pipeline*](<Pipeline>) segregates data processing into self\-contained steps:
-  - *Decoupling* simplifies reassembling or expanding the system but increases its latency\.
+- [*Monolith*](<Monolith>) тримає все разом для quick and dirty projects:
+  - Total *cohesiveness* дає низьку latency, cost\-efficient performance і просте налагодження\.
+- [*Shards*](<Shards>) нарізають large\-scale application на кілька instances:
+  - *Decoupling* instances уможливлює scaling, але жертвує consistency shared data\.
+- [*Layers*](<Layers>) відокремлюють high\-level code від low\-level implementation:
+  - *Cohesion* усередині layer робить його простим для implementation і debugging\.
+  - *Decoupled* layers можуть відрізнятися technologies і properties, але дещо повільніші й важкі для in\-depth debugging\.
+- [*Services*](<Services>) ділять complex system на subdomains:
+  - *Cohesiveness* service тримає його простим і efficient, коли йому не треба радитися з іншими services\.
+  - *Decoupling* дозволяє розробку larger codebases кількома specialized teams, але global use cases стають complicated\.
+- [*Pipeline*](<Pipeline>) segregates data processing у self\-contained steps:
+  - *Decoupling* спрощує reassembling або expanding system, але збільшує latency\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Diagrams of Services with a middleware, Services with a shared repository, Services with a proxy, Services with an orchestrator, and Sandwich, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Діаграми Services with middleware, Services with shared repository, Services with proxy, Services with orchestrator і Sandwich з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
 </a>
 </div>
 
-[Grouping related functionality](<Extension metapatterns>):
+[Групування related functionality](<Extension metapatterns>):
 
-- [*Middleware*](<Middleware>) separates the implementation of communication and/or instance management from the business logic:
-  - The *cohesive* communication layer is reliable and uniform, thus it is easy to learn\.
-  - *Decoupling* communication concerns from the business logic simplifies the latter\.
-- [*Shared Repository*](<Shared Repository>) dissociates data from code, enabling [data\-centric programming](<Shared data>):
-  - *Cohesive* data is consistent and easy to handle\.
-  - *Decoupled* business logic can be scaled or subdivided [independently](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) of the data\.
-- [*Proxy*](<Proxy>) mediates between a system and its clients, taking care of one or more aspects of their communication:
-  - A *cohesive* edge component is easier to manage and secure\.
-  - *Decoupling* generic aspects simplifies business logic but usually increases latency\.
-- [*Orchestrator*](<Orchestrator>) collects a multitude of complex use cases into a dedicated layer:
-  - *Cohesive* use cases are easy to comprehend and debug\.
-  - *Decoupling* [use cases](<Layers#application-use-cases-or-integration>) from [domain logic](<Layers#domain-business-rules-or-model>) allows for variation in technologies but increases latency and complicates in\-depth debugging\.
-- [*Sandwich*](<Sandwich>) distantiates both control and data from domain rules, which become segmented:
-  - *Cohesive* protocol, use cases, and data integrate the system\.
-  - *Decoupling* subdomain components from each other and from the system\-wide layers keeps every part of the system reasonably small and independent\.
+- [*Middleware*](<Middleware>) відокремлює implementation communication та/або instance management від business logic:
+  - *Cohesive* communication layer надійний і uniform, тому його легко вивчити\.
+  - *Decoupling* communication concerns від business logic спрощує останню\.
+- [*Shared Repository*](<Shared Repository>) dissociates data from code, уможливлюючи [data\-centric programming](<Shared data>):
+  - *Cohesive* data consistent і проста в обробці\.
+  - *Decoupled* business logic можна scale або subdivide [незалежно](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) від data\.
+- [*Proxy*](<Proxy>) mediates між system і clients, беручи на себе один або кілька aspects їхньої communication:
+  - *Cohesive* edge component легше manage і secure\.
+  - *Decoupling* generic aspects спрощує business logic, але зазвичай збільшує latency\.
+- [*Orchestrator*](<Orchestrator>) збирає multitude complex use cases у dedicated layer:
+  - *Cohesive* use cases легко comprehend і debug\.
+  - *Decoupling* [use cases](<Layers#application-use-cases-or-integration>) від [domain logic](<Layers#domain-business-rules-or-model>) дозволяє variation in technologies, але збільшує latency і ускладнює in\-depth debugging\.
+- [*Sandwich*](<Sandwich>) distantiates і control, і data від domain rules, які стають segmented:
+  - *Cohesive* protocol, use cases і data інтегрують систему\.
+  - *Decoupling* subdomain components один від одного й від system\-wide layers тримає кожну частину системи достатньо малою й independent\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Diagrams of Layered Services, Services with Polyglot Persistence, Backends for Frontends, Service-Oriented Architecture, and Top-Down Hierarchy, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Діаграми Layered Services, Services with Polyglot Persistence, Backends for Frontends, Service-Oriented Architecture і Top-Down Hierarchy з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
 </a>
 </div>
 
 [Decoupled topologies](<Fragmented metapatterns>):
 
-- [*Layered Services*](<Layered Services>) first decouple the subdomains, and then the layers within each subdomain:
-  - *Decoupled* subdomains allow for multi\-team development and large codebases but complicate global use cases\. *Decoupled* layers enable variation in technologies within a subdomain and [limit interdependencies](<Orchestration#mutual-orchestration>) between subdomains to a single layer\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) divides data among multiple data stores:
-  - *Decoupling* improves performance through database specialization at the cost of consistency\.
-- [*Backends for Frontends*](<Backends for Frontends (BFF)>) dedicate one or two components \(a [*Proxy*](<Proxy>) and/or [*Orchestrator*](<Orchestrator>)\) per each kind of client\.
-  - *Decoupling* allows for customization on a per\-client\-type basis but makes it hard to share functionality among the clients\.
-- [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) first segregates a large system into layers, then subdivides each layer into services:
-  - *Decoupling* layers strangely enables reuse as any component of an upper layer can access every component below it\. *Decoupling* services within the layers allows for multi\-team development\. Drawbacks include high latency, system complexity, and interdependencies\.
-- [*Hierarchy*](<Hierarchy>) recursively separates general and specialized logic, tackling complexity:
-  - *Cohesive* general and subdomain\-specific business logic helps readability and debugging\.
-  - *Decoupled* layers and subdomains allow for modification and expansion of local functionality at the cost of performance\.
+- [*Layered Services*](<Layered Services>) спершу decouple subdomains, а потім layers у кожному subdomain:
+  - *Decoupled* subdomains дозволяють multi\-team development і large codebases, але ускладнюють global use cases\. *Decoupled* layers уможливлюють variation in technologies усередині subdomain і [limit interdependencies](<Orchestration#mutual-orchestration>) між subdomains до одного layer\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) ділить data між multiple data stores:
+  - *Decoupling* покращує performance через database specialization ціною consistency\.
+- [*Backends for Frontends*](<Backends for Frontends (BFF)>) виділяють один або два components \(a [*Proxy*](<Proxy>) та/або [*Orchestrator*](<Orchestrator>)\) для кожного виду client\.
+  - *Decoupling* дозволяє customization на per\-client\-type basis, але ускладнює sharing functionality між clients\.
+- [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) спершу segregates large system into layers, потім subdivides each layer into services:
+  - *Decoupling* layers дивним чином enables reuse, бо будь\-який component upper layer може access кожен component below it\. *Decoupling* services within layers дозволяє multi\-team development\. Недоліки: high latency, system complexity і interdependencies\.
+- [*Hierarchy*](<Hierarchy>) рекурсивно відокремлює general і specialized logic, tackling complexity:
+  - *Cohesive* general і subdomain\-specific business logic допомагає readability і debugging\.
+  - *Decoupled* layers і subdomains дозволяють modification і expansion local functionality ціною performance\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Diagrams of Plugins, Hexagonal Architecture, Microkernel, and Mesh, with cohesive and decoupled components highlighted." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Діаграми Plugins, Hexagonal Architecture, Microkernel і Mesh з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
 </a>
 </div>
 
-[Component implementation](<Implementation metapatterns>):
+[Реалізація компонентів](<Implementation metapatterns>):
 
-- [*Plugins*](<Plugins>) separate customizable aspects of a system’s behavior:
-  - *Decoupling* several aspects of a system allows for it to be fine\-tuned but requires careful design and may lower performance\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) isolates the business logic from its external dependencies:
-  - *Decoupling* protects from vendor lock\-in and supports automatic testing at the cost of lost optimization opportunities\.
-- [*Microkernel*](<Microkernel>) mediates between resource consumers and resource producers:
-  - *Cohesive* resource management optimizes resource usage\.
-  - *Decoupling* allows for seamless replacement of resource providers\.
-- [*Mesh*](<Mesh>) aggregates distributed components into a virtual layer:
-  - Virtual *cohesion* hides the complexity of distributed communication from client code\.
-  - Actual *decoupling* \(distribution\) of the nodes enables scaling and fault tolerance\.
+- [*Plugins*](<Plugins>) відокремлюють customizable aspects поведінки system:
+  - *Decoupling* кількох aspects system дозволяє fine\-tuned behavior, але потребує careful design і може знижувати performance\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) ізолює business logic від external dependencies:
+  - *Decoupling* захищає від vendor lock\-in і підтримує automatic testing ціною втрачених optimization opportunities\.
+- [*Microkernel*](<Microkernel>) mediates між resource consumers і resource producers:
+  - *Cohesive* resource management оптимізує resource usage\.
+  - *Decoupling* дозволяє seamless replacement resource providers\.
+- [*Mesh*](<Mesh>) aggregates distributed components у virtual layer:
+  - Virtual *cohesion* приховує complexity distributed communication від client code\.
+  - Actual *decoupling* \(distribution\) nodes уможливлює scaling і fault tolerance\.
 
 
-| \<\< [Cohesers and decouplers](<Cohesers and decouplers>) | ^ [The heart of software architecture](<The heart of software architecture>) ^ | [Choose your own architecture](<Choose your own architecture>) \>\> |
+| \<\< [Cohesers і decouplers](<Cohesers and decouplers>) | ^ [Серце software architecture](<The heart of software architecture>) ^ | [Оберіть власну архітектуру](<Choose your own architecture>) \>\> |
 | --- | --- | --- |

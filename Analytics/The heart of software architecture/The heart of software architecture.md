@@ -1,10 +1,10 @@
-As the visible world boils down to protons and neutrons which stick together in various combinations, so too does the entirety of software architecture as a field of endeavor grow from an interplay of *cohesion* and *decoupling*\.
+Як видимий світ зводиться до протонів і нейтронів, що злипаються в різних комбінаціях, так і вся software architecture як сфера діяльності виростає з взаємодії *cohesion* і *decoupling*\.
 
-## Contents:
+## Зміст:
 
-- [Cohesers and decouplers](<Cohesers and decouplers>)
+- [Cohesers і decouplers](<Cohesers and decouplers>)
 - [Deconstructing patterns](<Deconstructing patterns>)
-- [Choose your own architecture](<Choose your own architecture>)
+- [Оберіть власну архітектуру](<Choose your own architecture>)
 
-| \<\< [Real\-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>) | ^ [Analytics](<Analytics>) ^ | [Cohesers and decouplers](<Cohesers and decouplers>) \>\> |
+| \<\< [Real\-world натхнення для архітектурних патернів](<Real-world inspirations for architectural patterns>) | ^ [Analytics](<Analytics>) ^ | [Cohesers і decouplers](<Cohesers and decouplers>) \>\> |
 | --- | --- | --- |

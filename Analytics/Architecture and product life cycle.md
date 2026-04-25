@@ -1,74 +1,74 @@
-In my practice, a product’s architecture changes over its lifetime\. For a R&D, when there is nobody with relevant experience on the team, it starts small, gradually gains flexibility through fragmentation, grows and restructures itself according to the ever\-changing domain knowledge and business requirements, then it solidifies as the project matures and dies to performance optimizations and loss of experience as main programmers leave\. In more mundane projects the first stages may be omitted, as little research needs to be done, and oftentimes a project is canceled way before its architecture succumbs under its own weight\. Anyway, let’s observe the full life cycle\.
+У моїй практиці архітектура продукту змінюється протягом його життя\. Для R&D, коли в команді немає людей із релевантним досвідом, вона починається малою, поступово набуває гнучкості через fragmentation, росте й реструктурується відповідно до постійно змінного domain knowledge і business requirements, потім твердне, коли проєкт дозріває, і вмирає через performance optimizations та втрату досвіду, коли головні програмісти йдуть\. У більш буденних проєктах перші етапи можуть бути пропущені, бо досліджень потрібно небагато, і часто проєкт скасовують задовго до того, як його архітектура здається під власною вагою\. У будь\-якому разі розгляньмо повний життєвий цикл\.
 
 ### Infancy \(proof of concept\) – Monolith
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="A diagram of a monolith." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-1.png" alt="Діаграма monolith." loading="lazy" width=100%/>
 </a>
 </div>
 
-A project in an unknown domain starts humble and small, likely as a proof of concept\. You need to write quickly to check your ideas about how the domain works without investing much time – as you may oftentimes be wrong here or there, making you rethink and rewrite\.
+Проєкт у невідомому домені починається скромно й мало, найімовірніше як proof of concept\. Потрібно писати швидко, щоб перевірити ідеї про те, як працює домен, не вкладаючи багато часу: ви часто можете помилятися тут і там, що змусить rethink і rewrite\.
 
 ### Childhood \(prototype\) – Layers
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Diagrams of Layers and Hexagonal Architecture." loading="lazy" width=78%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-2.png" alt="Діаграми Layers і Hexagonal Architecture." loading="lazy" width=78%/>
 </a>
 </div>
 
-When you have the thing working, you may start reflecting on the rules and the code you wrote\. What belongs where, what can be subject to change, which tests will you need? At this point you clearly see the levels of abstractness: the high\-level [*application*](<Layers#application-use-cases-or-integration>) \(integration, orchestration\) logic, the lower\-level [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules, and the generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Now that you know better the whats and the hows, you divide the code \(either old or rewritten from scratch\) into [*Layers*](<Layers>) or [*Hexagonal Architecture*](<Hexagonal Architecture>) to make it both structured and flexible, still without heavy development overhead caused by interfaces between subdomains\.
+Коли щось уже працює, можна почати осмислювати rules і code, який ви написали\. Що куди належить, що може змінюватися, які tests знадобляться? У цей момент ви чітко бачите рівні abstractness: high\-level [*application*](<Layers#application-use-cases-or-integration>) \(integration, orchestration\) logic, lower\-level [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules і generic *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Тепер, коли ви краще знаєте whats і hows, ви ділите code \(старий або rewritten from scratch\) на [*Layers*](<Layers>) або [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб зробити його структурованим і гнучким, усе ще без heavy development overhead, спричиненого interfaces між subdomains\.
 
 ### Youth \(development of features\) – fragmented architectures
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Diagrams of Layered Services, Orchestrated Services, and Top-Down Hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-3.png" alt="Діаграми Layered Services, Orchestrated Services і Top-Down Hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
-As you acquire domain experience, you start discerning subdomains \(or *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\) and isolating them to reduce the [complexity](<Modules and complexity>) of your code\. The layered structure turns into a system of subdomain\-dedicated components: [modules](<Services#synchronous-modules-modular-monolith-modulith>), [services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [device drivers](<Services#inexact-device-drivers-pedestal>) – whatever you used to name them throughout your career\. The actual architecture follows the structure of the domain, with [*Layered Services*](<Layered Services>), [*Orchestrated Services*](<Orchestrator>), and [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) among common examples\. The fragmentation of the system enables development by multiple teams with diverse technologies and styles, reduces ripple effect of changes, and helps testability\. However, use cases for the system as a whole become harder to understand and fix – if only because they traverse the parts of the code owned by multiple teams – which is not extremely bad given you have enough humanpower to do the work\.
+Коли ви набуваєте domain experience, починаєте розрізняти subdomains \(або *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\) і ізолювати їх, щоб зменшити [complexity](<Modules and complexity>) коду\. Layered structure перетворюється на систему компонентів, присвячених subdomain: [modules](<Services#synchronous-modules-modular-monolith-modulith>), [services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [device drivers](<Services#inexact-device-drivers-pedestal>) — як би ви їх не називали протягом кар'єри\. Фактична архітектура слідує структурі домену; серед поширених прикладів — [*Layered Services*](<Layered Services>), [*Orchestrated Services*](<Orchestrator>) і [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\. Fragmentation системи дозволяє розробку кількома командами з різними technologies і styles, зменшує ripple effect змін і допомагає testability\. Однак use cases для системи загалом стають важчими для розуміння й виправлення — хоча б тому, що проходять через частини code, якими володіють кілька команд, — що не надто погано, якщо у вас достатньо humanpower для роботи\.
 
 ### Adulthood \(production\) – ad\-hoc composition
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services evolve into a pragmatic architecture where the application layers of some services are merged while the domain layer of another service is subdivided." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services еволюціонують у pragmatic architecture, де application layers деяких services merged, тоді як domain layer іншого service subdivided." loading="lazy" width=100%/>
 </a>
 </div>
 
-As the product enters the market, its development tends to slow down with more attention given to corner cases and user experience\. Some \(often the most active\) people are going to get bored and leave the project, while your understanding of the domain changes again based on user experience and real\-life business needs \[[DDD](<Books referenced#ddd>)\]\. You may find that some of the components which you have designed as independent become strongly coupled, and you are lucky if they are small enough to be merged together – this is where the fragmentation from the previous stage pays off\. Other parts of the system may outgrow the comfort zone of programmers and need to be subdivided\. The architecture becomes asymmetrical and pragmatic\.
+Коли продукт виходить на market, його development зазвичай сповільнюється, а більше уваги отримують corner cases і user experience\. Деякі \(часто найактивніші\) люди занудьгують і підуть з проєкту, а ваше розуміння домену знову зміниться на основі user experience і real\-life business needs \[[DDD](<Books referenced#ddd>)\]\. Ви можете виявити, що деякі компоненти, спроєктовані як independent, стали strongly coupled, і вам пощастить, якщо вони достатньо малі, щоб їх merge — саме тут fragmentation з попереднього етапу окупається\. Інші частини системи можуть перерости comfort zone програмістів і потребувати subdivision\. Архітектура стає асиметричною й pragmatic\.
 
 ### Old age \(support\) – back to Layers
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="A diagram of Layers with multiple databases." loading="lazy" width=54%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Діаграма Layers із кількома databases." loading="lazy" width=54%/>
 </a>
 </div>
 
-When active development ceases, you lose even more people and funding as you drift into the support phase\. You are unlikely to retain your best programmers – you’ll get novices or even an outsourced team instead\. They will struggle to retain the structure of the system – with its mass of hacks from the previous years – against progressively more weird requests from the business and customers whose natural desires have already been satisfied\. That will cause many more hacks to be added – and components coupled or merged for the hacks to land – bringing the architecture back to [*Layers*](<Layers>), though this time heavily oversized *layers*\.
+Коли active development припиняється, ви втрачаєте ще більше людей і funding, дрейфуючи у support phase\. Ви навряд чи втримуєте найкращих програмістів: натомість отримаєте novices або навіть outsourced team\. Вони боротимуться за збереження структури системи — з її масою hacks минулих років — проти дедалі дивніших requests від бізнесу й customers, чиї природні бажання вже задоволені\. Це спричинить додавання ще більшої кількості hacks, а components будуть coupled або merged, щоб ці hacks landed, повертаючи архітектуру до [*Layers*](<Layers>), хоча цього разу з heavily oversized *layers*\.
 
 ### Death \(the ultimate release\) – Monolith
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="A diagram of a monolith with multiple databases." loading="lazy" width=55%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Діаграма monolith із кількома databases." loading="lazy" width=55%/>
 </a>
 </div>
 
-If the project is allowed to die, it may still have a chance of a final release which aims at improving performance and leaving a golden standard for the generations of users to come\. Heavy optimizations will likely require merging the layers to avoid all kinds of communication overhead, reverting the system back to [*Monolith*](<Monolith>)\.
+Якщо проєкту дозволяють померти, він може ще мати шанс на final release, спрямований на покращення performance і залишення golden standard для майбутніх поколінь users\. Heavy optimizations, імовірно, вимагатимуть merge layers, щоб уникнути всіх видів communication overhead, повертаючи систему назад до [*Monolith*](<Monolith>)\.
 
 ### So it goes
 
-Even though I have observed the cycle of architecture expanding and collapsing in embedded software, I believe that these forces apply to most kinds of systems\. First you need to go quickly and interfaces are a burden\. Then you need the extra flexibility that they provide to reserve space for future design changes\. And as the flow of changes ceases, you may optimize the flexibility away to make programming easier and the code smaller and faster\. However, the last transition is not always applicable: a distributed system will oppose compacting if it was written in diverse programming languages or needs specialized hardware setups for proper operation\.
+Хоча я спостерігав цикл розширення й схлопування архітектури в embedded software, вважаю, що ці forces застосовні до більшості видів systems\. Спершу потрібно рухатися швидко, і interfaces є тягарем\. Потім потрібна додаткова flexibility, яку вони дають, щоб зарезервувати простір для future design changes\. А коли потік змін припиняється, можна оптимізувати flexibility away, щоб зробити programming простішим, а code меншим і швидшим\. Однак останній transition не завжди застосовний: distributed system буде опиратися compacting, якщо її написано різними programming languages або якщо їй потрібні specialized hardware setups для належної роботи\.
 
-### Going back in time
+### Повернення в часі
 
-It can happen that you need to step back through the life cycle – for example, when the domain itself changes drastically: a new standard emerges or the management decides that your application for washing machines fits coffee machines pretty well, as they are basically doing the same things: heating water, adding powder, and stirring – but you have never wrote software for coffee machines before, thus you are back to the R&D phase\. 
+Може статися, що потрібно зробити крок назад життєвим циклом: наприклад, коли сам domain різко змінюється, з'являється новий standard або management вирішує, що ваш application для washing machines добре підходить для coffee machines, бо вони, по суті, роблять те саме: heating water, adding powder і stirring, але ви ніколи раніше не писали software для coffee machines, тому повертаєтеся до R&D phase\.
 
-In such cases it may be easier to rewrite the affected components from scratch rather than try to rejuvenate and refit the old code\. Remember that you keep your experience – what was originally implemented as an improvised hack will be accounted for in the redesigned architecture\. This means that every time a component is rewritten adds to its longevity as its architecture fits the domain more closely and needs fewer hacks \(which are inflexible and confusing by definition\) to get to production\.
+У таких випадках може бути легше переписати affected components from scratch, ніж намагатися rejuvenate і refit old code\. Пам'ятайте, що досвід залишається з вами: те, що спочатку було implemented as an improvised hack, буде враховано в redesigned architecture\. Це означає, що кожне переписування component додає йому longevity, бо його architecture точніше відповідає domain і потребує менше hacks \(які за визначенням inflexible і confusing\), щоб дійти до production\.
 
-| \<\< [Ambiguous patterns](<Ambiguous patterns>) | ^ [Analytics](<Analytics>) ^ | [Real\-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>) \>\> |
+| \<\< [Неоднозначні патерни](<Ambiguous patterns>) | ^ [Analytics](<Analytics>) ^ | [Real\-world натхнення для архітектурних патернів](<Real-world inspirations for architectural patterns>) \>\> |
 | --- | --- | --- |

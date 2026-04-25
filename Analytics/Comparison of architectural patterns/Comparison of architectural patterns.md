@@ -1,11 +1,11 @@
-This chapter is a compilation of small sections each of which examines one aspect of the [architectural patterns included in this book](<Index of patterns>)\. It shows the value of having a list of metapatterns to iterate over and analyze\.
+Цей розділ — добірка малих секцій, кожна з яких розглядає один аспект [архітектурних патернів, включених до цієї книжки](<Index of patterns>)\. Він показує цінність списку метапатернів, яким можна ітерувати й який можна аналізувати\.
 
-## Contents:
+## Зміст:
 
-- [Sharing functionality or data among services](<Sharing functionality or data among services>)
-- [Pipelines in architectural patterns](<Pipelines in architectural patterns>)
-- [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
-- [Indirection in commands and queries](<Indirection in commands and queries>)
+- [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>)
+- [Pipelines в архітектурних патернах](<Pipelines in architectural patterns>)
+- [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>)
+- [Indirection у commands і queries](<Indirection in commands and queries>)
 
-| \<\< [Analytics](<Analytics>) | ^ [Analytics](<Analytics>) ^ | [Sharing functionality or data among services](<Sharing functionality or data among services>) \>\> |
+| \<\< [Analytics](<Analytics>) | ^ [Analytics](<Analytics>) ^ | [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>) \>\> |
 | --- | --- | --- |

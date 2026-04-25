@@ -1,38 +1,38 @@
-This part is dedicated to analyzing the architectural [metapatterns](<Metapatterns>), for if this book’s taxonomy of patterns is a step forward from the state of the art, it should bear fruits for us to pick\.
+Ця частина присвячена аналізу архітектурних [метапатернів](<Metapatterns>), адже якщо таксономія патернів у цій книжці є кроком уперед порівняно зі state of the art, вона має дати плоди, які ми зможемо зібрати\.
 
-I had no time to research every idea collected while the book was being written and its individual chapters published for feedback\. A few of those pending topics, which may make additional chapters in the future, are listed below:
+У мене не було часу дослідити кожну ідею, зібрану під час написання книжки й публікації окремих розділів для feedback\. Нижче наведено кілька таких pending topics, які в майбутньому можуть стати додатковими розділами:
 
-- Some architectural patterns \(*CQRS*, *Cache*, *Microservices*, etc\.\) appear under multiple metapatterns\. Each individual case makes a story of its own, teaching about both the needs of software systems and uses of metapatterns\.
-- There are different ways to split a component into subcomponents: [*Layers of Services*](<Service-Oriented Architecture (SOA)>) differ from [*Layered Services*](<Layered Services>)\. This should be investigated\.
-- An architectural quality may depend on the structure of the system\. For example, a client request may be split into three subrequests to be processed sequentially or in parallel, depending on the topology \(e\.g\. [*Pipeline*](<Pipeline>), [*Orchestrated Services*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) or [*Replicas*](<Shards#persistent-copy-replica>)\), thus it is topology which defines latency\. We can even draw formulas like:
-  - L = L1 \+ L2 \+ L3 for *Pipeline*, 
-  - L = MAX\(L1, L2, L3\) for *Orchestrated Services* which run in parallel,
-  - L = MIN\(L1, L2, L3\) for *Replicas* with [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/)\.
-
-
-Other smaller topics that I was able to look into made the following chapters:
-
-- [Comparison](<Comparison of architectural patterns>) of the ways different architectures [share functionality or data](<Sharing functionality or data among services>), [build pipelines](<Pipelines in architectural patterns>), and use [dependency inversion](<Dependency inversion in architectural patterns>) and [indirection](<Indirection in commands and queries>)\.
-- [Ambiguous patterns](<Ambiguous patterns>) whose meaning differs from author to author\.
-- [Evolution of software architecture](<Architecture and product life cycle>) during a product’s life cycle\.
-- [Real\-world examples](<Real-world inspirations for architectural patterns>) that inspire metapatterns\.
-- [Cohesion and decoupling](<The heart of software architecture>) as the main architectural drivers: their [influence on forces](<Cohesers and decouplers>), [interplay in patterns](<Deconstructing patterns>) and, finally, a short guide on [choosing an architecture](<Choose your own architecture>) suitable for your project\.
+- Деякі архітектурні патерни \(*CQRS*, *Cache*, *Microservices* тощо\) з'являються під кількома метапатернами\. Кожен окремий випадок має власну історію, що навчає і про потреби software systems, і про використання метапатернів\.
+- Є різні способи поділити компонент на підкомпоненти: [*Layers of Services*](<Service-Oriented Architecture (SOA)>) відрізняються від [*Layered Services*](<Layered Services>)\. Це варто дослідити\.
+- Архітектурна якість може залежати від структури системи\. Наприклад, client request можна розділити на три subrequests, які обробляються послідовно або паралельно, залежно від topology \(наприклад [*Pipeline*](<Pipeline>), [*Orchestrated Services*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) або [*Replicas*](<Shards#persistent-copy-replica>)\), тож саме topology визначає latency\. Можна навіть записати формули на кшталт:
+  - L = L1 \+ L2 \+ L3 для *Pipeline*,
+  - L = MAX\(L1, L2, L3\) для *Orchestrated Services*, що працюють паралельно,
+  - L = MIN\(L1, L2, L3\) для *Replicas* із [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/)\.
 
 
-## Contents:
+Інші менші теми, які я зміг розглянути, стали такими розділами:
 
-- [Comparison of architectural patterns](<Comparison of architectural patterns>)
-  - [Sharing functionality or data among services](<Sharing functionality or data among services>)
-  - [Pipelines in architectural patterns](<Pipelines in architectural patterns>)
-  - [Dependency inversion in architectural patterns](<Dependency inversion in architectural patterns>)
-  - [Indirection in commands and queries](<Indirection in commands and queries>)
-- [Ambiguous patterns](<Ambiguous patterns>)
-- [Architecture and product life cycle](<Architecture and product life cycle>)
-- [Real-world inspirations for architectural patterns](<Real-world inspirations for architectural patterns>)
-- [The heart of software architecture](<The heart of software architecture>)
-  - [Cohesers and decouplers](<Cohesers and decouplers>)
+- [Порівняння](<Comparison of architectural patterns>) способів, якими різні архітектури [спільно використовують функціональність або дані](<Sharing functionality or data among services>), [будують pipelines](<Pipelines in architectural patterns>) і використовують [dependency inversion](<Dependency inversion in architectural patterns>) та [indirection](<Indirection in commands and queries>)\.
+- [Неоднозначні патерни](<Ambiguous patterns>), значення яких відрізняється від автора до автора\.
+- [Еволюція software architecture](<Architecture and product life cycle>) протягом життєвого циклу продукту\.
+- [Real\-world examples](<Real-world inspirations for architectural patterns>), які надихають метапатерни\.
+- [Cohesion і decoupling](<The heart of software architecture>) як головні архітектурні рушії: їхній [вплив на forces](<Cohesers and decouplers>), [взаємодія в патернах](<Deconstructing patterns>) і, нарешті, короткий guide з [вибору архітектури](<Choose your own architecture>), придатної для вашого проєкту\.
+
+
+## Зміст:
+
+- [Порівняння архітектурних патернів](<Comparison of architectural patterns>)
+  - [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>)
+  - [Pipelines в архітектурних патернах](<Pipelines in architectural patterns>)
+  - [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>)
+  - [Indirection у commands і queries](<Indirection in commands and queries>)
+- [Неоднозначні патерни](<Ambiguous patterns>)
+- [Архітектура й життєвий цикл продукту](<Architecture and product life cycle>)
+- [Real-world натхнення для архітектурних патернів](<Real-world inspirations for architectural patterns>)
+- [Серце software architecture](<The heart of software architecture>)
+  - [Cohesers і decouplers](<Cohesers and decouplers>)
   - [Deconstructing patterns](<Deconstructing patterns>)
-  - [Choose your own architecture](<Choose your own architecture>)
+  - [Оберіть власну архітектуру](<Choose your own architecture>)
 
-| \<\< [Mesh](<Mesh>) | ^ [Home](<Home>) ^ | [Comparison of architectural patterns](<Comparison of architectural patterns>) \>\> |
+| \<\< [Mesh](<Mesh>) | ^ [Головна](<Home>) ^ | [Порівняння архітектурних патернів](<Comparison of architectural patterns>) \>\> |
 | --- | --- | --- |
