@@ -1,191 +1,215 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="A diagram for Service-Oriented Architecture, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Service-Oriented%20Architecture.png" alt="Діаграма Service-Oriented Architecture у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
-*The whole is equal to the sum of the parts\.* Distributed [Object\-Oriented Design](https://en.wikipedia.org/wiki/Object-oriented_design)\.
+*Ціле дорівнює сумі частин\.* Розподілений [Object\-Oriented Design](https://en.wikipedia.org/wiki/Object-oriented_design)\.
 
-<ins>Known as:</ins> Service\-Oriented Architecture \(SOA\), [Segmented Architecture](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-layered-segmented.md)\.
+<ins>Відомий як:</ins> Service\-Oriented Architecture \(SOA\), [Segmented Architecture](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-layered-segmented.md)\.
 
-<ins>Structure:</ins> Usually three layers of services where each service can access any other service in its own or lower layers\.
+<ins>Структура:</ins> Зазвичай три шари сервісів, де кожен сервіс може звертатися до будь\-якого іншого сервісу у своєму або нижчих шарах\.
 
-<ins>Type:</ins> System topology, derived from [*Layers*](<Layers>)\.
+<ins>Тип:</ins> Топологія системи, похідна від [*Layers*](<Layers>)\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Supports huge codebases | Very hard to debug |
-| Multiple development teams and technologies | Hard to test as there are many dependencies |
-| Forces may vary between the components | Very poor latency |
-| Deployment to dedicated hardware | Very high DevOps complexity |
-| Fine\-grained scaling | The teams are highly interdependent |
+| Підтримує величезні кодові бази | Дуже важко налагоджувати |
+| Кілька команд розробки й технологій | Важко тестувати, бо багато залежностей |
+| Сили можуть відрізнятися між компонентами | Дуже погана затримка |
+| Розгортання на виділеному апаратному забезпеченні | Дуже висока DevOps\-складність |
+| Дрібнозернисте масштабування | Команди сильно взаємозалежні |
 
-<ins>References:</ins> \[[FSA](<Books referenced#fsa>)\] has a chapter on Orchestration\-Driven \(Enterprise\) Service\-Oriented Architecture\. \[[MP](<Books referenced#mp>)\] mentions Distributed Monolith\. There is also much \(though somewhat conflicting\) content over the Web\.
+<ins>Посилання:</ins> \[[FSA](<Books referenced#fsa>)\] має розділ про Orchestration\-Driven \(Enterprise\) Service\-Oriented Architecture\. \[[MP](<Books referenced#mp>)\] згадує Distributed Monolith\. Також є багато \(хоч і дещо суперечливого\) контенту в Web\.
 
-*Service\-Oriented Architecture* looks like the [application of modular or object\-oriented design](https://www.uber.com/en-UA/blog/microservice-architecture/) followed by distribution of the resulting components over a network\. The system usually contains three \(rarely four\) [*layers*](<Layers>) of [*services*](<Services>) where every service has access to all the services below it \(and sometimes some within its own layer\)\. The services stay small, but as their number grows it becomes hard to keep in mind all the API methods and contracts available which a high\-level component might use\. Another issue originates from the idea of reusable components – multiple applications, written for different clients with varied workflows, require the same service to behave in \(subtly\) different ways, either causing its API to bloat or else impairing its usability \(which means that a new customized duplicate service will likely be added to the system\)\. Use cases are slow because there is much interservice communication over the network\. Teams are interdependent as any use case involves many services, each owned by a different team\. Testability is poor because there are too many moving \(and being independently updated\!\) parts\. The foundational idea of service reuse failed in practice, but its child architecture, *SOA*, still survives in historical environments\.
+*Service\-Oriented Architecture* виглядає як [застосування modular або object\-oriented design](https://www.uber.com/en-UA/blog/microservice-architecture/) з подальшим розподілом отриманих компонентів мережею\. Система зазвичай містить три \(рідко чотири\) [*layers*](<Layers>) [*services*](<Services>), де кожен сервіс має доступ до всіх сервісів під ним \(а іноді й до деяких у своєму шарі\)\. Сервіси лишаються малими, але зі зростанням їхньої кількості стає важко пам'ятати всі доступні API methods і contracts, які високорівневий компонент міг би використати\. Інша проблема походить з ідеї reusable components: кілька застосунків, написаних для різних клієнтів із різними workflows, вимагають, щоб той самий сервіс поводився \(ледь\) по\-різному, або роздуваючи його API, або погіршуючи його зручність \(що означає, що до системи, ймовірно, додадуть новий customized duplicate service\)\. Сценарії використання повільні, бо між сервісами багато комунікації мережею\. Команди взаємозалежні, бо будь\-який сценарій використання залучає багато сервісів, кожним із яких володіє інша команда\. Тестованість погана, бо є забагато рухомих \(і незалежно оновлюваних\!\) частин\. Фундаментальна ідея повторного використання сервісів провалилася на практиці, але її дочірня архітектура, *SOA*, досі виживає в історичних середовищах\.
 
-Even though *SOA* fell from grace and is rarely seen in modern projects, it may soon be resurrected by low\-code and no\-code frameworks for serverless systems \(e\.g\. [*Nanoservices*](<Services#single-function-faas-nanoservices>)\) – it has everything ready: code reuse, granular deployment, and elastic scaling\.
+Хоча *SOA* втратила прихильність і рідко трапляється в сучасних проєктах, її можуть невдовзі воскресити low\-code і no\-code фреймворки для serverless systems \(наприклад, [*Nanoservices*](<Services#single-function-faas-nanoservices>)\): у неї все готово - code reuse, granular deployment і elastic scaling\.
 
-### Performance
+<a id="performance"></a>
 
-*SOA* is remarkable for its poor latency which results from extensive communication between its distributed components\. There is hardly any way to help that as processing a request usually involves many services from all the layers\.
+### Продуктивність
 
-Nevertheless, the pattern allows for good throughput as its stateless components can be scaled individually, leaving the system’s scalability to be limited only by its databases, [*Middleware*](<Middleware>) … and funding\.
+*SOA* примітна своєю поганою затримкою, що виникає через інтенсивну комунікацію між розподіленими компонентами\. Навряд чи цьому можна якось допомогти, бо обробка запиту зазвичай залучає багато сервісів з усіх шарів\.
 
-### Dependencies
+Попри це, патерн дає добру пропускну здатність, оскільки його stateless components можна масштабувати окремо, лишаючи масштабованість системи обмеженою лише її базами даних, [*Middleware*](<Middleware>) ... і фінансуванням\.
 
-Each service of each layer depends on everything it uses\. As a result, development of a low\-level \(utility\) component may be paralyzed because too many services already use it, thus no changes are welcome\. Hence, the team writes a new version of their utility as a new service, which defeats the very idea of component reuse that *SOA* was based on\.
+<a id="dependencies"></a>
+
+### Залежності
+
+Кожен сервіс кожного шару залежить від усього, що використовує\. У результаті розробка низькорівневого \(utility\) компонента може бути паралізована, бо його вже використовують забагато сервісів, і жодні зміни не вітаються\. Тож команда пише нову версію своєї utility як новий сервіс, що зводить нанівець саму ідею повторного використання компонентів, на якій базувалася *SOA*\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Tasks depend on entities. Entities depend on utilities and libraries. The many dependencies make it hard to change almost any component." loading="lazy" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Tasks залежать від entities. Entities залежать від utilities і libraries. Багато залежностей ускладнюють зміну майже будь-якого компонента." loading="lazy" width=88%/>
 </a>
 </div>
 
-### Applicability
+<a id="applicability"></a>
 
-*Service\-Oriented Architecture* <ins>is useful</ins> in:
+### Застосовність
 
-- *Huge projects\.* Many teams can be employed, each handling a moderate amount of code\. However, dependencies between the teams and the combined length of the APIs in the system may [stall the development](https://goomics.net/374) anyway\.
-- *A system of specialized hardware devices\.* If there is a lot of different hardware interacting in complex ways, the system may naturally fit the description of *SOA*\. Don’t fight this kind of [Conway’s law](https://en.wikipedia.org/wiki/Conway%27s_law)\.
+*Service\-Oriented Architecture* <ins>корисна</ins> у:
 
-
-*Service\-Oriented Architecture* <ins>hurts</ins>:
-
-- *Fast\-paced projects\.* Any feature requires coordination of multiple teams, which is hard to achieve in practice\.
-- *Latency\-sensitive domains*\. Over\-distribution means too much messaging causing too high latency\.
-- *High availability systems*\. Components may fail\. A failure of a lower\-level component is going to stall a large part of the system because every low\-level component is used by many higher\-level services\.
-- *Safety\-critical systems with frequent updates*\. *SOA* is hard to test comprehensively\. Either all the components must be certified with a strict standard and an exhaustive test suite or any single component update requires re\-testing the entire system\.
+- *Величезних проєктах\.* Можна залучити багато команд, кожна з яких обробляє помірний обсяг коду\. Однак залежності між командами й сумарна довжина API в системі все одно можуть [зупинити розробку](https://goomics.net/374)\.
+- *Системі спеціалізованих апаратних пристроїв\.* Якщо багато різного hardware взаємодіє складними способами, система може природно відповідати опису *SOA*\. Не боріться з таким видом [закону Conway](https://en.wikipedia.org/wiki/Conway%27s_law)\.
 
 
-### Relations
+*Service\-Oriented Architecture* <ins>шкодить</ins>:
+
+- *Швидким проєктам\.* Будь\-яка функція потребує координації кількох команд, чого важко досягти на практиці\.
+- *Доменам, чутливим до затримки*\. Надмірна розподіленість означає забагато messaging, що спричиняє зависоку затримку\.
+- *Системам високої доступності*\. Компоненти можуть відмовляти\. Відмова нижчорівневого компонента зупинить велику частину системи, бо кожен нижчорівневий компонент використовується багатьма вищорівневими сервісами\.
+- *Safety\-critical systems із частими оновленнями*\. *SOA* важко тестувати всебічно\. Або всі компоненти мають бути сертифіковані за суворим стандартом і вичерпним набором тестів, або будь\-яке оновлення одного компонента вимагає повторного тестування всієї системи\.
+
+
+<a id="relations"></a>
+
+### Відносини
 
 *Service\-Oriented Architecture*:
 
-- Is a stack of [*Layers*](<Layers>) each of which is divided into [*Services*](<Services>)\.
-- Is often extended with an [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(a kind of [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>)\) and one or more [*Shared Databases*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- Є стеком [*Layers*](<Layers>), кожен із яких поділений на [*Services*](<Services>)\.
+- Часто розширюється [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(різновидом [*оркеструвального*](<Orchestrator>) [*Middleware*](<Middleware>)\) і однією або кількома [*Shared Databases*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 
-## Examples
+<a id="examples"></a>
 
-This architecture was hyped at the time when enterprises were expanding by acquiring smaller companies and conjoining their IT systems\. The resulting merged systems were still heterogeneous and the development experience unpleasant, which inclined popular opinion towards the then novel notion of [*Microservices*](<Services#microservices>)\. As nearly everybody has turned from merging existing systems to failing to apply *Microservices* in practice, the chance to find a pure greenfield *SOA* project in the wild is quite low\. Known examples of this topology include:
+## Приклади
 
-- [*Distributed Monolith*](#distributed-monolith) with synchronous interactions\.
-- [*Enterprise SOA*](#enterprise-soa) that features a notorious *Enterprise Service Bus*\.
-- [*Domain\-Oriented Microservice Architecture*](#domain-oriented-microservice-architecture-doma) built of *Cells*\.
-- [*Automotive SOA*](#misapplied-automotive-soa) which may actually be a *Microkernel*\.
-- *SOA*\-topology [*Nanoservices*](#nanoservices)\.
+Ця архітектура була розхайплена тоді, коли підприємства розширювалися, купуючи менші компанії та з'єднуючи їхні IT\-системи\. Отримані об'єднані системи лишалися гетерогенними, а досвід розробки - неприємним, що схиляло популярну думку до тоді нової ідеї [*Microservices*](<Services#microservices>)\. Оскільки майже всі перейшли від об'єднання наявних систем до невдалих спроб застосувати *Microservices* на практиці, шанс знайти чистий greenfield *SOA* проєкт у дикій природі досить низький\. Відомі приклади цієї топології включають:
 
+- [*Distributed Monolith*](#distributed-monolith) із синхронними взаємодіями\.
+- [*Enterprise SOA*](#enterprise-soa) з сумнозвісним *Enterprise Service Bus*\.
+- [*Domain\-Oriented Microservice Architecture*](#domain-oriented-microservice-architecture-doma), побудовану з *Cells*\.
+- [*Automotive SOA*](#misapplied-automotive-soa), яка насправді може бути *Microkernel*\.
+- *SOA*\-топологію [*Nanoservices*](#nanoservices)\.
+
+
+<a id="distributed-monolith"></a>
 
 ### Distributed Monolith
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="There are three segmented layers: tasks, services and infrastructure. Each component of a layer accesses multiple components in layers below it." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Є три segmented layers: tasks, services і infrastructure. Кожен компонент шару звертається до кількох компонентів у шарах під ним." loading="lazy" width=100%/>
 </a>
 </div>
 
-If a [*Monolith*](<Monolith>) gets too complex and resource\-hungry, the most simple & stupid way out of the trouble is to deploy each of its component modules to separate, dedicated hardware\. The resulting services still communicate synchronously and are subject to domino effect on failure\. Such an architecture may be seen as a \(hopefully\) intermediate structure in transition to more independent and stable event\-driven [*Services*](<Services>) \(or [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
+Якщо [*Monolith*](<Monolith>) стає надто складним і resource\-hungry, найпростіший і дурний вихід із проблеми - розгорнути кожен із його компонентних модулів на окремому виділеному hardware\. Отримані сервіси все ще комунікують синхронно й підлягають ефекту доміно під час відмови\. Таку архітектуру можна розглядати як \(сподіваємося\) проміжну структуру в переході до незалежніших і стабільніших event\-driven [*Services*](<Services>) \(або [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
+
+<a id="enterprise-soa"></a>
 
 ### Enterprise SOA
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="An Enterprise Service Bus interconnects multilayered segmented subsystems each using its own protocol." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise Service Bus з'єднує багатошарові segmented subsystems, кожна з яких використовує власний protocol." loading="lazy" width=100%/>
 </a>
 </div>
 
-Multiple systems of [*Services*](<Services>), each featuring an [*API Gateway*](<Orchestrator#api-gateway>) and sometimes a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), are integrated, resulting in new cross\-connections\. Much of the orchestration logic is removed from the *API Gateways* and reimplemented in an [*orchestrating*](<Orchestrator>) [*Middleware*](<Middleware>) called [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. This option allows for fast and only moderately intrusive integration \(as no changes to the services, which implement the mass of the business logic, are required\), but the single [orchestrating](<Orchestration>) component \(*ESB*\) often becomes the bottleneck for future development of the system due to its size and complexity\. It is likely that if the orchestration were encapsulated in the individual *API Gateways*, the system would be easier to deal with \(making what is now [marketed by WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) as [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
+Кілька систем [*Services*](<Services>), кожна з яких має [*API Gateway*](<Orchestrator#api-gateway>) і іноді [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), інтегруються, створюючи нові cross\-connections\. Значна частина orchestration logic вилучається з *API Gateways* і повторно реалізується в [*оркеструвальному*](<Orchestrator>) [*Middleware*](<Middleware>) під назвою [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. Цей варіант дає швидку й лише помірно intrusive інтеграцію \(бо не потрібні зміни в сервісах, які реалізують основну масу бізнес\-логіки\), але єдиний [оркеструвальний](<Orchestration>) компонент \(*ESB*\) часто стає bottleneck для майбутньої розробки системи через свій розмір і складність\. Імовірно, якби orchestration була інкапсульована в окремих *API Gateways*, із системою було б легше працювати \(що робить те, що зараз [маркетується WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) як [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
 
-The layers of *SOA* are:
+Шари *SOA*:
 
-- *Business Process* \(*Task*\) – the definitions of use cases for a single business department, similar to the *API Gateways* layer of [*BFF*](<Backends for Frontends (BFF)>)\.
-- *Services* \(*Enterprise*, *Entity*\) – the implementation of the business logic of a subdomain, to be used by the *tasks*\.
-- *Components* \(*Application* & *Infrastructure*, *Utility*\) – external libraries and in\-house utilities that are designed for shared use by the *services* layer\.
+- *Business Process* \(*Task*\) - визначення сценаріїв використання для одного бізнес\-відділу, подібно до шару *API Gateways* у [*BFF*](<Backends for Frontends (BFF)>)\.
+- *Services* \(*Enterprise*, *Entity*\) - реалізація бізнес\-логіки субдомену, яку використовують *tasks*\.
+- *Components* \(*Application* & *Infrastructure*, *Utility*\) - зовнішні бібліотеки та внутрішні utilities, спроєктовані для спільного використання шаром *services*\.
 
+
+<a id="domain-oriented-microservice-architecture-doma"></a>
 
 ### Domain\-Oriented Microservice Architecture \(DOMA\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="There are five layers: segmented gateways, segmented presentation, segmented product made of cells, segmented business made of cells, and monolithic infrastructure." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="Є п'ять шарів: segmented gateways, segmented presentation, segmented product із cells, segmented business із cells і monolithic infrastructure." loading="lazy" width=100%/>
 </a>
 </div>
 
-A huge business may build *SOA* of [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) \(called *Domains*\) instead of plain [*Services*](<Services>)\. That greatly simplifies:
+Величезний бізнес може будувати *SOA* з [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) \(званих *Domains*\) замість простих [*Services*](<Services>)\. Це значно спрощує:
 
-- administration \(by reducing the number of components at the system level – Uber [packed](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) into 70 *Domains*\),
-- refactoring of individual subsystems \(which are isolated behind [*Cell Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\),
-- development of business logic \(as programmers need to learn much fewer interfaces of components they rely on\)\.
+- адміністрування \(через зменшення кількості компонентів на системному рівні: Uber [упакував](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) у 70 *Domains*\),
+- рефакторинг окремих підсистем \(ізольованих за [*Cell Gateways*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\),
+- розробку бізнес\-логіки \(бо програмістам потрібно вивчати набагато менше інтерфейсів компонентів, на які вони покладаються\)\.
 
 
-Uber’s *DOMA* also [makes heavy use](https://www.uber.com/blog/microservice-architecture/) of [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) which programmers from a client service team develop for the services they rely on\. That allows for cross\-*Domain* customization \(injection of business logic from another *Cell*\) of a service’s behavior without making \(slow\) interservice calls\.
+Uber *DOMA* також [інтенсивно використовує](https://www.uber.com/blog/microservice-architecture/) [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>), які програмісти з команди client service розробляють для сервісів, на які покладаються\. Це дає cross\-*Domain* налаштування \(ін'єкцію бізнес\-логіки з іншої *Cell*\) поведінки сервісу без виконання \(повільних\) interservice calls\.
+
+<a id="misapplied-automotive-soa"></a>
 
 ### \(misapplied\) [Automotive SOA](<Microkernel#autosar-classic-platform>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="User applications run on top of a system-wide Virtual Functional Bus which communicates to various services that run on different chips in the system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="User applications працюють поверх system-wide Virtual Functional Bus, який комунікує з різними services, що працюють на різних chips у системі." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Automotive* architectures are marketed as *SOA*, but the old [*AUTOSAR Classic*](<Microkernel#autosar-classic-platform>) looks more like [*Microkernel*](<Microkernel>) \(which indeed is similar to a 2\-layered *SOA* with an [*ESB*](<Orchestrator#enterprise-service-bus-esb>)\) while the newer system diagrams resemble a [*Hierarchy*](<Hierarchy>)\. Therefore, they are addressed in the corresponding chapters\.
+*Automotive* architectures маркетуються як *SOA*, але старий [*AUTOSAR Classic*](<Microkernel#autosar-classic-platform>) більше схожий на [*Microkernel*](<Microkernel>) \(який справді подібний до двошарової *SOA* з [*ESB*](<Orchestrator#enterprise-service-bus-esb>)\), тоді як новіші системні діаграми нагадують [*Hierarchy*](<Hierarchy>)\. Тому їх розглянуто у відповідних розділах\.
+
+<a id="nanoservices"></a>
 
 ### Nanoservices
 
-It seems that some proponents of [*Nanoservices*](<Services#single-function-faas-nanoservices>) [take them](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) for a novel version of *SOA* – with the old good promise of reusable components\. However, as that promise was failing miserably ever since the ancient days of OOP, it is no surprise that [in practice](https://increment.com/software-architecture/the-rise-of-nanoservices/) *Nanoservices* are used instead to build [*Pipelines*](<Pipeline>) with little to no reuse\.
+Здається, деякі прихильники [*Nanoservices*](<Services#single-function-faas-nanoservices>) [сприймають їх](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) як нову версію *SOA* - зі старою доброю обіцянкою reusable components\. Однак, оскільки ця обіцянка жалюгідно провалювалася ще з давніх днів OOP, не дивно, що [на практиці](https://increment.com/software-architecture/the-rise-of-nanoservices/) *Nanoservices* натомість використовують для побудови [*Pipelines*](<Pipeline>) з мінімальним або нульовим reuse\.
 
-## Evolutions
+<a id="evolutions"></a>
 
-*SOA* suffers from excessive reuse and fragmentation\. To fix that, first and foremost, each service of the *components* \([*utility*](<Layers#generic-code-libraries-and-utilities>)\) layer should be duplicated:
+## Еволюції
 
-- Into every *service* that uses it, giving the developers who write the business logic full control of all the code that they use\. Now they have several projects to support on their own \(instead of asking other teams to make changes to their components\)\.
+*SOA* страждає від надмірного reuse і фрагментації\. Щоб це виправити, передусім кожен сервіс шару *components* \([*utility*](<Layers#generic-code-libraries-and-utilities>)\) слід продублювати:
+
+- У кожен *service*, який його використовує, даючи розробникам бізнес\-логіки повний контроль над усім кодом, який вони використовують\. Тепер їм доведеться підтримувати кілька проєктів самостійно \(замість просити інші команди змінювати їхні компоненти\)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="The shared components are replicated into services which use them." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="Shared components реплікуються в services, які їх використовують." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Or into [*Sidecars*](<Proxy#on-the-system-side-sidecar>) if you employ a [*Service Mesh*](<Mesh#service-mesh>), resulting in much fewer network hops \(thus lower latency\) in request processing, but retaining the inter\-team dependencies\.
+- Або в [*Sidecars*](<Proxy#on-the-system-side-sidecar>), якщо ви використовуєте [*Service Mesh*](<Mesh#service-mesh>), що дає значно менше network hops \(отже, нижчу затримку\) під час обробки request, але зберігає міжкомандні залежності\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="The shared components are replicated into sidecars." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="Shared components реплікуються в sidecars." loading="lazy" width=100%/>
 </a>
 </div>
 
-That removes the largest and most obvious part of the fragmentation, making the [*ESB*](<Orchestrator#enterprise-service-bus-esb>) \(if you use one\) [*orchestrate*](<Orchestration>) only the *entity* layer\.
+Це прибирає найбільшу й найочевиднішу частину фрагментації, змушуючи [*ESB*](<Orchestrator#enterprise-service-bus-esb>) \(якщо ви його використовуєте\) [*оркеструвати*](<Orchestration>) лише шар *entity*\.
 
-Afterwards you may deal with the remaining orchestration\. The idea is to move the orchestration logic from the *ESB* to an explicit *layer* of [*Orchestrators*](<Orchestrator>):
+Після цього можна розібратися з рештою orchestration\. Ідея полягає в тому, щоб перемістити orchestration logic з *ESB* в явний *layer* [*Orchestrators*](<Orchestrator>):
 
-- Either a monolithic *Orchestrator* over all the services\.
-- Or [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client type \(department of an enterprise\) if each client uses most of the services\.
-- Or go for [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) with an *Orchestrator* per subdomain if your clients are subdomain\-bound\.
-- Or a combination of the above\.
+- Або монолітний *Orchestrator* поверх усіх сервісів\.
+- Або [*Backends for Frontends*](<Backends for Frontends (BFF)>) з *Orchestrator* на кожен тип клієнта \(відділ підприємства\), якщо кожен клієнт використовує більшість сервісів\.
+- Або перейти до [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) з *Orchestrator* на кожен субдомен, якщо ваші клієнти прив'язані до субдоменів\.
+- Або комбінація наведеного вище\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Diagrams for Services with an orchestrator, Backends for Frontends, and Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Діаграми Services з orchestrator, Backends for Frontends і Cell-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-Still another step is unbundling the [*Middleware*](<Middleware>), which supports multiple protocols via [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>):
+Ще один крок - розпакування [*Middleware*](<Middleware>), який підтримує кілька протоколів через [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>):
 
-- If you have a [*Service Mesh*](<Mesh#service-mesh>), an *Adapter* may be put to a [*Sidecar*](<Proxy#on-the-system-side-sidecar>)\.
-- Otherwise there is an option of a [*hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \(*Bus of Buses*\) if closely related components share protocols\.
+- Якщо у вас є [*Service Mesh*](<Mesh#service-mesh>), *Adapter* можна помістити в [*Sidecar*](<Proxy#on-the-system-side-sidecar>)\.
+- Інакше є варіант [*hierarchical Middleware*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \(*Bus of Buses*\), якщо тісно пов'язані компоненти мають спільні протоколи\.
 
 
-Still, the evolution of [*Middleware*](<Middleware>) may not bring any real benefit except for removing the [*ESB*](<Orchestrator#enterprise-service-bus-esb>) altogether, which may not be that bad after all when it is not misused\.
+Утім, еволюція [*Middleware*](<Middleware>) може не принести реальної користі, крім повного вилучення [*ESB*](<Orchestrator#enterprise-service-bus-esb>), що може бути не так уже й погано, якщо ним не зловживають\.
 
-In any case, many of the evolutions will likely be very expensive, thus it makes sense to conduct some of them gradually via a kind of [strangler fig approach](https://martinfowler.com/bliki/StranglerFigApplication.html)\. Or let the architecture live and die as it is\.
+У будь\-якому разі багато еволюцій, імовірно, будуть дуже дорогими, тому має сенс проводити деякі з них поступово через різновид [strangler fig approach](https://martinfowler.com/bliki/StranglerFigApplication.html)\. Або дати архітектурі жити й померти такою, якою вона є\.
 
-## Summary
+<a id="summary"></a>
 
-*Service\-Oriented Architecture* divides each of the *integration*, *domain*, and *utility* layers into shared services\. The extensive fragmentation and reuse degrade performance and speed of development\. Nevertheless, huge projects are known to survive with this architecture\.
+## Підсумок
 
-| \<\< [Backends for Frontends \(BFF\)](<Backends for Frontends (BFF)>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Hierarchy](<Hierarchy>) \>\> |
+*Service\-Oriented Architecture* ділить кожен із шарів *integration*, *domain* і *utility* на спільні сервіси\. Надмірна фрагментація й reuse погіршують продуктивність і швидкість розробки\. Попри це, відомо, що величезні проєкти виживають із цією архітектурою\.
+
+| \<\< [Backends for Frontends \(BFF\)](<Backends for Frontends (BFF)>) | ^ [Фрагментовані метапатерни](<Fragmented metapatterns>) ^ | [Hierarchy](<Hierarchy>) \>\> |
 | --- | --- | --- |

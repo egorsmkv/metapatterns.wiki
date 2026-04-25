@@ -1,172 +1,198 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="A diagram for Hierarchy, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Діаграма Hierarchy у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Command and conquer\.* Build a tree of responsibilities\.
+*Командуй і завойовуй\.* Побудуйте дерево відповідальностей\.
 
-<ins>Structure:</ins> A tree of components\.
+<ins>Структура:</ins> Дерево компонентів\.
 
-<ins>Type:</ins> System topology or extension component\.
+<ins>Тип:</ins> Топологія системи або компонент розширення\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Very good in decoupling logic | Global use cases may be hard to debug |
-| Supports multiple development teams and technologies | Poor latency for global use cases |
-| Components may vary in qualities | Operational complexity |
-| Low\-level components are easy to replace | Slow start of the project |
-| Limited fault tolerance |  |
+| Дуже добре роз'єднує логіку | Глобальні сценарії використання може бути важко налагоджувати |
+| Підтримує кілька команд розробки й технологій | Погана затримка для глобальних сценаріїв використання |
+| Компоненти можуть відрізнятися якостями | Операційна складність |
+| Низькорівневі компоненти легко замінювати | Повільний старт проєкту |
+| Обмежена відмовостійкість |  |
 
-<ins>References:</ins> None good I know of\.
+<ins>Посилання:</ins> Жодного доброго, яке я знаю\.
 
-Though not applicable to every domain, hierarchical decomposition is arguably the best way to distribute responsibilities between components\. It limits the connections \(thus the number of interfaces and contracts to keep in mind\) of each component to its parent and a few children, allowing for the building of complex \(and even complicated\) systems in a simple way\. The hierarchical structure is very flexible as it features [multiple layers of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) \(and often polymorphism\), which makes addition, replacement, or [stubbing/mocking](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub) of leaf components trivial\. It is also quite fault\-tolerant as individual subtrees operate independently\. 
+Хоча ієрархічна декомпозиція застосовна не до кожного домену, вона, мабуть, є найкращим способом розподілити відповідальності між компонентами\. Вона обмежує зв'язки \(а отже, кількість інтерфейсів і контрактів, які потрібно пам'ятати\) кожного компонента його батьком і кількома дітьми, дозволяючи будувати складні \(і навіть заплутані\) системи простим способом\. Ієрархічна структура дуже гнучка, бо має [кілька шарів непрямої взаємодії](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering) \(і часто поліморфізм\), що робить додавання, заміну або [stubbing/mocking](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub) leaf components тривіальними\. Вона також досить відмовостійка, оскільки окремі піддерева працюють незалежно\.
 
-This architecture is not ubiquitous because few domains are truly hierarchical\. Its high fragmentation results in increased latency and poor debugging experience\. Moreover, component interfaces should be designed beforehand and are hard to change\.
+Ця архітектура не повсюдна, бо мало доменів є справді ієрархічними\. Її висока фрагментація призводить до збільшеної затримки й поганого досвіду налагодження\. Крім того, інтерфейси компонентів потрібно проєктувати заздалегідь, і їх важко змінювати\.
 
-### Performance
+<a id="performance"></a>
 
-No kind of distributed hierarchy is latency\-friendly as many use cases involve several network hops\. The fewer layers of the hierarchy are involved in a task, the better its performance\.
+### Продуктивність
+
+Жоден вид розподіленої ієрархії не дружній до затримки, бо багато сценаріїв використання залучають кілька network hops\. Що менше шарів ієрархії бере участь у задачі, то краща її продуктивність\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png" alt="Comparison of latency for decision-making at various levels of a hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20speed.png" alt="Порівняння затримки для ухвалення рішень на різних рівнях hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
-Maintaining high throughput usually requires deploying multiple instances of the root component, which is not possible if it is stateful \(in [*control systems*](<Four kinds of software#control-real-time-hardware-input>)\) and the state cannot be split into [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>)\. The following tricks may help unloading the root:
+Підтримка високої пропускної здатності зазвичай вимагає розгортання кількох екземплярів кореневого компонента, що неможливо, якщо він stateful \(у [*control systems*](<Four kinds of software#control-real-time-hardware-input>)\) і стан не можна розділити на [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>)\. Наведені нижче прийоми можуть допомогти розвантажити root:
 
-- *Aggregation* \(first met in [*Layers*](<Layers>)\): a node of a hierarchy collects reports from its children, aggregates them into a single package, and sends the aggregated data up to its parent\. This greatly reduces traffic to the root in large [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) networks\.
-- *Delegation* \(resembles strategy injection and batching for [*Layers*](<Layers>)\): a node should try to handle all the low\-level details of communication with its children without consulting its parent node\. For a [control system](<Four kinds of software#control-real-time-hardware-input>) that means that its mid\-level nodes should implement control loops for the majority of incoming events\. For a [processing system](<Four kinds of software#computational-single-run-user-input>) that means that its mid\-level nodes should expose coarse\-grained interfaces to their parent\(s\) while translating each API method call into multiple calls to their child nodes\.
-- *Direct communication channels* \(previously described for [*Orchestrator*](<Orchestrator>)\): if low\-level nodes need to exchange data, their communication should not always go through the higher\-level nodes\. Instead, they may negotiate a direct link \(open a socket\) that bypasses the root of the hierarchy\.
+- *Aggregation* \(уперше зустрінута в [*Layers*](<Layers>)\): вузол hierarchy збирає reports від своїх дітей, агрегує їх в один package і надсилає агреговані дані вгору до свого parent\. Це значно зменшує traffic до root у великих мережах [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things)\.
+- *Delegation* \(нагадує strategy injection і batching для [*Layers*](<Layers>)\): вузол має намагатися обробляти всі низькорівневі деталі комунікації зі своїми дітьми без консультацій із parent node\. Для [control system](<Four kinds of software#control-real-time-hardware-input>) це означає, що її mid\-level nodes мають реалізовувати control loops для більшості вхідних подій\. Для [processing system](<Four kinds of software#computational-single-run-user-input>) це означає, що її mid\-level nodes мають виставляти coarse\-grained interfaces своїм parent\(s\), перекладаючи кожен API method call у кілька викликів до child nodes\.
+- *Direct communication channels* \(раніше описані для [*Orchestrator*](<Orchestrator>)\): якщо low\-level nodes мають обмінюватися даними, їхня комунікація не завжди має проходити через higher\-level nodes\. Натомість вони можуть домовитися про direct link \(відкрити socket\), що обходить root of the hierarchy\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Aggregation of data in mid-level nodes; autonomous decision-making by mid-level nodes; direct communication between low-level nodes of a hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Hierarchy%20-%20optimizations.png" alt="Aggregation даних у mid-level nodes; autonomous decision-making mid-level nodes; direct communication між low-level nodes hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Dependencies
+<a id="dependencies"></a>
 
-A parent node would usually define one \(for polymorphic children\) or more \(otherwise\) [*SPIs*](https://en.wikipedia.org/wiki/Service_provider_interface) for its child nodes to implement\. The interfaces reside on the parent side because low\-level nodes tend to be less stable \(new types of them are often added and old ones replaced\) therefore we don’t want our main business logic to depend on them\.
+### Залежності
+
+Parent node зазвичай визначає один \(для polymorphic children\) або більше \(інакше\) [*SPIs*](https://en.wikipedia.org/wiki/Service_provider_interface), які реалізують його child nodes\. Інтерфейси розміщуються на боці parent, бо low\-level nodes схильні бути менш стабільними \(часто додають нові їхні типи й замінюють старі\), тому ми не хочемо, щоб наша головна бізнес\-логіка залежала від них\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="In Hierarchy a child component depends on an SPI of its parent component. If the children are polymorphic, their parent has a single SPI." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Hierarchy.png" alt="У Hierarchy child component залежить від SPI свого parent component. Якщо children поліморфні, їхній parent має один SPI." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Applicability
+<a id="applicability"></a>
 
-*Hierarchy* <ins>fits</ins> with:
+### Застосовність
 
-- *Large and huge projects\.* The natural division by both level of abstractness and subdomain allows for using smaller modules, ideally with intuitive interfaces\. The APIs for each team to learn are limited to just a few which their component interacts with directly\.
-- *Systems of hardware devices\.* Real\-world [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) systems may use a hierarchy of controllers to benefit from autonomous decision\-making and data aggregation\.
-- *Customization*\. The tree\-like structure provides opportunities for easy customization\. A medium\-sized hierarchical system may integrate hundreds of leaf types\.
-- *Survivability*\. A distributed hierarchy retains limited functionality even if several of its nodes fail\.
+*Hierarchy* <ins>пасує</ins> до:
 
-
-*Hierarchy* <ins>fails</ins> with:
-
-- *Cohesive domains\.* Horizontal interactions \(those between nodes that belong to the same layer\) bloat interfaces as they have to pass through parent nodes\.
-- *Quick start*\. Finding \(and verifying\) a good hierarchical domain model may be hard if at all possible\. Debugging an initial implementation will not be easy\.
-- *Low latency*\. System\-wide scenarios involve many cross\-component interactions which are slow in distributed systems\.
+- *Великих і величезних проєктів\.* Природний поділ і за рівнем абстрактності, і за субдоменом дає змогу використовувати менші модулі, в ідеалі з інтуїтивними інтерфейсами\. API, які кожна команда має вивчити, обмежені лише кількома, з якими її компонент взаємодіє напряму\.
+- *Систем апаратних пристроїв\.* Реальні системи [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) можуть використовувати hierarchy контролерів, щоб виграти від автономного ухвалення рішень і aggregation даних\.
+- *Налаштування\.* Деревоподібна структура дає можливості для легкого налаштування\. Середня за розміром ієрархічна система може інтегрувати сотні leaf types\.
+- *Живучості\.* Розподілена hierarchy зберігає обмежену функціональність навіть за відмови кількох своїх вузлів\.
 
 
-### Relations
+*Hierarchy* <ins>провалюється</ins> з:
+
+- *Згуртованими доменами\.* Горизонтальні взаємодії \(між вузлами, що належать одному шару\) роздувають інтерфейси, бо мають проходити через parent nodes\.
+- *Швидким стартом\.* Знайти \(і перевірити\) добру ієрархічну доменну модель може бути важко, якщо взагалі можливо\. Налагодження початкової реалізації також не буде легким\.
+- *Низькою затримкою\.* Загальносистемні сценарії залучають багато міжкомпонентних взаємодій, повільних у розподілених системах\.
+
+
+<a id="relations"></a>
+
+### Відносини
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Diagrams of Orchestrator of Orchestrators, Middleware of Middlewares, and Services of Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Hierarchy.png" alt="Діаграми Orchestrator of Orchestrators, Middleware of Middlewares і Services of Services." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Hierarchy*:
 
-- Can be applied to [*Orchestrator*](<Orchestrator>)*,* [*Middleware*](<Middleware>) or [*Services*](<Services>)\.
+- Може застосовуватися до [*Orchestrator*](<Orchestrator>)*,* [*Middleware*](<Middleware>) або [*Services*](<Services>)\.
 
 
-## Variants by structure \(may vary per node\)
+<a id="variants-by-structure-may-vary-per-node"></a>
 
-*Hierarchy* comes in various shapes as it is more of a design approach than a ready\-to\-use pattern:
+## Варіанти за структурою \(можуть відрізнятися для кожного вузла\)
 
-### Polymorphic children
+*Hierarchy* має різні форми, бо це радше підхід до дизайну, ніж готовий до використання патерн:
 
-All the managed child nodes expose the same interface and contract\. This tends to simplify the implementation of the parent node and resembles inheritance of OOD\.
+<a id="polymorphic-children"></a>
 
-Example: a fire alarm system may treat all of its fire sensors as identical devices, even though the real hardware comes from many manufacturers\.
+### Поліморфні діти
 
-### Functionally distinct children
+Усі керовані child nodes виставляють той самий інтерфейс і контракт\. Це зазвичай спрощує реалізацію parent node і нагадує inheritance в OOD\.
 
-The managing node is aware of several kinds of children that vary in their APIs and contracts, just like with composition in OOD\.
+Приклад: система пожежної сигналізації може трактувати всі свої fire sensors як однакові пристрої, хоча реальне hardware походить від багатьох виробників\.
 
-Example: an intrusion alarm logic may need to discern between cat\-affected IR sensors and mostly cat\-proof glass break detectors\.
+<a id="functionally-distinct-children"></a>
 
-## Variants by direction
+### Функціонально різні діти
 
-A *Hierarchy* may have its root [at the top](#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc) \(client side\), [at the bottom](#bottom-up-hierarchy-bus-of-buses-network-of-networks) \(deep infrastructure\), or [no root at all](#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) \(recursive composition\):
+Керівний вузол знає про кілька видів дітей, що відрізняються API та contracts, як і при composition в OOD\.
+
+Приклад: логіці охоронної сигналізації може знадобитися розрізняти IR sensors, на які впливають коти, і здебільшого cat\-proof glass break detectors\.
+
+<a id="variants-by-direction"></a>
+
+## Варіанти за напрямком
+
+*Hierarchy* може мати root [угорі](#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc) \(клієнтський бік\), [унизу](#bottom-up-hierarchy-bus-of-buses-network-of-networks) \(глибока інфраструктура\) або [не мати root взагалі](#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services) \(рекурсивна композиція\):
+
+<a id="top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc"></a>
 
 ### Top\-Down Hierarchy: [Orchestrator](<Orchestrator>) of Orchestrators, Presentation\-Abstraction\-Control \(PAC\), Hierarchical [Model\-View\-Controller](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(HMVC\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png" alt="A single component calls two components in the layer below it, each of which calls two or three lower-level leaf components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Top-down.png" alt="Один компонент викликає два компоненти в шарі під ним, кожен із яких викликає два або три lower-level leaf components." loading="lazy" width=100%/>
 </a>
 </div>
 
-In the most common case *Hierarchy* is applied to business logic to build a layered system which grows from a single generic high\-level root into a swarm of specialized low\-level pieces\. The most obvious applications are protocol parsers, decision trees, [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) \(e\.g\. a fire alarm system of a building\), and [modern automotive](https://semiengineering.com/managing-todays-advanced-vehicle-networks-design-challenges/) networks\. A marketplace that allows for customized search and marketing algorithms within each category of its goods may also be powered by a hierarchy of category\-specific services\.
+У найпоширенішому випадку *Hierarchy* застосовується до бізнес\-логіки, щоб побудувати шарувату систему, яка росте з одного узагальненого high\-level root у рій спеціалізованих low\-level pieces\. Найочевидніші застосування - protocol parsers, decision trees, [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) \(наприклад, система пожежної сигналізації будівлі\) і [сучасні automotive](https://semiengineering.com/managing-todays-advanced-vehicle-networks-design-challenges/) networks\. Marketplace, що дозволяє налаштовувані search і marketing algorithms у кожній категорії товарів, також може працювати на hierarchy category\-specific services\.
 
-[*Presentation\-Abstraction\-Control*](https://en.wikipedia.org/wiki/Presentation%E2%80%93abstraction%E2%80%93control) \(*PAC*\) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] applies *Top\-Down Hierarchy* to a user\-facing application, providing each of the resulting [*layered*](<Layers>) nodes with its own widget \(*presentation*\) on the UI screen \(which is the *presentation* of the root node\)\. *Controls* are responsible for inter\-node communication and [integration logic](<Layers#application-use-cases-or-integration>), while [domain logic](<Layers#domain-business-rules-or-model>) and data reside in *abstractions*\.
+[*Presentation\-Abstraction\-Control*](https://en.wikipedia.org/wiki/Presentation%E2%80%93abstraction%E2%80%93control) \(*PAC*\) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] застосовує *Top\-Down Hierarchy* до користувацького застосунку, надаючи кожному з отриманих [*layered*](<Layers>) nodes власний widget \(*presentation*\) на UI screen \(який є *presentation* root node\)\. *Controls* відповідають за inter\-node communication і [integration logic](<Layers#application-use-cases-or-integration>), тоді як [domain logic](<Layers#domain-business-rules-or-model>) і data розміщені в *abstractions*\.
 
-[*Hierarchical Model\-View\-Controller*](https://herbertograca.com/2017/08/17/mvc-and-its-variants/#hierarchical-model-view-controller) \(*HMVC*\) is similar, but its views access models directly, like in [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>), and every model synchronizes with the global data\. This pattern [was used](https://web.archive.org/web/20060319064042/http://www.javaworld.com/javaworld/jw-09-2000/jw-0908-letters.html) in [rich clients](https://en.wikipedia.org/wiki/Rich_client)\.
+[*Hierarchical Model\-View\-Controller*](https://herbertograca.com/2017/08/17/mvc-and-its-variants/#hierarchical-model-view-controller) \(*HMVC*\) схожий, але його views мають прямий доступ до models, як у [*MVC*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>), і кожна model синхронізується з глобальними даними\. Цей патерн [використовувався](https://web.archive.org/web/20060319064042/http://www.javaworld.com/javaworld/jw-09-2000/jw-0908-letters.html) у [rich clients](https://en.wikipedia.org/wiki/Rich_client)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="Both Presentation-Abstraction-Control and Hierarchical Model-View-Controller are top-down hierarchies with three-component nodes, which share a database in the second pattern." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="І Presentation-Abstraction-Control, і Hierarchical Model-View-Controller є top-down hierarchies із three-component nodes, які у другому патерні спільно використовують database." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="bottom-up-hierarchy-bus-of-buses-network-of-networks"></a>
 
 ### Bottom\-Up Hierarchy: [Bus](<Middleware#message-bus>) of Buses, Network of Networks
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png" alt="An integration middleware interconnects the middlewares of two systems." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Hierarchy%20-%20Bottom-up.png" alt="Integration middleware з'єднує middlewares двох систем." loading="lazy" width=100%/>
 </a>
 </div>
 
-Other cases require building a common base for intercommunication between several networks which vary in their protocols \(and maybe even their hardware\)\. The root of such a *Hierarchy* is a [*Middleware*](<Middleware>) generic and powerful enough to cover the needs of all the specialized networks which it interconnects\.
+Інші випадки потребують побудови спільної основи для взаємної комунікації між кількома мережами, які відрізняються протоколами \(а можливо, і hardware\)\. Root такої *Hierarchy* - це [*Middleware*](<Middleware>), достатньо узагальнений і потужний, щоб покрити потреби всіх спеціалізованих мереж, які він з'єднує\.
 
-Example: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), integration of corporate networks, [the Internet](https://en.wikipedia.org/wiki/Internet_service_provider)\.
+Приклад: [Automotive networks](https://www.mdpi.com/1424-8220/21/23/7917), інтеграція корпоративних мереж, [Інтернет](https://en.wikipedia.org/wiki/Internet_service_provider)\.
+
+<a id="in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services"></a>
 
 ### In\-Depth Hierarchy: [Cell](<Hexagonal Architecture#cell-cluster-domain>)\-Based \(Microservice\) Architecture \(WSO2 version\), Segmented Microservice Architecture, [Services](<Services>) of Services, Clusters of Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png" alt="Cells of different kinds communicate with each other through cell gateways." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Cell-Based%20Architecture.png" alt="Cells різних видів комунікують одна з одною через cell gateways." loading="lazy" width=100%/>
 </a>
 </div>
 
-When several [*services*](<Services>) in a system grow large, in some cases it is possible to divide each of them into *subservices*\. Each group of the resulting subservices \(known as a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) or *Cluster* \[[DEDS](<Books referenced#deds>)\]\) usually implements a *bounded context* \[[DDD](<Books referenced#ddd>)\]\. It is hidden behind its own [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and may even use its own [*Middleware*](<Middleware>)\. Subservices of a *Cell* may [*share a database*](<Shared Repository>) and may be deployed as a single unit\. This keeps the system’s integration complexity \(the length of its APIs and the number of deployable units\) reasonable while still scaling development among many teams, each owning a service\. If each instance of a *Cell* owns a [*shard*](<Shards>) of its database, the system [becomes more stable](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html) as there is no single point of failure \(except for the [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) called *Cell Router*\)\. Another benefit is that *Cells* can be deployed to regional data centers to improve locality for users of the system\. However, that will likely cause data synchronization traffic between the data centers\.
+Коли кілька [*services*](<Services>) у системі виростають великими, у деяких випадках можна поділити кожен із них на *subservices*\. Кожна група отриманих subservices \(відома як [*Cell*](<Hexagonal Architecture#cell-cluster-domain>), [*Domain*](https://www.uber.com/blog/microservice-architecture/) або *Cluster* \[[DEDS](<Books referenced#deds>)\]\) зазвичай реалізує *bounded context* \[[DDD](<Books referenced#ddd>)\]\. Вона прихована за власним [*Cell Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) і може навіть використовувати власний [*Middleware*](<Middleware>)\. Subservices *Cell* можуть [*спільно використовувати database*](<Shared Repository>) і розгортатися як єдина одиниця\. Це тримає інтеграційну складність системи \(довжину її API та кількість deployable units\) розумною, водночас масштабуючи розробку між багатьма командами, кожна з яких володіє сервісом\. Якщо кожен екземпляр *Cell* володіє [*shard*](<Shards>) своєї бази даних, система [стає стабільнішою](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), бо немає єдиної точки відмови \(крім [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) під назвою *Cell Router*\)\. Ще одна перевага в тому, що *Cells* можна розгортати в регіональних датацентрах, щоб поліпшити locality для користувачів системи\. Однак це, імовірно, спричинить traffic синхронізації даних між датацентрами\.
 
-The [*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) may be seen as a combination of an *Orchestrator of Orchestrators* and a *Bus of Buses* where the subservices are leaf nodes of both *hierarchies* while the [*API Gateways*](<Proxy#api-gateway>) of the *Cells* are their internal nodes\.
+[*Cell\-Based Architecture*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \([*Segmented Microservice Architecture*](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\) можна розглядати як комбінацію *Orchestrator of Orchestrators* і *Bus of Buses*, де subservices є leaf nodes обох *hierarchies*, а [*API Gateways*](<Proxy#api-gateway>) *Cells* - їхніми internal nodes\.
 
-Uber [compacted](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) into 70 *Cells* arranged in [*SOA*](<Service-Oriented Architecture (SOA)>)\-style [*Layers*](<Layers>) called [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
+Uber [скомпактував](https://www.uber.com/blog/microservice-architecture/) 2200 [*Microservices*](<Services#microservices>) у 70 *Cells*, організованих у [*SOA*](<Service-Oriented Architecture (SOA)>)\-style [*Layers*](<Layers>) під назвою [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>)\.
 
-## Evolutions
+<a id="evolutions"></a>
 
-- The upper component of a *Top\-Down Hierarchy* can be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+## Еволюції
+
+- Верхній компонент *Top\-Down Hierarchy* можна розділити на [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="The upper layer of a top-down hierarchy is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Hierarchy%20-%201.png" alt="Верхній шар top-down hierarchy поділено на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+<a id="summary"></a>
 
-*Hierarchy* fits a project of any size as it evenly distributes complexity among the system’s many components\. However, it is not without drawbacks in performance, debuggability, and operational complexity\. Moreover, very few domains allow for seamless application of this architecture\.
+## Підсумок
 
-| \<\< [Service\-Oriented Architecture \(SOA\)](<Service-Oriented Architecture (SOA)>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Implementation metapatterns](<Implementation metapatterns>) \>\> |
+*Hierarchy* пасує проєкту будь\-якого розміру, бо рівномірно розподіляє складність між багатьма компонентами системи\. Однак вона має недоліки в продуктивності, налагоджуваності та операційній складності\. Ба більше, дуже мало доменів дозволяють безшовно застосувати цю архітектуру\.
+
+| \<\< [Service\-Oriented Architecture \(SOA\)](<Service-Oriented Architecture (SOA)>) | ^ [Фрагментовані метапатерни](<Fragmented metapatterns>) ^ | [Метапатерни реалізації](<Implementation metapatterns>) \>\> |
 | --- | --- | --- |

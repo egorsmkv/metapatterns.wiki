@@ -1,252 +1,270 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="A diagram for Layered Services, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="Діаграма Layered Services у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Cut the cake\.* Divide each service into layers\.
+*Розріжте торт\.* Поділіть кожен сервіс на шари\.
 
-<ins>Structure:</ins> Subdomain services divided into layers\.
+<ins>Структура:</ins> Субдоменні сервіси, поділені на шари\.
 
-<ins>Type:</ins> Implementation of [*Services*](<Services>), [*Pipeline*](<Pipeline>) or [*Monolith*](<Monolith>)\.
+<ins>Тип:</ins> Реалізація [*Services*](<Services>), [*Pipeline*](<Pipeline>) або [*Monolith*](<Monolith>)\.
 
-*Layered Services* is an umbrella architecture for common implementations of systems of [*Services*](<Services>)\. It does not introduce any special features as layers are completely encapsulated by the service which they belong to\. Still, as the services may communicate at different layers, there are a couple of things to learn by exploring the subject matter\.
+*Layered Services* - це парасолькова архітектура для поширених реалізацій систем [*Services*](<Services>)\. Вона не вводить жодних особливих можливостей, оскільки шари повністю інкапсульовані сервісом, до якого належать\. Утім, оскільки сервіси можуть комунікувати на різних шарах, дослідження цієї теми дає кілька корисних уроків\.
 
-### Performance
+<a id="performance"></a>
 
-*Layered Services* are similar to [*Services*](<Services>) performance\-wise: use cases that involve a single service are the fastest, those that need to synchronize states of multiple services are the slowest\.
+### Продуктивність
 
-Remarkable features of *Layered Services* include:
+*Layered Services* з погляду продуктивності схожі на [*Services*](<Services>): сценарії використання, що залучають один сервіс, найшвидші, а ті, що потребують синхронізації станів кількох сервісів, найповільніші\.
 
-- Independent scaling of layers of the services\. It is common to have multiple [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(with the number varying from service to service and changing dynamically under load\) of the layers that contain business logic while the corresponding data layers \(databases\) are limited to a single instance\.
+Помітні особливості *Layered Services* включають:
+
+- Незалежне масштабування шарів сервісів\. Поширено мати кілька [екземплярів](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(кількість яких відрізняється від сервісу до сервісу й динамічно змінюється під навантаженням\) шарів, що містять бізнес\-логіку, тоді як відповідні data layers \(бази даних\) обмежені одним екземпляром\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="The use of scaled stateless services and load balancers in Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="Використання масштабованих stateless services і load balancers у Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
-- The option to establish additional communication channels between lower layers in order to drive [*CQRS*](#command-query-responsibility-segregation-cqrs) databases \([read/write replicas](<Polyglot Persistence#read-only-replicas>) of the same database\) or [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(cached subsets of data from other services\) \[[MP](<Books referenced#mp>)\]\.
+- Можливість встановлювати додаткові канали комунікації між нижчими шарами, щоб підтримувати бази даних [*CQRS*](#command-query-responsibility-segregation-cqrs) \([read/write replicas](<Polyglot Persistence#read-only-replicas>) тієї самої бази даних\) або [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) \(кешовані підмножини даних з інших сервісів\) \[[MP](<Books referenced#mp>)\]\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Data streams in Three-Layered Services: from data layer to data layer, from domain layer to data layer, and between two domain-level components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20channels.png" alt="Потоки даних у Three-Layered Services: від data layer до data layer, від domain layer до data layer і між двома domain-level components." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Variants
+<a id="variants"></a>
 
-*Layered Services* vary in the number of [layers](<Layers>) and in the layer through which the [services](<Services>) communicate:
+## Варіанти
 
-- In [*Orchestrated Three\-Layered Services*](#orchestrated-three-layered-services) the application layer of any service may call the same layer in other services\.
-- In [*Choreographed Two\-Layered Services*](#choreographed-two-layered-services) the domain layers of services are assembled into a *Pipeline*\.
-- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) streams changes from a transactional to an analytical database\.
+*Layered Services* відрізняються кількістю [шарів](<Layers>) і шаром, через який комунікують [сервіси](<Services>):
+
+- У [*Orchestrated Three\-Layered Services*](#orchestrated-three-layered-services) application layer будь\-якого сервісу може викликати той самий шар в інших сервісах\.
+- У [*Choreographed Two\-Layered Services*](#choreographed-two-layered-services) domain layers сервісів збираються в *Pipeline*\.
+- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) транслює зміни з транзакційної бази даних до аналітичної\.
 
 
-## Orchestrated Three\-Layered Services 
+<a id="orchestrated-three-layered-services"></a>
+
+## Orchestrated Three\-Layered Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png" alt="In three-layered services the application layer of every service calls the domain layer of its service and the application layers of other services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Three-Layered%20Services.png" alt="У three-layered services application layer кожного сервісу викликає domain layer свого сервісу та application layers інших сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
-Probably the most common backend architecture has [three layers](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>), and *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. The application layer [*orchestrates*](<Orchestration>) the domain layer\.
+Імовірно, найпоширеніша backend\-архітектура має [три шари](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>) та *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Application layer [*оркеструє*](<Orchestration>) domain layer\.
 
-If such an architecture is divided into [services](<Services>), each of them receives a part of every layer, including application, which means that now there are as many *Orchestrators* as services\. Each *Orchestrator* implements the API of its service by integrating \(calling or messaging into\) the domain layer of its service and APIs of other services, which makes all the *Orchestrators* interdependent:
+Якщо таку архітектуру поділити на [сервіси](<Services>), кожен із них отримує частину кожного шару, включно з application, а це означає, що тепер є стільки *Orchestrators*, скільки сервісів\. Кожен *Orchestrator* реалізує API свого сервісу, інтегруючи \(викликаючи або надсилаючи повідомлення до\) domain layer свого сервісу й API інших сервісів, що робить усі *Orchestrators* взаємозалежними:
 
-### Dependencies
+<a id="dependencies"></a>
 
-The upper \([*application*](<Layers#application-use-cases-or-integration>)\) layer of each service orchestrates both its middle \(*domain*\) layer and the upper layers of other services, resulting in [mutual orchestration and interdependencies](<Orchestration#mutual-orchestration>)\.
+### Залежності
+
+Верхній \([*application*](<Layers#application-use-cases-or-integration>)\) шар кожного сервісу оркеструє і свій середній \(*domain*\) шар, і верхні шари інших сервісів, що призводить до [взаємної оркестрації та взаємозалежностей](<Orchestration#mutual-orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="In Layered Services only the application layers of the services are interdependent." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="У Layered Services взаємозалежні лише application layers сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
-The good thing is that the majority of the code belongs to the domain layer which depends only on its databases\. The bad thing is that changes in the application of one service may affect the application layers of all of the other services\.
+Добре те, що більшість коду належить до domain layer, який залежить лише від своїх баз даних\. Погано те, що зміни в application одного сервісу можуть вплинути на application layers усіх інших сервісів\.
 
-### Relations
+<a id="relations"></a>
+
+### Відносини
 
 *Three\-layered services*:
 
-- Implement [*Services*](<Services>)\.
-- Are derived from [*Layers*](<Layers>) and [*Services*](<Services>)\.
-- Have multiple [*Integration \(sub\)Services*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrators*](<Orchestrator>)\)\.
+- Реалізують [*Services*](<Services>)\.
+- Походять від [*Layers*](<Layers>) і [*Services*](<Services>)\.
+- Мають кілька [*Integration \(sub\)Services*](<Orchestrator#integration-micro-service-application-service>) \([*Orchestrators*](<Orchestrator>)\)\.
 
 
-### Evolutions
+<a id="evolutions"></a>
 
-*Orchestrated Layered Services* may become coupled, which is resolved either by merging their layers:
+### Еволюції
 
-- A part of or the whole [*application layer*](<Layers#application-use-cases-or-integration>) can be merged into a shared [*Orchestrator*](<Orchestrator>)\.
-- Some or all the [*databases*](<Layers#data-persistence>) can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Both the *application* and *data* layers can be merged into a [*Sandwich*](<Sandwich>)*\.*
+*Orchestrated Layered Services* можуть стати зв'язаними, що розв'язується або об'єднанням їхніх шарів:
+
+- Частину або весь [*application layer*](<Layers#application-use-cases-or-integration>) можна об'єднати в спільний [*Orchestrator*](<Orchestrator>)\.
+- Деякі або всі [*databases*](<Layers#data-persistence>) можна об'єднати в [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) або спільно використовувати як [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- І *application*, і *data* layers можна об'єднати в [*Sandwich*](<Sandwich>)*\.*
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Diagrams for Three-Layered Services with partially merged application layer, partially merged databases and shared databases, and a Sandwich." loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%201.png" alt="Діаграми Three-Layered Services із частково об'єднаним application layer, частково об'єднаними databases і shared databases, а також Sandwich." loading="lazy" width=84%/>
 </a>
 </div>
 
-or by building derived datasets:
+або побудовою похідних наборів даних:
 
-- A [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a service aggregates any events from other services which its owner is interested in\.
-- A dedicated [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) captures the whole system’s state by subscribing to events from all the services\.
+- [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) всередині сервісу агрегує будь\-які події з інших сервісів, які цікавлять його власника\.
+- Виділений [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) захоплює стан усієї системи, підписуючись на події від усіх сервісів\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Diagrams for Three-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%202.png" alt="Діаграми Three-Layered Services, що використовують CQRS views і Query Service." loading="lazy" width=100%/>
 </a>
 </div>
 
-If the services become too large:
+Якщо сервіси стають завеликими:
 
-- The middle layer can be split into [*Sandwiches*](<Sandwich>) or [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
+- Середній шар можна розділити на [*Sandwiches*](<Sandwich>) або [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="The domain layer of a large three-layered service is split into sub-subdomain components, resulting in a Sandwich Cell." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Three-Layered%20Services%20-%203.png" alt="Domain layer великого three-layered service розділено на sub-subdomain components, що дає Sandwich Cell." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="choreographed-two-layered-services"></a>
 
 ## Choreographed Two\-Layered Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="The domain-level components of two-layered services participate in multiple pipelines and access their service's databases." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Domain-level components у two-layered services беруть участь у кількох pipelines і мають доступ до баз даних свого сервісу." loading="lazy" width=100%/>
 </a>
 </div>
 
-If there is no [*orchestration*](<Orchestration>), there is no role for the [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Choreographed*](<Choreography>) systems are made up of services that implement individual steps of request processing\. The sequence of actions \(*integration logic*\) which three\-layered systems put in the [*Orchestrators*](<Orchestrator>) now moves to the graph of *event channels* between the services\. This means that with choreography the high\-level part of the business logic \(use cases\) exists outside of the code of the constituent services\.
+Якщо немає [*оркестрації*](<Orchestration>), немає ролі для [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Хореографовані*](<Choreography>) системи складаються з сервісів, що реалізують окремі кроки обробки запиту\. Послідовність дій \(*integration logic*\), яку three\-layered systems розміщували в [*Orchestrators*](<Orchestrator>), тепер переходить у граф *event channels* між сервісами\. Це означає, що при хореографії високорівнева частина бізнес\-логіки \(сценарії використання\) існує поза кодом складових сервісів\.
 
-### Dependencies
+### Залежності
 
-Dependencies are identical to those of a [*Pipeline*](<Pipeline>) or [*choreographed*](<Choreography>) [*Services*](<Services>) except that each service also depends on its database\.
+Залежності ідентичні залежностям [*Pipeline*](<Pipeline>) або [*хореографованих*](<Choreography>) [*Services*](<Services>), за винятком того, що кожен сервіс також залежить від своєї бази даних\.
 
-### Relations
+### Відносини
 
 *Two\-layered services*:
 
-- Implement [*Pipeline*](<Pipeline>)\.
-- Are derived from [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>)\.
+- Реалізують [*Pipeline*](<Pipeline>)\.
+- Походять від [*Layers*](<Layers>) і [*Pipeline*](<Pipeline>)\.
 
 
-### Evolutions
+### Еволюції
 
-If *Choreographed Layered Services* become coupled:
+Якщо *Choreographed Layered Services* стають зв'язаними:
 
-- The *business logic* of two or more services can be merged together, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Some databases can be united into a [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or shared as [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- *Бізнес\-логіку* двох або більше сервісів можна об'єднати, що дає [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Деякі бази даних можна об'єднати в [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) або спільно використовувати як [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Diagrams for Two-Layered Services with partially merged domain layer, partially merged databases, and shared databases." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%201.png" alt="Діаграми Two-Layered Services із частково об'єднаним domain layer, частково об'єднаними databases і shared databases." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) are also an option:
+[*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) або [*Query Services*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) також є варіантом:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Diagrams for Two-Layered Services employing CQRS views and a Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%202.png" alt="Діаграми Two-Layered Services, що використовують CQRS views і Query Service." loading="lazy" width=100%/>
 </a>
 </div>
 
-An overgrown service can be:
+Перерослий сервіс можна:
 
-- Split in two
+- Розділити навпіл
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png" alt="The domain layer of a large two-layered service is split in half." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/Two-Layered%20Services%20-%203.png" alt="Domain layer великого two-layered service розділено навпіл." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="command-query-responsibility-segregation-cqrs"></a>
 
 ## [Command Query Responsibility Segregation](<Sandwich#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="Write requests from a client go to the write backend and OLTP database which feeds OLAP databases. Read requests go to the scaled read backend and the scaled OLAP database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS.png" alt="Write requests від клієнта йдуть до write backend і OLTP database, яка живить OLAP databases. Read requests йдуть до масштабованого read backend і масштабованої OLAP database." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] is, essentially, the division of a [layered](<Layers>) application or a service into two \(rarely more\) [services](<Services>), one of which is responsible for write access \(handling *commands*\) to the domain data while the other\(s\) deal with read access \(*queries*\), thus [creating](<Pipelines in architectural patterns>) a data [*pipeline*](<Pipeline>) \(see the diagram below\)\. Such an architecture makes sense when the write and read operations don’t rely on a common vision \(*model*\) of the domain, for example, writes are individual changes \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\) that require cross\-checks and validation of input while reads show aggregated data \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) and may take long time to complete \(meaning that [*forces*](<Forces, asynchronicity, and distribution>) for the read and write paths differ\)\. If there is nothing to share in the code, why not separate the implementations?
+*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] - це, по суті, поділ [шаруватого](<Layers>) застосунку або сервісу на два \(рідко більше\) [сервіси](<Services>), один із яких відповідає за доступ на запис \(обробку *commands*\) до доменних даних, тоді як інший або інші відповідають за доступ на читання \(*queries*\), тим самим [створюючи](<Pipelines in architectural patterns>) data [*pipeline*](<Pipeline>) \(див\. діаграму нижче\)\. Така архітектура має сенс, коли операції запису й читання не спираються на спільне бачення \(*model*\) домену: наприклад, записи є окремими змінами \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\), що потребують перехресних перевірок і валідації input, тоді як читання показують агреговані дані \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) і можуть довго виконуватися \(тобто [*forces*](<Forces, asynchronicity, and distribution>) для шляхів читання й запису відрізняються\)\. Якщо в коді немає чого спільно використовувати, чому б не розділити реалізації?
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png" alt="In CQRS data streams from the client to the write backend, then to the OLTP database, to the OLAP database, to the read backend and, finally, returns to the client." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png" alt="У CQRS дані течуть від клієнта до write backend, потім до OLTP database, до OLAP database, до read backend і, нарешті, повертаються до клієнта." loading="lazy" width=100%/>
 </a>
 </div>
 
-This separation brings in the pros and cons of [*Services*](<Services>): commands and queries may differ in technologies \(including database schemas or even types\), forces, and teams at the expense of [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(database replication delay\) and increasing the system’s complexity\. In addition, for read\-heavy applications the read database\(s\) is easy to scale\.
+Цей поділ приносить переваги й недоліки [*Services*](<Services>): commands і queries можуть відрізнятися технологіями \(зокрема схемами баз даних або навіть типами\), силами й командами ціною [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(затримки реплікації бази даних\) і зростання складності системи\. Крім того, для read\-heavy застосунків read database\(s\) легко масштабувати\.
 
-*CQRS* has several variations:
+*CQRS* має кілька варіацій:
 
-- The database may be shared, commands and queries may use dedicated databases, or the read service may maintain a [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) / [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>) fed by events from the write service \(as in other kinds of *Layered Services*\)\.
-- Data [replication](<Shards#persistent-copy-replica>) may be implemented as a [*pipeline*](<Pipeline>) between the databases \(based on nightly snapshots or [log\-based replication](https://www.dremio.com/wiki/log-based-replication/)\) or a [direct event feed](https://martinfowler.com/bliki/EagerReadDerivation.html) from the OLTP code to the OLAP database\.
+- База даних може бути спільною, commands і queries можуть використовувати виділені бази даних, або read service може підтримувати [*Memory Image*](https://martinfowler.com/bliki/MemoryImage.html) / [*Materialized View*](<Polyglot Persistence#memory-image-materialized-view>), що живиться подіями від write service \(як в інших видах *Layered Services*\)\.
+- [Реплікацію](<Shards#persistent-copy-replica>) даних можна реалізувати як [*pipeline*](<Pipeline>) між базами даних \(на основі нічних snapshots або [log\-based replication](https://www.dremio.com/wiki/log-based-replication/)\) або як [прямий event feed](https://martinfowler.com/bliki/EagerReadDerivation.html) від OLTP\-коду до OLAP database\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png" alt="In CQRS the OLAP databases receive data from the OLTP database or from events originating in the write backend. Alternatively, the read and write backends may share a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20subtypes.png" alt="У CQRS OLAP databases отримують дані з OLTP database або з подій, що походять із write backend. Альтернативно read і write backends можуть спільно використовувати database." loading="lazy" width=100%/>
 </a>
 </div>
 
-It is noteworthy that while ordinary *Layered Services* usually communicate through their upper\-level components that drive use cases, a *CQRS* system is held together by spreading data changes through its lowest layer\.
+Варто зазначити, що тоді як звичайні *Layered Services* зазвичай комунікують через свої верхньорівневі компоненти, які керують сценаріями використання, система *CQRS* тримається разом поширенням змін даних через свій найнижчий шар\.
 
-Examples: Martin Fowler has a [short article](https://martinfowler.com/bliki/CQRS.html) and Microsoft a [longer one](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)\.
+Приклади: Martin Fowler має [коротку статтю](https://martinfowler.com/bliki/CQRS.html), а Microsoft - [довшу](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)\.
 
-### Dependencies
+### Залежності
 
-Each backend depends on its database \(its technology and schema\)\. The OLTP to OLAP data replication requires an additional dependency that corresponds to the way the replication is implemented:
+Кожен backend залежить від своєї бази даних \(її технології та схеми\)\. Реплікація даних OLTP до OLAP потребує додаткової залежності, що відповідає способу реалізації реплікації:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="In CQRS each service depends on its database while the OLAP database depends on the source of its event feed." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/CQRS.png" alt="У CQRS кожен сервіс залежить від своєї database, тоді як OLAP database залежить від джерела свого event feed." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Relations
+### Відносини
 
 *CQRS*:
 
-- Implements [*Monolith*](<Monolith>) \(a whole *system* or a single [*service*](<Services>)\)\.
-- Is derived from [*Layers*](<Layers>) and [*Pipeline*](<Pipeline>)\.
-- Is a development of [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- Реалізує [*Monolith*](<Monolith>) \(цілу *system* або один [*service*](<Services>)\)\.
+- Походить від [*Layers*](<Layers>) і [*Pipeline*](<Pipeline>)\.
+- Є розвитком [*Polyglot Persistence*](<Polyglot Persistence>)\.
 
 
-### Evolutions
+### Еволюції
 
-- You will usually need a [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) or an [*API Gateway*](<Proxy#api-gateway>) to segregate commands from queries\.
-- If the commands and queries become intermixed, the business logic can be merged together but the databases are left separate, resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\.
-- Both read and write backends can be split into [*Layers*](<Layers>) or [*Services*](<Services>) \(yielding [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
-- Applying [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) may further improve performance\.
-- Multiple schemas or even kinds of OLAP databases can be used simultaneously \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
+- Зазвичай вам знадобиться [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) або [*API Gateway*](<Proxy#api-gateway>), щоб відокремити commands від queries\.
+- Якщо commands і queries змішуються, бізнес\-логіку можна об'єднати, але бази даних залишити окремими, що дає [*Polyglot Persistence*](<Polyglot Persistence>)\.
+- І read, і write backends можна розділити на [*Layers*](<Layers>) або [*Services*](<Services>) \(що дає [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
+- Застосування [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) може додатково поліпшити продуктивність\.
+- Можна одночасно використовувати кілька схем або навіть видів OLAP databases \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="Diagrams of CQRS behind an API Gateway, with a single backend, with multiple OLAP databases, with layered backends, Cells for backends, and Data Grid for a database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/CQRS.png" alt="Діаграми CQRS за API Gateway, з одним backend, з кількома OLAP databases, з layered backends, Cells для backends і Data Grid для database." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+<a id="summary"></a>
 
-*Layered Services* is an umbrella pattern that conjoins:
+## Підсумок
 
-- *Three\-Layered Services* where each service [*orchestrates*](<Orchestration>) other services\.
-- *Two\-Layered Services* that form a [*Pipeline*](<Pipeline>)\.
-- *CQRS* that separates read and write request processing paths\.
+*Layered Services* - це парасольковий патерн, що поєднує:
+
+- *Three\-Layered Services*, де кожен сервіс [*оркеструє*](<Orchestration>) інші сервіси\.
+- *Two\-Layered Services*, що утворюють [*Pipeline*](<Pipeline>)\.
+- *CQRS*, що розділяє шляхи обробки read і write requests\.
 
 
-| \<\< [Fragmented metapatterns](<Fragmented metapatterns>) | ^ [Fragmented metapatterns](<Fragmented metapatterns>) ^ | [Polyglot Persistence](<Polyglot Persistence>) \>\> |
+| \<\< [Фрагментовані метапатерни](<Fragmented metapatterns>) | ^ [Фрагментовані метапатерни](<Fragmented metapatterns>) ^ | [Polyglot Persistence](<Polyglot Persistence>) \>\> |
 | --- | --- | --- |
