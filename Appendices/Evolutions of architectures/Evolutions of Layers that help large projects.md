@@ -13,29 +13,29 @@ The main drawback \(and benefit\) of [*Layers*](<Layers>) is that much or all of
 </a>
 </div>
 
-<ins>Patterns</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
+<ins>Патерни</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
 
-<ins>Goal</ins>: make the code simpler and let several teams work on the project efficiently\.
+<ins>Ціль</ins>: make the code simpler and let several teams work on the project efficiently\.
 
-<ins>Prerequisite</ins>: the low\-level business logic comprises loosely coupled subdomains\.
+<ins>Передумова</ins>: the low\-level business logic comprises loosely coupled subdomains\.
 
 It is very common for a system’s domain to consist of weakly interacting *bounded contexts* \[[DDD](<Books referenced#ddd>)\]\. They are integrated through high\-level use cases and/or [relations in data](<Shared data>)\. For such a system it is relatively easy to divide the [domain logic](<Layers#domain-business-rules-or-model>) into *Services* while leaving the integration and data layers shared, yielding a *Sandwich*\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - You get multiple specialized development teams\.
 - The largest and most complex piece of code is split into several smaller components\.
 - There is more flexibility with deployment and scaling\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Future changes in the overall structure of the domain will be harder to implement\.
 - System\-wide use cases become somewhat harder to debug as they span over many components\.
 - Performance may degrade if the *Services* and *Orchestrator* become distributed\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - Continue by splitting the *Orchestrator* and *database*, resulting in [*Orchestrated Three\-Layered Services*](<Layered Services#orchestrated-three-layered-services>)\.
 - Divide the *Orchestrator* \(by type of client\) into [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
@@ -51,15 +51,15 @@ It is very common for a system’s domain to consist of weakly interacting *boun
 </a>
 </div>
 
-<ins>Patterns</ins>: [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \([Pipeline](<Pipeline>) \([Services](<Services>)\)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
+<ins>Патерни</ins>: [Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) \([Pipeline](<Pipeline>) \([Services](<Services>)\)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
-<ins>Goal</ins>: untangle the code, support multiple teams, improve scalability\.
+<ins>Ціль</ins>: untangle the code, support multiple teams, improve scalability\.
 
-<ins>Prerequisite</ins>: use cases are sequences of loosely coupled coarse\-grained steps\.
+<ins>Передумова</ins>: use cases are sequences of loosely coupled coarse\-grained steps\.
 
 If your system has a well\-defined workflow for processing every kind of input request, it can be divided into several [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>), each hosting a few related steps of multiple use cases\. Each service subscribes to inputs from other services and/or system’s clients and publishes output events\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The code is divided into much smaller \(and simpler\) segments\.
 - It is easy to add new steps or use cases as the structure is quite flexible\.
@@ -69,14 +69,14 @@ If your system has a well\-defined workflow for processing every kind of input r
 - There is no need for explicit scheduling or thread synchronization\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The system as a whole is hard to debug\.
 - You will have to live with high latency\.
 - You may end up with too many components which are interconnected in too many ways\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - Add a [*Middleware*](<Middleware>) that supports scaling and failure recovery\.
 - Split the *Shared Database* by subdomain, yielding [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>)\.
@@ -92,15 +92,15 @@ If your system has a well\-defined workflow for processing every kind of input r
 </a>
 </div>
 
-<ins>Patterns</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
+<ins>Патерни</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
-<ins>Goal</ins>: untangle the code, support multiple teams, earn fine\-grained scalability\.
+<ins>Ціль</ins>: untangle the code, support multiple teams, earn fine\-grained scalability\.
 
-<ins>Prerequisite</ins>: the domain is hierarchical\.
+<ins>Передумова</ins>: the domain is hierarchical\.
 
 Splitting the lower layers into independent components with identical interfaces simplifies the managing code and allows the managed components to be deployed, developed, and run independently of each other\. Ideally, the mid\-layer components should participate in decision\-making so that the uppermost component is kept relatively simple\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Hierarchy is easy to develop and support with multiple teams\.
 - Individual components are straightforward to modify or replace\.
@@ -108,12 +108,12 @@ Splitting the lower layers into independent components with identical interfaces
 - The system is quite fault tolerant\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - It takes time and skill to figure out good interfaces\.
 - There are many components to administer\.
 - Latency is suboptimal for system\-wide use cases\.
 
 
-| \<\< [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) \>\> |
+| \<\< [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) \>\> |
 | --- | --- | --- |

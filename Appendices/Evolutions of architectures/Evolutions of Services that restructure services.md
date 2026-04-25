@@ -15,24 +15,24 @@
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>)\.
+<ins>Патерни</ins>: [Services](<Services>)\.
 
-<ins>Goal</ins>: get one more team to work on the project, decrease the size of an existing service\.
+<ins>Ціль</ins>: get one more team to work on the project, decrease the size of an existing service\.
 
-<ins>Prerequisite</ins>: there is a loosely coupled \(new or existing\) subdomain that does not have a dedicated service \(yet\)\.
+<ins>Передумова</ins>: there is a loosely coupled \(new or existing\) subdomain that does not have a dedicated service \(yet\)\.
 
 If you need to add a new functionality that does not naturally fit into one of the existing services, you may create a new service and maybe get a new team for it\.
 
 If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Sandwich*](<Sandwich>) stage with a shared [*Orchestrator*](<Orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - You get an extra development team\.
 - The complexity of the code decreases \(splitting an existing service\) or does not increase \(adding a new one\)\.
 - The new service is independently scalable\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - You add to the operations complexity by creating a new system component and several inter\-component dependencies\.
 - There is a new point of failure, which means that bugs and outages become more likely\.
@@ -48,11 +48,11 @@ If one of your services has grown too large, you should look for a way to subdiv
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.
 
-<ins>Goal</ins>: accept the coupling of subdomains and improve performance\.
+<ins>Ціль</ins>: accept the coupling of subdomains and improve performance\.
 
-<ins>Prerequisite</ins>: the services use compatible technologies\.
+<ins>Передумова</ins>: the services use compatible technologies\.
 
 If you see that several services communicate with each other almost as intensely as they call their internal methods, they probably belong together\.
 
@@ -60,14 +60,14 @@ If your use cases have too high a latency or you pay too much for CPU and traffi
 
 Alternatively, as domain knowledge changes \[[DDD](<Books referenced#ddd>)\], you may have to merge much of the code together only to subdivide it later along updated subdomain boundaries\. Which means you face [lots of work for no reason](https://martinfowler.com/bliki/MonolithFirst.html)\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Improved performance\.
 - It becomes easy for parts of the merged code to access each other and share data\.
 - The new merged *service* or *Monolith* is easier to debug than the original *Services*\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The development teams become even more interdependent\.
 - There is no good way to vary qualities by subdomain\.
@@ -84,36 +84,36 @@ Alternatively, as domain knowledge changes \[[DDD](<Books referenced#ddd>)\], yo
 </a>
 </div>
 
-<ins>Patterns</ins>: [Cell](<Hexagonal Architecture#cell-cluster-domain>) \([Hexagonal Architecture](<Hexagonal Architecture>), [Services](<Services>)\)\.
+<ins>Патерни</ins>: [Cell](<Hexagonal Architecture#cell-cluster-domain>) \([Hexagonal Architecture](<Hexagonal Architecture>), [Services](<Services>)\)\.
 
-<ins>Goal</ins>: reduce operational complexity, decouple subdomains, and improve performance\.
+<ins>Ціль</ins>: reduce operational complexity, decouple subdomains, and improve performance\.
 
-<ins>Prerequisite</ins>: there are distinct subdomains\.
+<ins>Передумова</ins>: there are distinct subdomains\.
 
 When there are too many services, none sees the big picture: which components are involved in a use case and why the system world the way it does\. Moreover, managing tens to hundreds of different services and databases is hard and error\-prone\.
 
 Therefore cluster services that share a subdomain into a co\-deployed cohesive *Cell*\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Managing ten *Cells* is much easier than a hundred services\.
 - More clear and independent subdomains as their interdependencies become explicit\.
-- Lower traffic as closely communicating services are now co\-located\. 
+- Lower traffic as closely communicating services are now co\-located\.
 - Lower data storage requirements as the contents of a *Cell* may [share a database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 - No boilerplate code for versioning or [data views](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a *Cell*\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The development teams that work on services that belong to a single *Cell* need to synchronize their actions\.
 - A *Cell* is usually scaled as a whole\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - Complete *Cell* encapsulation through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
 - Transform any strongly coupled *Cells* into [*Sandwiches*](<Sandwich>)\.
 
 
-| \<\< [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Services that add layers](<Evolutions of Services that add layers>) \>\> |
+| \<\< [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Services that add layers](<Evolutions of Services that add layers>) \>\> |
 | --- | --- | --- |

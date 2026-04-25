@@ -1,62 +1,62 @@
-A [*Middleware*](<Middleware>) is unlikely to be removed \(though it may be replaced\) once it is built into a system\. There are few evolutions as a *Middleware* is a third\-party product and is unlikely to be messed with:
+[*Middleware*](<Middleware>) навряд чи буде видалено \(хоча його можна замінити\), щойно його вбудовано в систему\. Еволюцій небагато, бо *Middleware* є стороннім продуктом, який навряд чи будуть змінювати:
 
-- If the *Middleware* in use does not fit the preferred mode of communication between some of your services, there is an option to deploy a second specialized *Middleware*\.
-- If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-Up Hierarchy \(Bus of Buses\)*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)\.
+- Якщо використовуване *Middleware* не відповідає бажаному режиму комунікації між деякими вашими сервісами, можна розгорнути друге спеціалізоване *Middleware*\.
+- Якщо потрібно об’єднати кілька наявних систем, це робиться додаванням ще одного шару *Middleware*, що приводить до [*Bottom\-Up Hierarchy \(Bus of Buses\)*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)\.
 
 
-## Add a secondary Middleware
+## Додати вторинне Middleware
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png" alt="A specialized middleware added to a system that already has a generic middleware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png" alt="Спеціалізоване middleware додано до системи, яка вже має узагальнене middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Patterns</ins>: [Middleware](<Middleware>)\.
+<ins>Патерни</ins>: [Middleware](<Middleware>)\.
 
-<ins>Goal</ins>: support specialized communication between [scaled](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) services\.
+<ins>Ціль</ins>: підтримати спеціалізовану комунікацію між [масштабованими](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) сервісами\.
 
-<ins>Prerequisite</ins>: the system relies on a *Middleware* for scaling\.
+<ins>Передумова</ins>: система покладається на *Middleware* для масштабування\.
 
-If the current *Middleware* is too generic for the system’s needs, you can add another one for specialized communication\. The new *Middleware* does not manage the instances of the services\.
+Якщо поточне *Middleware* надто узагальнене для потреб системи, можна додати ще одне для спеціалізованої комунікації\. Нове *Middleware* не керує екземплярами сервісів\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
-- Supports specialized communication with no need to write code for tracking the instances of services\.
-
-
-<ins>Cons</ins>: 
-
-- You still need to notify the new *Middleware* when an instance of a service is created or dies\.
-- There is an extra component to administer\.
+- Підтримує спеціалізовану комунікацію без потреби писати код для відстеження екземплярів сервісів\.
 
 
-## Merge two systems by building a Bottom\-Up Hierarchy
+<ins>Недоліки</ins>:
+
+- Вам усе одно потрібно повідомляти нове *Middleware*, коли екземпляр сервісу створюється або зникає\.
+- З’являється додатковий компонент для адміністрування\.
+
+
+## Об’єднати дві системи, побудувавши Bottom\-Up Hierarchy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png" alt="A low-level middleware interconnects several higher-level middlewares." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png" alt="Низькорівневе middleware з’єднує кілька високорівневих middlewares." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Patterns</ins>: [Bottom\-up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([Hierarchy](<Hierarchy>), [Middleware](<Middleware>)\)\.
+<ins>Патерни</ins>: [Bottom\-up Hierarchy](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([Hierarchy](<Hierarchy>), [Middleware](<Middleware>)\)\.
 
-<ins>Goal</ins>: integrate two systems without a heavy refactoring\.
+<ins>Ціль</ins>: інтегрувати дві системи без важкого рефакторингу\.
 
-<ins>Prerequisite</ins>: both systems use *Middleware*s\.
+<ins>Передумова</ins>: обидві системи використовують *Middleware*\.
 
-If we cannot change the way each subsystem’s services use its *Middleware*, we should add a new *Middleware* to connect the existing *Middleware*s\.
+Якщо ми не можемо змінити спосіб, у який сервіси кожної підсистеми використовують її *Middleware*, слід додати нове *Middleware*, щоб з’єднати наявні *Middleware*\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
-- No need to touch anything in the existing services\.
-
-
-<ins>Cons</ins>: 
-
-- Performance suffers from the double conversion between protocols\.
-- There is a new component to fail \(miserably\)\.
+- Не потрібно чіпати нічого в наявних сервісах\.
 
 
-| \<\< [Evolutions of a Pipeline](<Evolutions of a Pipeline>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>) \>\> |
+<ins>Недоліки</ins>:
+
+- Продуктивність страждає через подвійне перетворення між протоколами\.
+- З’являється новий компонент, який може відмовити \(жалюгідно\)\.
+
+
+| \<\< [Еволюції Pipeline](<Evolutions of a Pipeline>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Shared Repository](<Evolutions of a Shared Repository>) \>\> |
 | --- | --- | --- |

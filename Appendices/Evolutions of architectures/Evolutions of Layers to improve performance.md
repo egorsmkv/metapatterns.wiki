@@ -24,27 +24,27 @@ Others are new here and thus deserve more attention:
 </a>
 </div>
 
-<ins>Patterns</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
+<ins>Патерни</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
 
-<ins>Goal</ins>: improve performance\.
+<ins>Ціль</ins>: improve performance\.
 
-<ins>Prerequisite</ins>: the layers share programming language, hardware setup and qualities\.
+<ins>Передумова</ins>: the layers share programming language, hardware setup and qualities\.
 
 If your system’s development [is finished](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(no changes are expected\) and you really need that extra 5% performance improvement, then you can try merging everything back into a *Monolith* or a [*3\-Tier*](<Layers#three-tier-architecture>) system \(front, back, data\)\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Enables aggressive performance optimizations\.
 - The system may become easier to debug\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The code is frozen – it will be much harder to evolve\.
 - Your teams lose the ability to work independently\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [*Shard*](<Shards>) the entire system\.
 
@@ -57,27 +57,27 @@ If your system’s development [is finished](<Architecture and product life cycl
 </a>
 </div>
 
-<ins>Patterns</ins>: [Layers](<Layers>), [Shards](<Shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
+<ins>Патерни</ins>: [Layers](<Layers>), [Shards](<Shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
 
-<ins>Goal</ins>: scale the system\.
+<ins>Ціль</ins>: scale the system\.
 
-<ins>Prerequisite</ins>: some layers are [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) or limited to the [data of a single client](<Shards#temporary-state-create-on-demand-actors>)\.
+<ins>Передумова</ins>: some layers are [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) or limited to the [data of a single client](<Shards#temporary-state-create-on-demand-actors>)\.
 
 Multiple instances or layers can be created, with their number and deployment [varying from layer to layer](<Forces, asynchronicity, and distribution#distribution>)\. That may work seamlessly if each instance of the layer which receives an event which can start a use case knows the instance of the next layer to communicate to\. Otherwise you will need a *Load Balancer*\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Flexible scalability\.
 - Better fault tolerance\.
 - Co\-deployment with clients is possible\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - More complex operations \(more parts to keep an eye on\)\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) scales the data layer\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
@@ -91,34 +91,34 @@ Multiple instances or layers can be created, with their number and deployment [v
 </a>
 </div>
 
-<ins>Patterns</ins>: [Layers](<Layers>), [Polyglot Persistence](<Polyglot Persistence>)\.
+<ins>Патерни</ins>: [Layers](<Layers>), [Polyglot Persistence](<Polyglot Persistence>)\.
 
-<ins>Goal</ins>: optimize performance of data processing\.
+<ins>Ціль</ins>: optimize performance of data processing\.
 
-<ins>Prerequisite</ins>: there are isolated use cases for or subsets of the data\.
+<ins>Передумова</ins>: there are isolated use cases for or subsets of the data\.
 
 If you have separated *commands* \(write requests\) from *queries* \(read requests\), you can serve the queries with [read\-only replicas](<Polyglot Persistence#read-only-replicas>) of the database while the main database is reserved for the commands\.
 
 If your types of data or data processing algorithms vary, you may deploy several [specialized databases](<Polyglot Persistence#specialized-databases>), each matching a subset of your needs\. That lets you achieve the best performance in widely diverging cases\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The best performance for all the use cases\.
 - Specialized data processing algorithms out of the box\.
 - Replication may help with error recovery\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Someone will need to learn and administer all those databases\.
 - Keeping the databases consistent takes effort and the replication delay may negatively affect UX\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - Serve read and write requests with different backends according to [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
 - Separate the backend into [*services*](<Services>) which match the already separated databases\.
 
 
-| \<\< [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) \>\> |
+| \<\< [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) \>\> |
 | --- | --- | --- |

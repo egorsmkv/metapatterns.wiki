@@ -20,15 +20,15 @@ The final major drawback of [*Monolith*](<Monolith>) is the cohesiveness of its 
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>)\.
+<ins>Патерни</ins>: [Services](<Services>)\.
 
-<ins>Goal</ins>: facilitate development by multiple teams, improve the code, decouple qualities of subdomains\.
+<ins>Ціль</ins>: facilitate development by multiple teams, improve the code, decouple qualities of subdomains\.
 
-<ins>Prerequisite</ins>: there is a natural way to split the business logic into loosely coupled subdomains, and the subdomain boundaries are sure to never change in the future\.
+<ins>Передумова</ins>: there is a natural way to split the business logic into loosely coupled subdomains, and the subdomain boundaries are sure to never change in the future\.
 
 Splitting a *Monolith* into *Services* by subdomain [is risky in the early stages of a project](https://martinfowler.com/bliki/MonolithFirst.html) while the domain understanding is evolving \([in\-process *modules*](<Services#synchronous-modules-modular-monolith-modulith>) are less risky but provide fewer benefits\)\. However, this is the way to go as soon as the codebase becomes unwieldy due to its size\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Supports multiple, relatively independent and specialized development teams\.
 - Lowers the penalty imposed by the project’s size and complexity on the velocity of development and product quality\.
@@ -38,7 +38,7 @@ Splitting a *Monolith* into *Services* by subdomain [is risky in the early stage
 - A certain degree of error tolerance for asynchronous systems\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - It takes lots of work to split a *Monolith*\.
 - Any future changes to the overall structure of the domain will be hard to implement\.
@@ -55,17 +55,17 @@ Splitting a *Monolith* into *Services* by subdomain [is risky in the early stage
 </a>
 </div>
 
-<ins>Patterns</ins>: [Services](<Services>)\.
+<ins>Патерни</ins>: [Services](<Services>)\.
 
-<ins>Goal</ins>: [stop digging](https://en.wikipedia.org/wiki/Law_of_holes), get some work for novices who don’t know the entire project\.
+<ins>Ціль</ins>: [stop digging](https://en.wikipedia.org/wiki/Law_of_holes), get some work for novices who don’t know the entire project\.
 
-<ins>Prerequisite</ins>: the new functionality you are adding or the part you are splitting is weakly coupled to the bulk of the existing *Monolith*\.
+<ins>Передумова</ins>: the new functionality you are adding or the part you are splitting is weakly coupled to the bulk of the existing *Monolith*\.
 
 If your [*Monolith*](<Monolith>) is already hard to manage, but a new functionality is needed, you can try dedicating a separate service to the new feature\(s\)\. This way the *Monolith* does not become larger – it is even possible that you will move a part of its code to the newly established service\.
 
 If you are not adding a new feature but need to change an old one – use the chance to make the existing *Monolith* smaller by first separating the functionality which you are going to change from its bulk\. At the very minimum this two\-step process lowers the probability of breaking something unrelated to the changes of behavior required\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The legacy code does not increase in size and complexity\.
 - The new service is transferred to a dedicated team which does not need to know the legacy system\.
@@ -75,14 +75,14 @@ If you are not adding a new feature but need to change an old one – use the ch
 - The new service can be scaled independently\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The new service will have a hard time sharing data or code with the main application\.
 - Use cases that involve both the new service and the old application are hard to debug\.
 - There is a moderate performance penalty for using the service\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [Continue disassembling](https://martinfowler.com/bliki/StranglerFigApplication.html) the *Monolith*\.
 
@@ -95,15 +95,15 @@ If you are not adding a new feature but need to change an old one – use the ch
 </a>
 </div>
 
-<ins>Patterns</ins>: [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
+<ins>Патерни</ins>: [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
 
-<ins>Goal</ins>: decrease the complexity of the code, make it easy to experiment with the steps of data processing, distribute the task over multiple CPU cores, processors or computers\.
+<ins>Ціль</ins>: decrease the complexity of the code, make it easy to experiment with the steps of data processing, distribute the task over multiple CPU cores, processors or computers\.
 
-<ins>Prerequisite</ins>: the domain can be represented as a sequence of coarse\-grained data processing steps\.
+<ins>Передумова</ins>: the domain can be represented as a sequence of coarse\-grained data processing steps\.
 
 If you can treat your application as a chain of independent steps that transform the input data, you can rely on the OS to schedule them and you can also dedicate a development team to each of the steps\. This is the default solution for a system that [processes a stream](<Four kinds of software#streaming-continuous-raw-data-input>) of a single type of data \(video, audio, measurements\)\. It has excellent flexibility\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Nearly abolishes the influence of project size on development velocity\.
 - The project’s teams become almost independent\.
@@ -113,13 +113,13 @@ If you can treat your application as a chain of independent steps that transform
 - Does not need any manual scheduling or thread synchronization\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Latency may skyrocket\.
 - As the number of supported scenarios grows, so does the number of components and *pipelines*\. Soon there’ll be nobody who understands the system as a whole\.
 
 
-## Further steps
+## Подальші кроки
 
 As your knowledge of the domain and your business requirements change, you may need to move some functionality between the services to keep them loosely coupled\. Sometimes you have to merge two or three services together\. So it goes\.
 
@@ -151,5 +151,5 @@ Each service, being a smaller *Monolith*, may evolve on its own\. Most of the ev
 </a>
 </div>
 
-| \<\< [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) \>\> |
+| \<\< [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) \>\> |
 | --- | --- | --- |

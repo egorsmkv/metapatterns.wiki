@@ -14,21 +14,21 @@ Other cases are better solved by extracting the logic that manipulates multiple 
 </a>
 </div>
 
-<ins>Patterns</ins>: [Shards](<Shards>), [Middleware](<Middleware>), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Shards](<Shards>), [Middleware](<Middleware>), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: simplify communication between shards, their deployment, and recovery\.
+<ins>Ціль</ins>: simplify communication between shards, their deployment, and recovery\.
 
-<ins>Prerequisite</ins>: many shards need to exchange information, some may fail\.
+<ins>Передумова</ins>: many shards need to exchange information, some may fail\.
 
 A *Middleware* transports messages between shards, checks their health and recovers ones which have crashed\. It may manage data replication and deployment of software updates as well\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The shards become simpler because they don’t need to track each other\.
 - There are many good third\-party implementations\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Performance may degrade\.
 - Components of the *Middleware* are new points of failure\.
@@ -42,22 +42,22 @@ A *Middleware* transports messages between shards, checks their health and recov
 </a>
 </div>
 
-<ins>Patterns</ins>: [Shards](<Shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Shards](<Shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: simplify the code on the client side, hide your implementation from clients\.
+<ins>Ціль</ins>: simplify the code on the client side, hide your implementation from clients\.
 
-<ins>Prerequisite</ins>: each client connects directly to the shard which owns their data\.
+<ins>Передумова</ins>: each client connects directly to the shard which owns their data\.
 
 The client application may know the address of the shard which serves it and connect to it without intermediaries\. That is the fastest means of communication, but it prevents you from changing the number of shards or other details of your implementation without updating all the clients, which may be unachievable\. An intermediary may help\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Your system becomes isolated from its clients\.
 - You can put generic aspects into the *Proxy* instead of implementing them in the shards\.
 - *Proxies* are readily available\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The extra network hop increases latency unless you deploy the *Sharding Proxy* as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) co\-located with every client, which brings back the issue of client software updates\.
 - The *Sharding Proxy* is a single point of failure unless [*replicated*](<Shards#persistent-copy-replica>)\.
@@ -71,15 +71,15 @@ The client application may know the address of the shard which serves it and con
 </a>
 </div>
 
-<ins>Patterns</ins>: [Shards](<Shards>), [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Shards](<Shards>), [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: isolate the shards from awareness of each other\.
+<ins>Ціль</ins>: isolate the shards from awareness of each other\.
 
-<ins>Prerequisite</ins>: the shards are coupled via their high\-level logic\.
+<ins>Передумова</ins>: the shards are coupled via their high\-level logic\.
 
 When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) are the simplest examples\), the way to follow is to extract all such scenarios into a dedicated stateless module\. That makes the shards independent of each other\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The shards don’t have to be aware of each other\.
 - The high\-level logic can be written in a high\-level language by a dedicated team\.
@@ -87,18 +87,18 @@ When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapRe
 - The main code should become much simpler\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Latency will increase\.
 - The *Orchestrator* becomes a single point of failure with a good chance to corrupt your data\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [*Shard* or *replicate* the *Orchestrator*](<Orchestrator#scaled>) to support higher load and to remain online if it fails\.
 - *Persist* the *Orchestrator* \(give it a dedicated database\) to make sure that it does not leave half\-committed transactions upon failure\.
 - *Divide* the *Orchestrator* [into *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) or a [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>) if you have multiple kinds of clients or workflows, respectively\.
 
 
-| \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |
+| \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |
 | --- | --- | --- |

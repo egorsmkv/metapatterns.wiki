@@ -1,94 +1,94 @@
-The descriptions of most [metapatterns](<Metapatterns>) follow the same format:
+Описи більшості [метапатернів](<Metapatterns>) мають однаковий формат:
 
-### Diagram
+### Діаграма
 
-The structural diagram \(in *abstractness\-subdomain\-sharding* [coordinates](<Metapatterns#the-system-of-coordinates>)\) of a typical application of the metapattern\. Please note that in practice the number and types of components and their interactions may vary:
+Структурна діаграма типового застосування метапатерна в [координатах](<Metapatterns#the-system-of-coordinates>) *абстрактність\-піддомен\-шардинг*\. Зверніть увагу, що на практиці кількість і типи компонентів та їхні взаємодії можуть відрізнятися:
 
-- Even though most diagrams show 3 *layers* or *services*, there are many 2\-layered or 4\-layered systems, while the number of services may often be greater than 10\.
-- [*Extension metapatterns*](<Extension metapatterns>) add a *layer* \(or a *layer of services*\) to an existing system, which is shown as [*Services*](<Services>), but may instead comprise [*Shards*](<Shards>), [*Layers*](<Layers>) or even a [*Monolith*](<Monolith>)\.
-- Subtypes of [*Hierarchy*](<Hierarchy>) or [*Mesh*](<Mesh>) differ in their topologies\. Only one is shown\.
-- Components of metapatterns may communicate in various ways that include in\-process calls, RPC, asynchronous messaging or streams\. Only one of them is shown\. Optional communication pathways may appear as dashed arrows\.
-
-
-Most diagrams feature the following colors:
-
-- [*Use cases*](<Layers#application-use-cases-or-integration>) \(aka integration, orchestration, workflow or application logic\) are shown in green\. Those are high\-level scenarios executed by user actions or signals from hardware which keep the system acting as a whole\. Use cases are *what* your software does\.
-- *Domain logic* \(business rules\), shown in blue, is the set of algorithms that models the real\-world system your software describes\. It is *how* your system solves its tasks\.
-- *Generic code* is white\. It stands for tools and libraries unrelated to your business\. Examples include communication protocols, data compression and common maths\.
-- *Data* is gray\. It includes business\-critical in\-memory state \(e\.g\. user’s session\) and persistent storage \(in a database or files\)\.
+- Хоча більшість діаграм показує 3 *шари* або *сервіси*, існує багато 2\-шарових або 4\-шарових систем, а кількість сервісів часто може перевищувати 10\.
+- [*Метапатерни розширення*](<Extension metapatterns>) додають *шар* \(або *шар сервісів*\) до наявної системи, яку показано як [*Services*](<Services>), але натомість вона може складатися з [*Shards*](<Shards>), [*Layers*](<Layers>) або навіть [*Monolith*](<Monolith>)\.
+- Підтипи [*Hierarchy*](<Hierarchy>) або [*Mesh*](<Mesh>) відрізняються своїми топологіями\. Показано лише одну\.
+- Компоненти метапатернів можуть взаємодіяти різними способами: через виклики всередині процесу, RPC, асинхронні повідомлення або потоки\. Показано лише один із них\. Необов’язкові шляхи комунікації можуть відображатися пунктирними стрілками\.
 
 
-[*Use cases*](<Layers#application-use-cases-or-integration>) and [*domain logic*](<Layers#domain-business-rules-or-model>) comprise *business logic* \[[PEAA](<Books referenced#peaa>)\] – the code that makes your software different from whatever else is on the market\. It is this part of the system which your customers pay for, and it usually is much larger than the other parts, which makes business logic the primary focus of development\.
+На більшості діаграм використовуються такі кольори:
 
-In [*choreographed*](<Choreography>) systems use cases are defined by the web of communication channels instead of code inside the system’s components\. That is represented by green arrows and overall lack of green areas on corresponding diagrams\.
-
-### Abstract
-
-*Motto* and the design goal\.
-
-<ins>Known as:</ins> the list of aliases for the general metapattern\.
-
-<ins>Structure:</ins> a short description of the structure of the metapattern\.
-
-<ins>Type:</ins> system topology, extension component, or implementation\.
-
-- A *system topology* \([*Layers*](<Layers>), [*Services*](<Services>) and few others derived from them\) makes the backbone of any system\.
-- An *extension component* is an addition to a *system topology* which modifies its properties\.
-- An *implementation* shows the internal structure of a component, indistinguishable to its clients\.
+- [*Сценарії використання*](<Layers#application-use-cases-or-integration>) \(також інтеграційна, оркестраційна, workflow або прикладна логіка\) показано зеленим\. Це високорівневі сценарії, що виконуються діями користувача або сигналами від апаратури й утримують систему як єдине ціле\. Сценарії використання — це те, *що* робить ваше програмне забезпечення\.
+- *Доменна логіка* \(бізнес\-правила\), показана синім, — це набір алгоритмів, що моделює реальну систему, яку описує ваше програмне забезпечення\. Це те, *як* ваша система розв’язує свої задачі\.
+- *Узагальнений код* білий\. Він позначає інструменти й бібліотеки, не пов’язані з вашим бізнесом\. Приклади: комунікаційні протоколи, стиснення даних і загальна математика\.
+- *Дані* сірі\. Вони включають критичний для бізнесу стан у пам’яті \(наприклад, сесію користувача\) і постійне сховище \(у базі даних або файлах\)\.
 
 
-A short *table of benefits and drawbacks*\.
+[*Сценарії використання*](<Layers#application-use-cases-or-integration>) і [*доменна логіка*](<Layers#domain-business-rules-or-model>) утворюють *бізнес\-логіку* \[[PEAA](<Books referenced#peaa>)\] — код, що відрізняє ваше програмне забезпечення від усього іншого на ринку\. Саме за цю частину системи платять ваші клієнти, і зазвичай вона значно більша за інші частини, тому бізнес\-логіка є головним фокусом розробки\.
 
-<ins>References:</ins> select articles and books that describe the topic\.
+У [*хореографованих*](<Choreography>) системах сценарії використання визначаються мережею комунікаційних каналів, а не кодом усередині компонентів системи\. Це позначено зеленими стрілками й загальною відсутністю зелених ділянок на відповідних діаграмах\.
 
-After that, follow two or three paragraphs of facts and ideas about the metapattern \.
+### Анотація
 
-### Performance
+*Гасло* й ціль проєктування\.
 
-This section discusses the performance of the subject metapattern in scenarios which vary in their extent: simple requests or events that relate to a single subsystem are usually processed much faster than those that touch multiple components\.
+<ins>Відомий як:</ins> список синонімів загального метапатерна\.
 
-There are two kinds of performance: latency and throughput\. Low latency is possible only if few components are involved because inter\-component communication, especially in distributed systems, increases latency\. Contrariwise, throughput depends on the number of components that work in parallel, thus it scales together with the system\.
+<ins>Структура:</ins> короткий опис структури метапатерна\.
 
-This section may also discuss optimization techniques that apply to the metapattern\.
+<ins>Тип:</ins> топологія системи, компонент розширення або реалізація\.
 
-### Dependencies
-
-Some components of the metapattern depend on other components\. If a component changes, everything that depends on it may need to be re\-tested with the updated version\. If a component’s interface changes, all the components that depend on it must be updated\. Therefore, components that evolve quickly should depend on others, not the other way around\.
-
-Some patterns, like [*Hexagonal Architecture*](<Hexagonal Architecture>), use [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) to break dependencies\. An *Adapter* depends on components on both sides of itself, making those components independent of each other\. The *Adapters* are small enough to update quickly and may easily be replaced with stubs for testing or running a component in isolation\.
-
-### Applicability
-
-Here follows a list of types of projects which may benefit from applying the architecture under review, and another list of those which it is more likely to hurt\.
-
-### Relations
-
-These are shown through an optional sequence of diagrams, showing the \(*extension* or *implementation*\) metapattern applied to various kinds of architectures, followed by a list of relations between the current and other metapatterns\.
-
-### Variants and examples
-
-A metapattern usually unites many variations of several patterns\. Here we may have a section per dimension of variability and often a section with well\-known patterns and architectures that match the metapattern\.
-
-When a pattern is listed under several metapatterns \(as often seen with extension components\), the headers of the multiple pattern descriptions cross\-link to each other\.
-
-In other cases I had to include several variants that do not properly belong to the metapattern under review, just to avoid confusion with terminology and point the reader to a right chapter\. For example, [*Modular Monolith*](<Monolith#misapplied-modular-monolith-modulith>) has a module per subdomain, thus it belongs to [*Services*](<Services>) rather than [*Monolith*](<Monolith>)\. Still, when the chapter on *Monolith* was not mentioning it, I was blamed for misunderstanding the monolithic architecture\. Such patterns are marked as \(misapplied\) or \(inexact\)\.
-
-I tried to show the difference between synonymous names for every variant or example whenever I could identify one\.
-
-### Evolutions
-
-This covers a brief summary of possible changes to the architecture under review\. Each change leads to a new architecture which usually matches another metapattern\.
-
-[Appendix E](<Evolutions of architectures>) discusses many evolutions in greater detail:
-
-- A diagram that shows the original and resulting structure\.
-- The list of patterns, present in the resulting architecture\. More general forms of each pattern are given in parentheses, i\.e\. Pattern \(Metapattern \(Parent Metapattern\)\)\.
-- The goal\(s\) of the transition\.
-- The prerequisites that enable the change\.
-- A short description of the change and the resulting system\.
-- Lists of pros and cons of the evolution\.
-- An optional list of metapatterns that the resulting system may evolve into and their benefits in the context of the current evolution\.
+- *Топологія системи* \([*Layers*](<Layers>), [*Services*](<Services>) і кілька похідних від них\) утворює основу будь\-якої системи\.
+- *Компонент розширення* — це додаток до *топології системи*, який змінює її властивості\.
+- *Реалізація* показує внутрішню структуру компонента, невидиму для його клієнтів\.
 
 
-| \<\< [Evolutions of a Sandwich](<Evolutions of a Sandwich>) | ^ [Appendices](<Appendices>) ^ | [Glossary](<Glossary>) \>\> |
+Коротка *таблиця переваг і недоліків*\.
+
+<ins>Джерела:</ins> вибрані статті й книжки, що описують тему\.
+
+Після цього йдуть два або три абзаци фактів та ідей про метапатерн\.
+
+### Продуктивність
+
+Ця секція обговорює продуктивність відповідного метапатерна в сценаріях різного масштабу: прості запити або події, що стосуються однієї підсистеми, зазвичай обробляються значно швидше, ніж ті, що зачіпають багато компонентів\.
+
+Є два види продуктивності: затримка й пропускна здатність\. Низька затримка можлива лише тоді, коли залучено небагато компонентів, бо міжкомпонентна комунікація, особливо в розподілених системах, збільшує затримку\. Натомість пропускна здатність залежить від кількості компонентів, що працюють паралельно, тому масштабується разом із системою\.
+
+Ця секція також може обговорювати техніки оптимізації, застосовні до метапатерна\.
+
+### Залежності
+
+Деякі компоненти метапатерна залежать від інших компонентів\. Якщо компонент змінюється, усе, що від нього залежить, може потребувати повторного тестування з оновленою версією\. Якщо змінюється інтерфейс компонента, потрібно оновити всі компоненти, що від нього залежать\. Тому компоненти, які швидко еволюціонують, мають залежати від інших, а не навпаки\.
+
+Деякі патерни, як [*Hexagonal Architecture*](<Hexagonal Architecture>), використовують [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), щоб розірвати залежності\. *Adapter* залежить від компонентів по обидва боки від себе, роблячи ці компоненти незалежними один від одного\. *Adapters* достатньо малі, щоб їх швидко оновлювати, і їх легко замінити стабами для тестування або запуску компонента ізольовано\.
+
+### Застосовність
+
+Тут наведено список типів проєктів, які можуть виграти від застосування розглянутої архітектури, і ще один список тих, яким вона, найімовірніше, зашкодить\.
+
+### Зв’язки
+
+Вони показані через необов’язкову послідовність діаграм, що демонструють \(*розширювальний* або *реалізаційний*\) метапатерн, застосований до різних видів архітектур, після чого йде список зв’язків між поточним та іншими метапатернами\.
+
+### Варіанти й приклади
+
+Метапатерн зазвичай об’єднує багато варіацій кількох патернів\. Тут може бути секція для кожного виміру варіативності й часто секція з відомими патернами та архітектурами, що відповідають метапатерну\.
+
+Коли патерн наведено в кількох метапатернах \(як часто буває з компонентами розширення\), заголовки кількох описів патерна мають перехресні посилання один на одного\.
+
+В інших випадках мені довелося включити кілька варіантів, які насправді не належать до розглянутого метапатерна, лише щоб уникнути плутанини з термінологією й спрямувати читача до правильного розділу\. Наприклад, [*Modular Monolith*](<Monolith#misapplied-modular-monolith-modulith>) має модуль на піддомен, тому належить до [*Services*](<Services>), а не до [*Monolith*](<Monolith>)\. Проте, коли розділ про *Monolith* його не згадував, мене звинувачували в нерозумінні монолітної архітектури\. Такі патерни позначені як \(misapplied\) або \(inexact\)\.
+
+Я намагався показати різницю між синонімічними назвами для кожного варіанта або прикладу, коли міг її виявити\.
+
+### Еволюції
+
+Тут наведено короткий підсумок можливих змін розглянутої архітектури\. Кожна зміна веде до нової архітектури, яка зазвичай відповідає іншому метапатерну\.
+
+[Додаток E](<Evolutions of architectures>) обговорює багато еволюцій докладніше:
+
+- Діаграма, що показує початкову й підсумкову структуру\.
+- Список патернів, присутніх у підсумковій архітектурі\. Загальніші форми кожного патерна наведено в дужках, тобто Pattern \(Metapattern \(Parent Metapattern\)\)\.
+- Ціль\(і\) переходу\.
+- Передумови, що уможливлюють зміну\.
+- Короткий опис зміни й підсумкової системи\.
+- Списки переваг і недоліків еволюції\.
+- Необов’язковий список метапатернів, у які може еволюціонувати підсумкова система, та їхніх переваг у контексті поточної еволюції\.
+
+
+| \<\< [Еволюції Sandwich](<Evolutions of a Sandwich>) | ^ [Додатки](<Appendices>) ^ | [Глосарій](<Glossary>) \>\> |
 | --- | --- | --- |

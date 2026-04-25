@@ -1,42 +1,42 @@
-Though I don’t think that you should be reading this, this book contains a few useful appendices:
+Хоч я й не думаю, що вам варто це читати, ця книжка містить кілька корисних додатків:
 
-- The [list of books referenced](<Books referenced>) in the text\. Many of them are actually good to read\.
-- The [list of evolutions](<Evolutions of architectures>) of architectures\. It is very boring to read and should rather be consulted as need arises\.
-- A short [description of the structure of metapattern chapters](<Format of a metapattern>)\.
-- The [glossary](<Glossary>), probably redundant\.
-- The [history of changes](<History of changes>) \(revisions\)\.
-- The [index of patterns](<Index of patterns>) described in the book\. This one may be handy\.
+- [Список книжок, на які є посилання](<Books referenced>) у тексті\. Багато з них справді варто прочитати\.
+- [Список еволюцій](<Evolutions of architectures>) архітектур\. Його дуже нудно читати, тож краще звертатися до нього за потреби\.
+- Короткий [опис структури розділів про метапатерни](<Format of a metapattern>)\.
+- [Глосарій](<Glossary>), мабуть, надлишковий\.
+- [Історія змін](<History of changes>) \(редакції\)\.
+- [Покажчик патернів](<Index of patterns>), описаних у книжці\. Він може стати в пригоді\.
 
 
-## Contents:
+## Зміст:
 
-- [Acknowledgements](<Acknowledgements>)
-- [Books referenced](<Books referenced>)
-- [Copyright](<Copyright>)
-- [Disclaimer](<Disclaimer>)
-- [Evolutions of architectures](<Evolutions of architectures>)
-  - [Evolutions of a Monolith that lead to Shards](<Evolutions of a Monolith that lead to Shards>)
-  - [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>)
-  - [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>)
-  - [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>)
-  - [Evolutions of Shards that share data](<Evolutions of Shards that share data>)
-  - [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>)
-  - [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>)
-  - [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>)
-  - [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>)
-  - [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>)
-  - [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>)
-  - [Evolutions of Services that add layers](<Evolutions of Services that add layers>)
-  - [Evolutions of a Pipeline](<Evolutions of a Pipeline>)
-  - [Evolutions of a Middleware](<Evolutions of a Middleware>)
-  - [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>)
-  - [Evolutions of a Proxy](<Evolutions of a Proxy>)
-  - [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>)
-  - [Evolutions of a Sandwich](<Evolutions of a Sandwich>)
-- [Format of a metapattern](<Format of a metapattern>)
-- [Glossary](<Glossary>)
-- [History of changes](<History of changes>)
-- [Index of patterns](<Index of patterns>)
+- [Подяки](<Acknowledgements>)
+- [Книжки, на які є посилання](<Books referenced>)
+- [Авторські права](<Copyright>)
+- [Відмова від відповідальності](<Disclaimer>)
+- [Еволюції архітектур](<Evolutions of architectures>)
+  - [Еволюції Monolith, що ведуть до Shards](<Evolutions of a Monolith that lead to Shards>)
+  - [Еволюції Monolith, що приводять до Layers](<Evolutions of a Monolith that result in Layers>)
+  - [Еволюції Monolith, що створюють Services](<Evolutions of a Monolith that make Services>)
+  - [Еволюції Monolith, що спираються на Plugins](<Evolutions of a Monolith that rely on Plugins>)
+  - [Еволюції Shards, що спільно використовують дані](<Evolutions of Shards that share data>)
+  - [Еволюції Shards, що спільно використовують логіку](<Evolutions of Shards that share logic>)
+  - [Еволюції Layers, що створюють більше шарів](<Evolutions of Layers that make more layers>)
+  - [Еволюції Layers, що допомагають великим проєктам](<Evolutions of Layers that help large projects>)
+  - [Еволюції Layers для поліпшення продуктивності](<Evolutions of Layers to improve performance>)
+  - [Еволюції Layers для здобуття гнучкості](<Evolutions of Layers to gain flexibility>)
+  - [Еволюції Services, що перебудовують сервіси](<Evolutions of Services that restructure services>)
+  - [Еволюції Services, що додають шари](<Evolutions of Services that add layers>)
+  - [Еволюції Pipeline](<Evolutions of a Pipeline>)
+  - [Еволюції Middleware](<Evolutions of a Middleware>)
+  - [Еволюції Shared Repository](<Evolutions of a Shared Repository>)
+  - [Еволюції Proxy](<Evolutions of a Proxy>)
+  - [Еволюції Orchestrator](<Evolutions of an Orchestrator>)
+  - [Еволюції Sandwich](<Evolutions of a Sandwich>)
+- [Формат метапатерна](<Format of a metapattern>)
+- [Глосарій](<Glossary>)
+- [Історія змін](<History of changes>)
+- [Покажчик патернів](<Index of patterns>)
 
-| \<\< [Choose your own architecture](<Choose your own architecture>) | ^ [Home](<Home>) ^ | [Acknowledgements](<Acknowledgements>) \>\> |
+| \<\< [Оберіть власну архітектуру](<Choose your own architecture>) | ^ [Головна](<Home>) ^ | [Подяки](<Acknowledgements>) \>\> |
 | --- | --- | --- |

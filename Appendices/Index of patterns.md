@@ -78,7 +78,7 @@
 
 [Bus of Buses](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>)
 
-[Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \(read\-through\) 
+[Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>) \(read\-through\)
 
 [Cache\-Aside](<Polyglot Persistence#database-cache-cache-aside>)
 
@@ -592,5 +592,5 @@
 
 [Write\-Through Cache](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)
 
-| \<\< [History of changes](<History of changes>) | ^ [Appendices](<Appendices>) ^ | [Home](<Home>) \>\> |
+| \<\< [Історія змін](<History of changes>) | ^ [Додатки](<Appendices>) ^ | [Головна](<Home>) \>\> |
 | --- | --- | --- |

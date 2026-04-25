@@ -1,66 +1,66 @@
-It usually makes little sense to get rid of a [*Proxy*](<Proxy>) once it is integrated into a system\. Its only real drawback is a slight increase in latency for user requests which may be helped through creation of [bypass channels](<Proxy#half-proxy>) between the clients and a service that needs low latency\. The other drawback of the pattern, the *Proxy*’s being a single point of failure, is countered by deploying multiple instances of the *Proxy*\.
+Зазвичай немає особливого сенсу позбуватися [*Proxy*](<Proxy>) після того, як його інтегровано в систему\. Його єдиний справжній недолік — невелике збільшення затримки для запитів користувачів, якому можна зарадити створенням [обхідних каналів](<Proxy#half-proxy>) між клієнтами й сервісом, якому потрібна низька затримка\. Інший недолік патерна, те що *Proxy* є єдиною точкою відмови, компенсується розгортанням кількох екземплярів *Proxy*\.
 
-As *Proxies* are usually third\-party products, there is very little we can change about them:
+Оскільки *Proxies* зазвичай є сторонніми продуктами, ми можемо змінити в них дуже мало:
 
-- We can add another kind of a *Proxy* on top of the existing one\.
-- We can use a stack of *Proxies* per client, making [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Можна додати інший вид *Proxy* поверх наявного\.
+- Можна використовувати стек *Proxies* для кожного клієнта, створюючи [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
-## Add another Proxy
+## Додати ще один Proxy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png" alt="A proxy is added on top of an existing proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20add%20Proxy.png" alt="Proxy додано поверх наявного proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Patterns</ins>: [Proxy](<Proxy>), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Proxy](<Proxy>), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: avoid implementing generic functionality\.
+<ins>Ціль</ins>: уникнути реалізації узагальненої функціональності\.
 
-<ins>Prerequisite</ins>: you don't have this kind of *Proxy* yet\.
+<ins>Передумова</ins>: у вас ще немає такого виду *Proxy*\.
 
-A system is not limited to a single kind of *Proxies*\. As a *Proxy* represents your system without changing its function, *Proxies* are transparent, thus they are stackable\.
+Система не обмежена одним видом *Proxies*\. Оскільки *Proxy* представляє вашу систему, не змінюючи її функції, *Proxies* прозорі, а отже їх можна складати в стек\.
 
-It often makes sense to colocate software *Proxies* or use a multifunctional *Proxy* to reduce the number of network hops between the clients and the system\. However, in a highly loaded system *Proxies* may be resource\-hungry, thus in some cases colocation strikes back\.
+Часто має сенс колокувати програмні *Proxies* або використовувати багатофункціональний *Proxy*, щоб зменшити кількість мережевих переходів між клієнтами й системою\. Однак у сильно навантаженій системі *Proxies* можуть споживати багато ресурсів, тож у деяких випадках колокація дає зворотний ефект\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
-- You get another aspect of your system implemented for you\.
-
-
-<ins>Cons</ins>: 
-
-- Latency degrades\.
-- More work for admins\.
-- Another point of possible failure\.
+- Ще один аспект вашої системи реалізовано за вас\.
 
 
-## Deploy a Proxy per client type
+<ins>Недоліки</ins>:
+
+- Затримка погіршується\.
+- Більше роботи для адміністраторів\.
+- Ще одна можлива точка відмови\.
+
+
+## Розгорнути Proxy для кожного типу клієнта
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png" alt="A proxy is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Proxy%20to%20Backends%20for%20Frontends.png" alt="Proxy поділено на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Patterns</ins>: [Proxy](<Proxy>), [Backends for Frontends](<Backends for Frontends (BFF)>)\.
+<ins>Патерни</ins>: [Proxy](<Proxy>), [Backends for Frontends](<Backends for Frontends (BFF)>)\.
 
-<ins>Goal</ins>: let the aspects of communication vary among kinds of clients\.
+<ins>Ціль</ins>: дати аспектам комунікації змінюватися між видами клієнтів\.
 
-<ins>Prerequisite</ins>: your system serves several kinds of clients\.
+<ins>Передумова</ins>: ваша система обслуговує кілька видів клієнтів\.
 
-If you have internal and external clients, or admins and users, you may want to vary the setup of *Proxies* for each kind of client, sometimes to the extent of physically separating network communication paths, so that each kind of client is treated according to its bandwidth, priority and permissions\.
+Якщо у вас є внутрішні й зовнішні клієнти або адміністратори й користувачі, може знадобитися варіювати налаштування *Proxies* для кожного виду клієнта, іноді аж до фізичного розділення шляхів мережевої комунікації, щоб кожен вид клієнта оброблявся відповідно до своєї пропускної здатності, пріоритету й дозволів\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
-- It is easy to set up various aspects of communication for a group of clients\.
-
-
-<ins>Cons</ins>: 
-
-- More work for admins as the *Proxies* are duplicated\.
+- Легко налаштувати різні аспекти комунікації для групи клієнтів\.
 
 
-| \<\< [Evolutions of a Shared Repository](<Evolutions of a Shared Repository>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of an Orchestrator](<Evolutions of an Orchestrator>) \>\> |
+<ins>Недоліки</ins>:
+
+- Більше роботи для адміністраторів, бо *Proxies* дублюються\.
+
+
+| \<\< [Еволюції Shared Repository](<Evolutions of a Shared Repository>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Orchestrator](<Evolutions of an Orchestrator>) \>\> |
 | --- | --- | --- |

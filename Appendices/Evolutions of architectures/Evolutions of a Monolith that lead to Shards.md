@@ -14,22 +14,22 @@ One of the main drawbacks of the monolithic architecture is its lack of scalabil
 </a>
 </div>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Mesh](<Mesh>)\.
+<ins>Патерни</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Mesh](<Mesh>)\.
 
-<ins>Goal</ins>: scale a low\-latency application with weakly coupled data\.
+<ins>Ціль</ins>: scale a low\-latency application with weakly coupled data\.
 
-<ins>Prerequisite</ins>: the application’s data can be split into semi\-independent parts\.
+<ins>Передумова</ins>: the application’s data can be split into semi\-independent parts\.
 
 It is possible to run several instances of an application \(*shards*\), with each instance owning a part of the data\. For example, a chat may deploy 16 servers , each responsible for a subset of users whose hashed names end in specific 4 bits \(0 to 15\)\. However, some scenarios \(renaming a user, adding a contact\) may require the shards to intercommunicate\. And the more coupled the shards become, the more complex a *mesh engine* is required to support their interactions, up to implementing distributed transactions, at that point you will have written a distributed database\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The system scales to a predefined number of instances\.
 - Perfect fault tolerance if [replication](<Shards#persistent-copy-replica>) and error recovery are implemented\.
 - Latency is kept low\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Direct communication between shards \(the mesh engine logic\) is likely to be quite complex\.
 - Intershard transactions are slow and/or complicated and may corrupt data if undertested\.
@@ -44,22 +44,22 @@ It is possible to run several instances of an application \(*shards*\), with eac
 </a>
 </div>
 
-<ins>Patterns</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: scale an application with sliceable data\.
+<ins>Ціль</ins>: scale an application with sliceable data\.
 
-<ins>Prerequisite</ins>: the application’s data can be sliced into independent, self\-sufficient parts\.
+<ins>Передумова</ins>: the application’s data can be sliced into independent, self\-sufficient parts\.
 
 If all the data a user operates on, directly or indirectly, is never accessed by other users, then multiple independent instances \(*shards*\) of the application can be deployed, each owning an instance of a database\. A special kind of *Proxy*, called *Sharding Proxy*, redirects a user request to a shard that has the user’s data\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Perfect static \(predefined number of instances\) scalability\.
 - Failure of a shard does not affect users of other shards\.
 - [*Canary Release*](https://martinfowler.com/bliki/CanaryRelease.html) is supported\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The *Sharding Proxy* is a single point of failure unless [*replicated*](<Shards#persistent-copy-replica>) and increases latency unless deployed as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>)\.
 
@@ -72,15 +72,15 @@ If all the data a user operates on, directly or indirectly, is never accessed by
 </a>
 </div>
 
-<ins>Patterns</ins>: [Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: achieve scalability with little effort\.
+<ins>Ціль</ins>: achieve scalability with little effort\.
 
-<ins>Prerequisite</ins>: there is persistent data of manageable size\.
+<ins>Передумова</ins>: there is persistent data of manageable size\.
 
 As data moves into a dedicated layer \([*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) or [*Shared File System*](<Shared Repository#shared-file-system>)\), the application becomes stateless and instances of it can be created and destroyed dynamically depending on the load\. However, the *Shared Repository* becomes the system’s bottleneck unless [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is used\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Easy to implement\.
 - Dynamic scalability\.
@@ -88,7 +88,7 @@ As data moves into a dedicated layer \([*Shared Database*](<Shared Repository#sh
 - [*Canary Release*](https://martinfowler.com/bliki/CanaryRelease.html) is supported\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The database limits the system’s scalability and performance\.
 - The *Load Balancer* and *Shared Repository* increase latency and are single points of failure\.
@@ -102,15 +102,15 @@ As data moves into a dedicated layer \([*Shared Database*](<Shared Repository#sh
 </a>
 </div>
 
-<ins>Patterns</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand-actors>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel>)\), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Create on Demand](<Shards#temporary-state-create-on-demand-actors>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), [Virtualizer](<Microkernel#virtualizer-hypervisor-container-orchestrator-distributed-runtime>) \([Microkernel](<Microkernel>)\), [Layers](<Layers>)\.
 
-<ins>Goal</ins>: very low latency, dynamic scalability, and failure isolation\.
+<ins>Ціль</ins>: very low latency, dynamic scalability, and failure isolation\.
 
-<ins>Prerequisite</ins>: each client’s data is small and independent of other clients\.
+<ins>Передумова</ins>: each client’s data is small and independent of other clients\.
 
 Each client gets an instance of the application which preloads their data into memory\. This way all the data is instantly accessible and a processing fault from one client never affects the other clients\. As systems tend to have thousands to millions of clients, it is inefficient to spawn a process per client\. Instead, more lightweight entities are used: a web app in a browser or an *actor* in a [distributed framework](<Services#distributed-runtime-backend-actors>)\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Nearly perfect dynamic scalability \(limited by the persistence layer\)\.
 - Good latency as everything happens in RAM\.
@@ -118,14 +118,14 @@ Each client gets an instance of the application which preloads their data into m
 - Frameworks are available out of the box\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Virtualization frameworks tend to introduce a performance penalty\.
 - You may need to learn an uncommon technology\.
 - Scalability and performance are still limited by the shared persistence layer\.
 
 
-## Further steps
+## Подальші кроки
 
 In most cases *sharding* does not change much inside the application, thus the common evolutions for [*Monolith*](<Monolith>) \(to [*Layers*](<Layers>), [*Services*](<Services>), and [*Pipeline*](<Pipeline>)\) remain applicable after sharding\. We’ll focus on their scalability:
 
@@ -152,5 +152,5 @@ There are specific evolutions of [*Shards*](<Shards>) that deal with their drawb
 </a>
 </div>
 
-| \<\< [Evolutions of architectures](<Evolutions of architectures>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>) \>\> |
+| \<\< [Evolutions of architectures](<Evolutions of architectures>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Monolith that result in Layers](<Evolutions of a Monolith that result in Layers>) \>\> |
 | --- | --- | --- |

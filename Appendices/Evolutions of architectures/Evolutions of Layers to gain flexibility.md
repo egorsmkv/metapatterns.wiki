@@ -24,30 +24,30 @@ There is also a new evolution that modifies the upper \(orchestration\) layer:
 </a>
 </div>
 
-<ins>Patterns</ins>: [Layers](<Layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)>)\.
+<ins>Патерни</ins>: [Layers](<Layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)>)\.
 
-<ins>Goal</ins>: let each kind of client get a dedicated development team\.
+<ins>Ціль</ins>: let each kind of client get a dedicated development team\.
 
-<ins>Prerequisite</ins>: no high\-level logic is shared between client types\.
+<ins>Передумова</ins>: no high\-level logic is shared between client types\.
 
 It is possible that your system has different kinds of users, e\.g\. buyers, sellers, and admins; or web and mobile applications\. It may be easier to support a separate integration module per kind of client than to keep all the unrelated code together in a single integration layer\.
 
-<ins>Pros</ins>:
+<ins>Переваги</ins>:
 
 - Each kind of client gets a dedicated team which may choose best fitting technologies\.
 - You get rid of the single large codebase of the integration layer\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - There is no good way to share code between the *BFFs* \(in [naive implementation](<Orchestrator#monolithic>)\)\.
 - There are new components to administer\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for common functionality\.
 
 
-| \<\< [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) \>\> |
+| \<\< [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) \>\> |
 | --- | --- | --- |

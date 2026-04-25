@@ -1,144 +1,144 @@
 ## Attribution 4\.0 International
 
-By exercising the Licensed Rights \(defined below\), You accept and agree to be bound by the terms and conditions of this Creative Commons Attribution 4\.0 International Public License \("Public License"\)\. To the extent this Public License may be interpreted as a contract, You are granted the Licensed Rights in consideration of Your acceptance of these terms and conditions, and the Licensor grants You such rights in consideration of benefits the Licensor receives from making the Licensed Material available under these terms and conditions\.
+Здійснюючи Ліцензовані права \(визначені нижче\), Ви приймаєте умови цієї Публічної ліцензії Creative Commons Attribution 4\.0 International \("Публічна ліцензія"\) і погоджуєтеся бути ними зобов’язаними\. У тій мірі, у якій ця Публічна ліцензія може тлумачитися як договір, Вам надаються Ліцензовані права в обмін на прийняття цих умов, а Ліцензіар надає Вам такі права з огляду на вигоди, які Ліцензіар отримує від надання Ліцензованого матеріалу на цих умовах\.
 
-### Section 1 – Definitions\.
+### Розділ 1 – Визначення\.
 
-Adapted Material means material subject to Copyright and Similar Rights that is derived from or based upon the Licensed Material and in which the Licensed Material is translated, altered, arranged, transformed, or otherwise modified in a manner requiring permission under the Copyright and Similar Rights held by the Licensor\. For purposes of this Public License, where the Licensed Material is a musical work, performance, or sound recording, Adapted Material is always produced where the Licensed Material is synched in timed relation with a moving image\.
+Адаптований матеріал означає матеріал, на який поширюються Авторське право та суміжні права, що походить від Ліцензованого матеріалу або ґрунтується на ньому і в якому Ліцензований матеріал перекладено, змінено, упорядковано, перетворено або інакше модифіковано у спосіб, що потребує дозволу за Авторським правом та суміжними правами, належними Ліцензіару\. Для цілей цієї Публічної ліцензії, якщо Ліцензований матеріал є музичним твором, виконанням або звукозаписом, Адаптований матеріал завжди створюється, коли Ліцензований матеріал синхронізовано в часі з рухомим зображенням\.
 
-Adapter's License means the license You apply to Your Copyright and Similar Rights in Your contributions to Adapted Material in accordance with the terms and conditions of this Public License\.
+Ліцензія адаптера означає ліцензію, яку Ви застосовуєте до Ваших Авторського права та суміжних прав у Ваших внесках до Адаптованого матеріалу відповідно до умов цієї Публічної ліцензії\.
 
-Copyright and Similar Rights means copyright and/or similar rights closely related to copyright including, without limitation, performance, broadcast, sound recording, and Sui Generis Database Rights, without regard to how the rights are labeled or categorized\. For purposes of this Public License, the rights specified in Section 2\(b\)\(1\)\-\(2\) are not Copyright and Similar Rights\.
+Авторське право та суміжні права означають авторське право та/або права, тісно пов’язані з авторським правом, зокрема, без обмежень, виконання, трансляцію, звукозапис і Права sui generis на бази даних, незалежно від того, як ці права названі або класифіковані\. Для цілей цієї Публічної ліцензії права, зазначені в Розділі 2\(b\)\(1\)\-\(2\), не є Авторським правом та суміжними правами\.
 
-Effective Technological Measures means those measures that, in the absence of proper authority, may not be circumvented under laws fulfilling obligations under Article 11 of the WIPO Copyright Treaty adopted on December 20, 1996, and/or similar international agreements\.
+Ефективні технологічні заходи означають такі заходи, які, за відсутності належного дозволу, не можуть бути обійдені за законами, що виконують зобов’язання за статтею 11 Договору ВОІВ про авторське право, ухваленого 20 грудня 1996 року, та/або подібними міжнародними угодами\.
 
-Exceptions and Limitations means fair use, fair dealing, and/or any other exception or limitation to Copyright and Similar Rights that applies to Your use of the Licensed Material\.
+Винятки та обмеження означають fair use, fair dealing та/або будь\-який інший виняток чи обмеження Авторського права та суміжних прав, застосовний до Вашого використання Ліцензованого матеріалу\.
 
-Licensed Material means the artistic or literary work, database, or other material to which the Licensor applied this Public License\.
+Ліцензований матеріал означає художній або літературний твір, базу даних чи інший матеріал, до якого Ліцензіар застосував цю Публічну ліцензію\.
 
-Licensed Rights means the rights granted to You subject to the terms and conditions of this Public License, which are limited to all Copyright and Similar Rights that apply to Your use of the Licensed Material and that the Licensor has authority to license\.
+Ліцензовані права означають права, надані Вам відповідно до умов цієї Публічної ліцензії, обмежені всіма Авторським правом та суміжними правами, що застосовуються до Вашого використання Ліцензованого матеріалу і які Ліцензіар має повноваження ліцензувати\.
 
-Licensor means the individual\(s\) or entity\(ies\) granting rights under this Public License\.
+Ліцензіар означає фізичну\(их\) або юридичну\(их\) особу\(іб\), що надає\(ють\) права за цією Публічною ліцензією\.
 
-Share means to provide material to the public by any means or process that requires permission under the Licensed Rights, such as reproduction, public display, public performance, distribution, dissemination, communication, or importation, and to make material available to the public including in ways that members of the public may access the material from a place and at a time individually chosen by them\.
+Поширювати означає надавати матеріал публіці будь\-якими засобами або процесами, що потребують дозволу за Ліцензованими правами, наприклад відтворенням, публічним показом, публічним виконанням, розповсюдженням, поширенням, повідомленням або імпортом, а також робити матеріал доступним публіці, зокрема так, щоб представники публіки могли отримувати доступ до матеріалу з місця й у час, обрані ними індивідуально\.
 
-Sui Generis Database Rights means rights other than copyright resulting from Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, as amended and/or succeeded, as well as other essentially equivalent rights anywhere in the world\.
+Права sui generis на бази даних означають права, відмінні від авторського права, що випливають із Директиви 96/9/EC Європейського парламенту та Ради від 11 березня 1996 року про правову охорону баз даних, зі змінами та/або правонаступними актами, а також інші по суті еквівалентні права будь\-де у світі\.
 
-You means the individual or entity exercising the Licensed Rights under this Public License\. Your has a corresponding meaning\.
+Ви означає фізичну або юридичну особу, що здійснює Ліцензовані права за цією Публічною ліцензією\. Ваш має відповідне значення\.
 
-### Section 2 – Scope\.
+### Розділ 2 – Обсяг\.
 
-License grant \.
+Надання ліцензії\.
 
- \-\- Subject to the terms and conditions of this Public License, the Licensor hereby grants You a worldwide, royalty\-free, non\-sublicensable, non\-exclusive, irrevocable license to exercise the Licensed Rights in the Licensed Material to:
+ \-\- Відповідно до умов цієї Публічної ліцензії Ліцензіар цим надає Вам всесвітню, безоплатну, таку, що не підлягає субліцензуванню, невиключну й безвідкличну ліцензію на здійснення Ліцензованих прав щодо Ліцензованого матеріалу, щоб:
 
- \-\-  \-\- reproduce and Share the Licensed Material, in whole or in part; and
+ \-\-  \-\- відтворювати й Поширювати Ліцензований матеріал повністю або частково; і
 
- \-\-  \-\- produce, reproduce, and Share Adapted Material\.
+ \-\-  \-\- створювати, відтворювати й Поширювати Адаптований матеріал\.
 
- \-\- Exceptions and Limitations \. For the avoidance of doubt, where Exceptions and Limitations apply to Your use, this Public License does not apply, and You do not need to comply with its terms and conditions\.
+ \-\- Винятки та обмеження\. Щоб уникнути сумнівів, якщо до Вашого використання застосовуються Винятки та обмеження, ця Публічна ліцензія не застосовується, і Вам не потрібно дотримуватися її умов\.
 
- \-\- Term \. The term of this Public License is specified in Section 6\(a\) \.
+ \-\- Строк\. Строк дії цієї Публічної ліцензії визначено в Розділі 6\(a\)\.
 
- \-\- Media and formats; technical modifications allowed \. The Licensor authorizes You to exercise the Licensed Rights in all media and formats whether now known or hereafter created, and to make technical modifications necessary to do so\. The Licensor waives and/or agrees not to assert any right or authority to forbid You from making technical modifications necessary to exercise the Licensed Rights, including technical modifications necessary to circumvent Effective Technological Measures\. For purposes of this Public License, simply making modifications authorized by this Section 2\(a\)\(4\) never produces Adapted Material\.
+ \-\- Носії й формати; технічні модифікації дозволені\. Ліцензіар уповноважує Вас здійснювати Ліцензовані права в усіх носіях і форматах, відомих нині або створених у майбутньому, і робити потрібні для цього технічні модифікації\. Ліцензіар відмовляється та/або погоджується не заявляти будь\-яке право чи повноваження забороняти Вам робити технічні модифікації, потрібні для здійснення Ліцензованих прав, зокрема технічні модифікації, потрібні для обходу Ефективних технологічних заходів\. Для цілей цієї Публічної ліцензії саме лише внесення модифікацій, дозволених цим Розділом 2\(a\)\(4\), ніколи не створює Адаптований матеріал\.
 
- \-\- Downstream recipients \.
+ \-\- Подальші отримувачі\.
 
- \-\-  \-\- Offer from the Licensor – Licensed Material \. Every recipient of the Licensed Material automatically receives an offer from the Licensor to exercise the Licensed Rights under the terms and conditions of this Public License\.
+ \-\-  \-\- Пропозиція від Ліцензіара – Ліцензований матеріал\. Кожен отримувач Ліцензованого матеріалу автоматично отримує від Ліцензіара пропозицію здійснювати Ліцензовані права на умовах цієї Публічної ліцензії\.
 
- \-\-  \-\- No downstream restrictions \. You may not offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient of the Licensed Material\.
+ \-\-  \-\- Без подальших обмежень\. Ви не можете пропонувати або накладати будь\-які додаткові чи інші умови або застосовувати будь\-які Ефективні технологічні заходи до Ліцензованого матеріалу, якщо це обмежує здійснення Ліцензованих прав будь\-яким отримувачем Ліцензованого матеріалу\.
 
- \-\- No endorsement \. Nothing in this Public License constitutes or may be construed as permission to assert or imply that You are, or that Your use of the Licensed Material is, connected with, or sponsored, endorsed, or granted official status by, the Licensor or others designated to receive attribution as provided in Section 3\(a\)\(1\)\(A\)\(i\) \.
+ \-\- Без схвалення\. Ніщо в цій Публічній ліцензії не є і не може тлумачитися як дозвіл стверджувати або натякати, що Ви або Ваше використання Ліцензованого матеріалу пов’язані з Ліцензіаром чи іншими особами, визначеними для зазначення авторства згідно з Розділом 3\(a\)\(1\)\(A\)\(i\), або спонсоровані, схвалені чи офіційно визнані ними\.
 
-Other rights \.
+Інші права\.
 
- \-\- Moral rights, such as the right of integrity, are not licensed under this Public License, nor are publicity, privacy, and/or other similar personality rights; however, to the extent possible, the Licensor waives and/or agrees not to assert any such rights held by the Licensor to the limited extent necessary to allow You to exercise the Licensed Rights, but not otherwise\.
+ \-\- Особисті немайнові права, як\-от право на недоторканність твору, не ліцензуються за цією Публічною ліцензією, так само як права на публічність, приватність та/або інші подібні особисті права; однак, наскільки це можливо, Ліцензіар відмовляється та/або погоджується не заявляти такі права, належні Ліцензіару, в обмеженій мірі, потрібній для того, щоб Ви могли здійснювати Ліцензовані права, але не інакше\.
 
- \-\- Patent and trademark rights are not licensed under this Public License\.
+ \-\- Патентні права й права на торговельні марки не ліцензуються за цією Публічною ліцензією\.
 
- \-\- To the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme\. In all other cases the Licensor expressly reserves any right to collect such royalties\.
+ \-\- Наскільки це можливо, Ліцензіар відмовляється від будь\-якого права стягувати з Вас роялті за здійснення Ліцензованих прав, прямо або через організацію колективного управління за будь\-якою добровільною, відмовною, законною чи обов’язковою схемою ліцензування\. У всіх інших випадках Ліцензіар прямо зберігає будь\-яке право стягувати такі роялті\.
 
-### Section 3 – License Conditions\.
+### Розділ 3 – Умови ліцензії\.
 
-Your exercise of the Licensed Rights is expressly made subject to the following conditions\.
+Здійснення Вами Ліцензованих прав прямо підпорядковується таким умовам\.
 
-Attribution \.
+Зазначення авторства\.
 
- \-\- If You Share the Licensed Material \(including in modified form\), You must:
+ \-\- Якщо Ви Поширюєте Ліцензований матеріал \(зокрема у зміненій формі\), Ви повинні:
 
- \-\-  \-\- retain the following if it is supplied by the Licensor with the Licensed Material:
+ \-\-  \-\- зберегти наведене нижче, якщо воно надане Ліцензіаром разом із Ліцензованим матеріалом:
 
- \-\-  \-\-  \-\- identification of the creator\(s\) of the Licensed Material and any others designated to receive attribution, in any reasonable manner requested by the Licensor \(including by pseudonym if designated\);
+ \-\-  \-\-  \-\- ідентифікацію творця\(ів\) Ліцензованого матеріалу й будь\-яких інших осіб, визначених для зазначення авторства, у будь\-який розумний спосіб, запитаний Ліцензіаром \(зокрема псевдонім, якщо його визначено\);
 
- \-\-  \-\-  \-\- a copyright notice;
+ \-\-  \-\-  \-\- повідомлення про авторські права;
 
- \-\-  \-\-  \-\- a notice that refers to this Public License;
+ \-\-  \-\-  \-\- повідомлення, що посилається на цю Публічну ліцензію;
 
- \-\-  \-\-  \-\- a notice that refers to the disclaimer of warranties;
+ \-\-  \-\-  \-\- повідомлення, що посилається на відмову від гарантій;
 
- \-\-  \-\-  \-\- a URI or hyperlink to the Licensed Material to the extent reasonably practicable;
+ \-\-  \-\-  \-\- URI або гіперпосилання на Ліцензований матеріал настільки, наскільки це розумно практично;
 
- \-\-  \-\- indicate if You modified the Licensed Material and retain an indication of any previous modifications; and
+ \-\-  \-\- зазначити, якщо Ви модифікували Ліцензований матеріал, і зберегти зазначення будь\-яких попередніх модифікацій; і
 
- \-\-  \-\- indicate the Licensed Material is licensed under this Public License, and include the text of, or the URI or hyperlink to, this Public License\.
+ \-\-  \-\- зазначити, що Ліцензований матеріал ліцензовано за цією Публічною ліцензією, і включити текст цієї Публічної ліцензії або URI чи гіперпосилання на неї\.
 
- \-\- You may satisfy the conditions in Section 3\(a\)\(1\) in any reasonable manner based on the medium, means, and context in which You Share the Licensed Material\. For example, it may be reasonable to satisfy the conditions by providing a URI or hyperlink to a resource that includes the required information\.
+ \-\- Ви можете виконати умови Розділу 3\(a\)\(1\) у будь\-який розумний спосіб з огляду на носій, засіб і контекст, у яких Ви Поширюєте Ліцензований матеріал\. Наприклад, може бути розумним виконати умови, надавши URI або гіперпосилання на ресурс, що містить потрібну інформацію\.
 
- \-\- If requested by the Licensor, You must remove any of the information required by Section 3\(a\)\(1\)\(A\) to the extent reasonably practicable\.
+ \-\- На вимогу Ліцензіара Ви повинні вилучити будь\-яку інформацію, потрібну за Розділом 3\(a\)\(1\)\(A\), настільки, наскільки це розумно практично\.
 
- \-\- If You Share Adapted Material You produce, the Adapter's License You apply must not prevent recipients of the Adapted Material from complying with this Public License\.
+ \-\- Якщо Ви Поширюєте створений Вами Адаптований матеріал, Ліцензія адаптера, яку Ви застосовуєте, не повинна перешкоджати отримувачам Адаптованого матеріалу дотримуватися цієї Публічної ліцензії\.
 
-### Section 4 – Sui Generis Database Rights\.
+### Розділ 4 – Права sui generis на бази даних\.
 
-Where the Licensed Rights include Sui Generis Database Rights that apply to Your use of the Licensed Material:
+Якщо Ліцензовані права включають Права sui generis на бази даних, застосовні до Вашого використання Ліцензованого матеріалу:
 
-for the avoidance of doubt, Section 2\(a\)\(1\) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database;
+щоб уникнути сумнівів, Розділ 2\(a\)\(1\) надає Вам право видобувати, повторно використовувати, відтворювати й Поширювати весь вміст бази даних або його суттєву частину;
 
-if You include all or a substantial portion of the database contents in a database in which You have Sui Generis Database Rights, then the database in which You have Sui Generis Database Rights \(but not its individual contents\) is Adapted Material; and
+якщо Ви включаєте весь вміст бази даних або його суттєву частину до бази даних, щодо якої Ви маєте Права sui generis на бази даних, тоді база даних, щодо якої Ви маєте Права sui generis на бази даних \(але не її окремий вміст\), є Адаптованим матеріалом; і
 
-You must comply with the conditions in Section 3\(a\) if You Share all or a substantial portion of the contents of the database\.
+Ви повинні дотримуватися умов Розділу 3\(a\), якщо Поширюєте весь вміст бази даних або його суттєву частину\.
 
-For the avoidance of doubt, this Section 4 supplements and does not replace Your obligations under this Public License where the Licensed Rights include other Copyright and Similar Rights\.
+Щоб уникнути сумнівів, цей Розділ 4 доповнює і не замінює Ваші зобов’язання за цією Публічною ліцензією, якщо Ліцензовані права включають інші Авторське право та суміжні права\.
 
-### Section 5 – Disclaimer of Warranties and Limitation of Liability\.
+### Розділ 5 – Відмова від гарантій і обмеження відповідальності\.
 
-Unless otherwise separately undertaken by the Licensor, to the extent possible, the Licensor offers the Licensed Material as\-is and as\-available, and makes no representations or warranties of any kind concerning the Licensed Material, whether express, implied, statutory, or other\. This includes, without limitation, warranties of title, merchantability, fitness for a particular purpose, non\-infringement, absence of latent or other defects, accuracy, or the presence or absence of errors, whether or not known or discoverable\. Where disclaimers of warranties are not allowed in full or in part, this disclaimer may not apply to You\.
+Якщо Ліцензіар окремо не взяв на себе іншого зобов’язання, наскільки це можливо, Ліцензіар пропонує Ліцензований матеріал «як є» і «як доступно» та не робить жодних заяв і не надає жодних гарантій будь\-якого виду щодо Ліцензованого матеріалу, прямих, непрямих, законних чи інших\. Це включає, без обмежень, гарантії права власності, комерційної придатності, придатності для певної мети, непорушення прав, відсутності прихованих або інших дефектів, точності чи наявності або відсутності помилок, незалежно від того, відомі вони чи можуть бути виявлені\. Якщо відмови від гарантій не дозволені повністю або частково, ця відмова може не застосовуватися до Вас\.
 
-To the extent possible, in no event will the Licensor be liable to You on any legal theory \(including, without limitation, negligence\) or otherwise for any direct, special, indirect, incidental, consequential, punitive, exemplary, or other losses, costs, expenses, or damages arising out of this Public License or use of the Licensed Material, even if the Licensor has been advised of the possibility of such losses, costs, expenses, or damages\. Where a limitation of liability is not allowed in full or in part, this limitation may not apply to You\.
+Наскільки це можливо, за жодних обставин Ліцензіар не нестиме перед Вами відповідальності за будь\-якою правовою теорією \(зокрема, без обмежень, недбалістю\) або інакше за будь\-які прямі, спеціальні, непрямі, випадкові, побічні, штрафні, показові чи інші втрати, витрати, видатки або збитки, що виникають із цієї Публічної ліцензії або використання Ліцензованого матеріалу, навіть якщо Ліцензіара було повідомлено про можливість таких втрат, витрат, видатків або збитків\. Якщо обмеження відповідальності не дозволене повністю або частково, це обмеження може не застосовуватися до Вас\.
 
-The disclaimer of warranties and limitation of liability provided above shall be interpreted in a manner that, to the extent possible, most closely approximates an absolute disclaimer and waiver of all liability\.
+Наведені вище відмова від гарантій і обмеження відповідальності мають тлумачитися у спосіб, що, наскільки це можливо, найближче відповідає абсолютній відмові та звільненню від будь\-якої відповідальності\.
 
-### Section 6 – Term and Termination\.
+### Розділ 6 – Строк і припинення\.
 
-This Public License applies for the term of the Copyright and Similar Rights licensed here\. However, if You fail to comply with this Public License, then Your rights under this Public License terminate automatically\.
+Ця Публічна ліцензія діє протягом строку Авторського права та суміжних прав, ліцензованих тут\. Однак якщо Ви не дотримуєтеся цієї Публічної ліцензії, Ваші права за цією Публічною ліцензією автоматично припиняються\.
 
-Where Your right to use the Licensed Material has terminated under Section 6\(a\), it reinstates:
+Якщо Ваше право використовувати Ліцензований матеріал припинилося за Розділом 6\(a\), воно відновлюється:
 
- \-\- automatically as of the date the violation is cured, provided it is cured within 30 days of Your discovery of the violation; or
+ \-\- автоматично з дати усунення порушення, за умови що його усунуто протягом 30 днів після того, як Ви дізналися про порушення; або
 
- \-\- upon express reinstatement by the Licensor\.
+ \-\- після прямого відновлення Ліцензіаром\.
 
-For the avoidance of doubt, this Section 6\(b\) does not affect any right the Licensor may have to seek remedies for Your violations of this Public License\.
+Щоб уникнути сумнівів, цей Розділ 6\(b\) не впливає на будь\-яке право Ліцензіара вимагати засобів правового захисту за Ваші порушення цієї Публічної ліцензії\.
 
-For the avoidance of doubt, the Licensor may also offer the Licensed Material under separate terms or conditions or stop distributing the Licensed Material at any time; however, doing so will not terminate this Public License\.
+Щоб уникнути сумнівів, Ліцензіар також може пропонувати Ліцензований матеріал на окремих умовах або припинити розповсюдження Ліцензованого матеріалу будь\-коли; однак це не припиняє дію цієї Публічної ліцензії\.
 
-Sections 1 , 5 , 6 , 7 , and 8 survive termination of this Public License\.
+Розділи 1, 5, 6, 7 і 8 залишаються чинними після припинення цієї Публічної ліцензії\.
 
-### Section 7 – Other Terms and Conditions\.
+### Розділ 7 – Інші умови\.
 
-The Licensor shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed\.
+Ліцензіар не буде зобов’язаний будь\-якими додатковими чи іншими умовами, повідомленими Вами, якщо прямо не погодиться на це\.
 
-Any arrangements, understandings, or agreements regarding the Licensed Material not stated herein are separate from and independent of the terms and conditions of this Public License\.
+Будь\-які домовленості, порозуміння або угоди щодо Ліцензованого матеріалу, не зазначені тут, є окремими від умов цієї Публічної ліцензії та незалежними від них\.
 
-### Section 8 – Interpretation\.
+### Розділ 8 – Тлумачення\.
 
-For the avoidance of doubt, this Public License does not, and shall not be interpreted to, reduce, limit, restrict, or impose conditions on any use of the Licensed Material that could lawfully be made without permission under this Public License\.
+Щоб уникнути сумнівів, ця Публічна ліцензія не зменшує, не обмежує, не звужує і не накладає умов на будь\-яке використання Ліцензованого матеріалу, яке могло б законно здійснюватися без дозволу за цією Публічною ліцензією, і не повинна тлумачитися як така, що це робить\.
 
-To the extent possible, if any provision of this Public License is deemed unenforceable, it shall be automatically reformed to the minimum extent necessary to make it enforceable\. If the provision cannot be reformed, it shall be severed from this Public License without affecting the enforceability of the remaining terms and conditions\.
+Наскільки це можливо, якщо будь\-яке положення цієї Публічної ліцензії визнано таким, що не підлягає примусовому виконанню, воно автоматично реформується в мінімальному обсязі, потрібному, щоб зробити його придатним до примусового виконання\. Якщо положення не може бути реформоване, воно відокремлюється від цієї Публічної ліцензії без впливу на придатність до примусового виконання решти умов\.
 
-No term or condition of this Public License will be waived and no failure to comply consented to unless expressly agreed to by the Licensor\.
+Жодна умова цієї Публічної ліцензії не буде вважатися такою, від якої відмовилися, і жодне недотримання не буде вважатися погодженим, якщо Ліцензіар прямо не погодився на це\.
 
-Nothing in this Public License constitutes or may be interpreted as a limitation upon, or waiver of, any privileges and immunities that apply to the Licensor or You, including from the legal processes of any jurisdiction or authority\.
+Ніщо в цій Публічній ліцензії не є і не може тлумачитися як обмеження або відмова від будь\-яких привілеїв та імунітетів, що застосовуються до Ліцензіара або Вас, зокрема щодо юридичних процесів будь\-якої юрисдикції чи органу влади\.
 
-| \<\< [Books referenced](<Books referenced>) | ^ [Appendices](<Appendices>) ^ | [Disclaimer](<Disclaimer>) \>\> |
+| \<\< [Книжки, на які є посилання](<Books referenced>) | ^ [Додатки](<Appendices>) ^ | [Відмова від відповідальності](<Disclaimer>) \>\> |
 | --- | --- | --- |

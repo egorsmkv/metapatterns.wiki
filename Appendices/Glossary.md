@@ -1,190 +1,190 @@
-*Abstractness* – the scope of information that a *concept* operates\. Highly abstract *concepts* describe the *system’s* behavior in less words\.
+*Abstractness* – обсяг інформації, якою оперує *концепт*\. Дуже абстрактні *концепти* описують поведінку *системи* меншою кількістю слів\.
 
-*Action* – an act of a *system* that changes its environment\.
+*Action* – дія *системи*, що змінює її середовище\.
 
-[*API*](<Layers#interface-api-or-ui>) \(*application programming interface*\) – a set of *methods* or *messages* that a *component* exposes to its *clients*\.
+[*API*](<Layers#interface-api-or-ui>) \(*application programming interface*\) – набір *методів* або *повідомлень*, які *компонент* надає своїм *клієнтам*\.
 
-[*Application*](<Layers#application-use-cases-or-integration>) – the most *abstract* layer that usually *integrates components* of a less *abstract* layer\.
+[*Application*](<Layers#application-use-cases-or-integration>) – най*абстрактніший* шар, який зазвичай *інтегрує компоненти* менш *абстрактного* шару\.
 
-*Architectural pattern* – a way to structure a *system* or a part of a *system* to achieve desirable properties \(address a set of *forces*\)\.
+*Architectural pattern* – спосіб структурувати *систему* або частину *системи*, щоб досягти бажаних властивостей \(відповісти на набір *сил*\)\.
 
-*Architectural style* – see *architecture*\.
+*Architectural style* – див\. *architecture*\.
 
-*Architecture* – the structure of a system\. It comprises *components* and their *interactions*\.
+*Architecture* – структура системи\. Вона складається з *компонентів* та їхніх *взаємодій*\.
 
-*ASS diagram* – a *structural diagram* with *abstraction*, *subdomain* and *sharding* for coordinates\.
+*ASS diagram* – *структурна діаграма* з *абстракцією*, *піддоменом* і *шардингом* як координатами\.
 
-*Asynchronous communication* – the mode of *communication* when the sender of the *request message* does not stop the execution of its *scenario* to wait for the confirmation message\.
+*Asynchronous communication* – режим *комунікації*, у якому відправник *повідомлення\-запиту* не зупиняє виконання свого *сценарію*, щоб дочекатися повідомлення\-підтвердження\.
 
-*Attack surface* – the amount of *components* and functionality that faces an external network \(potentially exposed to hackers\)\.
+*Attack surface* – кількість *компонентів* і функціональності, відкритих до зовнішньої мережі \(потенційно доступних для атак\)\.
 
-*Availability* – the percentage of time that the *system* is operational \(satisfies its *users*\)\.
+*Availability* – відсоток часу, протягом якого *система* працездатна \(задовольняє своїх *користувачів*\)\.
 
-*Bounded context* – a subset of *requirements* and code that shares a set of *concepts*\. Usually consists of internals of a *component* and *APIs* of all the *components* it uses\.
+*Bounded context* – підмножина *вимог* і коду, що поділяє набір *концептів*\. Зазвичай складається з нутрощів *компонента* та *API* всіх *компонентів*, які він використовує\.
 
-*Business logic* – the thing that *users* pay for\. It is the heart of the business and is usually the largest part of the *project*\. You cannot buy *business logic*, only *implement* it\. *Business logic* comprises *use cases* and *business rules*\.
+*Business logic* – те, за що платять *користувачі*\. Це серце бізнесу й зазвичай найбільша частина *проєкту*\. *Бізнес\-логіку* не можна купити, її можна лише *реалізувати*\. *Бізнес\-логіка* складається зі *сценаріїв використання* та *бізнес\-правил*\.
 
-*Business rules* – *domain concepts* and their relations\. They make the low\-level half of *business logic*\.
+*Business rules* – *доменні концепти* та їхні зв’язки\. Вони утворюють низькорівневу половину *бізнес\-логіки*\.
 
-*Choreography* – a kind of *workflow* in which *components* that belong to the same level of *abstractness* cooperate to implement a *use case*\.
+*Choreography* – різновид *workflow*, у якому *компоненти*, що належать до одного рівня *абстрактності*, співпрацюють для реалізації *сценарію використання*\.
 
-*Client* – an external *component* or *system* that makes use of a *component* or *system* in question\.
+*Client* – зовнішній *компонент* або *система*, що використовує відповідний *компонент* або *систему*\.
 
-*Cohesion* – the density of logical connections between entities inside a *component*\.
+*Cohesion* – щільність логічних зв’язків між сутностями всередині *компонента*\.
 
-*Colocated* – running in the same address space \(process\) on the same hardware\.
+*Colocated* – такий, що виконується в одному адресному просторі \(процесі\) на тому самому обладнанні\.
 
-*Communication* – transfer of data or signals in a *system*\.
+*Communication* – передавання даних або сигналів у *системі*\.
 
-*Complexity* – the cognitive load caused by the quantity of entities \(*concepts* or *modules*\) and their relations that a programmer needs to operate\.
+*Complexity* – когнітивне навантаження, спричинене кількістю сутностей \(*концептів* або *модулів*\) та їхніх зв’язків, якими має оперувати програміст\.
 
-*Component* – an encapsulated part of a *system*\. It exposes an *API* to the system's *clients* and/or other *components* of the *system*\.
+*Component* – інкапсульована частина *системи*\. Вона надає *API* *клієнтам* системи та/або іншим *компонентам* *системи*\.
 
-*Concept* – a notion of an element of a *system's* behavior, usually present in *requirements*\.
+*Concept* – поняття про елемент поведінки *системи*, зазвичай присутнє у *вимогах*\.
 
-*Contract* – the informal rules for the behavior of a *component* expected by its *clients*\.
+*Contract* – неформальні правила поведінки *компонента*, яких очікують його *клієнти*\.
 
-*Control* – a kind of system that supervises physical entities or external programs\.
+*Control* – різновид системи, що керує фізичними сутностями або зовнішніми програмами\.
 
-*Coupling* – the density of logical connections between *components*\.
+*Coupling* – щільність логічних зв’язків між *компонентами*\.
 
-*Cross\-cutting concern* – a functionality that should be present in multiple *components*\.
+*Cross\-cutting concern* – функціональність, що має бути присутня в багатьох *компонентах*\.
 
-*Debugging* – trying to force the *system* to behave correctly from the user’s point of view\.
+*Debugging* – спроби змусити *систему* поводитися правильно з погляду користувача\.
 
-*Deployment* – uploading a *component* to the hardware that will execute it\.
+*Deployment* – завантаження *компонента* на обладнання, яке його виконуватиме\.
 
-*Design* – planning for the best way to write code\.
+*Design* – планування найкращого способу написання коду\.
 
-*Design* – see *architecture*\.
+*Design* – див\. *architecture*\.
 
-*Design space* – the multitude of possible ways to *design* a given project\.
+*Design space* – множина можливих способів *спроєктувати* певний проєкт\.
 
-*Development* – building a *project* for its *users*\. Usually involves intermixed *design*, *implementation*, *debugging* and *testing* phases\.
+*Development* – створення *проєкту* для його *користувачів*\. Зазвичай охоплює перемішані фази *проєктування*, *реалізації*, *налагодження* й *тестування*\.
 
-*Distributed* – spread over multiple computers that *communicate* via a network\.
+*Distributed* – розподілений між кількома комп’ютерами, що *комунікують* через мережу\.
 
-*Domain* – the whole of knowledge \(including *requirements*\) that is needed to build a *system*\.
+*Domain* – уся сукупність знань \(зокрема *вимог*\), потрібна для побудови *системи*\.
 
-[*Domain*](<Layers#domain-business-rules-or-model>) – the middle layer of a *system* that contains its *business rules*\.
+[*Domain*](<Layers#domain-business-rules-or-model>) – середній шар *системи*, що містить її *бізнес\-правила*\.
 
-*Event* – a signal that carries some meaning for a *system* or *component*\. *Events* may carry data\.
+*Event* – сигнал, що має певне значення для *системи* або *компонента*\. *Події* можуть переносити дані\.
 
-*Fault tolerance* – the ability of a *system* to remain \(at least partially\) operational if one or more of its *components* fail \(become inaccessible due to a hang, crash or a hardware failure\)\.
+*Fault tolerance* – здатність *системи* залишатися \(принаймні частково\) працездатною, якщо один або кілька її *компонентів* відмовляють \(стають недоступними через зависання, збій або відмову обладнання\)\.
 
-*Forces* – expected properties of a *system* \(such as its stability or response time\) which are crucial for the *system* to be built, *deployed* and used successfully\.
+*Forces* – очікувані властивості *системи* \(наприклад, стабільність або час відповіді\), критичні для успішної побудови, *розгортання* й використання *системи*\.
 
-*Functional requirements* – the *requirements* that describe *inputs* and *outputs* of a *system*, but not its *performance* or stability\.
+*Functional requirements* – *вимоги*, що описують *входи* й *виходи* *системи*, але не її *продуктивність* або стабільність\.
 
-*Global use case* – a *use case* that involves most of the *components* of a *system*\. Such *scenarios* are strongly affected by the *system’s* structure\.
+*Global use case* – *сценарій використання*, що залучає більшість *компонентів* *системи*\. На такі *сценарії* сильно впливає структура *системи*\.
 
-*Implementation* – the process of writing code\.
+*Implementation* – процес написання коду\.
 
-*Implementation* – internals of a *component*\.
+*Implementation* – нутрощі *компонента*\.
 
-*Infrastructure* – the lowest layer of a *system* that provides general\-purpose functionality \(tools\) to its upper layers\.
+*Infrastructure* – найнижчий шар *системи*, що надає її верхнім шарам функціональність загального призначення \(інструменти\)\.
 
-*Input* – *events* or data that a *system* reacts to\.
+*Input* – *події* або дані, на які реагує *система*\.
 
-*Integration* – see *orchestration*\.
+*Integration* – див\. *orchestration*\.
 
-*Integration complexity* – the *complexity* of understanding how individual *components interact* to make a *system*\.
+*Integration complexity* – *складність* розуміння того, як окремі *компоненти взаємодіють*, утворюючи *систему*\.
 
-*Interactions* – the kinds and routes of *communication* between *components* of a *system*\.
+*Interactions* – види й маршрути *комунікації* між *компонентами* *системи*\.
 
-*Interface* – see *API*\.
+*Interface* – див\. *API*\.
 
-*Latency* – the delay between a *system’s* receiving *input* and producing a corresponding *output*\.
+*Latency* – затримка між отриманням *входу* *системою* та створенням відповідного *виходу*\.
 
-*Layers* – *components* of a *system* partitioned by the level of *abstraction*\.
+*Layers* – *компоненти* *системи*, розділені за рівнем *абстракції*\.
 
-*Messaging* – communication by sending short pieces of data\.
+*Messaging* – комунікація через надсилання коротких фрагментів даних\.
 
-*Method call* – invocation of an *interface* method \(or procedure\) of a *component* by another *component*\.
+*Method call* – виклик методу \(або процедури\) *інтерфейсу* *компонента* іншим *компонентом*\.
 
-*Metapattern* – a cluster of *patterns* that have similar *topologies* and address related issues\.
+*Metapattern* – кластер *патернів*, що мають подібні *топології* й розв’язують пов’язані проблеми\.
 
-*Module* – a *colocated* \(in\-process\) *component*\.
+*Module* – *колокований* \(внутрішньопроцесний\) *компонент*\.
 
-*Non\-functional requirements* \(*NFR*s\) – see *forces*\.
+*Non\-functional requirements* \(*NFR*s\) – див\. *forces*\.
 
-*Notification* – an *event* that one *component* sends to another *component*\(s\) to inform them of some change\.
+*Notification* – *подія*, яку один *компонент* надсилає іншому *компоненту* або *компонентам*, щоб повідомити їх про певну зміну\.
 
-*Operational complexity* – see *integration complexity*\.
+*Operational complexity* – див\. *integration complexity*\.
 
-*Orchestration* – a kind of *workflow* where a single dedicated *component* \(*Orchestrator*\) makes use of \(usually multiple\) less *abstract components*\. *Facade* \[[GoF](<Books referenced#gof>)\] is a good example\.
+*Orchestration* – різновид *workflow*, у якому один спеціально призначений *компонент* \(*Orchestrator*\) використовує \(зазвичай кілька\) менш *абстрактних компонентів*\. *Facade* \[[GoF](<Books referenced#gof>)\] є добрим прикладом\.
 
-*Output* – *actions* or data that a *system* produces\.
+*Output* – *дії* або дані, які створює *система*\.
 
-*Pattern* – a documented approach \(blueprint\) for solving a recurrent programming issue\.
+*Pattern* – задокументований підхід \(креслення\) до розв’язання повторюваної програмної проблеми\.
 
-*Pattern Language* – a set of interrelated *patterns* intended to cover most aspects of *designing systems* in a target *domain*\.
+*Pattern Language* – набір взаємопов’язаних *патернів*, призначений охопити більшість аспектів *проєктування систем* у цільовому *домені*\.
 
-*Performance* – a measure of a *system*’s *throughput*, *latency* and *resource* consumption\.
+*Performance* – міра *пропускної здатності*, *затримки* та споживання *ресурсів* *системою*\.
 
-*Persistent data* – data which survives rebooting the software\.
+*Persistent data* – дані, що переживають перезапуск програмного забезпечення\.
 
-*Pipeline* – a set of *components* for stepwise *processing* of data\.
+*Pipeline* – набір *компонентів* для покрокової *обробки* даних\.
 
-*Processing* – transformation of *input* data into *output* data\.
+*Processing* – перетворення *вхідних* даних на *вихідні* дані\.
 
-*Project* – the process of making a *system*\.
+*Project* – процес створення *системи*\.
 
-*Pub/sub \(publish/subscribe\)* – a mode of *communication* when one *component* \(*subscriber*\) receives a subset of *notifications* from another *component* \(*publisher*\)\. It is the *subscriber* that chooses which *notifications* it is interested in\.
+*Pub/sub \(publish/subscribe\)* – режим *комунікації*, у якому один *компонент* \(*subscriber*\) отримує підмножину *сповіщень* від іншого *компонента* \(*publisher*\)\. Саме *subscriber* обирає, які *сповіщення* його цікавлять\.
 
-*Qualities* – the properties which a *component* or \(sub\)*system* manifests to satisfy *forces*\.
+*Qualities* – властивості, які *компонент* або \(під\)*система* проявляє, щоб задовольнити *сили*\.
 
-*Real\-time* – a *force* that requires the *system* to respond to incoming *events* immediately\.
+*Real\-time* – *сила*, що вимагає від *системи* негайно відповідати на вхідні *події*\.
 
-*Request/confirmation* – a pair of *messages* between two *components* \(Requestor and Executor\)\. The *request* describes an *action* that the requestor wants the executor to run \(R =\> E\)\. The *confirmation* describes the results of the execution \(R \<= E\)\.
+*Request/confirmation* – пара *повідомлень* між двома *компонентами* \(Requestor і Executor\)\. *Запит* описує *дію*, яку requestor хоче доручити executor виконати \(R =\> E\)\. *Підтвердження* описує результати виконання \(R \<= E\)\.
 
-*Requirements* – a set of rules that describe the correct \(expected\) behavior of the *system*\.
+*Requirements* – набір правил, що описують правильну \(очікувану\) поведінку *системи*\.
 
-*Resources* – CPU, memory, network bandwidth and other stuff that costs money\.
+*Resources* – CPU, пам’ять, мережева пропускна здатність та інші речі, що коштують грошей\.
 
-*Scaling* – ability to increase *throughput* of a system by providing it with more *resources*\.
+*Scaling* – здатність збільшувати *пропускну здатність* системи, надаючи їй більше *ресурсів*\.
 
-*Scenario* – see *use case*\.
+*Scenario* – див\. *use case*\.
 
-*Service* – a *distributed component*\.
+*Service* – *розподілений компонент*\.
 
-*Services* – *components* of a *system* partitioned by *subdomain*\.
+*Services* – *компоненти* *системи*, розділені за *піддоменом*\.
 
-*Sharding* – deploying multiple instances of a *component*\.
+*Sharding* – розгортання кількох екземплярів *компонента*\.
 
-*Single point of failure* – a software or hardware *component* which if fails makes the entire *system* non\-operational\. High\-*availability systems* should avoid *single points of failure*\.
+*Single point of failure* – програмний або апаратний *компонент*, відмова якого робить усю *систему* непрацездатною\. Системи з високою *доступністю* мають уникати *єдиних точок відмови*\.
 
-[*SPI*](<Layers#interface-api-or-ui>) \(*service provider interface*\) – a set of *methods* or *messages* that a *component* expects to be supported by the *components* it uses\.
+[*SPI*](<Layers#interface-api-or-ui>) \(*service provider interface*\) – набір *методів* або *повідомлень*, підтримки яких *компонент* очікує від *компонентів*, які він використовує\.
 
-*State* – data that a *component* keeps between processing its *inputs*\.
+*State* – дані, які *компонент* зберігає між обробкою своїх *входів*\.
 
-*Structural diagram* – a graphical representation of the structure of a \(sub\-\)*system* that shows *components* and their *interactions*\.
+*Structural diagram* – графічне представлення структури \(під\)*системи*, що показує *компоненти* та їхні *взаємодії*\.
 
-*Stub* – a very simple *implementation* of a *module* that allows other *components* that use it to run without starting the original *module*\. *Stubs* are used to *implement modules* concurrently or *test* them in isolation\.
+*Stub* – дуже проста *реалізація* *модуля*, яка дає іншим *компонентам*, що його використовують, змогу працювати без запуску початкового *модуля*\. *Стаби* використовують, щоб *реалізовувати модулі* паралельно або *тестувати* їх ізольовано\.
 
-*Subdomain* – a distinct *cohesive* part of *domain* knowledge\.
+*Subdomain* – окрема *згуртована* частина *доменних* знань\.
 
-*Synchronous communication* – the mode of communication when the *requesting component* waits for results of its *request* to another *component* before continuing to run its *task*\.
+*Synchronous communication* – режим комунікації, у якому *компонент\-запитувач* чекає результатів свого *запиту* до іншого *компонента*, перш ніж продовжити виконання своєї *задачі*\.
 
-*System* – a self\-sufficient set of *communicating components* that were brought together or *implemented* to satisfy its *users* \(by running *use cases*\)\.
+*System* – самодостатній набір *комунікуючих компонентів*, зібраних разом або *реалізованих*, щоб задовольняти своїх *користувачів* \(через виконання *сценаріїв використання*\)\.
 
-*Task* – a high\-level sequence of execution steps\. Similar to *use case* or *scenario*\.
+*Task* – високорівнева послідовність кроків виконання\. Подібна до *сценарію використання* або *сценарію*\.
 
-*Team* – a few programmers and testers that work on a *component*\. Teams of more than 5 members lose productivity to communication overhead\.
+*Team* – кілька програмістів і тестувальників, що працюють над *компонентом*\. Команди з понад 5 учасників втрачають продуктивність через накладні витрати комунікації\.
 
-*Testing* – checking how satisfactorily the *system* behaves\.
+*Testing* – перевірка того, наскільки задовільно поводиться *система*\.
 
-*Throughput* – the amount of data a *system* can *process* per unit of time\.
+*Throughput* – обсяг даних, який *система* може *обробити* за одиницю часу\.
 
-*Topology* – A map of system components and their relations, similar to a *structural diagram*\.
+*Topology* – карта компонентів системи та їхніх зв’язків, подібна до *структурної діаграми*\.
 
-*Use case* – a behavior expected by *system*’s users\. A *system* is *implemented* to run *use cases*\. *Use cases* are the high\-level half of *business logic*\.
+*Use case* – поведінка, очікувана користувачами *системи*\. *Система* *реалізується*, щоб виконувати *сценарії використання*\. *Сценарії використання* — високорівнева половина *бізнес\-логіки*\.
 
-*User* – a human that uses a *system* and usually pays well if satisfied with its behavior\.
+*User* – людина, що використовує *систему* й зазвичай добре платить, якщо задоволена її поведінкою\.
 
-*Vendor lock\-in* – a pitfall when a *system* relies on an external provider so much that it is impossible to change the provider\. It is similar to falling prey to a monopoly\.
+*Vendor lock\-in* – пастка, коли *система* настільки покладається на зовнішнього постачальника, що змінити його неможливо\. Це схоже на потрапляння в залежність від монополії\.
 
-*Workflow* – a sequence of actions \(*messages* or *method calls*\) required to *implement* a *use case*\.
+*Workflow* – послідовність дій \(*повідомлень* або *викликів методів*\), потрібна для *реалізації* *сценарію використання*\.
 
-| \<\< [Format of a metapattern](<Format of a metapattern>) | ^ [Appendices](<Appendices>) ^ | [History of changes](<History of changes>) \>\> |
+| \<\< [Формат метапатерна](<Format of a metapattern>) | ^ [Додатки](<Appendices>) ^ | [Історія змін](<History of changes>) \>\> |
 | --- | --- | --- |

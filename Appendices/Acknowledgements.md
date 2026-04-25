@@ -1,18 +1,18 @@
-I remember Avraham Fraenkel of DSPG who showed me what a true manager is like\.
+Я пам’ятаю Avraham Fraenkel із DSPG, який показав мені, яким буває справжній менеджер\.
 
-Thanks to Alexey Nikitin and Maxim Medvedev of Keenetic who let me design a subsystem from scratch and see how it fared through years of heavy changes\.
+Дякую Alexey Nikitin і Maxim Medvedev із Keenetic, які дали мені спроєктувати підсистему з нуля й побачити, як вона витримала роки суттєвих змін\.
 
-It was from discussion with Sergey Ignatchenko aka [IT Hare](http://ithare.com/) that I learned the difference between [control](<Four kinds of software#control-real-time-hardware-input>) and [data processing](<Four kinds of software#computational-single-run-user-input>) systems\. Mark Richards read my [previous series of articles](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3) and encouraged me to press on with the classification of patterns\. Kiarash Irandoust noticed [my articles on Medium](https://medium.com/@denyspoltorak) and invited me to publish them in [ITNEXT](https://itnext.io/) where many more people could see them\.
+Саме з обговорення з Sergey Ignatchenko, також відомим як [IT Hare](http://ithare.com/), я зрозумів різницю між системами [керування](<Four kinds of software#control-real-time-hardware-input>) і [обробки даних](<Four kinds of software#computational-single-run-user-input>)\. Mark Richards прочитав мою [попередню серію статей](https://medium.com/itnext/introduction-to-software-architecture-with-actors-part-1-89de6000e0d3) і заохотив мене продовжувати класифікацію патернів\. Kiarash Irandoust помітив [мої статті на Medium](https://medium.com/@denyspoltorak) і запросив мене опублікувати їх в [ITNEXT](https://itnext.io/), де їх могло побачити значно більше людей\.
 
-Thanks to Max Grom and other participants of the Ukrainian software architecture chat for hours of heated discussions about the meaning of patterns, which resulted in several analytical chapters of the book and for guiding me through the intricacies of DDD\.
+Дякую Max Grom та іншим учасникам українського чату з архітектури програмного забезпечення за години гарячих дискусій про значення патернів, які вилилися в кілька аналітичних розділів книжки, а також за те, що провели мене крізь тонкощі DDD\.
 
-Many thanks to Lars Noodén for editing the entire book\.
+Велика подяка Lars Noodén за редагування всієї книжки\.
 
-I must thank my mother and our neighbor Halyna for helping me throughout the war\. Thanks to Yaroslav for his support\.
+Я мушу подякувати своїй матері й нашій сусідці Halyna за допомогу протягом війни\. Дякую Yaroslav за підтримку\.
 
-I want to thank everybody who prayed for me\.
+Я хочу подякувати всім, хто молився за мене\.
 
-This book was made possible by many people who sacrificed their happy years, their limbs and their lives to protect those who stayed behind\.
+Ця книжка стала можливою завдяки багатьом людям, які пожертвували своїми щасливими роками, кінцівками й життями, щоб захистити тих, хто залишився позаду\.
 
-| \<\< [Appendices](<Appendices>) | ^ [Appendices](<Appendices>) ^ | [Books referenced](<Books referenced>) \>\> |
+| \<\< [Додатки](<Appendices>) | ^ [Додатки](<Appendices>) ^ | [Книжки, на які є посилання](<Books referenced>) \>\> |
 | --- | --- | --- |

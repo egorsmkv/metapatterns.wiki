@@ -13,21 +13,21 @@ The last group of evolutions which we review does not really change the monolith
 </a>
 </div>
 
-<ins>Patterns</ins>: [Plugins](<Plugins>)\.
+<ins>Патерни</ins>: [Plugins](<Plugins>)\.
 
-<ins>Goal</ins>: simplify the customization of the application’s behavior\.
+<ins>Ціль</ins>: simplify the customization of the application’s behavior\.
 
-<ins>Prerequisite</ins>: several aspects need to vary from customer to customer\.
+<ins>Передумова</ins>: several aspects need to vary from customer to customer\.
 
 *Plugins* create points of access to the system that allow engineers to collect data and govern select aspects of the system’s behavior without having to learn the system’s implementation\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - The system can be modified by internal and external programmers who don’t know its internal details\.
 - Customized versions become much easier to release and support\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Extensive changes may be required to expose the tunable aspects of the system\.
 - Testability becomes poor because of the number of possible variants\.
@@ -42,15 +42,15 @@ The last group of evolutions which we review does not really change the monolith
 </a>
 </div>
 
-<ins>Patterns</ins>: [Hexagonal Architecture](<Hexagonal Architecture>) \([Plugins](<Plugins>)\)\.
+<ins>Патерни</ins>: [Hexagonal Architecture](<Hexagonal Architecture>) \([Plugins](<Plugins>)\)\.
 
-<ins>Goal</ins>: isolate the business logic from external dependencies\.
+<ins>Ціль</ins>: isolate the business logic from external dependencies\.
 
-<ins>Prerequisite</ins>: there are third\-party or unstable components in the system\.
+<ins>Передумова</ins>: there are third\-party or unstable components in the system\.
 
 The main business logic will communicate with all the external components through APIs or SPIs defined in the terms of the business logic\. This way it will not depend on anything at all and any component will be replaceable with another implementation or a [stub/mock](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub)\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Vendor lock\-in is ruled out\.
 - A component may be replaced through to the very end of the system’s life cycle\.
@@ -58,7 +58,7 @@ The main business logic will communicate with all the external components throug
 - It is possible to provide multiple implementations of a component\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Some extra effort is required to define and use the interfaces\.
 - There is performance degradation, mostly due to lost optimization opportunities\.
@@ -72,26 +72,26 @@ The main business logic will communicate with all the external components throug
 </a>
 </div>
 
-<ins>Patterns</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domain-specific-language-dsl>) \([Microkernel](<Microkernel>) \([Plugins](<Plugins>)\)\)\.
+<ins>Патерни</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domain-specific-language-dsl>) \([Microkernel](<Microkernel>) \([Plugins](<Plugins>)\)\)\.
 
-<ins>Goal</ins>: allow the system’s users to implement their own business logic\.
+<ins>Ціль</ins>: allow the system’s users to implement their own business logic\.
 
-<ins>Prerequisite</ins>: the domain is representable in high\-level terms\.
+<ins>Передумова</ins>: the domain is representable in high\-level terms\.
 
 *Interpreter* lets the users develop high\-level business logic from scratch by programming interactions of pre\-defined building blocks which are implemented in the core of the system\. That provides unparalleled flexibility at the cost of performance and design complexity\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Perfect flexibility and customizability for every user\.
 - The high\-level business logic is written in high\-level terms, making it fast to develop and easy to grasp\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Requires much effort to design correctly\.
 - There may be a heavy performance penalty if the API is too fine\-grained\.
 - Testability may be an issue\.
 
 
-| \<\< [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of Shards that share data](<Evolutions of Shards that share data>) \>\> |
+| \<\< [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Shards that share data](<Evolutions of Shards that share data>) \>\> |
 | --- | --- | --- |

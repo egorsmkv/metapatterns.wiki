@@ -16,27 +16,27 @@ The most common modifications to a [system of *Services*](<Services>) involve su
 </a>
 </div>
 
-<ins>Patterns</ins>: [Middleware](<Middleware>), [Services](<Services>)\.
+<ins>Патерни</ins>: [Middleware](<Middleware>), [Services](<Services>)\.
 
-<ins>Goal</ins>: take care of scaling, recovery, and interservice communication without programming it\.
+<ins>Ціль</ins>: take care of scaling, recovery, and interservice communication without programming it\.
 
-<ins>Prerequisite</ins>: communication between the services is uniform\.
+<ins>Передумова</ins>: communication between the services is uniform\.
 
 Distributed systems may fail in a zillion ways\. You want to ruminate neither on that nor on [heisenbugs](https://en.wikipedia.org/wiki/Heisenbug)\. And you probably want to have a framework for scaling the services and restarting them after failure\. Get a third\-party *Middleware*\! Let your programmers write the business logic, not infrastructure\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - You don't invest your time in infrastructure\.
 - Scaling and error recovery are made easy\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - There may be a performance penalty which becomes worse for uncommon patterns of communication\.
 - The *Middleware* may be a single point of failure\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - Use a [*Service Mesh*](<Mesh#service-mesh>) for dynamic scaling and as a way to implement [shared aspects](<Sharing functionality or data among services>)\.
 
@@ -49,22 +49,22 @@ Distributed systems may fail in a zillion ways\. You want to ruminate neither on
 </a>
 </div>
 
-<ins>Patterns</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh>), [Middleware](<Middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy>)\), [Services](<Services>)\.
+<ins>Патерни</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh>), [Middleware](<Middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy>)\), [Services](<Services>)\.
 
-<ins>Goal</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
+<ins>Ціль</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
 
-<ins>Prerequisite</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
+<ins>Передумова</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
 
 The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries in *Sidecars* – additional containers co\-located with each service instance – to avoid duplication of generic code among the services\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - Dynamic scaling and error recovery\.
 - Available out of the box\.
 - Provides a way to implement shared aspects \(cross\-cutting concerns\) once and use the resulting libraries in every service\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - Performance degrades because of the complex distributed infrastructure\.
 - You may suffer vendor lock\-in\.
@@ -78,29 +78,29 @@ The [*Microservices*](<Services#microservices>) architecture boasts dynamic scal
 </a>
 </div>
 
-<ins>Patterns</ins>: [Shared Repository](<Shared Repository>), [Services](<Services>)\.
+<ins>Патерни</ins>: [Shared Repository](<Shared Repository>), [Services](<Services>)\.
 
-<ins>Goal</ins>: let the services [share data](<Shared data>), don’t invest in operating multiple databases\.
+<ins>Ціль</ins>: let the services [share data](<Shared data>), don’t invest in operating multiple databases\.
 
-<ins>Prerequisite</ins>: the services use a uniform approach to persisting their data\.
+<ins>Передумова</ins>: the services use a uniform approach to persisting their data\.
 
 You don’t really need every service to have a private database\. A shared one is enough in many cases\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - It is easy for the services to share and synchronize data\.
 - Lower operational complexity\.
 - No data duplication\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - All the services depend on the database schema which becomes hard to alter\.
 - The single database will limit performance of the system\.
 - It may also become a single point of failure\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) scales the data layer but it is a simple key\-value store\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple specialized databases\.
@@ -114,27 +114,27 @@ You don’t really need every service to have a private database\. A shared one 
 </a>
 </div>
 
-<ins>Patterns</ins>: [Proxy](<Proxy>), [Services](<Services>)\.
+<ins>Патерни</ins>: [Proxy](<Proxy>), [Services](<Services>)\.
 
-<ins>Goal</ins>: use a common infrastructure component on behalf of your entire system\.
+<ins>Ціль</ins>: use a common infrastructure component on behalf of your entire system\.
 
-<ins>Prerequisite</ins>: the system serves its clients in a uniform way\.
+<ins>Передумова</ins>: the system serves its clients in a uniform way\.
 
 Putting a generic component between the system and its clients helps the programmers concentrate on business logic rather than protocols, infrastructure or even security\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - You get a choice of generic functionality without investing development time\.
 - It is an additional layer that isolates your system from both clients and attackers\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - There is a latency penalty caused by the extra network hop\.
 - Each *Proxy* may be a single point of failure or at least needs some admin oversight\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - You can always add another kind of [*Proxy*](<Proxy>)\.
 - If there are multiple clients that differ in their protocols, you can employ a stack of *Proxies* per client, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
@@ -148,17 +148,17 @@ Putting a generic component between the system and its clients helps the program
 </a>
 </div>
 
-<ins>Patterns</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
+<ins>Патерни</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
-<ins>Goal</ins>: have the high\-level logic of use cases distilled as intelligible code\.
+<ins>Ціль</ins>: have the high\-level logic of use cases distilled as intelligible code\.
 
-<ins>Prerequisite</ins>: the use cases comprise sequences of high\-level steps \(which is very likely to be true for a system of [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
+<ins>Передумова</ins>: the use cases comprise sequences of high\-level steps \(which is very likely to be true for a system of [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
 
 When a use case jumps over several services in a dance of [*choreography*](<Choreography>), there is no easy way to understand it as there is no single place to see it in the code\. It may be even worse with [*Pipelined*](<Pipeline>) systems where use cases are embodied in the structure of event channels between the components\.
 
 Extract the high\-level business logic from the choreographed services or their interconnections and put it into a dedicated component\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - You are not limited in the number and complexity of use cases anymore\.
 - Global use cases become much easier to debug\.
@@ -167,14 +167,14 @@ Extract the high\-level business logic from the choreographed services or their 
 - The extra layer decouples the main services from the system’s clients and from each other\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - There is a performance penalty because the number of messages per use case doubles\.
 - The *Orchestrator* may become a single point of failure\.
 - Some flexibility is lost as the *Orchestrator* couples qualities of the services\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
 - If the *Orchestrator* grows too large, it [can be divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
@@ -189,17 +189,17 @@ Extract the high\-level business logic from the choreographed services or their 
 </a>
 </div>
 
-<ins>Patterns</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
+<ins>Патерни</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
 
-<ins>Goal</ins>: simplify integration of tightly coupled services\.
+<ins>Ціль</ins>: simplify integration of tightly coupled services\.
 
-<ins>Prerequisite</ins>: the services have compatible technologies in their use cases and data layers\.
+<ins>Передумова</ins>: the services have compatible technologies in their use cases and data layers\.
 
 Tightly coupled services waste a lot of programming effort and performance on boilerplate communication and data transfer\. At the same time, their [*domain* logic](<Layers#domain-business-rules-or-model>) remains fairly independent, making full merge into a [*Monolith*](<Monolith>) impractical\.
 
 Try merging only the [*use cases*](<Layers#application-use-cases-or-integration>) and [*persistence*](<Layers#data-persistence>) while leaving the *domain* layer subdivided\.
 
-<ins>Pros</ins>: 
+<ins>Переваги</ins>:
 
 - *Use cases* become much easier to debug\.
 - No boilerplate code for communication between the services\.
@@ -208,17 +208,17 @@ Try merging only the [*use cases*](<Layers#application-use-cases-or-integration>
 - Many changes in *use cases* can be implemented and deployed without touching the *domain* logic\.
 
 
-<ins>Cons</ins>: 
+<ins>Недоліки</ins>:
 
 - The services are coupled in their properties\.
 - There are single points of failure that leave the system totally inoperational\.
 - The *Shared Database* limits the system’s performance\.
 
 
-<ins>Further steps</ins>:
+<ins>Подальші кроки</ins>:
 
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) scales the *data* layer\.
 
 
-| \<\< [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) | ^ [Evolutions of architectures](<Evolutions of architectures>) ^ | [Evolutions of a Pipeline](<Evolutions of a Pipeline>) \>\> |
+| \<\< [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Pipeline](<Evolutions of a Pipeline>) \>\> |
 | --- | --- | --- |
