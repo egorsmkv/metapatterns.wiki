@@ -1,237 +1,265 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Middleware.png" alt="A diagram for Services with a middleware, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Middleware.png" alt="Діаграма Services із middleware у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
-*The line between disorder and order lies in logistics\.* Use a shared transport\.
+*Межа між безладом і порядком проходить через логістику\.* Використовуйте спільний транспорт\.
 
-<ins>Known as:</ins> \(Distributed\) Middleware\.
+<ins>Відомий як:</ins> \(Distributed\) Middleware\.
 
-<ins>Structure:</ins> A low\-level layer that provides connectivity\.
+<ins>Структура:</ins> Низькорівневий шар, який забезпечує connectivity\.
 
-<ins>Type:</ins> Extension component\.
+<ins>Тип:</ins> Компонент розширення\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Separates connectivity concerns from the services that use it | May become a single point of failure |
-| Transparent scaling of components | May increase latency |
-| Available off the shelf | A generic *Middleware* may not fit specific communication needs |
+| Відокремлює concerns connectivity від сервісів, які її використовують | Може стати єдиною точкою відмови |
+| Прозоре масштабування компонентів | Може збільшити затримку |
+| Доступний готовим продуктом | Generic *Middleware* може не пасувати специфічним потребам комунікації |
 
-<ins>References:</ins> \[[EIP](<Books referenced#eip>)\] has a lot of content on the implementation of messaging *Middleware*\. \[[POSA4](<Books referenced#posa4>)\] features a chapter on *Middleware*\. However, those books are old\. \[[DEDS](<Books referenced#deds>)\] is about Kafka, but it goes too far advertising it as a [*Shared Event Store*](#persistent-event-log-shared-event-store)\. There is also a [Wikipedia article](https://en.wikipedia.org/wiki/Middleware_(distributed_applications))\.
+<ins>Посилання:</ins> \[[EIP](<Books referenced#eip>)\] містить багато матеріалу про реалізацію messaging *Middleware*\. \[[POSA4](<Books referenced#posa4>)\] має розділ про *Middleware*\. Однак ці книги старі\. \[[DEDS](<Books referenced#deds>)\] присвячена Kafka, але заходить надто далеко, рекламуючи її як [*Shared Event Store*](#persistent-event-log-shared-event-store)\. Також є [стаття у Wikipedia](https://en.wikipedia.org/wiki/Middleware_(distributed_applications))\.
 
-Extracting transport into a separate layer relieves the components that implement business logic of the need to know the addresses and statuses of each other’s instances\. An industrial\-grade, third\-party *Middleware* is likely to be more stable and provide better error recovery than anything an average company can afford to implement on its own\.
+Винесення транспорту в окремий шар звільняє компоненти, що реалізують бізнес-логіку, від потреби знати адреси й статуси екземплярів одне одного\. Industrial-grade сторонній *Middleware*, імовірно, буде стабільнішим і забезпечить краще відновлення після помилок, ніж будь-що, що середня компанія може дозволити собі реалізувати самостійно\.
 
-A *Middleware* may function as:
+*Middleware* може функціонувати як:
 
-- A *Message Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\] which provides a unified means of communication and implements some cross\-cutting concerns like the persisting or logging of messages\.
-- A *Deployment Manager* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] which collects telemetry and manages service instances for error recovery and dynamic scaling\.
+- *Message Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>), [MP](<Books referenced#mp>)\], який надає уніфікований засіб комунікації й реалізує деякі cross-cutting concerns, як persistence або logging повідомлень\.
+- *Deployment Manager* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\], який збирає telemetry й керує service instances для відновлення після помилок і динамічного масштабування\.
 
 
-As *Middleware* is ubiquitous and does not affect business logic, it is usually omitted from structural diagrams\.
+Оскільки *Middleware* повсюдний і не впливає на бізнес-логіку, його зазвичай опускають зі структурних діаграм\.
 
-### Performance
+<a id="performance"></a>
 
-A *Middleware* may negatively affect performance when compared to direct communication between services\. Old implementations \(star topology\) relied on a *Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] that used to add an extra network hop for each message and limited scalability\. Newer [*Mesh*](<Mesh>)\-based variants avoid those drawbacks but are very complex and may have consistency issues \(according to the [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\)\.
+### Продуктивність
 
-A more subtle drawback is that transports supported or recommended by a *Middleware* may be suboptimal for some of the interactions in your system, causing programmers to hack around the limitations or build higher\-level protocols on top of your *Middleware*\. Both cases can be ameliorated by adding means for direct communication between the services to bypass the *Middleware* or by using multiple specialized kinds of *Middleware*\. However, that adds to the complexity of the system – the very issue the *Middleware* promised to help with\.
+*Middleware* може негативно впливати на продуктивність порівняно з прямою комунікацією між сервісами\. Старі реалізації \(star topology\) покладалися на *Broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\], який додавав зайвий network hop для кожного повідомлення й обмежував масштабованість\. Новіші варіанти на основі [*Mesh*](<Mesh>) уникають цих недоліків, але дуже складні й можуть мати проблеми з consistency \(згідно з [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)\)\.
 
-### Dependencies
+Тонший недолік у тому, що transports, які підтримує або рекомендує *Middleware*, можуть бути неоптимальними для деяких взаємодій у вашій системі, змушуючи програмістів обходити обмеження або будувати високорівневі протоколи поверх *Middleware*\. Обидва випадки можна пом'якшити, додавши можливість прямої комунікації між сервісами в обхід *Middleware* або використавши кілька спеціалізованих типів *Middleware*\. Однак це додає складності системі — саме тій проблемі, з якою *Middleware* обіцяв допомогти\.
 
-Each service depends both on the *Middleware* and on the API of every service it communicates with\.
+<a id="dependencies"></a>
+
+### Залежності
+
+Кожен сервіс залежить і від *Middleware*, і від API кожного сервісу, з яким спілкується\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Middleware.png" alt="Each service depends on the middleware and on every service which it uses." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Middleware.png" alt="Кожен сервіс залежить від middleware і від кожного сервісу, який використовує." loading="lazy" width=100%/>
 </a>
 </div>
 
-You may decide to use an [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) over your *Middleware* just in case you may need to change its vendor in the future\.
+Можна вирішити використати [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) поверх вашого *Middleware* про всяк випадок, якщо в майбутньому доведеться змінити його постачальника\.
 
-### Applicability
+<a id="applicability"></a>
 
-*Middleware* <ins>helps</ins>:
+### Застосовність
 
-- *Multi\-component systems\.* When a service has several instances deployed which need to be accessed, its clients must know the addresses of \(or have channels to\) its instances and use an algorithm for instance selection\. As the number of services grows, so does the amount of information about the others that each of them needs to track\. Even worse, services sometimes crash or are being redeployed, requiring complicated algorithms that queue messages to deliver them in order once the service returns to life\. It makes all the sense to use a dedicated component that takes care of all of that\.
-- *Dynamic scaling\.* It is good to have a single component that manages routes for interservice messaging to account for newly deployed \(or destroyed\) service instances\.
-- [*Blue\-green deployment*](https://martinfowler.com/bliki/BlueGreenDeployment.html)*,* [*canary release*](https://martinfowler.com/bliki/CanaryRelease.html)*, or* [*dark launching*](https://martinfowler.com/bliki/DarkLaunching.html) *\(traffic mirroring\)*\. It is easier to switch, whether fully or in part, to a new version of a service when the communication is centralized\.
-- *System stability\.* Most implementations of *Middleware* guarantee message delivery with unstable networks and failing components\. Many persist messages to be able to recover from failures of the *Middleware* itself\.
+*Middleware* <ins>допомагає</ins>:
 
-
-*Middleware* <ins>hurts</ins>:
-
-- *Critical real\-time paths\.* An extra layer of message processing is bad for latency\. Such messages may need to bypass the *Middleware*\.
+- *Багатокомпонентним системам\.* Коли сервіс має кілька розгорнутих екземплярів, до яких потрібно звертатися, його клієнти мають знати адреси \(або мати канали до\) цих екземплярів і використовувати алгоритм вибору екземпляра\. Зі зростанням кількості сервісів зростає й обсяг інформації про інших, який кожен із них має відстежувати\. Гірше того, сервіси іноді падають або redeploy-яться, вимагаючи складних алгоритмів, що ставлять повідомлення в чергу, щоб доставити їх у правильному порядку, коли сервіс повернеться до життя\. Цілком логічно використати окремий компонент, який подбає про все це\.
+- *Динамічному масштабуванню\.* Добре мати один компонент, який керує маршрутами для interservice messaging з урахуванням щойно розгорнутих \(або знищених\) service instances\.
+- [*Blue-green deployment*](https://martinfowler.com/bliki/BlueGreenDeployment.html)*,* [*canary release*](https://martinfowler.com/bliki/CanaryRelease.html)* або* [*dark launching*](https://martinfowler.com/bliki/DarkLaunching.html) *\(traffic mirroring\)*\. Коли комунікація централізована, легше повністю або частково перейти на нову версію сервісу\.
+- *Стабільності системи\.* Більшість реалізацій *Middleware* гарантує доставку повідомлень за нестабільних мереж і компонентів, що відмовляють\. Багато з них persist-ять повідомлення, щоб відновлюватися після збоїв самого *Middleware*\.
 
 
-### Relations
+*Middleware* <ins>шкодить</ins>:
+
+- *Критичним real-time paths\.* Додатковий шар обробки повідомлень поганий для затримки\. Такі повідомлення можуть потребувати обходу *Middleware*\.
+
+
+<a id="relations"></a>
+
+### Зв'язки
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Middleware.png" alt="Middleware for Services, Shards, and Service-Oriented Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Middleware.png" alt="Middleware для Services, Shards і Service-Oriented Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Middleware*:
 
-- Extends [*Services*](<Services>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), or in rare cases, [*Shards*](<Shards>) or [*Layers*](<Layers>)\.
-- Can make a [*Bus of Buses*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) or be merged with other *extension metapatterns*\.
-- Is closely related to [*Shared Repository*](<Shared Repository>)\. A persistent *Middleware* employs a *Shared Repository*\.
-- Is usually implemented by a [*Mesh*](<Mesh>) or [*Microkernel*](<Microkernel>) \(which is often based on a *Mesh*\)\.
+- Розширює [*Services*](<Services>), [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) або, рідко, [*Shards*](<Shards>) чи [*Layers*](<Layers>)\.
+- Може утворити [*Bus of Buses*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) \([*Hierarchy*](<Hierarchy>)\) або бути об'єднаним з іншими *extension metapatterns*\.
+- Тісно пов'язаний із [*Shared Repository*](<Shared Repository>)\. Persistent *Middleware* використовує *Shared Repository*\.
+- Зазвичай реалізується через [*Mesh*](<Mesh>) або [*Microkernel*](<Microkernel>) \(який часто базується на *Mesh*\)\.
 
 
-## Variants by functionality
+## Варіанти за функціональністю
 
-There are several dimensions of freedom with a *Middleware*, some of them may be configurable:
+У *Middleware* є кілька вимірів свободи, деякі з них можуть бути конфігурованими:
 
-### By addressing \(channels, [actors](<Mesh#actors>), pub/sub, gossip\)
+<a id="by-addressing-channels-actors-pubsub-gossip"></a>
 
-Systems vary in the way their components address each other:
+### За адресацією \(channels, [actors](<Mesh#actors>), pub/sub, gossip\)
 
-- *Channels* \(one to one\) – components which need to communicate establish a message channel between them\. Once created, the channel accepts messages or a data stream on its input end and transparently delivers them to its output end\. Examples: sockets, Unix pipes, and private chats\.
-- *Actors* \(many to one\) – each component has a public mailbox\. Any other component that knows its address or name may push a message into it\. Examples: e\-mail\.
-- *Publish/subscribe* \(one to many\) – a component can publish events to topics\. Other components subscribe to those topics and one or all of the subscribers receive copies of a published event\. Examples: IP multicast and subscriptions for e\-mail notifications\.
-- [*Gossip*](https://highscalability.com/gossip-protocol-explained/) \(many to many\) – an instance of a component periodically synchronizes its version of the system's state with random other instances, which further spread the updates\. As time passes, more and more participants become aware of the changes in the system, leading to eventual consistency of the [*replicas*](<Shards#persistent-copy-replica>) of the system's state\.
+Системи відрізняються тим, як їхні компоненти адресують одне одного:
 
-
-### By flow \(notifications, request/confirm, RPC\)
-
-Control flow may take one or more of the following approaches:
-
-- *Notifications* – a component sends a message about an event that occurred and does not really care about the further consequences or wait for a response\.
-- *Request/confirm* – a component sends a message which requests that another component does something and sends back the result\. The sender may execute other tasks meanwhile\. A request usually includes a unique id that will be added to the confirmation for the *Middleware* to know which of the requests in progress the confirmation belongs to\.
-- *Remote procedure call* \(RPC\) is usually built on top of a request/confirm protocol\. The difference is that the sender blocks on the *Middleware* while waiting for the confirmation, thus to the application code the whole process of sending the request and waiting for the confirmation looks like a single method call\.
+- *Channels* \(one to one\) — компоненти, яким потрібно спілкуватися, встановлюють між собою message channel\. Після створення канал приймає повідомлення або data stream на input end і прозоро доставляє їх на output end\. Приклади: sockets, Unix pipes і private chats\.
+- *Actors* \(many to one\) — кожен компонент має публічну mailbox\. Будь-який інший компонент, що знає його адресу або ім'я, може покласти в неї повідомлення\. Приклади: e-mail\.
+- *Publish/subscribe* \(one to many\) — компонент може публікувати події в topics\. Інші компоненти підписуються на ці topics, і один або всі підписники отримують копії опублікованої події\. Приклади: IP multicast і підписки на e-mail notifications\.
+- [*Gossip*](https://highscalability.com/gossip-protocol-explained/) \(many to many\) — екземпляр компонента періодично синхронізує свою версію стану системи з випадковими іншими екземплярами, які далі поширюють оновлення\. З часом дедалі більше учасників дізнаються про зміни в системі, що веде до eventual consistency [*replicas*](<Shards#persistent-copy-replica>) стану системи\.
 
 
-### By delivery guarantee
+<a id="by-flow-notifications-requestconfirm-rpc"></a>
 
-If the transport \(network\) or the destination fails, a message may not be processed, or may be processed twice because of retries\. A *Middleware* may [promise to deliver messages](https://blog.bytebytego.com/p/at-most-once-at-least-once-exactly):
+### За потоком \(notifications, request/confirm, RPC\)
 
-- *Exactly once*\. This is the slowest case which is [implemented through distributed transactions](https://docs.confluent.io/kafka/design/delivery-semantics.html)\. If the network, *Middleware*, or the message handler fails, there is no side effect, and the whole process of delivering and executing the message is repeated\. The *exactly once* contract is used for financial systems where money should never disappear or duplicate during a transfer\.
-- *At least once*\. On failure the message is redelivered, but the previous message could have already been processed \(if only the confirmation was lost\), thus there is a chance for a message to be processed twice\. If the message is *idempotent* \[[MP](<Books referenced#mp>)\], meaning that it sets a value \(x = 42\) instead of incrementing or decrementing it \(x = x \+ 2\), then we can more or less safely process it multiple times \(x = 42; x = 42; x = 42;\) and use the relatively fast *exactly once* guarantee\.
-- *At most once*\. If anything fails, the message is lost and never retried\. This is the fastest of the three guarantees, suitable for such monitoring applications as weather sensors – it is not too bad if a single temperature measurement disappears when you receive hundreds of them every day\.
-- *At will* \(no guarantee\)\. As with the bare [UDP transport](https://en.wikipedia.org/wiki/User_Datagram_Protocol#Reliability_and_congestion_control), a message may disappear, become duplicated, or arrive out of order\. That fits real\-time streaming protocols \(video or audio calls\) where it is acceptable to skip a frame while a frame coming too late is of no use at all\. Each frame contains its sequence number, and it is up to the application to reorder and deduplicate the frames it receives\.
+Потік керування може використовувати один або кілька таких підходів:
 
-
-### By persistence
-
-A *Middleware* with a delivery guarantee needs to store messages whose delivery has not yet been confirmed\. They may be:
-
-- Written to a database of the *broker*\.
-- Persisted in a distributed database in brokerless \([*Mesh*](<Mesh>)\) systems\.
-- Replicated over an in\-memory *Mesh* storage \(like [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\)\.
+- *Notifications* — компонент надсилає повідомлення про подію, що сталася, і насправді не переймається подальшими наслідками та не чекає відповіді\.
+- *Request/confirm* — компонент надсилає повідомлення з проханням до іншого компонента щось зробити й повернути результат\. Тим часом відправник може виконувати інші задачі\. Запит зазвичай містить унікальний id, який буде додано до підтвердження, щоб *Middleware* знав, до якого з поточних запитів належить підтвердження\.
+- *Remote procedure call* \(RPC\) зазвичай будується поверх протоколу request/confirm\. Різниця в тому, що відправник блокується на *Middleware*, чекаючи підтвердження, тому для прикладного коду весь процес надсилання запиту й очікування підтвердження виглядає як один виклик методу\.
 
 
-If the messages are stored indefinitely, the *Middleware* [becomes](#persistent-event-log-shared-event-store) a *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) or even a *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87) with the schemas of the stored events coupling the involved services \[[DEDS](<Books referenced#deds>)\] just like the database schema does in [*Shared Repository*](<Shared Repository>)\.
+<a id="by-delivery-guarantee"></a>
 
-### By structure \([Microkernel](<Microkernel>), [Mesh](<Mesh>), Broker\)
+### За гарантією доставки
+
+Якщо транспорт \(мережа\) або адресат відмовляє, повідомлення може не бути оброблене або може бути оброблене двічі через retries\. *Middleware* може [обіцяти доставляти повідомлення](https://blog.bytebytego.com/p/at-most-once-at-least-once-exactly):
+
+- *Exactly once*\. Це найповільніший випадок, [реалізований через distributed transactions](https://docs.confluent.io/kafka/design/delivery-semantics.html)\. Якщо мережа, *Middleware* або message handler відмовляє, немає side effect, і весь процес доставки й виконання повідомлення повторюється\. Контракт *exactly once* використовується у фінансових системах, де гроші не мають зникати або дублюватися під час переказу\.
+- *At least once*\. У разі відмови повідомлення доставляється повторно, але попереднє повідомлення могло вже бути оброблене \(якщо втрачено лише підтвердження\), тому є шанс обробити повідомлення двічі\. Якщо повідомлення *idempotent* \[[MP](<Books referenced#mp>)\], тобто задає значення \(x = 42\) замість інкременту чи декременту \(x = x \+ 2\), його більш-менш безпечно обробляти кілька разів \(x = 42; x = 42; x = 42;\) і використовувати відносно швидку гарантію *exactly once*\.
+- *At most once*\. Якщо щось відмовляє, повідомлення губиться й ніколи не повторюється\. Це найшвидша з трьох гарантій, придатна для monitoring applications на кшталт weather sensors: не так страшно, якщо один вимір температури зникне, коли ви отримуєте сотні щодня\.
+- *At will* \(без гарантії\)\. Як і з bare [UDP transport](https://en.wikipedia.org/wiki/User_Datagram_Protocol#Reliability_and_congestion_control), повідомлення може зникнути, дублюватися або прийти не за порядком\. Це пасує real-time streaming protocols \(відео- або аудіодзвінки\), де прийнятно пропустити frame, а frame, що прийшов запізно, вже не має користі\. Кожен frame містить sequence number, і саме застосунок має перевпорядкувати й дедуплікувати отримані frames\.
+
+
+<a id="by-persistence"></a>
+
+### За persistence
+
+*Middleware* із гарантією доставки має зберігати повідомлення, доставка яких ще не підтверджена\. Вони можуть бути:
+
+- Записані до бази даних *broker*\.
+- Persisted у розподіленій базі даних у brokerless \([*Mesh*](<Mesh>)\) системах\.
+- Репліковані через in-memory *Mesh* storage \(як [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\)\.
+
+
+Якщо повідомлення зберігаються безстроково, *Middleware* [стає](#persistent-event-log-shared-event-store) *Persistent* [*Event Log*](https://medium.com/sundaytech/event-sourcing-audit-logs-and-event-logs-deb8f3c54663) або навіть *Shared* [*Event Store*](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87), де схеми збережених подій зв'язують залучені сервіси \[[DEDS](<Books referenced#deds>)\] так само, як схема бази даних робить це в [*Shared Repository*](<Shared Repository>)\.
+
+<a id="by-structure-microkernel-mesh-broker"></a>
+
+### За структурою \([Microkernel](<Microkernel>), [Mesh](<Mesh>), Broker\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Structure.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Structure.png" alt="In middleware each service is co-located with a generic component which may either be a node of a mesh or forward the service's requests to a centralized broker as a proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Structure.png" alt="У middleware кожен сервіс colocated із generic component, який може бути node mesh або пересилати запити сервісу до centralized broker як proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
-A *Middleware* may be:
+*Middleware* може бути:
 
-- Implemented by an underlying operating or virtualization system \(see [*Microkernel*](<Microkernel>)\)\.
-- Run as a [*Mesh*](<Mesh>) of identical modules co\-deployed with the distributed components as [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\.
-- Rely on a single *broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] for coordination\.
+- Реалізований нижчою операційною або virtualization system \(див\. [*Microkernel*](<Microkernel>)\)\.
+- Запущений як [*Mesh*](<Mesh>) з ідентичних модулів, co-deployed із розподіленими компонентами як [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\.
+- Покладатися на один *broker* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>), [EIP](<Books referenced#eip>)\] для координації\.
 
 
-The last configuration is simpler but features a single point of failure unless multiple instances of the broker are deployed and kept synchronized\.
+Остання конфігурація простіша, але має єдину точку відмови, якщо не розгорнути кілька екземплярів broker і не підтримувати їх синхронізованими\.
 
-## Examples
+## Приклади
 
-There are several patterns which extend *Middleware* with other functions:
+Є кілька патернів, що розширюють *Middleware* іншими функціями:
 
-- A [*Persistent Event Log*](#persistent-event-log-shared-event-store) allows for replaying past events\.
-- A [*Service Mesh*](#service-mesh) adds a *Sidecar* with shared libraries to every service instance it hosts\.
-- A [*Message Bus*](#message-bus) uses *Adapters* to support a variety of protocols\.
-- An [*Event Mediator*](#event-mediator) orchestrates request processing for the services it connects\.
-- An [*Enterprise Service Bus*](#enterprise-service-bus-esb) both supports multiple protocols and orchestrates request processing\.
+- [*Persistent Event Log*](#persistent-event-log-shared-event-store) дозволяє replay минулих подій\.
+- [*Service Mesh*](#service-mesh) додає *Sidecar* зі спільними бібліотеками до кожного екземпляра сервісу, який хостить\.
+- [*Message Bus*](#message-bus) використовує *Adapters* для підтримки різних протоколів\.
+- [*Event Mediator*](#event-mediator) оркеструє обробку запитів для сервісів, які з'єднує\.
+- [*Enterprise Service Bus*](#enterprise-service-bus-esb) і підтримує кілька протоколів, і оркеструє обробку запитів\.
 
+
+<a id="persistent-event-log-shared-event-store"></a>
 
 ### [Persistent Event Log, Shared Event Store](<Shared Repository#persistent-event-log-shared-event-store>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Shared%20Event%20Store.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Shared%20Event%20Store.png" alt="Both persistent event log and shared event store merge the functionality of middleware and shared repository." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Middleware%20-%20Shared%20Event%20Store.png" alt="І persistent event log, і shared event store поєднують функціональність middleware та shared repository." loading="lazy" width=100%/>
 </a>
 </div>
 
-When a *Middleware* persists messages, it takes on the function \(and drawbacks\) of a [*Shared Repository*](<Shared Repository>)\. A *Persistent Event Log* allows to replay incoming events for a given service \(to help a debug session or fix data corrupted by a bug\) while a *Shared Event Store* also captures changes of the internal states of the services \[[DEDS](<Books referenced#deds>)\], [replacing their private databases](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. However, with either approach, changing an event field impacts all the services that use the event and may involve rewriting the entire event log \(system’s history\) \[[DEDS](<Books referenced#deds>)\]\.
+Коли *Middleware* persists повідомлення, він бере на себе функцію \(і недоліки\) [*Shared Repository*](<Shared Repository>)\. *Persistent Event Log* дозволяє replay incoming events для певного сервісу \(щоб допомогти debug session або виправити дані, пошкоджені bug\), тоді як *Shared Event Store* також фіксує зміни внутрішніх станів сервісів \[[DEDS](<Books referenced#deds>)\], [замінюючи їхні приватні бази даних](https://cloudnative.ly/event-driven-architectures-edas-vs-event-sourcing-c8582578e87)\. Однак в обох підходах зміна поля події впливає на всі сервіси, що використовують подію, і може потребувати переписування всього event log \(історії системи\) \[[DEDS](<Books referenced#deds>)\]\.
+
+<a id="service-mesh"></a>
 
 ### [Service Mesh](<Mesh#service-mesh>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Multiple instances of several services connected to their sidecars which are connected to a shared mesh engine. Instances of each service access its single database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Кілька екземплярів кількох сервісів з'єднані зі своїми sidecars, які з'єднані зі shared mesh engine. Екземпляри кожного сервісу звертаються до його єдиної бази даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Service Mesh* \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] is a smart [*Mesh*](<Mesh>)\-based *Middleware* that manages service instances and employs at least one co\-located [*Proxy*](<Proxy>) \(called [*Sidecar*](<Proxy#on-the-system-side-sidecar>)\) per service instance deployed\. The *Sidecars* may provide protocol translation and cover cross\-cutting concerns such as encryption or logging\. They make a good place for shared libraries\.
+*Service Mesh* \[[FSA](<Books referenced#fsa>), [MP](<Books referenced#mp>)\] — розумний *Middleware* на основі [*Mesh*](<Mesh>), який керує service instances і використовує принаймні один colocated [*Proxy*](<Proxy>) \(званий [*Sidecar*](<Proxy#on-the-system-side-sidecar>)\) на кожен розгорнутий екземпляр сервісу\. *Sidecars* можуть надавати protocol translation і покривати cross-cutting concerns, як encryption або logging\. Вони є добрим місцем для shared libraries\.
 
-The internals of [*Service Mesh*](<Mesh#service-mesh>) are discussed in the [*Mesh* chapter](<Mesh>)\.
+Внутрішній устрій [*Service Mesh*](<Mesh#service-mesh>) розглянуто в [розділі *Mesh*](<Mesh>)\.
+
+<a id="message-bus"></a>
 
 ### Message Bus
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png" alt="A message bus has an adapter per service to allow each service to use its own protocol." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Message%20Bus.png" alt="Message bus має adapter на сервіс, щоб кожен сервіс міг використовувати власний протокол." loading="lazy" width=100%/>
 </a>
 </div>
 
-A *Message Bus* \[[EIP](<Books referenced#eip>)\] employs one or more [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) per service to let the services intercommunicate even if they differ in protocols\. That helps to integrate legacy services without much change to their code but it degrades overall performance as up to two protocol translations per message are involved\.
+*Message Bus* \[[EIP](<Books referenced#eip>)\] використовує один або кілька [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) на сервіс, щоб сервіси могли взаємодіяти навіть за різних протоколів\. Це допомагає інтегрувати legacy services без значних змін у їхньому коді, але погіршує загальну продуктивність, бо в кожному повідомленні може бути до двох protocol translations\.
+
+<a id="event-mediator"></a>
 
 ### [Event Mediator](<Orchestrator#event-mediator>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="An event mediator calls event processors one by one." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Event%20Mediator.png" alt="Event mediator викликає event processors один за одним." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Event Mediator* \[[FSA](<Books referenced#fsa>)\], which pervades both [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) and [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), melds a *Middleware* \(used for delivery of messages\) and an [*Orchestrator*](<Orchestrator>) \(that coordinates high\-level use cases\)\. A message arrives to a service and is responded to without any explicit component on the service’s side – it appears *out of thin Middleware* which implements the entire integration logic\.
+*Event Mediator* \[[FSA](<Books referenced#fsa>)\], який пронизує і [*Event\-Driven Architecture*s](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), і [*Nanoservices*](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>), поєднує *Middleware* \(для доставки повідомлень\) та [*Orchestrator*](<Orchestrator>) \(що координує високорівневі сценарії використання\)\. Повідомлення приходить до сервісу й отримує відповідь без жодного явного компонента на боці сервісу: воно з'являється *з повітря Middleware*, який реалізує всю інтеграційну логіку\.
 
-Slightly more details on the *Event Mediator* are [provided in the *Orchestrator* chapter](<Orchestrator#event-mediator>)\.
+Трохи більше деталей про *Event Mediator* [наведено в розділі *Orchestrator*](<Orchestrator#event-mediator>)\.
+
+<a id="enterprise-service-bus-esb"></a>
 
 ### [Enterprise Service Bus](<Orchestrator#enterprise-service-bus-esb>) \(ESB\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="An Enterprise Service Bus is between the fragmented task and entity layers of Service-Oriented Architecture. It mediates all calls and messages between the system components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus розташований між fragmented task і entity layers Service-Oriented Architecture. Він mediates усі calls і messages між компонентами системи." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] is a mixture of *Message Bus* and *Event Mediator*\. A *ESB* blends a *Middleware* and an [*Orchestrator*](<Orchestrator>) and adds an [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) per service as a topping\. It emerged to connect components that originated in incompatible networks of organizations that had been acquired by a corporation\.
+[*Enterprise Service Bus*](https://www.confluent.io/learn/enterprise-service-bus/) \(*ESB*\) \[[FSA](<Books referenced#fsa>)\] — суміш *Message Bus* і *Event Mediator*\. *ESB* поєднує *Middleware* і [*Orchestrator*](<Orchestrator>) та додає [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) на сервіс як topping\. Він виник, щоб з'єднувати компоненти, що походили з несумісних мереж організацій, придбаних корпорацією\.
 
-See the [chapter about *Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
+Див\. [розділ про *Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)#enterprise-soa>)\.
 
 ## [Evolutions](<Evolutions of a Middleware>)
 
-A *Middleware* is unlikely to be removed \(though it may be replaced\) once it is built into a system\. There are [few evolutions for *Middleware*](<Evolutions of a Middleware>) because it is usually a third\-party product and thus unlikely to be modified in\-house:
+*Middleware* навряд чи буде видалено \(хоча його можуть замінити\), щойно його вбудовано в систему\. Для *Middleware* є [мало еволюцій](<Evolutions of a Middleware>), бо це зазвичай сторонній продукт, і тому його навряд чи змінюватимуть in-house:
 
-- If the *Middleware* in use does not fit the preferred mode of communication between some of your services, there is the option to deploy a second, specialized *Middleware*\.
+- Якщо *Middleware*, що використовується, не пасує бажаному режиму комунікації між деякими вашими сервісами, можна розгорнути другий, спеціалізований *Middleware*\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png" alt="A specialized middleware added to a system that already has a generic middleware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20add%20Middleware.png" alt="Спеціалізований middleware додано до системи, яка вже має generic middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
-- If several existing systems need to be merged, that is accomplished by adding yet another layer of *Middleware*, resulting in a [*Bottom\-up Hierarchy*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) *\(Bus of Buses\)*\.
+- Якщо потрібно об'єднати кілька наявних систем, це робиться додаванням ще одного шару *Middleware*, що дає [*Bottom\-up Hierarchy*](<Hierarchy#bottom-up-hierarchy-bus-of-buses-network-of-networks>) *\(Bus of Buses\)*\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png" alt="A low-level middleware interconnects several higher-level middlewares." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Middleware%20to%20Bus%20of%20Buses.png" alt="Низькорівневий middleware з'єднує кілька higher-level middlewares." loading="lazy" width=100%/>
 </a>
 </div>
 
-## Summary
+## Підсумок
 
-A *Middleware* is a ready\-to\-use component that provides a system of services with means of communication, scalability, and error recovery\. It is very common in distributed backends\.
+*Middleware* — готовий до використання компонент, який забезпечує систему сервісів засобами комунікації, масштабованості й відновлення після помилок\. Він дуже поширений у розподілених бекендах\.
 
 | \<\< [Extension metapatterns](<Extension metapatterns>) | ^ [Extension metapatterns](<Extension metapatterns>) ^ | [Shared Repository](<Shared Repository>) \>\> |
 | --- | --- | --- |

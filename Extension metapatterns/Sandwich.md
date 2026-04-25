@@ -1,286 +1,306 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png" alt="A diagram for Sandwich Architecture, in abstractness-subdomain-sharding coordinates." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Sandwich.png" alt="Діаграма Sandwich Architecture у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Follow the line of least resistance\.* Divide where it is loosely coupled\.
+*Ідіть шляхом найменшого опору\.* Діліть там, де зв'язність слабка\.
 
-<ins>Structure:</ins> A layer of domain\-level services between shared integration and data layers\.
+<ins>Структура:</ins> Шар доменних сервісів між спільними інтеграційним і дата-шарами\.
 
-<ins>Type:</ins> System topology, implementation\.
+<ins>Тип:</ins> Топологія системи, реалізація\.
 
-| *Benefits* | *Drawbacks* |
+| *Переваги* | *Недоліки* |
 | --- | --- |
-| Supports medium to large codebases | Aggressive optimization is impossible |
-| Multiple specialized development teams | Low fault tolerance |
-| There are many ways to evolve the system |  |
+| Підтримує середні й великі кодові бази | Агресивна оптимізація неможлива |
+| Кілька спеціалізованих команд розробки | Низька відмовостійкість |
+| Є багато шляхів еволюції системи |  |
 
-<ins>References:</ins> None I know of\.
+<ins>Посилання:</ins> Немає відомих мені\.
 
-A *Sandwich* is a \(sub\)system midway between [*Layers*](<Layers>) and [*Services*](<Services>)\. It emerges when a *layered* component outgrows its architecture and its middle \([*domain*](<Layers#domain-business-rules-or-model>)\) layer – which tends to be both the largest and least cohesive – is divided into subdomains while the [*application*](<Layers#application-use-cases-or-integration>) and [*data*](<Layers#data-persistence>) layers remain intact\. Another, less common, origin is a \(sub\)system of [*\(Micro\)Services*](<Services#part-of-a-subdomain-microservices>) which becomes so tightly coupled that it needs to be partially merged\.
+*Sandwich* — це \(під\)система посередині між [*Layers*](<Layers>) і [*Services*](<Services>)\. Вона виникає, коли *шаруватий* компонент переростає свою архітектуру, а його середній \([*доменний*](<Layers#domain-business-rules-or-model>)\) шар, який зазвичай є найбільшим і найменш згуртованим, ділиться на піддомени, тоді як [*прикладний*](<Layers#application-use-cases-or-integration>) і [*data*](<Layers#data-persistence>) шари залишаються цілими\. Інше, менш поширене походження — \(під\)система [*\(Micro\)Services*](<Services#part-of-a-subdomain-microservices>), яка стає настільки сильно зв'язаною, що її потрібно частково об'єднати\.
 
-A *Sandwich*, named after the shape of its diagram, includes the following components:
+*Sandwich*, названий за формою своєї діаграми, містить такі компоненти:
 
-- A shared [*integration layer*](<Layers#application-use-cases-or-integration>) which receives client requests and dispatches them to the underlying *domain\-level services*\. Though this layer may either implement use cases as an [*Orchestrator*](<Orchestrator>), forward each client action to a matching service as a [*Proxy*](<Proxy>), or do both as an [*API Gateway*](<Orchestrator#api-gateway>), it remains the component that ties the entire system together\.
-- [*Domain\-level*](<Layers#domain-business-rules-or-model>) [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) \(if distributed\) or [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) \(otherwise\) that implement the bulk of the system’s business logic and thus contain most of the system’s code\.
-- A shared [*data layer*](<Layers#data-persistence>) which the upper layer’s services operate on\. It may be a database \(provide persistence\) or an in\-memory application state\.
+- Спільний [*інтеграційний шар*](<Layers#application-use-cases-or-integration>), який приймає клієнтські запити й диспетчеризує їх до нижчих *доменних сервісів*\. Хоча цей шар може або реалізовувати сценарії використання як [*Orchestrator*](<Orchestrator>), або пересилати кожну клієнтську дію до відповідного сервісу як [*Proxy*](<Proxy>), або робити і те, й інше як [*API Gateway*](<Orchestrator#api-gateway>), він залишається компонентом, що зв'язує всю систему докупи\.
+- [*Доменні*](<Layers#domain-business-rules-or-model>) [*сервіси*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) \(якщо розподілені\) або [*модулі*](<Services#synchronous-modules-modular-monolith-modulith>) \(інакше\), які реалізують основну масу бізнес-логіки системи й тому містять більшість її коду\.
+- Спільний [*data layer*](<Layers#data-persistence>), з яким працюють сервіси верхнього шару\. Це може бути база даних \(забезпечує persistence\) або in-memory стан застосунку\.
 
 
-*Sandwiches* often occur naturally without being recognized as a distinct architecture\. In fact, I had to make up a name for this system topology\.
+*Sandwiches* часто виникають природно, але їх не розпізнають як окрему архітектуру\. Фактично мені довелося вигадати назву для цієї топології системи\.
 
-### Performance
+<a id="performance"></a>
 
-As [*domain*\-level](<Layers#domain-business-rules-or-model>) services rarely interact among themselves, the performance of a *Sandwich* is similar to that of [*Layers*](<Layers>) with the same kind of deployment \(components of a *Sandwich* may or may not be colocated\)\.
+### Продуктивність
+
+Оскільки сервіси [*доменного* рівня](<Layers#domain-business-rules-or-model>) рідко взаємодіють між собою, продуктивність *Sandwich* подібна до [*Layers*](<Layers>) з тим самим типом розгортання \(компоненти *Sandwich* можуть бути colocated або ні\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png" alt="Control and data flow is identical in Sandwich and Layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Sandwich.png" alt="Потік керування й даних ідентичний у Sandwich і Layers." loading="lazy" width=100%/>
 </a>
 </div>
 
-### Dependencies
+<a id="dependencies"></a>
 
-The *Sandwich*’s [*integration* layer](<Layers#application-use-cases-or-integration>) depends on every service inside the *Sandwich*\. The services themselves depend on the [*data* layer](<Layers#data-persistence>)\.
+### Залежності
+
+[*Інтеграційний* шар](<Layers#application-use-cases-or-integration>) *Sandwich* залежить від кожного сервісу всередині *Sandwich*\. Самі сервіси залежать від [*data* layer](<Layers#data-persistence>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png" alt="The integration layer depends on every service. Every service depends on the data layer." loading="lazy" width=87%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Sandwich.png" alt="Інтеграційний шар залежить від кожного сервісу. Кожен сервіс залежить від data layer." loading="lazy" width=87%/>
 </a>
 </div>
 
-Having two shared layers provides three options for invoking the [*domain*](<Layers#domain-business-rules-or-model>) components:
+Наявність двох спільних шарів дає три варіанти виклику [*доменних*](<Layers#domain-business-rules-or-model>) компонентів:
 
-- The most common approach is [*orchestration*](<Orchestration>) by the integration layer\.
-- [Data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains may rely on [*data change notifications*](<Shared data#full-featured>)\.
-- [*Choreography*](<Choreography>) via publish/subscribe is rare because it is inferior to the other two options:
-  - It does not help to decouple the subdomain services which remain bound together by the shared layers\.
-  - *Publish/subscribe* requires additional libraries and setup, while the datastore, which often supports notifications, is already in place\.
-  - Furthermore, *orchestration* allows for much better control over use case logic and error handling than *choreography*\.
-
-
-### Applicability
-
-*Sandwich* <ins>fits</ins>:
-
-- *Medium\-sized projects with complex domain logic\.* The subdivision of the *domain* layer keeps the code complexity under control and supports development by multiple teams with little increase of operational burden\.
-- *Rapid development of ordinary systems\.* If you don’t face any challenging forces, you should keep your architecture [simple and stupid](https://en.wikipedia.org/wiki/KISS_principle) but still flexible – which is the pragmatic *Sandwich*\. You will be able to evolve it in the future if needed\.
-- *Data\-centric domains\.* This architecture allows all the services to work on the same dataset, each reading and writing the parts that are involved in its business logic\.
+- Найпоширеніший підхід — [*оркестрація*](<Orchestration>) інтеграційним шаром\.
+- [Data-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) домени можуть покладатися на [*сповіщення про зміну даних*](<Shared data#full-featured>)\.
+- [*Хореографія*](<Choreography>) через publish/subscribe трапляється рідко, бо поступається двом іншим варіантам:
+  - Вона не допомагає розв'язати піддоменні сервіси, які все одно залишаються зв'язаними спільними шарами\.
+  - *Publish/subscribe* потребує додаткових бібліотек і налаштування, тоді як datastore, який часто підтримує сповіщення, уже є на місці\.
+  - Крім того, *оркестрація* дає значно кращий контроль над логікою сценаріїв використання й обробкою помилок, ніж *хореографія*\.
 
 
-*Sandwich* <ins>does not help</ins>:
+<a id="applicability"></a>
 
-- *Projects with a large number of use cases\.* As the [*integration* layer](<Layers#application-use-cases-or-integration>) remains monolithic, it still can grow out of control, requiring the system to transform into [*Layered Services*](<Layered Services#orchestrated-three-layered-services>)\.
-- *Huge systems\.* Both the [*integration*](<Layers#application-use-cases-or-integration>) and [*data*](<Layers#data-persistence>) layers are cumbersome in that case\.
-- *Demanding forces\.* The *Sandwich* architecture is a jack of all trades, master of none\. In general, it is an average backend, and is neither highly elastic, flexible, nor low latency\.
+### Застосовність
+
+*Sandwich* <ins>пасує</ins>:
+
+- *Проєктам середнього розміру зі складною доменною логікою\.* Поділ *доменного* шару тримає складність коду під контролем і підтримує розробку кількома командами з малим збільшенням операційного навантаження\.
+- *Швидкій розробці звичайних систем\.* Якщо ви не стикаєтеся зі складними силами, тримайте архітектуру [простою й тупою](https://en.wikipedia.org/wiki/KISS_principle), але все ж гнучкою — саме таким є прагматичний *Sandwich*\. За потреби ви зможете еволюціонувати його в майбутньому\.
+- *Data-centric доменам\.* Ця архітектура дозволяє всім сервісам працювати з тим самим набором даних, де кожен читає й записує частини, залучені в його бізнес-логіку\.
 
 
-### Relations
+*Sandwich* <ins>не допомагає</ins>:
+
+- *Проєктам із великою кількістю сценаріїв використання\.* Оскільки [*інтеграційний* шар](<Layers#application-use-cases-or-integration>) залишається монолітним, він усе ще може вийти з-під контролю, вимагаючи перетворення системи на [*Layered Services*](<Layered Services#orchestrated-three-layered-services>)\.
+- *Величезним системам\.* І [*інтеграційний*](<Layers#application-use-cases-or-integration>), і [*data*](<Layers#data-persistence>) шари в такому випадку громіздкі\.
+- *Вимогливим силам\.* Архітектура *Sandwich* — майстер на всі руки, але не майстер ні в чому\. Загалом це середній бекенд: ні дуже еластичний, ні дуже гнучкий, ні low-latency\.
+
+
+<a id="relations"></a>
+
+### Зв'язки
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png" alt="Transitions between Layers, a Sandwich, a Service-Based Architecture, and Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Sandwich.png" alt="Переходи між Layers, Sandwich, Service-Based Architecture і Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Sandwich*:
 
-- Is a system in transition between [*Layers*](<Layers>) and [*Services*](<Services>)\.
-- Is [*Layers*](<Layers>) with a middle layer split into services or [*Services*](<Services>) sandwiched between layers\.
-- May implement a [*Monolith*](<Monolith>) or *service*\.
-- Often provides the internals of a [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
-- Includes a [*Shared Repository*](<Shared Repository>) and an [*Orchestrator*](<Orchestrator>) and/or [*Proxy*](<Proxy>)\.
+- Є системою в переході між [*Layers*](<Layers>) і [*Services*](<Services>)\.
+- Є [*Layers*](<Layers>) із середнім шаром, поділеним на сервіси, або [*Services*](<Services>), затиснутими між шарами\.
+- Може реалізовувати [*Monolith*](<Monolith>) або *service*\.
+- Часто надає внутрішній устрій [*Cell*](<Hexagonal Architecture#cell-cluster-domain>)\.
+- Містить [*Shared Repository*](<Shared Repository>) і [*Orchestrator*](<Orchestrator>) та/або [*Proxy*](<Proxy>)\.
 
 
-> A [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) encapsulates several services so that they can be treated as a single entity with the goal of reducing the number of top\-level system components\. Typically, interdependent and closely communicating services are clustered into a single *Cell*, predisposing the *Cell*’s internals for further merging to reduce the communication overhead and the amount of boilerplate code\. Such a scenario often results in a *Sandwich* trapped inside a *Cell*\.
+> [*Cell*](<Hexagonal Architecture#cell-cluster-domain>) інкапсулює кілька сервісів, щоб їх можна було розглядати як єдину сутність із метою зменшити кількість top-level компонентів системи\. Зазвичай взаємозалежні сервіси, які тісно спілкуються, кластеризують в одну *Cell*, що схиляє внутрішній устрій *Cell* до подальшого об'єднання для зменшення комунікаційних накладних витрат і кількості boilerplate-коду\. Такий сценарій часто завершується *Sandwich*, замкненим усередині *Cell*\.
 
-## Examples
+## Приклади
 
-Though most real\-world *Sandwiches* stay beneath the radar as non\-standard architectures, there are two well\-documented and highly specialized occurrences of this topology in [data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains and a few less stringent generic cases:
+Хоча більшість реальних *Sandwiches* лишаються поза увагою як нестандартні архітектури, є два добре задокументовані й вузько спеціалізовані випадки цієї топології в [data-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) доменах і кілька менш суворих загальних випадків:
 
-- [*Blackboard System*](#blackboard-system) describes how specialized algorithms cooperate to try solving a non\-deterministic problem\.
-- [*Space\-Based Architecture*](#space-based-architecture) runs multiple instances of services co\-located with a distributed in\-memory database\.
-- [*Service\-Based Architecture*](#service-based-architecture) comprises large services that often share a database\.
-- [*Nanoservices*](#nanoservices) is a system of functions deployed to a cloud\.
-- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) uses different models for read\-write and read\-only scenarios\. 
-- [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) are identical instances of a stateless service that access a shared database\.
+- [*Blackboard System*](#blackboard-system) описує, як спеціалізовані алгоритми співпрацюють, намагаючись розв'язати недетерміновану проблему\.
+- [*Space\-Based Architecture*](#space-based-architecture) запускає кілька екземплярів сервісів, colocated із розподіленою in-memory базою даних\.
+- [*Service\-Based Architecture*](#service-based-architecture) складається з великих сервісів, які часто спільно використовують базу даних\.
+- [*Nanoservices*](#nanoservices) — система функцій, розгорнутих у хмарі\.
+- [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) використовує різні моделі для read-write і read-only сценаріїв\.
+- [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) — ідентичні екземпляри stateless сервісу, які звертаються до спільної бази даних\.
 
+
+<a id="blackboard-system"></a>
 
 ### [Blackboard](<Shared Repository#blackboard>) System
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="A Blackboard System includes a control which orchestrates knowledge sources which access a blackboard with shared data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить control, який оркеструє knowledge sources, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
 </a>
 </div>
 
-Some domains are [complex and ill\-structured](http://i.stanford.edu/pub/cstr/reports/cs/tr/86/1123/CS-TR-86-1123.pdf): there is only a vague understanding of how the inputs relate to outputs, therefore you cannot write a single algorithm to solve it\. If you are lucky to have a huge labeled dataset, you can attempt training a neural network\. If there are not so many examples, you are in trouble\.
+Деякі домени [складні й погано структуровані](http://i.stanford.edu/pub/cstr/reports/cs/tr/86/1123/CS-TR-86-1123.pdf): є лише розмите розуміння того, як inputs пов'язані з outputs, тому ви не можете написати один алгоритм для розв'язання задачі\. Якщо вам пощастило мати величезний розмічений dataset, можна спробувати навчити нейронну мережу\. Якщо прикладів небагато, у вас проблеми\.
 
-[*Blackboard Systems*](https://en.wikipedia.org/wiki/Blackboard_system) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] were invented half a century ago to tackle non\-deterministic problems: speech or image recognition, X\-ray crystallography of proteins, or even tracking enemy submarines or stealth aircraft\. In these cases inputs are noisy and scarce and outputs can vary indefinitely, therefore one must go through trial and error proposing, refining, and comparing many possible solutions to arrive at something plausible\.
+[*Blackboard Systems*](https://en.wikipedia.org/wiki/Blackboard_system) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] були винайдені пів століття тому для недетермінованих проблем: розпізнавання мовлення або зображень, рентгеноструктурного аналізу білків чи навіть відстеження ворожих підводних човнів або stealth aircraft\. У таких випадках inputs шумні й рідкісні, а outputs можуть варіюватися безмежно, тому потрібно проходити шлях спроб і помилок, пропонуючи, уточнюючи й порівнюючи багато можливих розв'язань, щоб дійти до чогось правдоподібного\.
 
-The system consists of:
+Система складається з:
 
-- A [*blackboard*](<Shared Repository#blackboard>) – a [*shared data store*](<Shared Repository>) that contains all the current knowledge about the problem, namely inputs and hypotheses\. It is subdivided into abstraction levels which range from the original inputs through multiple intermediate representations to the output data structure\. Each level usually contains multiple solution attempts\. 
-- *Knowledge sources* – independent, specialized components that process data from a lower level to create a higher\-level hypothesis\. For example, in voice recognition, a knowledge source may read a sound wave and write a letter which that wave encodes\. Another knowledge source may read letters and output English words, while another one tries to find French words\. And the final one collects words into sentences\.
-- A [*control*](<Orchestrator>) – a [*scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) that assigns processor time to knowledge sources\. It balances the quality and speed of the solution attempts based on the current progress and remaining time\.
+- [*Blackboard*](<Shared Repository#blackboard>) — [*shared data store*](<Shared Repository>), що містить усі поточні знання про проблему, а саме inputs і hypotheses\. Він поділений на рівні абстракції, що простягаються від початкових inputs через кілька проміжних представлень до output data structure\. Кожен рівень зазвичай містить кілька спроб розв'язання\.
+- *Knowledge sources* — незалежні спеціалізовані компоненти, які обробляють дані з нижчого рівня, щоб створити гіпотезу вищого рівня\. Наприклад, у розпізнаванні голосу knowledge source може прочитати звукову хвилю й записати літеру, яку ця хвиля кодує\. Інший knowledge source може читати літери й виводити англійські слова, ще інший — шукати французькі слова\. А фінальний збирає слова в речення\.
+- [*Control*](<Orchestrator>) — [*scheduler*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>), який призначає processor time для knowledge sources\. Він балансує якість і швидкість спроб розв'язання на основі поточного прогресу й залишкового часу\.
 
 
-This architecture makes best use of every system layer:
+Ця архітектура найкраще використовує кожен шар системи:
 
-- The *control* is required to prune the exponential growth of possible solutions because there are not enough system resources to check all of them\.
-- The independent *knowledge sources* are easy to add or remove, allowing the developers to try various algorithms with no changes to other components\.
-- The *blackboard* enables the cooperation of knowledge sources, each of which is limited to a small part of the overall solution\.
+- *Control* потрібен, щоб обрізати експоненційне зростання можливих розв'язань, бо системних ресурсів недостатньо, щоб перевірити всі\.
+- Незалежні *knowledge sources* легко додавати або прибирати, дозволяючи розробникам пробувати різні алгоритми без змін в інших компонентах\.
+- *Blackboard* забезпечує співпрацю knowledge sources, кожен з яких обмежений малою частиною загального розв'язання\.
 
+
+<a id="space-based-architecture"></a>
 
 ### [Space\-Based Architecture](<Mesh#space-based-architecture>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Space-Based Architecture comprises the following layers: a messaging grid, a processing grid, scaled processing units, a data grid, a deployment manager, and a persistent database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Space-Based Architecture складається з таких шарів: messaging grid, processing grid, scaled processing units, data grid, deployment manager і persistent database." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] is an extremely elastic alternative to [*Microservices*](<Services#microservices>) which works for [data\-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) domains\. Each *processing unit* – a [domain\-level](<Layers#domain-business-rules-or-model>) service – is co\-located with an in\-memory replica of the entire system’s data, which makes both data access and creation of new instances of *processing units* blazingly fast\. As is common for *Sandwiches*, *processing units* can be [*orchestrated*](<Orchestration>) by the [*processing grid*](<Orchestrator>) or they can [*subscribe to changes*](<Shared data#full-featured>) in the shared [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), this architecture being flexible enough to allow for choosing a [communication paradigm](<Arranging communication>) on per request basis\.
+*Space\-Based Architecture* \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] — надзвичайно еластична альтернатива [*Microservices*](<Services#microservices>), яка працює для [data-centric](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) доменів\. Кожна *processing unit* — сервіс [доменного рівня](<Layers#domain-business-rules-or-model>) — colocated з in-memory реплікою всіх даних системи, що робить і доступ до даних, і створення нових екземплярів *processing units* блискавично швидкими\. Як типово для *Sandwiches*, *processing units* можуть бути [*оркестровані*](<Orchestration>) [*processing grid*](<Orchestrator>) або можуть [*підписуватися на зміни*](<Shared data#full-featured>) у спільному [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>); ця архітектура достатньо гнучка, щоб дозволити вибір [парадигми комунікації](<Arranging communication>) окремо для кожного запиту\.
 
-Aside from *processing units*, which contain the main business logic, *Space\-Based Architecture* involves:
+Окрім *processing units*, що містять головну бізнес-логіку, *Space\-Based Architecture* включає:
 
-- A *messaging grid* which is a [*Proxy*](<Proxy>) \(combination of [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Dispatcher*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>), and [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\) that receives, preprocesses, and persists client requests\. Simple requests are forwarded to the least loaded *processing unit* \(service with [domain logic](<Layers#domain-business-rules-or-model>)\) while anything complicated goes to the *processing grid*\.
-- A *processing grid* is an optional [*Orchestrator*](<Orchestrator>) which manages multi\-step workflows for complicated requests that involve branching and error handling\.
-- A [*data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) is a distributed in\-memory database\. It is built of caching [*Mesh*](<Mesh>) nodes which are co\-located with instances of *processing units*, making database access extremely fast\. However, the speed and scalability is paid for with stability – any data in memory is prone to disappearing\. Therefore the *data grid* backs up all the changes to a slower *persistent database*\.
-- A *deployment manager* is a [*Middleware*](<Middleware>) that creates and destroys instances of *processing units* \(which are paired to the nodes of the *data grid*\), just like [*Service Mesh*](<Middleware#service-mesh>) does for [*Microservices*](<Services#microservices>) \(which are paired to [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\)\. However, in contrast to *Service Mesh*, it does not provide a messaging infrastructure because *processing units* communicate by sharing data via the *data grid*, not by sending messages\.
+- *Messaging grid*, який є [*Proxy*](<Proxy>) \(комбінацією [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Dispatcher*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) і [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\), що приймає, попередньо обробляє й зберігає клієнтські запити\. Прості запити пересилаються до найменш завантаженої *processing unit* \(сервісу з [доменною логікою](<Layers#domain-business-rules-or-model>)\), а все складне йде до *processing grid*\.
+- *Processing grid* — опційний [*Orchestrator*](<Orchestrator>), який керує багатокроковими workflows для складних запитів із розгалуженнями й обробкою помилок\.
+- [*Data grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) — розподілена in-memory база даних\. Вона побудована з caching [*Mesh*](<Mesh>) nodes, colocated з екземплярами *processing units*, що робить доступ до бази надзвичайно швидким\. Однак за швидкість і масштабованість доводиться платити стабільністю: будь-які дані в пам'яті схильні зникати\. Тому *data grid* резервує всі зміни в повільнішу *persistent database*\.
+- *Deployment manager* — [*Middleware*](<Middleware>), який створює й знищує екземпляри *processing units* \(попарно з nodes *data grid*\), так само як [*Service Mesh*](<Middleware#service-mesh>) робить для [*Microservices*](<Services#microservices>) \(попарно з [*Sidecars*](<Proxy#on-the-system-side-sidecar>)\)\. Однак, на відміну від *Service Mesh*, він не надає messaging infrastructure, бо *processing units* спілкуються через спільні дані в *data grid*, а не надсилають повідомлення\.
 
 
-As *Space\-Based Architecture* runs every component in a [*Mesh*](<Mesh>), it avoids the fault tolerance and database performance drawbacks inherent to *Sandwich*, trading them for possibility of write conflicts when multiple clients cause changes to the same piece of data simultaneously\.
+Оскільки *Space\-Based Architecture* запускає кожен компонент у [*Mesh*](<Mesh>), вона уникає недоліків *Sandwich*, пов'язаних із fault tolerance і продуктивністю бази даних, обмінюючи їх на можливість write conflicts, коли кілька клієнтів одночасно змінюють один і той самий фрагмент даних\.
+
+<a id="service-based-architecture"></a>
 
 ### [Service\-Based Architecture](<Services#service-based-architecture-sba-macroservices>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png" alt="A Sandwich-like topology with user interface, a layer of domain services, and a shared database." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20Architecture.png" alt="Sandwich-подібна топологія з user interface, шаром доменних сервісів і shared database." loading="lazy" width=95%/>
 </a>
 </div>
 
-*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [but not](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] is the most pragmatic and loosely defined of topologies based on *Services* \(hence the name\)\. In basic *Service\-Based Architecture* [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>) are integrated by a [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) layer, usually a *Frontend*, and there is a single [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. However, as there are no rules for *Service\-Based Architecture*, multiple databases or finer\-grained *GUI*s may be used for programmers’ convenience, disintegrating the *Sandwich* architecture for the sake of less coupled [*Layered Service*s](<Layered Services>)\.
+*Service\-Based Architecture* \[[FSA](<Books referenced#fsa>) [але не](<Ambiguous patterns#service-based-architecture>) [DEDS](<Books referenced#deds>)\] — найпрагматичніша й найменш чітко визначена з топологій на основі *Services* \(звідси й назва\)\. У базовій *Service\-Based Architecture* [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>) інтегруються шаром [*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), зазвичай *Frontend*, і є одна [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\. Однак, оскільки для *Service\-Based Architecture* немає правил, для зручності програмістів можуть використовуватися кілька баз даних або дрібніші *GUI*, розкладаючи архітектуру *Sandwich* заради менш зв'язаних [*Layered Service*s](<Layered Services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png" alt="A Sandwich-like topology with shared user interface and database is gradually transformed into layered services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Service-Based%20to%20Layered%20Services.png" alt="Sandwich-подібна топологія зі shared user interface і database поступово перетворюється на layered services." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="nanoservices"></a>
 
 ### [Nanoservices](<Services#inexact-nanoservices-api-layer>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices form a Sandwich-shaped architecture. The upper layer is an API Gateway for an orchestrated system or a gateway for pipelined Nanoservices. The lower layer is a shared datastore." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices утворюють Sandwich-подібну архітектуру. Верхній шар є API Gateway для оркестрованої системи або gateway для pipelined Nanoservices. Нижній шар є shared datastore." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Nanoservices* is a loosely defined architecture built of *functions* \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service)\) individually deployed to the cloud\. It is highly elastic and relies on a cloud provider for operational support, saving costs for small businesses\.
+*Nanoservices* — слабко визначена архітектура, побудована з *functions* \([FaaS](https://en.wikipedia.org/wiki/Function_as_a_service)\), окремо розгорнутих у хмарі\. Вона дуже еластична й покладається на хмарного провайдера в операційній підтримці, заощаджуючи витрати малого бізнесу\.
 
-As a single *nanoservice* is too small to implement a use case, there must be an [*integration layer*](<Layers#application-use-cases-or-integration>) that receives client or user requests, runs several *nasoservices* to execute it, and returns a response\. The integration layer may be a [*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*API Gateway*](<Orchestrator#api-gateway>), or an [*Event Mediator*](<Orchestrator#event-mediator>) for [*orchestrated Nanoservices*](<Services#inexact-nanoservices-api-layer>) or an ordinary [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) that initiates a [*pipelined*](<Pipeline>) scenario and receives its response from a [*choreographed* system](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
+Оскільки один *nanoservice* замалий, щоб реалізувати сценарій використання, має існувати [*integration layer*](<Layers#application-use-cases-or-integration>), який приймає клієнтські або користувацькі запити, запускає кілька *nanoservices* для їх виконання й повертає відповідь\. Інтеграційний шар може бути [*Frontend*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>), [*API Gateway*](<Orchestrator#api-gateway>) або [*Event Mediator*](<Orchestrator#event-mediator>) для [*orchestrated Nanoservices*](<Services#inexact-nanoservices-api-layer>) чи звичайним [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який ініціює [*pipelined*](<Pipeline>) сценарій і отримує його відповідь від [*хореографованої* системи](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>)\.
 
-As each *nanoservice* is stateless, for the system to be stateful there must be a *datastore*\. And as each *nanoservice* can do one thing \(read, write, or search\), the *datastore* must be [*shared*](<Shared Repository>) to be of any use\.
+Оскільки кожен *nanoservice* stateless, щоб система мала стан, має бути *datastore*\. І оскільки кожен *nanoservice* може робити одну річ \(читати, писати або шукати\), *datastore* має бути [*shared*](<Shared Repository>), щоб бути хоч якось корисним\.
 
-This example shows how a fine\-grained decomposition of business logic necessarily results in a *Sandwich* architecture\.
+Цей приклад показує, як дрібнозерниста декомпозиція бізнес-логіки неминуче приводить до архітектури *Sandwich*\.
+
+<a id="command-query-responsibility-segregation-cqrs"></a>
 
 ### [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="A large read and smaller write models between a user interface and database." loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS.png" alt="Велика read-модель і менша write-модель між user interface і database." loading="lazy" width=84%/>
 </a>
 </div>
 
-[*Command Query Responsibility Segregation*](https://martinfowler.com/bliki/CQRS.html) \(*CQRS*\) is a principle which calls for separation of components that process *commands* \(requests that change the system’s data\) and *queries* \(requests that analyze the data\)\. The subdivision necessarily happens at the [*domain*](<Layers#domain-business-rules-or-model>) \(*model*\) level, resulting in separate [*Write Model*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) \([*Command Model*](https://martinfowler.com/bliki/CQRS.html)\) and [*Read Model*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) \([*Query Model*](https://martinfowler.com/bliki/CQRS.html), [*Thin Read Layer*](https://cqrs.wordpress.com/wp-content/uploads/2010/11/cqrs_documents.pdf)\)\. 
+[*Command Query Responsibility Segregation*](https://martinfowler.com/bliki/CQRS.html) \(*CQRS*\) — принцип, який вимагає відокремлення компонентів, що обробляють *commands* \(запити, які змінюють дані системи\), від *queries* \(запитів, які аналізують дані\)\. Поділ неминуче відбувається на [*доменному*](<Layers#domain-business-rules-or-model>) \(*model*\) рівні, утворюючи окремі [*Write Model*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) \([*Command Model*](https://martinfowler.com/bliki/CQRS.html)\) і [*Read Model*](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) \([*Query Model*](https://martinfowler.com/bliki/CQRS.html), [*Thin Read Layer*](https://cqrs.wordpress.com/wp-content/uploads/2010/11/cqrs_documents.pdf)\)\.
 
-In the simplest case the [*data* layer](<Layers#data-persistence>) is kept monolithic, as shown in the diagram above\. That helps decouple the logic\-heavy object\-oriented code which maintains data consistency and business constraints during editing from the search and aggregation code that needs direct database access to run complex SQL queries\. If that is not enough, it is possible to trade complexity for performance by employing specialized databases: [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) for use with the *Write Model* and [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing) for the *Read Model*, as [described in *Layered Services*](<Layered Services#command-query-responsibility-segregation-cqrs>):
+У найпростішому випадку [*data* layer](<Layers#data-persistence>) лишається монолітним, як показано на діаграмі вище\. Це допомагає розв'язати logic-heavy object-oriented код, який підтримує узгодженість даних і бізнес-обмеження під час редагування, від коду пошуку й агрегації, якому потрібен прямий доступ до бази даних для виконання складних SQL-запитів\. Якщо цього недостатньо, можна обміняти складність на продуктивність, використавши спеціалізовані бази даних: [*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing) для *Write Model* і [*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing) для *Read Model*, як [описано в *Layered Services*](<Layered Services#command-query-responsibility-segregation-cqrs>):
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png" alt="The single database of a Sandwich-like CQRS with a shared database is subdivided into OLTP and OLAP databases, forming Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/CQRS%20to%20Layered%20Services.png" alt="Єдина database Sandwich-подібного CQRS зі shared database ділиться на OLTP і OLAP databases, утворюючи Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
+
+<a id="inexact-replicated-load-balanced-services-lambdas"></a>
 
 ### \(inexact\) [Replicated Load\-Balanced Services](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), Lambdas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="A load balancer connects a new client to a free instance of a stateless backend that accesses a database shared among all the backend instances." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Load balancer з'єднує нового клієнта з вільним екземпляром stateless backend, який звертається до database, спільної для всіх backend instances." loading="lazy" width=100%/>
 </a>
 </div>
 
-Replicating a system’s [*domain*](<Layers#domain-business-rules-or-model>) [*tier*](<Layers#distributed-tiers>) along the [*sharding* axis](<Metapatterns#the-system-of-coordinates>) also results in a *Sandwich*\-like topology, albeit with altered properties: while the original *Sandwich*’s subdivision of the codebase along the [*subdomain* axis](<Metapatterns#the-system-of-coordinates>) allows for multiteam development and easy integration of new functionality, replication along the *sharding* axis only makes it simple to add or remove instances of the middle tier as the system load changes\.
+Реплікація [*доменного*](<Layers#domain-business-rules-or-model>) [*tier*](<Layers#distributed-tiers>) системи вздовж осі [*sharding*](<Metapatterns#the-system-of-coordinates>) також приводить до *Sandwich*-подібної топології, хоча зі зміненими властивостями: якщо поділ початкового *Sandwich* вздовж осі [*subdomain*](<Metapatterns#the-system-of-coordinates>) дозволяє розробку кількома командами й легку інтеграцію нової функціональності, то реплікація вздовж осі *sharding* лише спрощує додавання або видалення екземплярів середнього tier у міру зміни навантаження системи\.
 
-*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] is the general name for running multiple instances of a stateless service that [*share a database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) and run under a [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) is a synonym for a similar setup from cloud computing providers \(see [*Nanoservices*](#nanoservices)\)\.
+*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] — загальна назва для запуску кількох екземплярів stateless сервісу, які [*спільно використовують базу даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і працюють під [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) — синонім схожого setup від cloud computing providers \(див\. [*Nanoservices*](#nanoservices)\)\.
 
-## Evolutions
+## Еволюції
 
-The components of a *Sandwich* provide plenty of ways to alter the system, with unique evolutions detailed in [Appendix E](<Evolutions of a Sandwich>):
+Компоненти *Sandwich* надають багато способів змінювати систему; унікальні еволюції докладно описано в [Appendix E](<Evolutions of a Sandwich>):
 
-### [Primary evolutions](<Evolutions of a Sandwich>)
+### [Основні еволюції](<Evolutions of a Sandwich>)
 
-[Some evolutions](<Evolutions of a Sandwich>) involve the system’s [domain logic](<Layers#domain-business-rules-or-model>) or its topology:
+[Деякі еволюції](<Evolutions of a Sandwich>) стосуються [доменної логіки](<Layers#domain-business-rules-or-model>) системи або її топології:
 
-- The *domain\-level services* are independent enough to be easily added or removed\.
+- *Доменні сервіси* достатньо незалежні, щоб їх можна було легко додавати або прибирати\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="One of the domain-level services is removed and another one is added." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20add%20remove%20Service.png" alt="Один із domain-level services прибрано, а інший додано." loading="lazy" width=100%/>
 </a>
 </div>
 
-- In most cases they share technologies, allowing for splitting or merging of the services\.
+- У більшості випадків вони спільно використовують технології, що дозволяє ділити або об'єднувати сервіси\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="One domain-level service is split in half while two other services are merged together." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20split%20merge%20Services.png" alt="Один domain-level service поділено навпіл, тоді як два інші сервіси об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
-- If the services are found to be strongly coupled, they can be merged into a monolithic layer, likely to be subdivided in a better way later on\.
+- Якщо виявиться, що сервіси сильно зв'язані, їх можна об'єднати в монолітний шар, який, імовірно, пізніше буде поділено кращим способом\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="The entire domain layer is merged, resulting in Layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layers.png" alt="Увесь domain layer об'єднано, що дає Layers." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Alternatively, the subdomains can be further decoupled\.
+- Альтернативно, піддомени можна додатково розв'язати\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="The integration and data layers are divided into subdomains, producing Three-Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Sandwich%20to%20Layered%20Services.png" alt="Integration і data layers поділено на піддомени, утворюючи Three-Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
-### [Evolutions of the data layer](<Evolutions of a Shared Repository>)
+### [Еволюції data layer](<Evolutions of a Shared Repository>)
 
-If the [*data* layer](<Layers#data-persistence>) becomes a performance bottleneck, it can be [split as a *Shared Repository*](<Shared Repository#evolutions>):
+Якщо [*data* layer](<Layers#data-persistence>) стає bottleneck продуктивності, його можна [поділити як *Shared Repository*](<Shared Repository#evolutions>):
 
-- [*Shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) the database if its records are mutually independent or [*replicate*](<Shards#persistent-copy-replica>) it if it is the read traffic which overloads the system\.
-- Apply [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) if elasticity is more important than consistency\.
-- Divide the data into databases, private to domain\-level services, transforming the system into [*Orchestrated*](<Orchestrator>) [*Services*](<Services>)\.
-- Deploy specialized databases \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
-
-
-### [Evolutions of the application layer](<Evolutions of an Orchestrator>)
-
-If the [*integration* layer](<Layers#application-use-cases-or-integration>) contains use cases and becomes cumbersome, it should be subdivided following the [evolutions of *Orchestrator*](<Orchestrator#evolutions>):
-
-- Into [*Services*](<Services>) if the use cases cluster around subdomains\.
-- Into [*Backends for Frontends*](<Backends for Frontends (BFF)>) if the system serves several kinds of clients\.
-- Into [*Layers*](<Orchestrator#layered>) if some use cases are simple while others are complicated\.
-- Into a [*Hierarchy*](<Orchestrator#a-service-per-subdomain-hierarchy>) if the use cases include both generic and specialized logic\.
+- [*Shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) базу даних, якщо її записи взаємно незалежні, або [*replicate*](<Shards#persistent-copy-replica>) її, якщо систему перевантажує read traffic\.
+- Застосуйте [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>), якщо еластичність важливіша за consistency\.
+- Поділіть дані на бази даних, приватні для доменних сервісів, перетворюючи систему на [*Orchestrated*](<Orchestrator>) [*Services*](<Services>)\.
+- Розгорніть спеціалізовані бази даних \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
-## Summary
+### [Еволюції application layer](<Evolutions of an Orchestrator>)
 
-*Sandwich* is a pragmatic architecture midway between [*Layers*](<Layers>) and [*Services*](<Services>)\. It combines simplicity and flexibility, avoiding unnecessary effort for the present while retaining many paths to evolve in the future\.
+Якщо [*integration* layer](<Layers#application-use-cases-or-integration>) містить сценарії використання й стає громіздким, його слід поділити, дотримуючись [еволюцій *Orchestrator*](<Orchestrator#evolutions>):
+
+- На [*Services*](<Services>), якщо сценарії використання групуються навколо піддоменів\.
+- На [*Backends for Frontends*](<Backends for Frontends (BFF)>), якщо система обслуговує кілька типів клієнтів\.
+- На [*Layers*](<Orchestrator#layered>), якщо одні сценарії використання прості, а інші складні\.
+- На [*Hierarchy*](<Orchestrator#a-service-per-subdomain-hierarchy>), якщо сценарії використання містять і загальну, і спеціалізовану логіку\.
+
+
+## Підсумок
+
+*Sandwich* — прагматична архітектура посередині між [*Layers*](<Layers>) і [*Services*](<Services>)\. Вона поєднує простоту й гнучкість, уникаючи зайвих зусиль сьогодні й залишаючи багато шляхів еволюції на майбутнє\.
 
 | \<\< [Orchestrator](<Orchestrator>) | ^ [Extension metapatterns](<Extension metapatterns>) ^ | [Fragmented metapatterns](<Fragmented metapatterns>) \>\> |
 | --- | --- | --- |
