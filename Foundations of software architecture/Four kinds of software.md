@@ -329,5 +329,5 @@ SQL-бази даних підтримують кілька типів кори�
 
 Складне реальне програмне забезпечення зазвичай поєднує два або три з цих підходів\.
 
-| \<\< [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Arranging communication](<Arranging communication>) \>\> |
+| \<\< [Сили, асинхронність і розподіленість](<Forces, asynchronicity, and distribution>) | ^ [Основи архітектури програмного забезпечення](<Foundations of software architecture>) ^ | [Організація комунікації](<Arranging communication>) \>\> |
 | --- | --- | --- |

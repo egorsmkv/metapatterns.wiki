@@ -174,5 +174,5 @@
 
 Занадто багато модулів створює проблеми для мейнтейнерів системи\. Модуль може містити інші модулі\. Коли клієнт хоче використати підмодуль, модуль-обгортка може розширити свій інтерфейс, щоб переспрямовувати запити клієнта до підмодуля, або клієнт може розгорнути копію підмодуля для власного використання\. Обидва підходи породили помітні архітектури\.
 
-| \<\< [Foundations of software architecture](<Foundations of software architecture>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>) \>\> |
+| \<\< [Основи архітектури програмного забезпечення](<Foundations of software architecture>) | ^ [Основи архітектури програмного забезпечення](<Foundations of software architecture>) ^ | [Сили, асинхронність і розподіленість](<Forces, asynchronicity, and distribution>) \>\> |
 | --- | --- | --- |

@@ -23,5 +23,5 @@
 
 Це, ймовірно, означає, що наше розрізнення режимів комунікації дещо штучне, і, можливо, варто шукати ще невідому глибшу модель\.
 
-| \<\< [Shared data](<Shared data>) | ^ [Arranging communication](<Arranging communication>) ^ | [Basic metapatterns](<Basic metapatterns>) \>\> |
+| \<\< [Спільні дані](<Shared data>) | ^ [Організація комунікації](<Arranging communication>) ^ | [Базові метапатерни](<Basic metapatterns>) \>\> |
 | --- | --- | --- |

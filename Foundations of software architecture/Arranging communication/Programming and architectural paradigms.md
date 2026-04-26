@@ -136,5 +136,5 @@ Data-centric підхід добре працює для проєктів сер
 
 Тепер розгляньмо кожен із цих підходів докладно:
 
-| \<\< [Arranging communication](<Arranging communication>) | ^ [Arranging communication](<Arranging communication>) ^ | [Orchestration](<Orchestration>) \>\> |
+| \<\< [Організація комунікації](<Arranging communication>) | ^ [Організація комунікації](<Arranging communication>) ^ | [Оркестрація](<Orchestration>) \>\> |
 | --- | --- | --- |

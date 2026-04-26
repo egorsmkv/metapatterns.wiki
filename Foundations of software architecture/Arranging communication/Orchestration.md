@@ -116,5 +116,5 @@
 
 Оркестрація представляє [сценарії використання](<Layers#application-use-cases-or-integration>) як код, дозволяючи оркестрованій системі підтримувати багато складних сценаріїв\. Робота з помилками така ж тривіальна, як коректна обробка винятків\. Цей підхід обмінює продуктивність на ясність\.
 
-| \<\< [Programming and architectural paradigms](<Programming and architectural paradigms>) | ^ [Arranging communication](<Arranging communication>) ^ | [Choreography](<Choreography>) \>\> |
+| \<\< [Парадигми програмування та архітектури](<Programming and architectural paradigms>) | ^ [Організація комунікації](<Arranging communication>) ^ | [Хореографія](<Choreography>) \>\> |
 | --- | --- | --- |

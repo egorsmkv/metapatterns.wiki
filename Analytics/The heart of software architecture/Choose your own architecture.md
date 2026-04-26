@@ -141,5 +141,5 @@ No one\-size\-fits\-all\. Embedded projects або single\-player games не м�
 
 Software architecture лежить lifeless у моїх руках, позбавлена своїх магічних кольорів, *наче мертва ігуана*\.
 
-| \<\< [Deconstructing patterns](<Deconstructing patterns>) | ^ [Серце software architecture](<The heart of software architecture>) ^ | [Appendices](<Appendices>) \>\> |
+| \<\< [Деконструкція патернів](<Deconstructing patterns>) | ^ [Серце архітектури програмного забезпечення](<The heart of software architecture>) ^ | [Додатки](<Appendices>) \>\> |
 | --- | --- | --- |

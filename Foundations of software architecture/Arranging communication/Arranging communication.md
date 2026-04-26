@@ -12,11 +12,11 @@
 
 ## Зміст:
 
-- [Programming and architectural paradigms](<Programming and architectural paradigms>)
-- [Orchestration](<Orchestration>)
-- [Choreography](<Choreography>)
-- [Shared data](<Shared data>)
-- [Comparison of communication styles](<Comparison of communication styles>)
+- [Парадигми програмування та архітектури](<Programming and architectural paradigms>)
+- [Оркестрація](<Orchestration>)
+- [Хореографія](<Choreography>)
+- [Спільні дані](<Shared data>)
+- [Порівняння стилів комунікації](<Comparison of communication styles>)
 
-| \<\< [Four kinds of software](<Four kinds of software>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Programming and architectural paradigms](<Programming and architectural paradigms>) \>\> |
+| \<\< [Чотири види програмного забезпечення](<Four kinds of software>) | ^ [Основи архітектури програмного забезпечення](<Foundations of software architecture>) ^ | [Парадигми програмування та архітектури](<Programming and architectural paradigms>) \>\> |
 | --- | --- | --- |

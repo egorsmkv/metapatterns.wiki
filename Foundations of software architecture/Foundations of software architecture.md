@@ -10,7 +10,7 @@
 ## Зміст:
 
 - [Modules and complexity](<Modules and complexity>)
-- [Forces, asynchronicity, and distribution](<Forces, asynchronicity, and distribution>)
+- [Сили, асинхронність і розподіленість](<Forces, asynchronicity, and distribution>)
 - [Four kinds of software](<Four kinds of software>)
 - [Arranging communication](<Arranging communication>)
 

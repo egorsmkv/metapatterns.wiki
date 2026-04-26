@@ -94,5 +94,5 @@
 
 Комунікація через спільні дані найкраще підходить для data-centric доменів \(наприклад, купівлі квитків\)\. Вона дозволяє сервісам не знати про існування один одного, так само як і в оркестрації, але структуру доменних даних стає важко змінювати, бо на неї посилаються по всьому коду\. Спільні дані також можна використовувати для реалізації messaging\.
 
-| \<\< [Choreography](<Choreography>) | ^ [Arranging communication](<Arranging communication>) ^ | [Comparison of communication styles](<Comparison of communication styles>) \>\> |
+| \<\< [Хореографія](<Choreography>) | ^ [Організація комунікації](<Arranging communication>) ^ | [Порівняння стилів комунікації](<Comparison of communication styles>) \>\> |
 | --- | --- | --- |

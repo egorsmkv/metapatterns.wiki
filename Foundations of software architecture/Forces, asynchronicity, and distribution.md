@@ -127,5 +127,5 @@
 - Компоненти, які багато спілкуються, мають бути поряд\. Їх розподілення може вбити продуктивність і навіть порушити узгодженість даних\.
 
 
-| \<\< [Modules and complexity](<Modules and complexity>) | ^ [Foundations of software architecture](<Foundations of software architecture>) ^ | [Four kinds of software](<Four kinds of software>) \>\> |
+| \<\< [Модулі та складність](<Modules and complexity>) | ^ [Основи архітектури програмного забезпечення](<Foundations of software architecture>) ^ | [Чотири види програмного забезпечення](<Four kinds of software>) \>\> |
 | --- | --- | --- |

@@ -126,5 +126,5 @@ Upstream-залежності походять із моделі [publish/subscr
 
 Є непоганий [огляд від Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography)\.
 
-| \<\< [Orchestration](<Orchestration>) | ^ [Arranging communication](<Arranging communication>) ^ | [Shared data](<Shared data>) \>\> |
+| \<\< [Оркестрація](<Orchestration>) | ^ [Організація комунікації](<Arranging communication>) ^ | [Спільні дані](<Shared data>) \>\> |
 | --- | --- | --- |

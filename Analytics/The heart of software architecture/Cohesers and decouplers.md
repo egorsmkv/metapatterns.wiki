@@ -77,5 +77,5 @@ Hierarchy inherently додає певну незручність: traversing le
 
 Нарешті, ви переходите до support phase\. Найкращі programmers ідуть до активніших проєктів\. Ті, хто їх замінює, не знають code\. Залишкова flexibility decomposes на користь quick hackarounds\. Те, що лишається, — потворний cohesive [evolutionary\-shaped mess](http://www.laputan.org/mud/), створений поколіннями ad\-hoc patches\.
 
-| \<\< [Серце software architecture](<The heart of software architecture>) | ^ [Серце software architecture](<The heart of software architecture>) ^ | [Deconstructing patterns](<Deconstructing patterns>) \>\> |
+| \<\< [Серце архітектури програмного забезпечення](<The heart of software architecture>) | ^ [Серце архітектури програмного забезпечення](<The heart of software architecture>) ^ | [Деконструкція патернів](<Deconstructing patterns>) \>\> |
 | --- | --- | --- |
