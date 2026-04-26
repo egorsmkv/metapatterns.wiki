@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png" alt="Діаграма Services зі shared repository у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Shared%20Repository.png" alt="Діаграма Services зі спільним репозиторієм у координатах abstractness-subdomain-sharding." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -49,7 +49,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо shared repository підтримує сповіщення, сервіси залежать лише від repository. Інакше кожен сервіс також залежить від своїх джерел подій." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо спільний репозиторій підтримує сповіщення, сервіси залежать лише від repository. Інакше кожен сервіс також залежить від своїх джерел подій." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -57,7 +57,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png" alt="Кожен сервіс може мати private Database Abstraction Layer, або може бути один shared Database Abstraction Layer, colocated зі shared repository." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png" alt="Кожен сервіс може мати приватний Database Abstraction Layer, або може бути один спільний Database Abstraction Layer, розміщений разом зі спільним репозиторієм." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -147,7 +147,7 @@
 </a>
 </div>
 
-Кілька actors \(процеси, модулі, device drivers\) спілкуються через одну або кілька взаємно доступних структур даних \(arrays, trees або dictionaries\)\. Доступ до shared object може потребувати певної синхронізації \(наприклад взяття *mutex*\) або використовувати [*atomic variables*](https://codescoddler.medium.com/concurrency-made-simple-the-role-of-atomic-variables-8327b9b35023)\. Попри те, що комунікація через *shared memory* є заклятим ворогом \([*shared-nothing*](https://www.scylladb.com/glossary/shared-nothing-architecture/)\) messaging, її фактично використовують для реалізації messaging: високонавантажені multiprocess systems \(web browsers і high-frequency trading\) покладаються на shared memory *mailboxes* для messaging між своїми [складовими процесами](<Services#multiple-processes>)\.
+Кілька акторів \(процеси, модулі, драйвери пристроїв\) спілкуються через одну або кілька взаємно доступних структур даних \(масиви, дерева або словники\)\. Доступ до спільного об'єкта може потребувати певної синхронізації \(наприклад взяття *mutex*\) або використовувати [*атомарні змінні*](https://codescoddler.medium.com/concurrency-made-simple-the-role-of-atomic-variables-8327b9b35023)\. Попри те, що комунікація через *спільну пам'ять* є заклятим ворогом \([*shared-nothing*](https://www.scylladb.com/glossary/shared-nothing-architecture/)\) messaging, її фактично використовують для реалізації messaging: високонавантажені багатопроцесні системи \(веббраузери і високочастотний трейдинг\) покладаються на поштові скриньки у спільній пам'яті для messaging між своїми [складовими процесами](<Services#multiple-processes>)\.
 
 <a id="blackboard"></a>
 
@@ -200,11 +200,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png" alt="Сервіс публікує повідомлення в shared event log, який і зберігає повідомлення до shared event store, і пересилає повідомлення іншим сервісам." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png" alt="Сервіс публікує повідомлення у спільний журнал подій, який і зберігає повідомлення до спільного сховища подій, і пересилає повідомлення іншим сервісам." loading="lazy" width=95%/>
 </a>
 </div>
 
-База даних, яка зберігає події \(*event log* для interservice events, *event store* для internal state changes\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): event producer записує свої події в topic у repository, а event consumers отримують сповіщення, щойно з'являється новий запис\.
+База даних, яка зберігає події \(*журнал подій* для міжсервісних подій, *сховище подій* для змін внутрішнього стану\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): виробник подій записує свої події в тему в repository, а споживачі подій отримують сповіщення, щойно з'являється новий запис\.
 
 <a id="inexact-stamp-coupling"></a>
 

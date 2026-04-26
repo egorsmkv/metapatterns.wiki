@@ -226,7 +226,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Load balancer з'єднує нового клієнта з вільним екземпляром stateless backend, який звертається до бази даних, спільної для всіх екземплярів backend." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Балансувальник навантаження з'єднує нового клієнта з вільним екземпляром безстанового бекенду, який звертається до бази даних, спільної для всіх екземплярів бекенду." loading="lazy" width=100%/>
 </a>
 </div>
 

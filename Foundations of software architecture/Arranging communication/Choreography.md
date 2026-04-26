@@ -36,7 +36,7 @@
 
 ## Рання відповідь
 
-Звичайний режим роботи pipeline — надсилання кінцевих результатів обробки клієнтові — потребує або щоб хвіст pipeline надсилав дані його голові, або щоб існував проміжний компонент зі станом, [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який приймає клієнтський запит, пересилає його в голову pipeline, чекає результат обробки на хвості pipeline і повертає його клієнтові\. Це необхідно, бо клієнт зазвичай відкриває одне з'єднання, яке неможливо розділити між кількома сервісами, а саме між \(приймальною\) головою та \(відправним\) хвостом pipeline\.
+Звичайний режим роботи конвеєра — надсилання кінцевих результатів обробки клієнтові — потребує або щоб хвіст конвеєра надсилав дані його голові, або щоб існував проміжний компонент зі станом, [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), який приймає клієнтський запит, пересилає його в голову конвеєра, чекає результат обробки на хвості конвеєра і повертає його клієнтові\. Це необхідно, бо клієнт зазвичай відкриває одне з'єднання, яке неможливо розділити між кількома сервісами, а саме між \(приймальною\) головою та \(відправним\) хвостом конвеєра\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Pipeline%20Gateway.png">
@@ -72,7 +72,7 @@ Pipeline можна побудувати з downstream- або upstream-зале
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Додавання upstream-компонента в pipeline на основі команд." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Додавання upstream-компонента в конвеєр на основі команд." loading="lazy" width=100%/>
 </a>
 </div>
 

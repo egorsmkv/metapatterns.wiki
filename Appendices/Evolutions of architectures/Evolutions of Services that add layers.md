@@ -49,7 +49,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Масштабовані services розміщені на спільному шарі sidecars, який стоїть поверх shared mesh engine. Усі екземпляри кожного service звертаються до бази даних цього service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Масштабовані сервіси розміщені на спільному шарі sidecar-компонентів, який стоїть поверх спільного рушія mesh. Усі екземпляри кожного сервісу звертаються до бази даних цього сервісу." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -80,7 +80,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Дані окремих services об'єднано в shared repository." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Дані окремих сервісів об'єднано в спільному репозиторії." loading="lazy" width=100%/>
 </a>
 </div>
 

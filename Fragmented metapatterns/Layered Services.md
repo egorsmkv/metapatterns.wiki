@@ -25,7 +25,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="Використання масштабованих stateless services і load balancers у Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layered%20Services%20-%20sharding.png" alt="Використання масштабованих безстанових сервісів і балансувальників навантаження у Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -195,7 +195,7 @@
 </a>
 </div>
 
-*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] - це, по суті, поділ [шаруватого](<Layers>) застосунку або сервісу на два \(рідко більше\) [сервіси](<Services>), один із яких відповідає за доступ на запис \(обробку *команд*\) до доменних даних, тоді як інший або інші відповідають за доступ на читання \(*запитів*\), тим самим [створюючи](<Pipelines in architectural patterns>) конвеєр даних [*pipeline*](<Pipeline>) \(див\. діаграму нижче\)\. Така архітектура має сенс, коли операції запису й читання не спираються на спільне бачення \(*model*\) домену: наприклад, записи є окремими змінами \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\), що потребують перехресних перевірок і валідації вводу, тоді як читання показують агреговані дані \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) і можуть довго виконуватися \(тобто [*forces*](<Forces, asynchronicity, and distribution>) для шляхів читання й запису відрізняються\)\. Якщо в коді немає чого спільно використовувати, чому б не розділити реалізації?
+*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] - це, по суті, поділ [шаруватого](<Layers>) застосунку або сервісу на два \(рідко більше\) [сервіси](<Services>), один із яких відповідає за доступ на запис \(обробку *команд*\) до доменних даних, тоді як інший або інші відповідають за доступ на читання \(*запитів*\), тим самим [створюючи](<Pipelines in architectural patterns>) конвеєр даних [*pipeline*](<Pipeline>) \(див\. діаграму нижче\)\. Така архітектура має сенс, коли операції запису й читання не спираються на спільне бачення \(*моделі*\) домену: наприклад, записи є окремими змінами \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\), що потребують перехресних перевірок і валідації вводу, тоді як читання показують агреговані дані \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) і можуть довго виконуватися \(тобто [*forces*](<Forces, asynchronicity, and distribution>) для шляхів читання й запису відрізняються\)\. Якщо в коді немає чого спільно використовувати, чому б не розділити реалізації?
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png">

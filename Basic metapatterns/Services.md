@@ -182,7 +182,7 @@ Services також відрізняються способом комуніка
 
 ### Прямі виклики методів
 
-Коли компоненти працюють усередині одного процесу й спільно використовують потоки виконання, один компонент може викликати інший\. Це надзвичайно швидко й ефективно, але потрібно подбати про захист стану модуля від одночасного доступу кількох потоків \(і так, [*deadlocks*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) справді трапляються на практиці\)\. Крім того, важко знати, що викличе модуль, який ви викликаєте, поки ви на нього чекаєте; тому хоч як ви оптимізуєте код, його продуктивність залежить від інших компонентів, часто тонкими способами\.
+Коли компоненти працюють усередині одного процесу й спільно використовують потоки виконання, один компонент може викликати інший\. Це надзвичайно швидко й ефективно, але потрібно подбати про захист стану модуля від одночасного доступу кількох потоків \(і так, [*взаємні блокування*](https://en.wikipedia.org/wiki/Deadlock_(computer_science)) справді трапляються на практиці\)\. Крім того, важко знати, що викличе модуль, який ви викликаєте, поки ви на нього чекаєте; тому хоч як ви оптимізуєте код, його продуктивність залежить від інших компонентів, часто тонкими способами\.
 
 ### RPC і команди \(пари request/confirm\)
 
@@ -265,7 +265,7 @@ Services також відрізняються способом комуніка
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Stateless-екземпляри між load balancer і базою даних; stateful shards за sharding proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Scaled.png" alt="Безстанові екземпляри між балансувальником навантаження і базою даних; станові шарди за sharding proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -348,7 +348,7 @@ Services також відрізняються способом комуніка
 </a>
 </div>
 
-[*Actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) — це сутність із приватними даними і публічною чергою повідомлень\. Вони схожі на об'єкти, але actors комунікують лише надсиланням асинхронних повідомлень\. Те, що один потік виконання може обслуговувати тисячі actors, робить actor systems надзвичайно легким підходом до асинхронного програмування\. Оскільки actor зазвичай однопотоковий, у коді немає місця для *mutexes* і *deadlocks*, а також можливо [відтворювати події](https://martinfowler.com/eaaDev/EventSourcing.html)\. Неблокувальні [*Proactors*](<Monolith#proactor-one-thread-many-tasks>) часто використовують у [системах реального часу](<Four kinds of software#control-real-time-hardware-input>)\.
+[*Actor*](https://volodymyrpavlyshyn.medium.com/actors-actor-systems-as-massively-distributed-scalability-architecture-5e40f5ea9e86) — це сутність із приватними даними і публічною чергою повідомлень\. Вони схожі на об'єкти, але actors комунікують лише надсиланням асинхронних повідомлень\. Те, що один потік виконання може обслуговувати тисячі actors, робить actor systems надзвичайно легким підходом до асинхронного програмування\. Оскільки actor зазвичай однопотоковий, у коді немає місця для *mutexes* і *взаємних блокувань*, а також можливо [відтворювати події](https://martinfowler.com/eaaDev/EventSourcing.html)\. Неблокувальні [*Proactors*](<Monolith#proactor-one-thread-many-tasks>) часто використовують у [системах реального часу](<Four kinds of software#control-real-time-hardware-input>)\.
 
 *Actors* давно використовують у телефонії \(домені, де комунікація реального часу зустрічається зі складною логікою й малими ресурсами\), а з винайденням розподілених середовищ виконання \(наприклад Erlang/OTP або Akka\) вони знайшли місце в месенджерах і банкінгу, яким потрібно з'єднувати мільйони користувачів і забезпечувати кожному персоналізований досвід та історію\. Кожен користувач отримує actor, що представляє його в системі, комунікуючи і з іншими actors \(утворюючи різновид [*Mesh*](<Mesh>)\), і з клієнтськими застосунками користувача\.
 

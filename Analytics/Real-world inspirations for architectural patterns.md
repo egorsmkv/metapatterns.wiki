@@ -57,7 +57,7 @@
 - Узимку ми носимо м'який одяг на тілі, теплий светр поверх нього і вітрозахисну куртку як зовнішній шар\.
 - Об'єкт складається з високорівневих публічних методів, низькорівневих приватних частин і даних\.
 - OS має UI, що працює над програмним забезпеченням простору користувача, над ядром OS, над драйверами пристроїв, над апаратним забезпеченням\.
-- Ваш веббраузер виконує frontend, який спілкується з backend, який використовує базу даних\.
+- Ваш веббраузер виконує фронтенд, який спілкується з бекендом, що використовує базу даних\.
 
 
 ### [Services](<Services>)
@@ -121,7 +121,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Діаграма Services with shared repository із поясненнями." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Contents/Shared%20Repository.png" alt="Діаграма Services зі спільним репозиторієм із поясненнями." loading="lazy" width=100%/>
 </a>
 </div>
 

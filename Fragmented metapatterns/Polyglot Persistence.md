@@ -30,9 +30,9 @@
 *Polyglot Persistence* прагне поліпшити продуктивність такими засобами:
 
 - Оптимізуватися під [конкретні сценарії використання даних](#specialized-databases)\. Одна база даних не може бути доброю в усьому\.
-- Переспрямовувати трафік читання до [read\-only database *replicas*](#read-only-replicas)\. Тоді база даних *leader* з увімкненим записом обробляє лише запити на запис\.
+- Переспрямовувати трафік читання до [баз даних-*реплік* лише для читання](#read-only-replicas)\. Тоді база даних-*лідер* з увімкненим записом обробляє лише запити на запис\.
 - [*Кешувати* будь\-які часто використовувані дані](#database-cache-cache-aside) у швидкій базі даних у пам'яті, щоб більшість клієнтських запитів обслуговувалася без звернення до повільнішого постійного сховища\.
-- Побудувати [*view* станів інших сервісів](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) у системі, щоб не запитувати їх\.
+- Побудувати [*представлення* станів інших сервісів](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh) у системі, щоб не запитувати їх\.
 - Підтримувати зовнішній [*index*](#external-search-index) або [*Memory Image*](#memory-image-materialized-view) для задач, яким не потрібна історія змін\.
 - [Виводити старі дані](#historical-data-data-archiving) у повільніше сховище\.
 - Зберігати послідовні дані лише для читання [як файли](#data-file-content-delivery-network-cdn), часто близько до кінцевих користувачів, які їх завантажують\.
@@ -60,14 +60,14 @@
 
 - *Проєктам із високим навантаженням і низькою затримкою\.* [*Specialized Databases*](#specialized-databases) сяють, коли отримують відповідні задачі\. [*Caching*](#database-cache-cache-aside) і [*Read\-Only Replicas*](#read-only-replicas) знімають навантаження з головної бази даних\. [*External Search Indices*](#external-search-index) рятують ситуацію\.
 - *Event sourcing\.* [*Materialized Views*](#memory-image-materialized-view) підтримують поточні стани компонентів системи\.
-- *Конфліктним силам*\. Екземпляр stateless-сервісу успадковує багато якостей бази даних, до якої звертається для конкретного запиту, що обробляє\. Коли є кілька баз даних, якості екземпляра сервісу можуть змінюватися від запиту до запиту залежно від того, яка база даних залучена\.
+- *Конфліктним силам*\. Екземпляр безстанового сервісу успадковує багато якостей бази даних, до якої звертається для конкретного запиту, що обробляє\. Коли є кілька баз даних, якості екземпляра сервісу можуть змінюватися від запиту до запиту залежно від того, яка база даних залучена\.
 
 
 *Polyglot Persistence* може <ins>шкодити</ins>:
 
 - *Малим проєктам\.* Правильно налаштувати й підтримувати кілька баз даних не так уже й легко\.
 - *Високій доступності*\. Кожна база даних, яку використовує ваша система, схильна відмовляти у свій власний божевільний спосіб\.
-- *Користувацькому досвіду*\. Для систем із розділенням читання й запису replication lag між базами даних змусить вас [вибирати](https://medium.com/@Ian_carson/replication-lag-82c736081e32) між читанням змін із *leader* \(бази даних запису\), додаванням коду синхронізації до застосунку для очікування оновлення бази даних читання і ризиком повернути користувачам застарілі результати\.
+- *Користувацькому досвіду*\. Для систем із розділенням читання й запису затримка реплікації між базами даних змусить вас [вибирати](https://medium.com/@Ian_carson/replication-lag-82c736081e32) між читанням змін із *лідера* \(бази даних запису\), додаванням коду синхронізації до застосунку для очікування оновлення бази даних читання і ризиком повернути користувачам застарілі результати\.
 
 
 <a id="relations"></a>
@@ -128,7 +128,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png" alt="Backend читає шаблони сторінок, тоді як frontend читає контент із мережі доставки контенту." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PP%20-%20File%20Storage.png" alt="Бекенд читає шаблони сторінок, тоді як фронтенд читає контент із мережі доставки контенту." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -160,11 +160,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Екземпляр backend пише до бази даних leader, яка транслює оновлення до реплік бази даних. Інші екземпляри backend читають із replicas." loading="lazy" width=75%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Read-only%20Replica.png" alt="Екземпляр бекенду пише до бази даних-лідера, яка транслює оновлення до реплік бази даних. Інші екземпляри бекенду читають із реплік." loading="lazy" width=75%/>
 </a>
 </div>
 
-Розгортаються кілька екземплярів бази даних, і один із них є екземпляром *leader* \[[DDIA](<Books referenced#ddia>)\], що обробляє всі записи в дані системи\. Зміни потім реплікуються до інших екземплярів \(через [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\)\), які використовуються для запитів читання\. Розподіл навантаження між кількома екземплярами збільшує максимальну пропускну здатність читання, на яку здатна система, бо база даних зазвичай є її вузьким місцем\. Наявність кількох запущених [*replicas*](<Shards#persistent-copy-replica>) значно поліпшує надійність і дає майже миттєве відновлення після відмов бази даних, бо будь\-яку репліку можна швидко підвищити до ролі leader для обслуговування трафіку запису\.
+Розгортаються кілька екземплярів бази даних, і один із них є екземпляром *лідера* \[[DDIA](<Books referenced#ddia>)\], що обробляє всі записи в дані системи\. Зміни потім реплікуються до інших екземплярів \(через [*Change Data Capture*](https://www.dremio.com/wiki/change-data-capture/) \(*CDC*\)\), які використовуються для запитів читання\. Розподіл навантаження між кількома екземплярами збільшує максимальну пропускну здатність читання, на яку здатна система, бо база даних зазвичай є її вузьким місцем\. Наявність кількох запущених [*replicas*](<Shards#persistent-copy-replica>) значно поліпшує надійність і дає майже миттєве відновлення після відмов бази даних, бо будь\-яку репліку можна швидко підвищити до ролі лідера для обслуговування трафіку запису\.
 
 <a id="database-cache-cache-aside"></a>
 

@@ -84,7 +84,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Діаграми Services with middleware, Services with shared repository, Services with proxy, Services with orchestrator і Sandwich з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Діаграми Services із middleware, Services зі спільним репозиторієм, Services із proxy, Services з orchestrator і Sandwich з виділеними згуртованими та роз'єднаними компонентами." loading="lazy" width=100%/>
 </a>
 </div>
 

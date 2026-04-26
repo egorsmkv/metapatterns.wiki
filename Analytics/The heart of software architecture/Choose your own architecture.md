@@ -40,7 +40,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Діаграми Services with shared database і Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png" alt="Діаграми Services зі спільною базою даних і Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -60,7 +60,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Діаграми stateless-екземплярів із load balancer і shared database, shards за sharding proxy і replicas за load balancer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Діаграми безстанових екземплярів із балансувальником навантаження і спільною базою даних, шардів за sharding proxy і реплік за балансувальником навантаження." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -76,7 +76,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Діаграми масштабованих одношарових Nanoservices, Microservices і processing units Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png" alt="Діаграми масштабованих одношарових Nanoservices, Microservices і обробних вузлів Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
