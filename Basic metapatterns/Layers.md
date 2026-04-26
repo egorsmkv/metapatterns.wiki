@@ -164,7 +164,7 @@ Layer може бути *closed* \(*strict*\) або *open* \(*relaxed*\)\. Laye
 
 ### Asynchronous layers
 
-Наступним кроком можна ізолювати execution threads і data layers\. Layers комунікуватимуть лише через in\-process messages, які повільніші за direct calls і важчі для налагодження, але тепер кожен layer може працювати у власному темпі — must для interactive systems\.
+Наступним кроком можна ізолювати execution threads і data layers\. Layers комунікуватимуть лише через in\-process messages, які повільніші за прямі виклики і важчі для налагодження, але тепер кожен layer може працювати у власному темпі — необхідна умова для interactive systems\.
 
 | *Переваги* | *Недоліки* |
 | --- | --- |
@@ -490,7 +490,7 @@ Layers мають недоліки, які можуть змусити сист�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Діаграма calls у layered system. Один request від client перекладається Orchestrator на кілька calls до lower layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Діаграма викликів у layered system. Один request від client перекладається Orchestrator на кілька calls до lower layers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -538,7 +538,7 @@ Layers мають недоліки, які можуть змусити сист�
 
 ### [Еволюції, що покращують продуктивність](<Evolutions of Layers to improve performance>)
 
-Є кілька способів покращити performance layered system\. Один ми вже [обговорили для *Shards*](<Shards#evolutions-that-share-data>):
+Є кілька способів покращити продуктивність layered system\. Один ми вже [обговорили для *Shards*](<Shards#evolutions-that-share-data>):
 
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates database і business logic та dynamically scales обидва\.
 

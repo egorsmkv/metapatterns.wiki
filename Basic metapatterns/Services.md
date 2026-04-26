@@ -196,7 +196,7 @@ Services також відрізняються способом комуніка
 
 ### Notifications \(pub/sub\) and shared data
 
-Service може щось зробити, опублікувати notification або записати результати до shared datastore для обробки іншими services і забути про завдання, бо свою роль він завершив\. [*Choreography*](<Choreography>) resource\-efficient, але для розуміння або налагодження всього use case потрібно знаходити й читати кілька шматків коду, розкиданих по кількох services\.
+Service може щось зробити, опублікувати notification або записати результати до shared datastore для обробки іншими services і забути про завдання, бо свою роль він завершив\. [*Choreography*](<Choreography>) resource\-efficient, але для розуміння або налагодження всього сценарію використання потрібно знаходити й читати кілька шматків коду, розкиданих по кількох services\.
 
 ### \(inexact\) No communication
 
@@ -309,18 +309,18 @@ Layering дає всі переваги патерна [*Layers*](<Layers>), в�
 - Highly scalable і зазвичай менші [*Microservices*](#microservices)\.
 - [*Actors*](#actors), схожі на класи з асинхронними інтерфейсами\.
 - [*Nanoservices*](#inexact-nanoservices-api-layer) — stand\-alone functions, розгорнуті в cloud\.
-- [*Device Drivers*](#inexact-device-drivers-pedestal), що interface hardware components всередині operating system\.
+- [*Device Drivers*](#inexact-device-drivers-pedestal), що взаємодіють з апаратними компонентами всередині operating system\.
 
 
 ### [Service\-Based Architecture](<Sandwich#service-based-architecture>) \(SBA\), [Macroservices](#whole-subdomain-sub-domain-services-macroservices)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Три interconnected services, два з яких спільно використовують database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service-Based%20Architecture.png" alt="Три взаємопов'язані services, два з яких спільно використовують database." loading="lazy" width=100%/>
 </a>
 </div>
 
-Це найпростіше використання *Services*, де кожен піддомен отримує dedicated component\. *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] або *Macroservices* зазвичай складається з кількох coarse\-grained services, деякі з яких можуть [*спільно використовувати database*](<Shared Repository>) і тому мають мало прямої комунікації\. Часто також присутній [*API Gateway*](<Orchestrator#api-gateway>), що робить *SBA* різновидом [*Sandwich*](<Sandwich>)\.
+Це найпростіше використання *Services*, де кожен піддомен отримує виділений компонент\. *Service\-Based Architecture* \(*SBA*\) \[[FSA](<Books referenced#fsa>)\] або *Macroservices* зазвичай складається з кількох coarse\-grained services, деякі з яких можуть [*спільно використовувати database*](<Shared Repository>) і тому мають мало прямої комунікації\. Часто також присутній [*API Gateway*](<Orchestrator#api-gateway>), що робить *SBA* різновидом [*Sandwich*](<Sandwich>)\.
 
 ### Microservices
 
@@ -370,11 +370,11 @@ Layering дає всі переваги патерна [*Layers*](<Layers>), в�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Applications викликають System Call Interface, який dispatches їхні requests до device drivers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Drivers.png" alt="Applications викликають System Call Interface, який диспетчеризує їхні requests до device drivers." loading="lazy" width=100%/>
 </a>
 </div>
 
-Операційна система має ефективно працювати з непередбачуваною комбінацією hardware components, кожен із яких може походити від різних виробників\. Неможливо знати всі комбінації заздалегідь\. Тому вона будує [*Pedestal*](https://alistair.cockburn.us/hexagonal-architecture), використовуючи один service \(званий [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\) на hardware device\. Driver *adapts* manufacturer\- and model\-specific hardware interface до generic interface OS *kernel*, дозволяючи kernel працювати з керованим hardware без детального знання моделі\. Усередині driver зазвичай [*layered*](<Layers#embedded-systems>):
+Операційна система має ефективно працювати з непередбачуваною комбінацією апаратних компонентів, кожен із яких може походити від різних виробників\. Неможливо знати всі комбінації заздалегідь\. Тому вона будує [*Pedestal*](https://alistair.cockburn.us/hexagonal-architecture), використовуючи один service \(званий [*driver*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>)\) на hardware device\. Driver *adapts* manufacturer\- and model\-specific hardware interface до generic interface OS *kernel*, дозволяючи kernel працювати з керованим hardware без детального знання моделі\. Усередині driver зазвичай [*layered*](<Layers#embedded-systems>):
 
 - Найнижчий layer, званий [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\), надає model\-independent interface для цілої родини devices від виробника\.
 - Наступний layer driver, імовірно, містить manufacturer\-specific algorithms для ефективного використання hardware\.

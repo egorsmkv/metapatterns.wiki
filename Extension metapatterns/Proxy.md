@@ -46,7 +46,7 @@
 
 ### Залежності
 
-*Proxies* сильно відрізняються функціональністю й рівнем intrusive behavior\. Найзагальніші proxies, як *Firewalls*, можуть нічого не знати про систему або її клієнтів\. *Response Cache* або *Adapter* має parse incoming messages, тому залежить від протоколу комунікації й формату повідомлень\. *Load Balancer* або *Dispatcher* знає і протокол, і склад системи\.
+*Proxies* сильно відрізняються функціональністю й рівнем intrusive behavior\. Найзагальніші proxies, як *Firewalls*, можуть нічого не знати про систему або її клієнтів\. *Response Cache* або *Adapter* має розбирати incoming messages, тому залежить від протоколу комунікації й формату повідомлень\. *Load Balancer* або *Dispatcher* знає і протокол, і склад системи\.
 
 Насправді, оскільки *Proxies* зазвичай отримують свої залежності через configuration on startup або через API, немає потреби змінювати код *Proxy* щоразу, коли щось змінюється в нижчій системі\.
 
@@ -182,7 +182,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="Ambassador plugin є частиною одного сервісу, hosted усередині іншого сервісу. Коли його викликають, він може consult свій origin service або ухвалювати незалежні рішення." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="Ambassador plugin є частиною одного сервісу, розміщеною всередині іншого сервісу. Коли його викликають, він може консультуватися зі своїм origin service або ухвалювати незалежні рішення." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -293,7 +293,7 @@
 </a>
 </div>
 
-[*Adapter*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] — здебільшого stateless *Proxy*, який перекладає між internal і public protocol та API formats\. Його часто можна colocate з *Reverse Proxy*\. Коли він adapts messages, його називають *Message Translator* \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\]\.
+[*Adapter*](https://refactoring.guru/design-patterns/adapter) \[[GoF](<Books referenced#gof>), [DDS](<Books referenced#dds>)\] — здебільшого stateless *Proxy*, який перекладає між internal і public protocol та API formats\. Його часто можна розмістити разом із *Reverse Proxy*\. Коли він adapts messages, його називають *Message Translator* \[[EIP](<Books referenced#eip>), [POSA4](<Books referenced#posa4>)\]\.
 
 Оскільки *Adapter* adapts у двох напрямах, його часто знаходять між двома компонентами \(у [*Hexagonal Architecture*](<Hexagonal Architecture>)\) або між компонентом і [*Middleware*](<Middleware>) \(у [*Enterprise Service Bus*](<Middleware#enterprise-service-bus-esb>) і [*Service Mesh*](<Middleware#service-mesh>)\)\.
 
@@ -305,7 +305,7 @@
 
 *Adapter* між end-user client \(web interface, mobile application тощо\) і API системи часто називають [*Backend for Frontend*](<Backends for Frontends (BFF)>)\. Він розв'язує UI від backend-owned API системи, даючи командам обох компонентів свободу працювати з меншою синхронізацією\.
 
-Adapters між software і hardware components називаються \(*device*\) *Drivers*\.
+Adapters між software і апаратними компонентами називаються \(*device*\) *Drivers*\.
 
 Є також ціла купа *Abstraction Layers*, що мають на меті захистити бізнес-логіку від її середовища; ідея, яку [доведено до досконалості](<Hexagonal Architecture#lower-half-pedestal-abstraction-layer-anticorruption-layer>) в [*Hexagonal Architecture*](<Hexagonal Architecture>):
 
@@ -337,7 +337,7 @@ Adapters між software і hardware components називаються \(*device
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png" alt="User interface стоїть між людиною й software. Він отримує mouse input і створює output на display." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/User%20Interface.png" alt="User interface стоїть між людиною й software. Він отримує введення мишею і створює output на display." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -28,7 +28,7 @@
 
 Ми вже бачили вище, що hierarchical або pipelined domains уможливлюють відповідні архітектури\. Але це ще не все\.
 
-Іноді ви очікуєте багато складних сценаріїв використання, які не можна зіставити з піддоменами, бо кожен сценарій залучає кілька компонентів і тому розповзається по всій системі\. Зазвичай глобальні сценарії використання збирають у dedicated component — [*Orchestrator*](<Orchestrator>)\. А якщо *Orchestrator* виходить з\-під контролю, його [ділять](<Orchestrator#variants-by-structure-can-be-combined>) на layers або services\.
+Іноді ви очікуєте багато складних сценаріїв використання, які не можна зіставити з піддоменами, бо кожен сценарій залучає кілька компонентів і тому розповзається по всій системі\. Зазвичай глобальні сценарії використання збирають у виділеному компоненті — [*Orchestrator*](<Orchestrator>)\. А якщо *Orchestrator* виходить з\-під контролю, його [ділять](<Orchestrator#variants-by-structure-can-be-combined>) на layers або services\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png">

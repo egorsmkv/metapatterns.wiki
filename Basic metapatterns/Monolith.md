@@ -181,7 +181,7 @@
 
 У [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] один потік чекає на вхідну подію або data packet, обробляє його blocking calls до underlying OS, hardware і external dependencies та повертає результат, знову й знову\.
 
-Це має сенс, коли модуль володіє hardware component і надає до нього доступ, а той не може виконувати кілька дій одночасно, наприклад communication bus або HDD firmware, здатний виконувати одне read або write у будь\-який момент\.
+Це має сенс, коли модуль володіє апаратним компонентом і надає до нього доступ, а той не може виконувати кілька дій одночасно, наприклад communication bus або HDD firmware, здатний виконувати одне read або write у будь\-який момент\.
 
 ### Multi\-threaded Reactor \(a thread per task\)
 
@@ -191,7 +191,7 @@
 </a>
 </div>
 
-[*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] може використовувати кілька потоків, маючи їхній [*pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), що чекає на запит або дані\. Вхідна подія активує потік, який стає присвяченим її обробці, виконує кілька blocking calls і зрештою надсилає відповідь\. Коли обробка запиту завершена, потік повертається до pool idle threads, щоб чекати наступної події\.
+[*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] може використовувати кілька потоків, маючи їхній [*pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), що чекає на запит або дані\. Вхідна подія активує потік, який стає присвяченим її обробці, виконує кілька blocking calls і зрештою надсилає відповідь\. Коли обробка запиту завершена, потік повертається до пулу неактивних потоків, щоб чекати наступної події\.
 
 Це типова проста й невибаглива реалізація backend services\. Її пастки — contention за shared resources, deadlocks і велике споживання пам'яті потоками рівня ОС\.
 
@@ -199,7 +199,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Proactor.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Proactor.png" alt="Один потік обробляє messages, що належать до кількох use cases, у перемішаному порядку." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Proactor.png" alt="Один потік обробляє повідомлення, що належать до кількох сценаріїв використання, у перемішаному порядку." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -215,9 +215,9 @@
 </a>
 </div>
 
-[*Half\-Sync/Half\-Async*](https://www.dre.vanderbilt.edu/~schmidt/PDF/PLoP-95.pdf) \[[POSA2](<Books referenced#posa2>)\] спочатку описував взаємодію між user space і kernel threads в операційних системах, що не надто відрізняється від механізму coroutines і fibers\. Один потік \(або thread pool з одним потоком на ядро CPU\) обробляє всі вхідні події й у процесі перемикає свій call stack\.
+[*Half\-Sync/Half\-Async*](https://www.dre.vanderbilt.edu/~schmidt/PDF/PLoP-95.pdf) \[[POSA2](<Books referenced#posa2>)\] спочатку описував взаємодію між user space і kernel threads в операційних системах, що не надто відрізняється від механізму coroutines і fibers\. Один потік \(або thread pool з одним потоком на ядро CPU\) обробляє всі вхідні події й у процесі перемикає свій стек викликів\.
 
-Кожному вхідному запиту виділяють call stack, який зберігає processing state \(local variables і викликані methods\) запиту\. Коли йому потрібно звернутися до зовнішнього компонента, [runtime system](https://en.wikipedia.org/wiki/Runtime_system) зберігає stack запиту, виконує non\-blocking call, а execution thread повертається до свого початкового stack, щоб чекати на нову подію; processing stack запиту залишається frozen, доки ініційована дія не завершиться асинхронно\. Потім runtime перемикає execution thread назад до збереженого stack запиту й продовжує обробку, доки запит не завершиться, а його stack не буде видалено\.
+Кожному вхідному запиту виділяють call stack, який зберігає стан обробки \(local variables і викликані methods\) запиту\. Коли йому потрібно звернутися до зовнішнього компонента, [runtime system](https://en.wikipedia.org/wiki/Runtime_system) зберігає stack запиту, виконує non\-blocking call, а execution thread повертається до свого початкового stack, щоб чекати на нову подію; processing stack запиту залишається frozen, доки ініційована дія не завершиться асинхронно\. Потім runtime перемикає execution thread назад до збереженого stack запиту й продовжує обробку, доки запит не завершиться, а його stack не буде видалено\.
 
 Це робить програмування й налагодження такими ж простими, як із [*Reactor*](#single-threaded-reactor-one-thread-one-task) \(imperative style\), зберігаючи низьке споживання ресурсів і високу продуктивність [*Proactor*](#proactor-one-thread-many-tasks) \(reactive paradigm\)\. Coroutines і fibers використовують у дуже ефективних [game engines](https://www.gdcvault.com/play/1022186/Parallelizing-the-Naughty-Dog-Engine) і [databases](https://docs.seastar.io/master/tutorial.html#coroutines)\. Хоча *Half\-Sync/Half\-Async* має два layers \(не є справді монолітним\), я вважаю, що він належить поряд із *Reactor* і *Proactor*, які утворюють його верхню та нижню половини відповідно\.
 
@@ -237,7 +237,7 @@
 
 Як бонус, розгляньмо [нетрадиційну модель виконання](http://ithare.com/multi-coring-and-non-blocking-instead-of-multi-threading-with-a-script/3/), що підходить для game development або інших видів simulation із багатьма взаємодійними objects\.
 
-Маємо long\-running system, де кожен simulated object зі складною поведінкою залежить від навколишніх objects\. Здоровий глузд пропонує два способи реалізувати це:
+Маємо довготривалу систему, де кожен simulated object зі складною поведінкою залежить від навколишніх objects\. Здоровий глузд пропонує два способи реалізувати це:
 
 - [*Actors*](https://doc.akka.io/libraries/akka-core/current/typed/guide/actors-intro.html) \(asynchronous messaging, reactive programming\) — кожен [*actor*](<Services#class-like-actors>) \(simulated object\) працює single\-threaded і прокидається лише для обробки вхідних messages\. Під час обробки message actor може змінити свій стан та/або надіслати messages іншим actors\. Усі дані actor приватні, і між actors немає synchronous calls\. Добре те, що actors дуже ефективні у highly parallel tasks, бо в їхньому коді немає locks\. Погано те, що actors не мають способу синхронізувати свої стани: ви можете лише попросити іншого actor повідомити про свій стан, і відповідь може застаріти ще до того, як ви її отримаєте\. Також будь\-яка складна логіка, що залучає кілька actors, фрагментується на багато event handlers\.
 - Протилежний підхід — дозволити simulated objects синхронно звертатися один до одного\. Це дає змогу писати складну логіку, яка залежить від станів кількох objects, але створює проблеми зі зміною станів objects із кількох потоків: їх потрібно захищати неефективними locks, а результатом стають жахливі deadlocks\.
@@ -317,7 +317,7 @@ Simulation працює кроками\. Кожен крок складаєть�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Дані monolithic system перенесено до database, залишивши business logic stateless." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Дані monolithic system перенесено до database, залишивши бізнес-логіку stateless." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -388,7 +388,7 @@ Simulation працює кроками\. Кожен крок складаєть�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="Database, external libraries і protocol support component відокремлено від business logic та ізольовано adapters." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="Database, external libraries і component підтримки протоколів відокремлено від бізнес-логіки та ізольовано adapters." loading="lazy" width=100%/>
 </a>
 </div>
 

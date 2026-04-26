@@ -299,7 +299,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png" alt="Pedestal має control layer, що опосередковує hardware drivers, які обгортають кожен hardware component. Operating system додає kernel між drivers і application, що їх використовує." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png" alt="Pedestal має control layer, що опосередковує hardware drivers, які обгортають кожен апаратний компонент. Operating system додає kernel між drivers і application, що їх використовує." loading="lazy" width=100%/>
 </a>
 </div>
 
