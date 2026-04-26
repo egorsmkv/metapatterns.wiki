@@ -28,7 +28,7 @@
 
 <ins>Передумова</ins>: є природний спосіб розділити бізнес\-логіку на слабко зв'язані піддомени, і межі піддоменів гарантовано ніколи не зміняться в майбутньому\.
 
-Поділ *Monolith* на *Services* за subdomain [ризикований на ранніх етапах проєкту](https://martinfowler.com/bliki/MonolithFirst.html), поки розуміння домену розвивається \([in\-process *modules*](<Services#synchronous-modules-modular-monolith-modulith>) менш ризиковані, але дають менше переваг\)\. Утім, це правильний шлях, щойно кодова база стає незручною через свій розмір\.
+Поділ *Monolith* на *Services* за піддоменом [ризикований на ранніх етапах проєкту](https://martinfowler.com/bliki/MonolithFirst.html), поки розуміння домену розвивається \([внутрішньопроцесні *modules*](<Services#synchronous-modules-modular-monolith-modulith>) менш ризиковані, але дають менше переваг\)\. Утім, це правильний шлях, щойно кодова база стає незручною через свій розмір\.
 
 <ins>Переваги</ins>:
 
@@ -114,7 +114,7 @@
 - Майже скасовує вплив розміру проєкту на швидкість розробки\.
 - Команди проєкту стають майже незалежними\.
 - Гнучке розгортання й масштабування\.
-- Природно підтримує event replay для відтворення bugs, тестування або бенчмаркінгу окремих компонентів\.
+- Природно підтримує відтворення подій для відтворення помилок, тестування або бенчмаркінгу окремих компонентів\.
 - Можна мати кілька реалізацій кожного кроку обробки даних\.
 - Не потребує ручного планування або синхронізації потоків\.
 
@@ -147,7 +147,7 @@
 
 - [*Scaled \(Sharded\) Service*](<Services#scaled-service>) із [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) для підтримки високого навантаження\.
 - [*Layered Service*](<Services#layered-service>) для поліпшення структури коду й розв'язування розгортання частин сервісу\.
-- [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(*Service of Services*\), щоб залучити кілька команд і технологій у межах одного subdomain\.
+- [*Cell*](<Services#cell-wso2-definition-service-of-services-domain-uber-definition-cluster>) \(*Service of Services*\), щоб залучити кілька команд і технологій у межах одного піддомену\.
 - [*Hexagonal Service*](<Services#hexagonal-service>) для втечі від vendor lock\-in\.
 
 

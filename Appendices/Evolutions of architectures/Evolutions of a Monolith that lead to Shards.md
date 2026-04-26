@@ -3,7 +3,7 @@
 - Самокеровані [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) — кожен екземпляр володіє частиною даних системи й може взаємодіяти з усіма іншими екземплярами \(утворюючи [*Mesh*](<Mesh>)\)\.
 - *Shards* із [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) — кожен екземпляр володіє частиною даних системи й покладається на зовнішній компонент, який вибирає shard для клієнта\.
 - [*Пул екземплярів без стану*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) із [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) — будь\-який екземпляр може обробити будь\-який запит, але база даних обмежує пропускну здатність\.
-- [*Stateful instance per client*](<Shards#temporary-state-create-on-demand-actors>) із зовнішнім персистентним сховищем — кожен екземпляр володіє даними, пов'язаними зі своїм клієнтом, і працює у віртуальному середовищі \(тобто у веббраузері або [actor framework](<Services#distributed-runtime-backend-actors>)\)\.
+- [*Становий екземпляр на клієнта*](<Shards#temporary-state-create-on-demand-actors>) із зовнішнім персистентним сховищем — кожен екземпляр володіє даними, пов'язаними зі своїм клієнтом, і працює у віртуальному середовищі \(тобто у веббраузері або [actor framework](<Services#distributed-runtime-backend-actors>)\)\.
 
 
 <a id="implement-a-mesh-of-self-managed-shards"></a>
@@ -135,23 +135,23 @@
 
 ## Подальші кроки
 
-У більшості випадків *sharding* мало що змінює всередині застосунку, тому спільні еволюції для [*Monolith*](<Monolith>) \(до [*Layers*](<Layers>), [*Services*](<Services>) і [*Pipeline*](<Pipeline>)\) лишаються застосовними після sharding\. Зосередимося на їхній масштабованості:
+У більшості випадків *sharding* мало що змінює всередині застосунку, тому спільні еволюції для [*Monolith*](<Monolith>) \(до [*Layers*](<Layers>), [*Services*](<Services>) і [*Pipeline*](<Pipeline>)\) лишаються застосовними після шардингу\. Зосередимося на їхній масштабованості:
 
 - [*Layers*](<Layers>) можна масштабувати \(часто дуже суттєво\) і розгортати окремо, як [показує приклад *Three\-Tier Architecture*](<Forces, asynchronicity, and distribution#distribution>)\.
 - [*Services*](<Services>) дозволяють піддоменам масштабуватися незалежно за допомогою [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>)\. Вони також поліпшують продуктивність зберігання даних, бо кожен сервіс використовує власну базу даних, яку часто вибирають так, щоб вона найкраще відповідала його окремим потребам\.
-- Гранулярне масштабування можна застосувати до [*Pipelines*](<Pipeline>), але в багатьох випадках це не має особливого сенсу, бо компоненти pipeline зазвичай легкі й не мають стану, що робить масштабування pipeline як цілого простим\.
+- Гранулярне масштабування можна застосувати до [*Pipelines*](<Pipeline>), але в багатьох випадках це не має особливого сенсу, бо компоненти конвеєра зазвичай легкі й не мають стану, що робить масштабування конвеєра як цілого простим\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png" alt="Діаграми Layers з індивідуальним масштабуванням, Services із middleware та індивідуальним масштабуванням, і pipeline, масштабованого як ціле." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Shards%20-%20Further%201.png" alt="Діаграми Layers з індивідуальним масштабуванням, Services із middleware та індивідуальним масштабуванням, і конвеєра, масштабованого як ціле." loading="lazy" width=100%/>
 </a>
 </div>
 
 Є специфічні еволюції [*Shards*](<Shards>), що працюють із їхніми недоліками:
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) повторно реалізує [*Shared Repository*](<Shared Repository>) за допомогою [*Mesh*](<Mesh>)\. Її головна мета — зробити шар даних динамічно масштабованим, але точні результати обмежені [теоремою CAP](https://en.wikipedia.org/wiki/CAP_theorem), тому, залежно від режиму дії, вона може надати дуже високу продуктивність без гарантій узгодженості для малого набору даних або прийнятну продуктивність для величезного набору даних\. Вона поєднує найкращі риси stateful [*Shards*](<Shards>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(будучи варіантом еволюції для обох\), але може бути досить дорогою в експлуатації й не має алгоритмічної підтримки аналітичних запитів\.
-- [*Orchestrator*](<Orchestrator>) є дзеркальним відображенням [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), ще одним варіантом реалізації сценаріїв використання, які працюють із даними кількох shards без потреби, щоб shards взаємодіяли між собою\. Stateless *Orchestrators* масштабуються ідеально, але можуть пошкодити дані, якщо два з них пишуть у перетинний набір записів\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) повторно реалізує [*Shared Repository*](<Shared Repository>) за допомогою [*Mesh*](<Mesh>)\. Її головна мета — зробити шар даних динамічно масштабованим, але точні результати обмежені [теоремою CAP](https://en.wikipedia.org/wiki/CAP_theorem), тому, залежно від режиму дії, вона може надати дуже високу продуктивність без гарантій узгодженості для малого набору даних або прийнятну продуктивність для величезного набору даних\. Вона поєднує найкращі риси станових [*Shards*](<Shards>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \(будучи варіантом еволюції для обох\), але може бути досить дорогою в експлуатації й не має алгоритмічної підтримки аналітичних запитів\.
+- [*Orchestrator*](<Orchestrator>) є дзеркальним відображенням [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), ще одним варіантом реалізації сценаріїв використання, які працюють із даними кількох shards без потреби, щоб shards взаємодіяли між собою\. Безстанові *Orchestrators* масштабуються ідеально, але можуть пошкодити дані, якщо два з них пишуть у перетинний набір записів\.
 
 
 <div align="center">

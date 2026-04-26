@@ -1,17 +1,17 @@
 Головний недолік \(і перевага\) [*Layers*](<Layers>) полягає в тому, що значна частина або вся бізнес\-логіка зберігається разом в одному чи двох компонентах\. Це дає легке налагодження й швидку розробку на початкових етапах проєкту, але сповільнює й ускладнює роботу, коли проєкт [зростає в розмірі](<Architecture and product life cycle#youth-development-of-features--fragmented-architectures>)\. Єдиний спосіб для зростаючого проєкту вижити й продовжувати розвиватися з розумною швидкістю — розділити його бізнес\-логіку на кілька менших, а отже менш [складних](<Modules and complexity>), компонентів, що відповідають піддоменам \(*обмеженим контекстам* \[[DDD](<Books referenced#ddd>)\]\)\. Є кілька варіантів такої зміни, застосовність яких залежить від домену:
 
-- У [*Sandwich*](<Sandwich>) середній шар з основною бізнес\-логікою розділено на [*Services*](<Services>), тоді як верхній шар [*Orchestrator*](<Orchestrator>) і нижній шар [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) залишаються незмінними для майбутніх еволюцій\.
+- У [*Sandwich*](<Sandwich>) середній шар з основною бізнес\-логікою розділено на [*Services*](<Services>), тоді як верхній шар [*Orchestrator*](<Orchestrator>) і нижній шар [*база даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) залишаються незмінними для майбутніх еволюцій\.
 - Іноді бізнес\-логіку можна представити як набір орієнтованих графів, що відомо як [*Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
 - Якщо вам пощастить, ваш домен природно є [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
 
 <a id="divide-the-domain-layer-into-services"></a>
 
-## Розділити domain layer на Services
+## Розділити доменний шар на Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="Domain layer розділено на subdomain components, утворюючи Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20Domain%20to%20Services.png" alt="Доменний шар розділено на компоненти піддоменів, утворюючи Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -51,7 +51,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png" alt="Backend поділено на pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Split%20to%20Event-Driven%20Architecture.png" alt="Бекенд поділено на конвеєр." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -61,15 +61,15 @@
 
 <ins>Передумова</ins>: сценарії використання є послідовностями слабко зв'язаних грубозернистих кроків\.
 
-Якщо ваша система має чітко визначений workflow для обробки кожного типу вхідного запиту, її можна розділити на кілька [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>), кожен із яких містить кілька споріднених кроків багатьох сценаріїв використання\. Кожен сервіс підписується на входи від інших сервісів та/або клієнтів системи й публікує вихідні події\.
+Якщо ваша система має чітко визначений робочий процес для обробки кожного типу вхідного запиту, її можна розділити на кілька [*сервісів піддоменів*](<Services#whole-subdomain-sub-domain-services-macroservices>), кожен із яких містить кілька споріднених кроків багатьох сценаріїв використання\. Кожен сервіс підписується на входи від інших сервісів та/або клієнтів системи й публікує вихідні події\.
 
 <ins>Переваги</ins>:
 
 - Код розділено на значно менші \(і простіші\) сегменти\.
 - Нові кроки або сценарії використання легко додавати, бо структура досить гнучка\.
 - Ви відкриваєте шлях до кількох майже незалежних команд, по одній на сервіс\.
-- Можна досягти гнучкого розгортання й масштабування, бо сервіси stateless, але для цього потрібне *Middleware*\.
-- Архітектура природно підтримує event replay як засіб відтворення bugs або тестування / бенчмаркінгу окремих компонентів\.
+- Можна досягти гнучкого розгортання й масштабування, бо сервіси без стану, але для цього потрібне *Middleware*\.
+- Архітектура природно підтримує відтворення подій як засіб відтворення помилок або тестування / бенчмаркінгу окремих компонентів\.
 - Немає потреби в явному плануванні або синхронізації потоків\.
 
 
@@ -83,7 +83,7 @@
 <ins>Подальші кроки</ins>:
 
 - Додати [*Middleware*](<Middleware>), що підтримує масштабування й відновлення після відмов\.
-- Розділити *Shared Database* за subdomain, отримавши [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>)\.
+- Розділити *Shared Database* за піддоменом, отримавши [*Choreographed Two\-Layered Services*](<Layered Services#choreographed-two-layered-services>)\.
 - Масштабуватися за допомогою [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 - Винести логіку сценаріїв використання в [*Orchestrator*](<Orchestrator>)\.
 

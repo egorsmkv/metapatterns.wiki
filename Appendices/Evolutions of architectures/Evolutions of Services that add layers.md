@@ -162,7 +162,7 @@
 
 <ins>Ціль</ins>: мати високорівневу логіку сценаріїв використання, виокремлену в зрозумілому коді\.
 
-<ins>Передумова</ins>: сценарії використання складаються з послідовностей високорівневих кроків \(що дуже ймовірно для системи [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
+<ins>Передумова</ins>: сценарії використання складаються з послідовностей високорівневих кроків \(що дуже ймовірно для системи [*сервісів піддоменів*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
 
 Коли сценарій використання перестрибує через кілька сервісів у танці [*хореографії*](<Choreography>), його нелегко зрозуміти, бо в коді немає єдиного місця, де його видно\. Із [*конвеєрними*](<Pipeline>) системами може бути ще гірше, бо сценарії використання втілені в структурі каналів подій між компонентами\.
 
@@ -186,7 +186,7 @@
 
 <ins>Подальші кроки</ins>:
 
-- Якщо є кілька клієнтів, чиї workflow суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
+- Якщо є кілька клієнтів, чиї робочі процеси суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
 - Якщо *Orchestrator* стає надто великим, його [можна розділити](<Orchestrator#variants-by-structure-can-be-combined>) на шари, сервіси або і те, й інше; останній варіант дає [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 - *Orchestrator* можна [масштабувати](<Orchestrator#scaled>) і він може мати власну базу даних\.
 
@@ -197,7 +197,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Application і data parts services відокремлено від domain logic та об'єднано в загальносистемні layers, що дає Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Прикладні й дані частини services відокремлено від доменної логіки та об'єднано в загальносистемні layers, що дає Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -207,14 +207,14 @@
 
 <ins>Передумова</ins>: сервіси мають сумісні технології у своїх шарах сценаріїв використання й даних\.
 
-Тісно зв'язані сервіси витрачають багато зусиль програмування й продуктивності на boilerplate\-комунікацію та передавання даних\. Водночас їхня [*domain* logic](<Layers#domain-business-rules-or-model>) лишається доволі незалежною, що робить повне об'єднання в [*Monolith*](<Monolith>) непрактичним\.
+Тісно зв'язані сервіси витрачають багато зусиль програмування й продуктивності на шаблонну комунікацію та передавання даних\. Водночас їхня [*доменна* логіка](<Layers#domain-business-rules-or-model>) лишається доволі незалежною, що робить повне об'єднання в [*Monolith*](<Monolith>) непрактичним\.
 
-Спробуйте об'єднати лише [*сценарії використання*](<Layers#application-use-cases-or-integration>) і [*збереження стану*](<Layers#data-persistence>), залишивши шар *domain* розділеним\.
+Спробуйте об'єднати лише [*сценарії використання*](<Layers#application-use-cases-or-integration>) і [*збереження стану*](<Layers#data-persistence>), залишивши *доменний* шар розділеним\.
 
 <ins>Переваги</ins>:
 
-- *Use cases* стає значно легше налагоджувати\.
-- Немає boilerplate\-коду для комунікації між сервісами\.
+- *Сценарії використання* стає значно легше налагоджувати\.
+- Немає шаблонного коду для комунікації між сервісами\.
 - Немає дублювання даних або передавання даних між сервісами\.
 - У вас є нова команда, присвячена сценаріям використання й взаємодії з клієнтами\.
 - Багато змін у *сценаріях використання* можна реалізувати й розгорнути, не торкаючись *доменної* логіки\.

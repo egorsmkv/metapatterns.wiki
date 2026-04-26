@@ -8,7 +8,7 @@
 
 - Поділити *Orchestrator* за піддоменами системи, сформувавши [*Layered Services*](<Layered Services>) і мінімізувавши мережеву комунікацію\.
 - Поділити *Orchestrator* за типом клієнта, сформувавши [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
-- Додати ще один [*layer*](<Layers>) оркестрації\.
+- Додати ще один [*шар*](<Layers>) оркестрації\.
 - Побудувати [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 
 
@@ -18,13 +18,13 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator поділено на subdomain components, що стають application layers відповідних services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator поділено на компоненти піддоменів, що стають прикладними шарами відповідних services." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-three-layered-services>) \([Layered Services](<Layered Services>) \([Services](<Services>), [Layers](<Layers>)\)\)\.
 
-<ins>Ціль</ins>: спростити *Orchestrator*, дати командам сервісів володіти оркестрацією, розв'язати forces для сервісів, поліпшити продуктивність\.
+<ins>Ціль</ins>: спростити *Orchestrator*, дати командам сервісів володіти оркестрацією, розв'язати сили для сервісів, поліпшити продуктивність\.
 
 <ins>Передумова</ins>: високорівнева \([оркестраційна](<Orchestration>)\) логіка слабко зв'язана між піддоменами\.
 
@@ -39,7 +39,7 @@
 
 <ins>Недоліки</ins>:
 
-- Ви втрачаєте *orchestration team*, що працює з клієнтами: тепер кожній команді сервісу доведеться взаємодіяти зі своїми клієнтами\.
+- Ви втрачаєте *команду оркестрації*, що працює з клієнтами: тепер кожній команді сервісу доведеться взаємодіяти зі своїми клієнтами\.
 - Команди сервісів стають взаємозалежними \(маючи рівні права\), що може спричинити повільну розробку й неоптимальні рішення\.
 - Немає способу спільно використовувати код між різними сценаріями використання або навіть одночасно побачити всі сценарії\.
 
@@ -63,7 +63,7 @@
 
 <ins>Ціль</ins>: спростити *Orchestrator*, залучити команду для кожного типу клієнта, розв'язати якості для клієнтів\.
 
-<ins>Передумова</ins>: клієнти відрізняються workflow і forces\.
+<ins>Передумова</ins>: клієнти відрізняються робочими процесами й силами\.
 
 Коли сценарії використання для клієнтів відрізняються, має сенс дати кожному типу клієнта окремий *Orchestrator*\.
 
@@ -101,12 +101,12 @@
 
 <ins>Передумова</ins>: сценарії використання відрізняються за складністю\.
 
-Можна використати два або три *orchestration frameworks* \(engines\), що відрізняються складністю\. Простого декларативного інструмента може вистачити для більшості користувацьких запитів, із поверненням до спеціально написаного коду для рідкісних складних випадків\.
+Можна використати два або три *фреймворки оркестрації* \(рушії\), що відрізняються складністю\. Простого декларативного інструмента може вистачити для більшості користувацьких запитів, із поверненням до спеціально написаного коду для рідкісних складних випадків\.
 
 <ins>Переваги</ins>:
 
 - Прості сценарії легко писати\.
-- Ви зберігаєте добру гнучкість із handwritten code, коли він потрібен\.
+- Ви зберігаєте добру гнучкість із рукописним кодом, коли він потрібен\.
 
 
 <ins>Недоліки</ins>:

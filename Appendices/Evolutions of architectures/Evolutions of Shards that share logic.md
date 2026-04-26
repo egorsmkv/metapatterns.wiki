@@ -73,7 +73,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Високорівнева логіка shards переходить до спільного orchestrator, який інтегрує дані, збережені й оброблені окремими shards." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Високорівнева логіка shards переходить до спільного оркестратора, який інтегрує дані, збережені й оброблені окремими shards." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -83,7 +83,7 @@
 
 <ins>Передумова</ins>: shards зв'язані через свою високорівневу логіку\.
 
-Коли високорівневий сценарій використовує кілька shards \([*Scatter\-Gather* і *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) — найпростіші приклади\), варто винести всі такі сценарії в окремий stateless module\. Це робить shards незалежними один від одного\.
+Коли високорівневий сценарій використовує кілька shards \([*Scatter\-Gather* і *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) — найпростіші приклади\), варто винести всі такі сценарії в окремий безстановий модуль\. Це робить shards незалежними один від одного\.
 
 <ins>Переваги</ins>:
 

@@ -34,7 +34,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services еволюціонують у прагматичну архітектуру, де application layers деяких services merged, тоді як domain layer іншого service subdivided." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services еволюціонують у прагматичну архітектуру, де прикладні шари деяких services об'єднано, тоді як доменний шар іншого service поділено." loading="lazy" width=100%/>
 </a>
 </div>
 
