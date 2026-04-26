@@ -1,224 +1,236 @@
-The most common modifications to a [system of *Services*](<Services>) involve supplementary system\-wide *layers* which compensate for the inability of the *Services* to share anything among themselves:
+Найпоширеніші модифікації [системи *Services*](<Services>) включають допоміжні загальносистемні *layers*, які компенсують нездатність *Services* спільно використовувати щось між собою:
 
-- A [*Middleware*](<Middleware>) knows of all the deployed service [instances](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\. It mediates communication between them and may manage their scaling and failure recovery\.
-- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) of a [*Service Mesh*](<Mesh#service-mesh>) make a virtual layer of [shared libraries](<Sharing functionality or data among services>) for the [*Microservices*](<Services#microservices>) it hosts\.
-- A [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) simplifies the initial phases of development and provides data consistency and [interservice communication](<Shared data>)\.
-- [*Proxies*](<Proxy>) stand between the system and its clients and take care of shared aspects that otherwise would need to be implemented by every service\.
-- An [*Orchestrator*](<Orchestrator>) is the single place for the high\-level logic of every use case\.
-- Transforming *Services* into a [*Sandwich*](<Sandwich>) greatly simplifies their integration\.
+- [*Middleware*](<Middleware>) знає про всі розгорнуті [екземпляри](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) сервісів\. Воно опосередковує комунікацію між ними й може керувати їхнім масштабуванням і відновленням після відмов\.
+- [*Sidecars*](<Proxy#on-the-system-side-sidecar>) з [*Service Mesh*](<Mesh#service-mesh>) утворюють віртуальний шар [спільних бібліотек](<Sharing functionality or data among services>) для [*Microservices*](<Services#microservices>), які він розміщує\.
+- [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) спрощує початкові фази розробки та забезпечує узгодженість даних і [міжсервісну комунікацію](<Shared data>)\.
+- [*Proxies*](<Proxy>) стоять між системою та її клієнтами й опікуються спільними аспектами, які інакше довелося б реалізовувати кожному сервісу\.
+- [*Orchestrator*](<Orchestrator>) є єдиним місцем для високорівневої логіки кожного сценарію використання\.
+- Перетворення *Services* на [*Sandwich*](<Sandwich>) значно спрощує їхню інтеграцію\.
 
 
-## Add a Middleware
+<a id="add-a-middleware"></a>
+
+## Додати Middleware
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="The communication aspect of services can be covered by a dedicated middleware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Middleware.png" alt="Аспект комунікації services може бути покритий окремим middleware." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Middleware](<Middleware>), [Services](<Services>)\.
 
-<ins>Ціль</ins>: take care of scaling, recovery, and interservice communication without programming it\.
+<ins>Ціль</ins>: подбати про масштабування, відновлення та міжсервісну комунікацію без програмування цього вручну\.
 
-<ins>Передумова</ins>: communication between the services is uniform\.
+<ins>Передумова</ins>: комунікація між сервісами уніфікована\.
 
-Distributed systems may fail in a zillion ways\. You want to ruminate neither on that nor on [heisenbugs](https://en.wikipedia.org/wiki/Heisenbug)\. And you probably want to have a framework for scaling the services and restarting them after failure\. Get a third\-party *Middleware*\! Let your programmers write the business logic, not infrastructure\.
+Розподілені системи можуть падати мільйоном способів\. Ви не хочете розмірковувати ні про це, ні про [heisenbugs](https://en.wikipedia.org/wiki/Heisenbug)\. І, ймовірно, хочете мати фреймворк для масштабування сервісів і перезапуску їх після відмови\. Візьміть стороннє *Middleware*\! Нехай ваші програмісти пишуть бізнес\-логіку, а не інфраструктуру\.
 
 <ins>Переваги</ins>:
 
-- You don't invest your time in infrastructure\.
-- Scaling and error recovery are made easy\.
+- Ви не вкладаєте свій час в інфраструктуру\.
+- Масштабування й відновлення після помилок стають простими\.
 
 
 <ins>Недоліки</ins>:
 
-- There may be a performance penalty which becomes worse for uncommon patterns of communication\.
-- The *Middleware* may be a single point of failure\.
+- Можлива втрата продуктивності, яка посилюється для нетипових патернів комунікації\.
+- *Middleware* може бути єдиною точкою відмови\.
 
 
 <ins>Подальші кроки</ins>:
 
-- Use a [*Service Mesh*](<Mesh#service-mesh>) for dynamic scaling and as a way to implement [shared aspects](<Sharing functionality or data among services>)\.
+- Використати [*Service Mesh*](<Mesh#service-mesh>) для динамічного масштабування і як спосіб реалізувати [спільні аспекти](<Sharing functionality or data among services>)\.
 
 
-## Use a Service Mesh
+<a id="use-a-service-mesh"></a>
+
+## Використати Service Mesh
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Scaled services reside on a shared layer of sidecars which is placed on top of a shared mesh engine. All instances of each service access the service's database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Масштабовані services розміщені на спільному шарі sidecars, який стоїть поверх shared mesh engine. Усі екземпляри кожного service звертаються до бази даних цього service." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Service Mesh](<Mesh#service-mesh>) \([Mesh](<Mesh>), [Middleware](<Middleware>)\), [Sidecar](<Proxy#on-the-system-side-sidecar>) \([Proxy](<Proxy>)\), [Services](<Services>)\.
 
-<ins>Ціль</ins>: support dynamic scaling and interservice communication out of the box; share libraries among the services\.
+<ins>Ціль</ins>: підтримати динамічне масштабування й міжсервісну комунікацію готовими засобами; спільно використовувати бібліотеки між сервісами\.
 
-<ins>Передумова</ins>: service instances are mostly [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
+<ins>Передумова</ins>: екземпляри сервісів переважно [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
 
-The [*Microservices*](<Services#microservices>) architecture boasts dynamic scaling under load thanks to its *Mesh*\-based *Middleware*\. It also allows for the services to share libraries in *Sidecars* – additional containers co\-located with each service instance – to avoid duplication of generic code among the services\.
+Архітектура [*Microservices*](<Services#microservices>) може похвалитися динамічним масштабуванням під навантаженням завдяки своєму *Mesh*\-based *Middleware*\. Вона також дозволяє сервісам спільно використовувати бібліотеки в *Sidecars* — додаткових контейнерах, розміщених поряд із кожним екземпляром сервісу, — щоб уникнути дублювання узагальненого коду між сервісами\.
 
 <ins>Переваги</ins>:
 
-- Dynamic scaling and error recovery\.
-- Available out of the box\.
-- Provides a way to implement shared aspects \(cross\-cutting concerns\) once and use the resulting libraries in every service\.
+- Динамічне масштабування й відновлення після помилок\.
+- Доступне готовими засобами\.
+- Надає спосіб реалізувати спільні аспекти \(cross\-cutting concerns\) один раз і використовувати отримані бібліотеки в кожному сервісі\.
 
 
 <ins>Недоліки</ins>:
 
-- Performance degrades because of the complex distributed infrastructure\.
-- You may suffer vendor lock\-in\.
+- Продуктивність погіршується через складну розподілену інфраструктуру\.
+- Ви можете постраждати від vendor lock\-in\.
 
 
-## Use a Shared Repository
+<a id="use-a-shared-repository"></a>
+
+## Використати Shared Repository
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="The data of individual services is merged into a shared repository." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Shared%20Database.png" alt="Дані окремих services об'єднано в shared repository." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Shared Repository](<Shared Repository>), [Services](<Services>)\.
 
-<ins>Ціль</ins>: let the services [share data](<Shared data>), don’t invest in operating multiple databases\.
+<ins>Ціль</ins>: дати сервісам змогу [спільно використовувати дані](<Shared data>), не інвестувати в експлуатацію кількох баз даних\.
 
-<ins>Передумова</ins>: the services use a uniform approach to persisting their data\.
+<ins>Передумова</ins>: сервіси використовують уніфікований підхід до персистентності своїх даних\.
 
-You don’t really need every service to have a private database\. A shared one is enough in many cases\.
+Насправді не кожному сервісу потрібна приватна база даних\. У багатьох випадках достатньо однієї спільної\.
 
 <ins>Переваги</ins>:
 
-- It is easy for the services to share and synchronize data\.
-- Lower operational complexity\.
-- No data duplication\.
+- Сервісам легко спільно використовувати й синхронізувати дані\.
+- Нижча експлуатаційна складність\.
+- Немає дублювання даних\.
 
 
 <ins>Недоліки</ins>:
 
-- All the services depend on the database schema which becomes hard to alter\.
-- The single database will limit performance of the system\.
-- It may also become a single point of failure\.
+- Усі сервіси залежать від схеми бази даних, яку стає важко змінювати\.
+- Єдина база даних обмежуватиме продуктивність системи\.
+- Вона також може стати єдиною точкою відмови\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) scales the data layer but it is a simple key\-value store\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) is about having multiple specialized databases\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) масштабує шар даних, але це просте сховище ключ\-значення\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) — про наявність кількох спеціалізованих баз даних\.
 
 
-## Add a Proxy
+<a id="add-a-proxy"></a>
+
+## Додати Proxy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Generic aspects of services move to a shared proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Узагальнені аспекти services переходять до shared proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Proxy](<Proxy>), [Services](<Services>)\.
 
-<ins>Ціль</ins>: use a common infrastructure component on behalf of your entire system\.
+<ins>Ціль</ins>: використати спільний інфраструктурний компонент від імені всієї системи\.
 
-<ins>Передумова</ins>: the system serves its clients in a uniform way\.
+<ins>Передумова</ins>: система обслуговує своїх клієнтів уніфікованим способом\.
 
-Putting a generic component between the system and its clients helps the programmers concentrate on business logic rather than protocols, infrastructure or even security\.
+Розміщення узагальненого компонента між системою та її клієнтами допомагає програмістам зосередитися на бізнес\-логіці, а не на протоколах, інфраструктурі чи навіть безпеці\.
 
 <ins>Переваги</ins>:
 
-- You get a choice of generic functionality without investing development time\.
-- It is an additional layer that isolates your system from both clients and attackers\.
+- Ви отримуєте вибір узагальненої функціональності без інвестування часу розробки\.
+- Це додатковий шар, який ізолює вашу систему і від клієнтів, і від атакувальників\.
 
 
 <ins>Недоліки</ins>:
 
-- There is a latency penalty caused by the extra network hop\.
-- Each *Proxy* may be a single point of failure or at least needs some admin oversight\.
+- Є штраф затримки через додатковий network hop\.
+- Кожен *Proxy* може бути єдиною точкою відмови або принаймні потребує певного адміністраторського нагляду\.
 
 
 <ins>Подальші кроки</ins>:
 
-- You can always add another kind of [*Proxy*](<Proxy>)\.
-- If there are multiple clients that differ in their protocols, you can employ a stack of *Proxies* per client, resulting in [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Завжди можна додати інший вид [*Proxy*](<Proxy>)\.
+- Якщо є кілька клієнтів, що відрізняються своїми протоколами, можна використати stack *Proxies* для кожного клієнта, що дає [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
 
 
-## Use an Orchestrator
+<a id="use-an-orchestrator"></a>
+
+## Використати Orchestrator
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="The application logic is extracted from individual services into a shared orchestrator." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Application logic винесено з окремих services у shared orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
-<ins>Ціль</ins>: have the high\-level logic of use cases distilled as intelligible code\.
+<ins>Ціль</ins>: мати високорівневу логіку сценаріїв використання, виокремлену в зрозумілому коді\.
 
-<ins>Передумова</ins>: the use cases comprise sequences of high\-level steps \(which is very likely to be true for a system of [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
+<ins>Передумова</ins>: сценарії використання складаються з послідовностей високорівневих кроків \(що дуже ймовірно для системи [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
 
-When a use case jumps over several services in a dance of [*choreography*](<Choreography>), there is no easy way to understand it as there is no single place to see it in the code\. It may be even worse with [*Pipelined*](<Pipeline>) systems where use cases are embodied in the structure of event channels between the components\.
+Коли сценарій використання перестрибує через кілька сервісів у танці [*choreography*](<Choreography>), його нелегко зрозуміти, бо в коді немає єдиного місця, де його видно\. Із [*Pipelined*](<Pipeline>) systems може бути ще гірше, бо сценарії використання втілені в структурі event channels між компонентами\.
 
-Extract the high\-level business logic from the choreographed services or their interconnections and put it into a dedicated component\.
+Винесіть високорівневу бізнес\-логіку з choreographed services або їхніх взаємозв'язків і помістіть її в окремий компонент\.
 
 <ins>Переваги</ins>:
 
-- You are not limited in the number and complexity of use cases anymore\.
-- Global use cases become much easier to debug\.
-- You have a new team dedicated to the interaction with customers, freeing the other teams to study their parts of the domain or work on improvements\.
-- Many changes in the high\-level logic can be implemented and deployed without touching the main services\.
-- The extra layer decouples the main services from the system’s clients and from each other\.
+- Ви більше не обмежені кількістю та складністю сценаріїв використання\.
+- Глобальні сценарії використання стає значно легше налагоджувати\.
+- У вас є нова команда, присвячена взаємодії з клієнтами, що звільняє інші команди для вивчення своїх частин домену або роботи над поліпшеннями\.
+- Багато змін у високорівневій логіці можна реалізувати й розгорнути, не торкаючись основних сервісів\.
+- Додатковий шар розв'язує основні сервіси від клієнтів системи й один від одного\.
 
 
 <ins>Недоліки</ins>:
 
-- There is a performance penalty because the number of messages per use case doubles\.
-- The *Orchestrator* may become a single point of failure\.
-- Some flexibility is lost as the *Orchestrator* couples qualities of the services\.
+- Є втрата продуктивності, бо кількість повідомлень на сценарій використання подвоюється\.
+- *Orchestrator* може стати єдиною точкою відмови\.
+- Частина гнучкості втрачається, бо *Orchestrator* зв'язує якості сервісів\.
 
 
 <ins>Подальші кроки</ins>:
 
-- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
-- If the *Orchestrator* grows too large, it [can be divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
-- The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
+- Якщо є кілька клієнтів, чиї workflow суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
+- Якщо *Orchestrator* стає надто великим, його [можна розділити](<Orchestrator#variants-by-structure-can-be-combined>) на шари, сервіси або і те, й інше; останній варіант дає [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- *Orchestrator* можна [масштабувати](<Orchestrator#scaled>) і він може мати власну базу даних\.
 
 
-## Make a Sandwich
+<a id="make-a-sandwich"></a>
+
+## Зробити Sandwich
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="The application and data parts of services are separated from the domain logic and merged into system-wide layers, resulting in a Sandwich." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20to%20Sandwich.png" alt="Application і data parts services відокремлено від domain logic та об'єднано в загальносистемні layers, що дає Sandwich." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Sandwich](<Sandwich>) \([Layers](<Layers>), [Services](<Services>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Orchestrator](<Orchestrator>)\)\.
 
-<ins>Ціль</ins>: simplify integration of tightly coupled services\.
+<ins>Ціль</ins>: спростити інтеграцію тісно зв'язаних сервісів\.
 
-<ins>Передумова</ins>: the services have compatible technologies in their use cases and data layers\.
+<ins>Передумова</ins>: сервіси мають сумісні технології у своїх шарах сценаріїв використання й даних\.
 
-Tightly coupled services waste a lot of programming effort and performance on boilerplate communication and data transfer\. At the same time, their [*domain* logic](<Layers#domain-business-rules-or-model>) remains fairly independent, making full merge into a [*Monolith*](<Monolith>) impractical\.
+Тісно зв'язані сервіси витрачають багато зусиль програмування й продуктивності на boilerplate\-комунікацію та передавання даних\. Водночас їхня [*domain* logic](<Layers#domain-business-rules-or-model>) лишається доволі незалежною, що робить повне об'єднання в [*Monolith*](<Monolith>) непрактичним\.
 
-Try merging only the [*use cases*](<Layers#application-use-cases-or-integration>) and [*persistence*](<Layers#data-persistence>) while leaving the *domain* layer subdivided\.
+Спробуйте об'єднати лише [*use cases*](<Layers#application-use-cases-or-integration>) і [*persistence*](<Layers#data-persistence>), залишивши *domain* layer розділеним\.
 
 <ins>Переваги</ins>:
 
-- *Use cases* become much easier to debug\.
-- No boilerplate code for communication between the services\.
-- No data duplication or data transfer among the services\.
-- You have a new team dedicated to use cases and interaction with customers\.
-- Many changes in *use cases* can be implemented and deployed without touching the *domain* logic\.
+- *Use cases* стає значно легше налагоджувати\.
+- Немає boilerplate\-коду для комунікації між сервісами\.
+- Немає дублювання даних або передавання даних між сервісами\.
+- У вас є нова команда, присвячена сценаріям використання й взаємодії з клієнтами\.
+- Багато змін у *use cases* можна реалізувати й розгорнути, не торкаючись *domain* logic\.
 
 
 <ins>Недоліки</ins>:
 
-- The services are coupled in their properties\.
-- There are single points of failure that leave the system totally inoperational\.
-- The *Shared Database* limits the system’s performance\.
+- Сервіси зв'язані у своїх властивостях\.
+- Є єдині точки відмови, що роблять систему повністю непрацездатною\.
+- *Shared Database* обмежує продуктивність системи\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) scales the *data* layer\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) масштабує *data* layer\.
 
 
-| \<\< [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Pipeline](<Evolutions of a Pipeline>) \>\> |
+| \<\< [Еволюції Services, що перебудовують сервіси](<Evolutions of Services that restructure services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Pipeline](<Evolutions of a Pipeline>) \>\> |
 | --- | --- | --- |

@@ -1,145 +1,153 @@
-Once a database appears, it is unlikely to go away\. I see the following evolutions to improve performance of the data layer:
+Щойно з'являється база даних, вона навряд чи зникне\. Я бачу такі еволюції для поліпшення продуктивності шару даних:
 
-- [*Shard*](<Shards>) the database\.
-- Use [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) for dynamic scalability\.
-- Divide the data into a private database per service\.
-- Deploy specialized databases \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
+- [*Shard*](<Shards>) базу даних\.
+- Використати [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) для динамічної масштабованості\.
+- Розділити дані на приватну базу даних для кожного сервісу\.
+- Розгорнути спеціалізовані бази даних \([*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
 
-## Shard the database
+<a id="shard-the-database"></a>
+
+## Зашардити базу даних
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="The shared database is sharded so that each database instance holds a subset of data," loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="Shared database зашарджено так, що кожен екземпляр бази даних містить підмножину даних," loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Патерни</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), maybe [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+<ins>Патерни</ins>: [Sharding](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) \([Shards](<Shards>)\), [Shared Repository](<Shared Repository>), можливо [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 
-<ins>Ціль</ins>: increase capacity and performance of the database\.
+<ins>Ціль</ins>: збільшити місткість і продуктивність бази даних\.
 
-<ins>Передумова</ins>: the data is shardable \(consists of independent records\)\.
+<ins>Передумова</ins>: дані придатні до sharding \(складаються з незалежних записів\)\.
 
-If your database is overloaded and the data which it contains describes independent entities \(users, companies, sales\) you can deploy multiple instances of the database with subsets of the data distributed among them\. You will need to deploy a *Sharding Proxy* or the services will have to find out which database *shard* to access by themselves, likely through hashing the record’s *primary key* \[[DDIA](<Books referenced#ddia>)\]\. There is also a good chance that several smaller tables will have to be replicated to all the shards or moved to a [dedicated *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(resulting in [*Polyglot Persistence*](<Polyglot Persistence>)\)\.
+Якщо ваша база даних перевантажена, а дані, які вона містить, описують незалежні сутності \(користувачів, компанії, продажі\), можна розгорнути кілька екземплярів бази даних із розподіленими між ними підмножинами даних\. Вам потрібно буде розгорнути *Sharding Proxy*, або сервіси самі муситимуть з'ясовувати, до якого database *shard* звертатися, імовірно, через хешування *primary key* запису \[[DDIA](<Books referenced#ddia>)\]\. Також є добра ймовірність, що кілька менших таблиць доведеться реплікувати на всі shards або винести в [окрему *Shared Database*](<Polyglot Persistence#private-and-shared-databases>) \(що дасть [*Polyglot Persistence*](<Polyglot Persistence>)\)\.
 
-Modern distributed databases support sharding out of the box, but an overgrown table may still impact the performance of the database\.
+Сучасні розподілені бази даних підтримують sharding готово, але переросла таблиця все одно може впливати на продуктивність бази даних\.
 
 <ins>Переваги</ins>:
 
-- Unlimited scalability\.
-- You don’t need to change your database vendor\.
-- Failure of a single database instance affects few users\.
+- Необмежена масштабованість\.
+- Вам не потрібно змінювати постачальника бази даних\.
+- Відмова одного екземпляра бази даних зачіпає небагатьох користувачів\.
 
 
 <ins>Недоліки</ins>:
 
-- You need to manage many instances of the database\.
-- The application or a custom script may have to synchronize shared tables among the instances\.
-- There is no way to do joins or run aggregate functions \(such as *sum* or *count*\) over multiple shards – all that logic moves to the services that use the database\.
+- Потрібно керувати багатьма екземплярами бази даних\.
+- Застосунку або власному script може знадобитися синхронізувати спільні таблиці між екземплярами\.
+- Немає способу робити joins або запускати aggregate functions \(наприклад *sum* чи *count*\) над кількома shards — уся ця логіка переходить до сервісів, що використовують базу даних\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Replicate*](<Shards#persistent-copy-replica>) each shard to improve fault tolerance and possibly read throughput\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) or [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) describe pre\-calculating aggregates into another analytical database \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) may be cheaper as it scales dynamically\. However, in its default and highly performant configuration it is prone to write collisions\.
+- [*Replicate*](<Shards#persistent-copy-replica>) кожен shard, щоб поліпшити відмовостійкість і, можливо, пропускну здатність читання\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) або [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) описують попереднє обчислення агрегатів в іншій аналітичній базі даних \([*Reporting Database*](https://martinfowler.com/bliki/ReportingDatabase.html)\)\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) може бути дешевшою, бо масштабується динамічно\. Однак у типовій і високопродуктивній конфігурації вона схильна до колізій запису\.
 
 
-## Use Space\-Based Architecture
+<a id="use-space-based-architecture"></a>
+
+## Використати Space\-Based Architecture
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="The shared database is migrated to a Data Grid, resulting in Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="Shared database перенесено до Data Grid, що дає Space-Based Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Space\-Based Architecture](<Mesh#space-based-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\)\.
 
-<ins>Ціль</ins>: scale throughput of the database dynamically\.
+<ins>Ціль</ins>: динамічно масштабувати пропускну здатність бази даних\.
 
-<ins>Передумова</ins>: data collisions are acceptable\.
+<ins>Передумова</ins>: колізії даних прийнятні\.
 
-*Space\-Based Architecture* \(SBA\) duplicates contents of a persistent database to a distributed in\-memory *cache* co\-located with the services managed by the *SBA*’s *Middleware*\. That makes most database access operations very fast unless one needs to avoid write collisions\. The [*Mesh Middleware*](<Mesh#space-based-architecture>) autoscales both the services and the associated data cache under load, granting nearly perfect scalability\. However, this architecture is costly because of the amount of traffic and CPU time spent on replicating data between the *Mesh nodes*\.
+*Space\-Based Architecture* \(SBA\) дублює вміст персистентної бази даних у розподілений in\-memory *cache*, розміщений поряд із сервісами, якими керує *Middleware* цієї *SBA*\. Це робить більшість операцій доступу до бази даних дуже швидкими, якщо тільки не потрібно уникати колізій запису\. [*Mesh Middleware*](<Mesh#space-based-architecture>) автоматично масштабує і сервіси, і пов'язаний кеш даних під навантаженням, забезпечуючи майже ідеальну масштабованість\. Утім, ця архітектура дорога через обсяг трафіку й часу CPU, витрачених на реплікацію даних між *Mesh nodes*\.
 
 <ins>Переваги</ins>:
 
-- Nearly unlimited dynamic scalability\.
-- Off\-the\-shelf solutions are available\.
-- Very high fault tolerance\.
+- Майже необмежена динамічна масштабованість\.
+- Доступні готові рішення\.
+- Дуже висока відмовостійкість\.
 
 
 <ins>Недоліки</ins>:
 
-- Choose one: data collisions or poor performance\.
-- Low latency is guaranteed only when the entire dataset fits in the memory of a node\.
-- High operational cost because the nodes will send each other lots of data\.
-- No support for analytical queries\.
+- Вибирайте одне: колізії даних або погана продуктивність\.
+- Низька затримка гарантована лише тоді, коли весь набір даних поміщається в пам'ять вузла\.
+- Висока експлуатаційна вартість, бо вузли надсилатимуть один одному багато даних\.
+- Немає підтримки аналітичних запитів\.
 
 
-## Move the data to private databases of services
+<a id="move-the-data-to-private-databases-of-services"></a>
+
+## Перенести дані до приватних баз даних сервісів
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="The shared database is split into databases dedicated to subdomains, resulting in Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared database розділено на бази даних, присвячені subdomains, що дає Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Патерни</ins>: [Services](<Services>) or [Shards](<Shards>), [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Services](<Services>) або [Shards](<Shards>), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: decouple the services or shards, remove the performance bottleneck \(*Shared Database*\)\.
+<ins>Ціль</ins>: розв'язати сервіси або shards, прибрати вузьке місце продуктивності \(*Shared Database*\)\.
 
-<ins>Передумова</ins>: the domain data is weakly coupled\.
+<ins>Передумова</ins>: доменні дані слабко зв'язані\.
 
-If the data clearly follows subdomains, it may be possible to subdivide it accordingly\. The services will become [*choreographed*](<Choreography>) \(or [*orchestrated*](<Orchestration>) if they have an [*integration layer*](<Orchestrator>)\) instead of communicating through the [shared data](<Shared data>)\.
+Якщо дані чітко відповідають subdomains, їх можна відповідно поділити\. Сервіси стануть [*choreographed*](<Choreography>) \(або [*orchestrated*](<Orchestration>), якщо мають [*integration layer*](<Orchestrator>)\) замість того, щоб взаємодіяти через [спільні дані](<Shared data>)\.
 
 <ins>Переваги</ins>:
 
-- The services become independent in their persistence and data processing technologies\.
-- Performance of the *data layer*, which tends to limit the scalability of the system, will likely improve thanks to the use of smaller specialized databases\.
+- Сервіси стають незалежними у своїх технологіях персистентності й обробки даних\.
+- Продуктивність *data layer*, який часто обмежує масштабованість системи, ймовірно, поліпшиться завдяки використанню менших спеціалізованих баз даних\.
 
 
 <ins>Недоліки</ins>:
 
-- The communication between the services and the synchronization of their data becomes a major issue\.
-- Joins of the data from different subdomains will not be available\.
-- Costs are likely to increase because of data transfer and duplication between the services\.
-- You will have to administrate multiple databases\.
+- Комунікація між сервісами й синхронізація їхніх даних стає головною проблемою\.
+- Joins даних із різних subdomains будуть недоступні\.
+- Витрати, ймовірно, зростуть через передавання й дублювання даних між сервісами\.
+- Вам доведеться адмініструвати кілька баз даних\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) help a service access and join data that belongs to other services\.
+- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) або [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) допомагають сервісу звертатися до даних, що належать іншим сервісам, і поєднувати їх\.
 
 
-## Deploy specialized databases
+<a id="deploy-specialized-databases"></a>
+
+## Розгорнути спеціалізовані бази даних
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="The shared database is migrated to specialized databases." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="Shared database перенесено до спеціалізованих баз даних." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Polyglot Persistence](<Polyglot Persistence>)\.
 
-<ins>Ціль</ins>: improve performance and maybe fault tolerance of the data layer\.
+<ins>Ціль</ins>: поліпшити продуктивність і, можливо, відмовостійкість шару даних\.
 
-<ins>Передумова</ins>: there are diverse data types or patterns of data access\.
+<ins>Передумова</ins>: є різні типи даних або патерни доступу до даних\.
 
-It is very likely that you can either use [*specialized databases*](<Polyglot Persistence#specialized-databases>) for various data types or deploy [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) of your data for queries\.
+Дуже ймовірно, що ви можете або використати [*specialized databases*](<Polyglot Persistence#specialized-databases>) для різних типів даних, або розгорнути [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) ваших даних для запитів\.
 
 <ins>Переваги</ins>:
 
-- You can choose one of the many specialized databases available on the market\.
-- There is a good chance to significantly improve performance\.
-- Replication improves fault tolerance of your data layer\.
+- Ви можете вибрати одну з багатьох спеціалізованих баз даних, доступних на ринку\.
+- Є добра ймовірність суттєво поліпшити продуктивність\.
+- Реплікація поліпшує відмовостійкість вашого шару даних\.
 
 
 <ins>Недоліки</ins>:
 
-- It may take effort to learn the new technologies and use them efficiently\.
-- Someone needs to see to the new database\(s\)\.
-- You’ll likely need to work around *replication lag* \[[MP](<Books referenced#mp>)\]\.
+- Може знадобитися зусилля, щоб вивчити нові технології й ефективно їх використовувати\.
+- Комусь потрібно наглядати за новою базою \(або базами\) даних\.
+- Імовірно, доведеться обходити *replication lag* \[[MP](<Books referenced#mp>)\]\.
 
 
-| \<\< [Evolutions of a Middleware](<Evolutions of a Middleware>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Proxy](<Evolutions of a Proxy>) \>\> |
+| \<\< [Еволюції Middleware](<Evolutions of a Middleware>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Proxy](<Evolutions of a Proxy>) \>\> |
 | --- | --- | --- |

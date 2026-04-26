@@ -1,124 +1,130 @@
-There are several ways to improve the performance of a [*layered system*](<Layers>)\. One we have [already discussed](<Evolutions of Shards that share data#use-space-based-architecture>) for [*Shards*](<Shards>):
+Є кілька способів поліпшити продуктивність [*layered system*](<Layers>)\. Один із них ми вже [обговорили](<Evolutions of Shards that share data#use-space-based-architecture>) для [*Shards*](<Shards>):
 
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) co\-locates the database and business logic and scales both dynamically\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) розміщує базу даних і бізнес\-логіку поряд та динамічно масштабує їх обидві\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="The database is migrated to a Data Grid, resulting in a scalable Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Space-Based%20Architecture.png" alt="Базу даних перенесено до Data Grid, що дає масштабовану Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
-Others are new here and thus deserve more attention:
+Інші способи тут нові, тож заслуговують на докладнішу увагу:
 
-- Merging several layers improves latency by eliminating the communication overhead\.
-- Scaling some of the layers may improve throughput but degrade latency\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) is the name for using multiple specialized databases\.
+- Об'єднання кількох шарів поліпшує затримку, усуваючи накладні витрати комунікації\.
+- Масштабування деяких шарів може поліпшити пропускну здатність, але погіршити затримку\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) — це назва для використання кількох спеціалізованих баз даних\.
 
 
-## Merge several layers
+<a id="merge-several-layers"></a>
+
+## Об'єднати кілька шарів
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="The application and domain layers are merged." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Application і domain layers об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Патерни</ins>: [Layers](<Layers>) or [Monolith](<Monolith>)
+<ins>Патерни</ins>: [Layers](<Layers>) або [Monolith](<Monolith>)
 
-<ins>Ціль</ins>: improve performance\.
+<ins>Ціль</ins>: поліпшити продуктивність\.
 
-<ins>Передумова</ins>: the layers share programming language, hardware setup and qualities\.
+<ins>Передумова</ins>: шари мають спільну мову програмування, апаратне середовище та якості\.
 
-If your system’s development [is finished](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(no changes are expected\) and you really need that extra 5% performance improvement, then you can try merging everything back into a *Monolith* or a [*3\-Tier*](<Layers#three-tier-architecture>) system \(front, back, data\)\.
+Якщо розробка вашої системи [завершена](<Architecture and product life cycle#death-the-ultimate-release--monolith>) \(змін не очікується\), і вам справді потрібні додаткові 5% приросту продуктивності, можна спробувати об'єднати все назад у *Monolith* або [*3\-Tier*](<Layers#three-tier-architecture>) систему \(front, back, data\)\.
 
 <ins>Переваги</ins>:
 
-- Enables aggressive performance optimizations\.
-- The system may become easier to debug\.
+- Дозволяє агресивні оптимізації продуктивності\.
+- Систему може стати легше налагоджувати\.
 
 
 <ins>Недоліки</ins>:
 
-- The code is frozen – it will be much harder to evolve\.
-- Your teams lose the ability to work independently\.
+- Код заморожено — його буде значно важче розвивати\.
+- Ваші команди втрачають здатність працювати незалежно\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Shard*](<Shards>) the entire system\.
+- [*Shard*](<Shards>) усю систему\.
 
 
-## Scale individual layers
+<a id="scale-individual-layers"></a>
+
+## Масштабувати окремі шари
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="The application and domain layers are independently sharded." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Application і domain layers зашарджено незалежно." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Патерни</ins>: [Layers](<Layers>), [Shards](<Shards>), often [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
+<ins>Патерни</ins>: [Layers](<Layers>), [Shards](<Shards>), часто [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\)\.
 
-<ins>Ціль</ins>: scale the system\.
+<ins>Ціль</ins>: масштабувати систему\.
 
-<ins>Передумова</ins>: some layers are [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) or limited to the [data of a single client](<Shards#temporary-state-create-on-demand-actors>)\.
+<ins>Передумова</ins>: деякі шари [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) або обмежені [даними одного клієнта](<Shards#temporary-state-create-on-demand-actors>)\.
 
-Multiple instances or layers can be created, with their number and deployment [varying from layer to layer](<Forces, asynchronicity, and distribution#distribution>)\. That may work seamlessly if each instance of the layer which receives an event which can start a use case knows the instance of the next layer to communicate to\. Otherwise you will need a *Load Balancer*\.
+Можна створити кілька екземплярів шарів; їхня кількість і розгортання можуть [відрізнятися від шару до шару](<Forces, asynchronicity, and distribution#distribution>)\. Це може працювати безшовно, якщо кожен екземпляр шару, що отримує подію, здатну запустити сценарій використання, знає екземпляр наступного шару, з яким треба взаємодіяти\. Інакше вам знадобиться *Load Balancer*\.
 
 <ins>Переваги</ins>:
 
-- Flexible scalability\.
-- Better fault tolerance\.
-- Co\-deployment with clients is possible\.
+- Гнучка масштабованість\.
+- Краща відмовостійкість\.
+- Можливе спільне розгортання з клієнтами\.
 
 
 <ins>Недоліки</ins>:
 
-- More complex operations \(more parts to keep an eye on\)\.
+- Складніша експлуатація \(більше частин, за якими треба стежити\)\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) scales the data layer\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) improves performance of the data layer\.
+- [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) масштабує шар даних\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) поліпшує продуктивність шару даних\.
 
 
-## Use multiple databases
+<a id="use-multiple-databases"></a>
+
+## Використати кілька баз даних
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="The database layer is subdivided into specialized databases, resulting in Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Database layer поділено на спеціалізовані бази даних, що дає Polyglot Persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Layers](<Layers>), [Polyglot Persistence](<Polyglot Persistence>)\.
 
-<ins>Ціль</ins>: optimize performance of data processing\.
+<ins>Ціль</ins>: оптимізувати продуктивність обробки даних\.
 
-<ins>Передумова</ins>: there are isolated use cases for or subsets of the data\.
+<ins>Передумова</ins>: є ізольовані сценарії використання для даних або їхніх підмножин\.
 
-If you have separated *commands* \(write requests\) from *queries* \(read requests\), you can serve the queries with [read\-only replicas](<Polyglot Persistence#read-only-replicas>) of the database while the main database is reserved for the commands\.
+Якщо ви відокремили *commands* \(запити запису\) від *queries* \(запити читання\), можна обслуговувати queries через [read\-only replicas](<Polyglot Persistence#read-only-replicas>) бази даних, а основну базу даних зарезервувати для commands\.
 
-If your types of data or data processing algorithms vary, you may deploy several [specialized databases](<Polyglot Persistence#specialized-databases>), each matching a subset of your needs\. That lets you achieve the best performance in widely diverging cases\.
+Якщо типи ваших даних або алгоритми обробки даних відрізняються, можна розгорнути кілька [specialized databases](<Polyglot Persistence#specialized-databases>), кожна з яких відповідає окремій підмножині ваших потреб\. Це дозволяє досягти найкращої продуктивності в дуже різних випадках\.
 
 <ins>Переваги</ins>:
 
-- The best performance for all the use cases\.
-- Specialized data processing algorithms out of the box\.
-- Replication may help with error recovery\.
+- Найкраща продуктивність для всіх сценаріїв використання\.
+- Готові спеціалізовані алгоритми обробки даних\.
+- Реплікація може допомогти з відновленням після помилок\.
 
 
 <ins>Недоліки</ins>:
 
-- Someone will need to learn and administer all those databases\.
-- Keeping the databases consistent takes effort and the replication delay may negatively affect UX\.
+- Комусь доведеться вивчити й адмініструвати всі ці бази даних\.
+- Підтримання узгодженості баз даних потребує зусиль, а затримка реплікації може негативно вплинути на UX\.
 
 
 <ins>Подальші кроки</ins>:
 
-- Serve read and write requests with different backends according to [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
-- Separate the backend into [*services*](<Services>) which match the already separated databases\.
+- Обслуговуйте запити читання й запису різними backend згідно з [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
+- Розділіть backend на [*services*](<Services>), що відповідають уже відокремленим базам даних\.
 
 
-| \<\< [Evolutions of Layers that help large projects](<Evolutions of Layers that help large projects>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) \>\> |
+| \<\< [Еволюції Layers, що допомагають великим проєктам](<Evolutions of Layers that help large projects>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Layers для здобуття гнучкості](<Evolutions of Layers to gain flexibility>) \>\> |
 | --- | --- | --- |

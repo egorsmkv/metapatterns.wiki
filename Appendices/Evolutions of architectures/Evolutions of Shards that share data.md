@@ -1,141 +1,149 @@
-One issue peculiar to [*Shards*](<Shards>) is that of coordinating the instances deployed, especially if their data become coupled\. The most direct solution is to let the instances operate a component that wraps the shared data:
+Одна з проблем, властивих [*Shards*](<Shards>), — координація розгорнутих екземплярів, особливо якщо їхні дані стають зв'язаними\. Найпряміше розв'язання — дозволити екземплярам працювати з компонентом, що обгортає спільні дані:
 
-- If the whole dataset needs to be shared, it can be split into a [*Shared Repository*](<Shared Repository>) layer\.
-- If data collisions are tolerated, [*Space\-Based Architecture*](<Mesh#space-based-architecture>) promises low latency and dynamic scalability\.
-- If a part of the system’s data becomes coupled, only that part can be moved to a *Shared Repository*, causing each instance to manage two data stores: [private and shared](<Polyglot Persistence#private-and-shared-databases>)\.
-- Another option is to split out a [*service*](<Services>) to own the coupled data and always deploy it as a single instance\. The remaining parts of the system become coupled to that service, not each other\.
+- Якщо потрібно спільно використовувати весь набір даних, його можна винести в шар [*Shared Repository*](<Shared Repository>)\.
+- Якщо колізії даних допустимі, [*Space\-Based Architecture*](<Mesh#space-based-architecture>) обіцяє низьку затримку й динамічну масштабованість\.
+- Якщо зв'язаною стає частина даних системи, лише цю частину можна перенести до *Shared Repository*, через що кожен екземпляр керуватиме двома сховищами даних: [приватним і спільним](<Polyglot Persistence#private-and-shared-databases>)\.
+- Інший варіант — виділити [*service*](<Services>), який володітиме зв'язаними даними й завжди розгортатиметься як один екземпляр\. Решта частин системи стають зв'язаними з цим сервісом, а не одна з одною\.
 
 
-## Move all the data to a Shared Repository
+<a id="move-all-the-data-to-a-shared-repository"></a>
+
+## Перенести всі дані до Shared Repository
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png" alt="The data of shards moves to a shared database. The shards become stateless and are deployed behind a load balancer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png" alt="Дані shards переходять до shared database. Shards стають stateless і розгортаються за load balancer." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Pool](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \([Shards](<Shards>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Load Balancer](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: don’t struggle against the coupling of the shards, keep it simple and stupid\.
+<ins>Ціль</ins>: не боротися зі зв'язуванням shards, зберегти простоту\.
 
-<ins>Передумова</ins>: the system is not under pressure for data size or latency \(which can be addressed by the further evolutions\)\.
+<ins>Передумова</ins>: система не перебуває під тиском розміру даних або затримки \(які можна усунути подальшими еволюціями\)\.
 
-In case a shard needs to access data owned by any other shard, the prerequisite of the independence of shards starts to fall apart\. Grab all the data of all the shards and push it into a *Shared Database*, if you can \(there may be too much data or the database access may be too slow\)\. As all the shards become identical, you’ll likely add a *Load Balancer*\.
+Якщо shard має доступатися до даних, що належать будь\-якому іншому shard, передумова незалежності shards починає розсипатися\. Заберіть усі дані всіх shards і, якщо можете, виштовхніть їх у *Shared Database* \(даних може бути забагато або доступ до бази даних може бути надто повільним\)\. Оскільки всі shards стають ідентичними, ви, ймовірно, додасте *Load Balancer*\.
 
 <ins>Переваги</ins>:
 
-- You can choose one of the many specialized databases available\.
-- The stateless instances of the main application become dynamically scalable\.
-- Failure of a single instance affects few users\.
-- [*Canary Release*](https://martinfowler.com/bliki/CanaryRelease.html) is supported\.
+- Ви можете вибрати одну з багатьох доступних спеціалізованих баз даних\.
+- Stateless instances основного застосунку стають динамічно масштабованими\.
+- Відмова одного екземпляра зачіпає небагатьох користувачів\.
+- [*Canary Release*](https://martinfowler.com/bliki/CanaryRelease.html) підтримується\.
 
 
 <ins>Недоліки</ins>:
 
-- The database limits the system’s scalability and performance\.
-- The *Load Balancer* and *Shared Database* increase latency and are single points of failure\.
+- База даних обмежує масштабованість і продуктивність системи\.
+- *Load Balancer* і *Shared Database* збільшують затримку та є єдиними точками відмови\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) will let you change your database in the future\.
-- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) decreases latency by co\-locating subsets of the data and your application\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) uses multiple specialized databases, often by separating commands and queries\. That may greatly relieve the primary \(write\) database\.
-- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) goes even further by processing read and write requests with dedicated *services*\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) дозволить у майбутньому змінити базу даних\.
+- [*Space\-Based Architecture*](<Mesh#space-based-architecture>) зменшує затримку, розміщуючи підмножини даних і ваш застосунок поряд\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) використовує кілька спеціалізованих баз даних, часто відокремлюючи commands і queries\. Це може суттєво розвантажити основну \(write\) базу даних\.
+- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) іде ще далі, обробляючи запити читання й запису окремими *services*\.
 
 
-## Use Space\-Based Architecture
+<a id="use-space-based-architecture"></a>
+
+## Використати Space\-Based Architecture
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png" alt="The data of the shards moves to a Data Grid, resulting in a Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Space-Based%20Architecture.png" alt="Дані shards переходять до Data Grid, що дає Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Space\-Based Architecture](<Mesh#space-based-architecture>) \([Mesh](<Mesh>), [Shared Repository](<Shared Repository>)\), [Shards](<Shards>), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: don’t struggle against the coupling between the shards, maintain high performance\.
+<ins>Ціль</ins>: не боротися зі зв'язуванням між shards, підтримувати високу продуктивність\.
 
-<ins>Передумова</ins>: data collisions are acceptable\.
+<ins>Передумова</ins>: колізії даних прийнятні\.
 
-*Space\-Based Architecture* is a *Mesh* of nodes which consist of the application and a cached subset of the system’s data\. A node broadcasts any changes to its data to other nodes and it may request any data that it needs from the other nodes\. Collectively, the nodes of the *Mesh* keep the whole data cached in memory\.
+*Space\-Based Architecture* — це *Mesh* вузлів, які складаються із застосунку й кешованої підмножини даних системи\. Вузол транслює будь\-які зміни своїх даних іншим вузлам і може запитувати в інших вузлів будь\-які потрібні йому дані\. Разом вузли *Mesh* тримають увесь набір даних кешованим у пам'яті\.
 
-Though *Space\-Based Architecture* may provide multiple modes of action, including [single write / multiple read](<Polyglot Persistence#read-only-replicas>) replicas, it is most efficient when there is no write synchronization between its nodes, meaning that data consistency is sacrificed for performance and scalability\.
+Хоча *Space\-Based Architecture* може надавати кілька режимів роботи, включно з репліками [single write / multiple read](<Polyglot Persistence#read-only-replicas>), вона найефективніша, коли між її вузлами немає синхронізації запису, тобто узгодженість даних жертвується заради продуктивності й масштабованості\.
 
 <ins>Переваги</ins>:
 
-- Unlimited dynamic scalability\.
-- Off\-the\-shelf solutions are available\.
-- Failure of a single instance affects few users\.
+- Необмежена динамічна масштабованість\.
+- Доступні готові рішення\.
+- Відмова одного екземпляра зачіпає небагатьох користувачів\.
 
 
 <ins>Недоліки</ins>:
 
-- Choose one: data collisions or mediocre performance\.
-- Low latency is supported only for datasets that fit in memory of a single node\.
-- High operational cost because the nodes exchange huge amounts of data\.
-- No support for analytical queries\.
+- Вибирайте одне: колізії даних або посередня продуктивність\.
+- Низька затримка підтримується лише для наборів даних, що поміщаються в пам'ять одного вузла\.
+- Висока експлуатаційна вартість, бо вузли обмінюються величезними обсягами даних\.
+- Немає підтримки аналітичних запитів\.
 
 
-## Use a Shared Repository for a coupled subset of the data
+<a id="use-a-shared-repository-for-a-coupled-subset-of-the-data"></a>
+
+## Використати Shared Repository для зв'язаної підмножини даних
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png" alt="A coupled subset of the system's data is stored in a shared repository, while the bulk of the data is sharded." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png" alt="Зв'язану підмножину даних системи збережено в shared repository, тоді як основний масив даних зашарджено." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Shards](<Shards>), [Private and Shared Databases](<Polyglot Persistence#private-and-shared-databases>) \([Polyglot Persistence](<Polyglot Persistence>)\), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: solve the coupling between shards without losing performance\.
+<ins>Ціль</ins>: розв'язати зв'язування між shards без втрати продуктивності\.
 
-<ins>Передумова</ins>: the shards are coupled through a small subset of data\.
+<ins>Передумова</ins>: shards зв'язані через невелику підмножину даних\.
 
-If a subset of the data is accessed by all the shards, that subset can be moved to a dedicated database, which is likely to be fast if only because it is small\. Using a distributed database that keeps its data synchronized on all the shards may be even faster\.
+Якщо до підмножини даних звертаються всі shards, цю підмножину можна перенести до окремої бази даних, яка, ймовірно, буде швидкою хоча б тому, що вона мала\. Використання розподіленої бази даних, яка тримає свої дані синхронізованими на всіх shards, може бути ще швидшим\.
 
-This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Books referenced#ddd>)\]\.
+Цей підхід нагадує [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Books referenced#ddd>)\]\.
 
 <ins>Переваги</ins>:
 
-- You can choose one of the many specialized databases available\.
+- Ви можете вибрати одну з багатьох доступних спеціалізованих баз даних\.
 
 
 <ins>Недоліки</ins>:
 
-- The *Shared Database* increases latency and is the single point of failure\.
+- *Shared Database* збільшує затримку й є єдиною точкою відмови\.
 
 
-## Split a service with the coupled data
+<a id="split-a-service-with-the-coupled-data"></a>
+
+## Виділити сервіс зі зв'язаними даними
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Coupled business logic and data is separated from shards into a shared singletone service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Зв'язану бізнес-логіку й дані відокремлено від shards у shared singleton service." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Services](<Services>), [Shards](<Shards>)\.
 
-<ins>Ціль</ins>: solve the coupling between the shards in an honorable way\.
+<ins>Ціль</ins>: розв'язати зв'язування між shards гідним способом\.
 
-<ins>Передумова</ins>: the part of the domain which causes coupling between the shards is weakly coupled to the remaining domain\.
+<ins>Передумова</ins>: частина домену, що спричиняє зв'язування між shards, слабко зв'язана з рештою домену\.
 
-If a part of the domain is too cohesive to be sharded, we can often move it from the main application into a dedicated service\. That way the main application remains sharded while the new service exists as a single instance\. In rare cases there is a chance to re\-shard the new service with a sharding key which is different from the one used for sharding the main application\.
+Якщо частина домену надто згуртована, щоб її шардити, ми часто можемо перенести її з основного застосунку в окремий сервіс\. Так основний застосунок лишається зашардженим, тоді як новий сервіс існує як один екземпляр\. У рідкісних випадках є шанс повторно зашардити новий сервіс із ключем sharding, відмінним від того, що використовується для sharding основного застосунку\.
 
-This approach resembles [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Books referenced#ddd>)\]\.
+Цей підхід нагадує [*Shared Kernel*](https://ddd-practitioners.com/home/glossary/bounded-context/bounded-context-relationship/shared-kernel/) \[[DDD](<Books referenced#ddd>)\]\.
 
 <ins>Переваги</ins>:
 
-- The main code should become a little bit simpler\.
-- The new service can be given to a new team\.
-- The new service may choose a database that best fits its needs\.
+- Основний код має стати трохи простішим\.
+- Новий сервіс можна віддати новій команді\.
+- Новий сервіс може вибрати базу даних, що найкраще відповідає його потребам\.
 
 
 <ins>Недоліки</ins>:
 
-- Now it’s hard to share data between the new service and the main application\.
-- Scenarios that use the new service are harder to debug\.
-- There is a moderate performance penalty for using the extra service\.
+- Тепер важко спільно використовувати дані між новим сервісом і основним застосунком\.
+- Сценарії, що використовують новий сервіс, важче налагоджувати\.
+- Використання додаткового сервісу має помірну втрату продуктивності\.
 
 
-| \<\< [Evolutions of a Monolith that rely on Plugins](<Evolutions of a Monolith that rely on Plugins>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Shards that share logic](<Evolutions of Shards that share logic>) \>\> |
+| \<\< [Еволюції Monolith, що спираються на Plugins](<Evolutions of a Monolith that rely on Plugins>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Shards, що спільно використовують логіку](<Evolutions of Shards that share logic>) \>\> |
 | --- | --- | --- |

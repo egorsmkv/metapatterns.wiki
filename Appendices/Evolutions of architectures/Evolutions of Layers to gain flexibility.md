@@ -1,53 +1,55 @@
-The last group of evolutions to consider is about making the system more adaptable\. We have [already discussed](<Evolutions of a Monolith that rely on Plugins>) the following evolutions for [*Monolith*](<Monolith>):
+Остання група еволюцій, яку варто розглянути, стосується того, як зробити систему адаптивнішою\. Ми вже [обговорили](<Evolutions of a Monolith that rely on Plugins>) такі еволюції для [*Monolith*](<Monolith>):
 
-- The behavior of the system may be modified through [*Plugins*](<Plugins>)\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) protects the business logic from dependencies on libraries and databases\.
-- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) allow for customization of the system’s logic on a per client basis\.
+- Поведінку системи можна змінювати через [*Plugins*](<Plugins>)\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) захищає бізнес\-логіку від залежностей на бібліотеки й бази даних\.
+- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) дозволяють налаштовувати логіку системи окремо для кожного клієнта\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Diagrams of Layers with plugins, Layers with scripts, and Hexagonal Architecture with a layered core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Діаграми Layers із plugins, Layers із scripts та Hexagonal Architecture із layered core." loading="lazy" width=100%/>
 </a>
 </div>
 
-There is also a new evolution that modifies the upper \(orchestration\) layer:
+Є також нова еволюція, що змінює верхній \(оркестраційний\) шар:
 
-- The *orchestration layer* may be split into [*Backends for Frontends*](<Backends for Frontends (BFF)>) to match the needs of several kinds of clients\.
+- *Orchestration layer* можна розділити на [*Backends for Frontends*](<Backends for Frontends (BFF)>), щоб відповідати потребам кількох типів клієнтів\.
 
 
-## Divide the orchestration layer into Backends for Frontends
+<a id="divide-the-orchestration-layer-into-backends-for-frontends"></a>
+
+## Розділити orchestration layer на Backends for Frontends
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="The application layer is split into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Backends%20for%20Frontends.png" alt="Application layer розділено на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Layers](<Layers>), [Backends for Frontends aka BFFs](<Backends for Frontends (BFF)>)\.
 
-<ins>Ціль</ins>: let each kind of client get a dedicated development team\.
+<ins>Ціль</ins>: дати кожному типу клієнта окрему команду розробки\.
 
-<ins>Передумова</ins>: no high\-level logic is shared between client types\.
+<ins>Передумова</ins>: між типами клієнтів немає спільної високорівневої логіки\.
 
-It is possible that your system has different kinds of users, e\.g\. buyers, sellers, and admins; or web and mobile applications\. It may be easier to support a separate integration module per kind of client than to keep all the unrelated code together in a single integration layer\.
+Можливо, ваша система має різні типи користувачів, наприклад покупців, продавців і адміністраторів, або веб\- і мобільні застосунки\. Підтримувати окремий інтеграційний модуль для кожного типу клієнта може бути легше, ніж тримати весь непов'язаний код разом в одному інтеграційному шарі\.
 
 <ins>Переваги</ins>:
 
-- Each kind of client gets a dedicated team which may choose best fitting technologies\.
-- You get rid of the single large codebase of the integration layer\.
+- Кожен тип клієнта отримує окрему команду, яка може вибрати найвідповідніші технології\.
+- Ви позбуваєтеся єдиної великої кодової бази інтеграційного шару\.
 
 
 <ins>Недоліки</ins>:
 
-- There is no good way to share code between the *BFFs* \(in [naive implementation](<Orchestrator#monolithic>)\)\.
-- There are new components to administer\.
+- Немає доброго способу спільно використовувати код між *BFFs* \(у [наївній реалізації](<Orchestrator#monolithic>)\)\.
+- З'являються нові компоненти, які треба адмініструвати\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [Evolve the *BFFs*](<Backends for Frontends (BFF)#evolutions>) through adding a shared *layer* or [*Sidecars*](<Proxy#on-the-system-side-sidecar>) for common functionality\.
+- [Розвивайте *BFFs*](<Backends for Frontends (BFF)#evolutions>), додаючи спільний *layer* або [*Sidecars*](<Proxy#on-the-system-side-sidecar>) для спільної функціональності\.
 
 
-| \<\< [Evolutions of Layers to improve performance](<Evolutions of Layers to improve performance>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Services that restructure services](<Evolutions of Services that restructure services>) \>\> |
+| \<\< [Еволюції Layers для поліпшення продуктивності](<Evolutions of Layers to improve performance>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Services, що перебудовують сервіси](<Evolutions of Services that restructure services>) \>\> |
 | --- | --- | --- |

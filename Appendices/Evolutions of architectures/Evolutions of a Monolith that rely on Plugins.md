@@ -1,97 +1,103 @@
-The last group of evolutions which we review does not really change the monolithic nature of the application\. Instead, its goal is to improve the *customizability* of the [*Monolith*](<Monolith>):
+Остання група еволюцій, яку ми розглянемо, насправді не змінює монолітної природи застосунку\. Натомість її мета — поліпшити *налаштовуваність* [*Monolith*](<Monolith>):
 
-- Vanilla [*Plugins*](<Plugins>) is the most direct approach which relies on replaceable bits of logic\.
-- [*Hexagonal Architecture*](<Hexagonal Architecture>) is a subtype of *Plugins* which is all about isolating the main code from any third\-party components it uses\.
-- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) is a kind of [*Microkernel*](<Microkernel>) – yet another subtype of *Plugins* – which gives users of the system full control over its behavior\.
+- Звичайні [*Plugins*](<Plugins>) — найпряміший підхід, що спирається на замінні фрагменти логіки\.
+- [*Hexagonal Architecture*](<Hexagonal Architecture>) — підтип *Plugins*, повністю зосереджений на ізоляції основного коду від будь\-яких сторонніх компонентів, які він використовує\.
+- [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>) — різновид [*Microkernel*](<Microkernel>) — ще один підтип *Plugins*, який дає користувачам системи повний контроль над її поведінкою\.
 
 
-## Support plugins
+<a id="support-plugins"></a>
+
+## Підтримати Plugins
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Plugins.png" alt="Plugins customize the monolith's behavior." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Plugins.png" alt="Plugins налаштовують поведінку monolith." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Plugins](<Plugins>)\.
 
-<ins>Ціль</ins>: simplify the customization of the application’s behavior\.
+<ins>Ціль</ins>: спростити налаштування поведінки застосунку\.
 
-<ins>Передумова</ins>: several aspects need to vary from customer to customer\.
+<ins>Передумова</ins>: кілька аспектів мають відрізнятися від клієнта до клієнта\.
 
-*Plugins* create points of access to the system that allow engineers to collect data and govern select aspects of the system’s behavior without having to learn the system’s implementation\.
+*Plugins* створюють точки доступу до системи, які дозволяють інженерам збирати дані й керувати вибраними аспектами поведінки системи без потреби вивчати її реалізацію\.
 
 <ins>Переваги</ins>:
 
-- The system can be modified by internal and external programmers who don’t know its internal details\.
-- Customized versions become much easier to release and support\.
+- Систему можуть змінювати внутрішні й зовнішні програмісти, які не знають її внутрішніх деталей\.
+- Налаштовані версії стає значно легше випускати й підтримувати\.
 
 
 <ins>Недоліки</ins>:
 
-- Extensive changes may be required to expose the tunable aspects of the system\.
-- Testability becomes poor because of the number of possible variants\.
-- Performance is likely to degrade\.
+- Щоб відкрити налаштовувані аспекти системи, можуть знадобитися значні зміни\.
+- Тестованість погіршується через кількість можливих варіантів\.
+- Продуктивність, імовірно, погіршиться\.
 
 
-## Isolate dependencies with Hexagonal Architecture
+<a id="isolate-dependencies-with-hexagonal-architecture"></a>
+
+## Ізолювати залежності за допомогою Hexagonal Architecture
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="The database, external libraries, and a protocol support component are separated from the business logic and isolated with adapters." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Hexagonal.png" alt="Базу даних, зовнішні бібліотеки й компонент підтримки протоколу відокремлено від бізнес-логіки та ізольовано адаптерами." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Hexagonal Architecture](<Hexagonal Architecture>) \([Plugins](<Plugins>)\)\.
 
-<ins>Ціль</ins>: isolate the business logic from external dependencies\.
+<ins>Ціль</ins>: ізолювати бізнес\-логіку від зовнішніх залежностей\.
 
-<ins>Передумова</ins>: there are third\-party or unstable components in the system\.
+<ins>Передумова</ins>: у системі є сторонні або нестабільні компоненти\.
 
-The main business logic will communicate with all the external components through APIs or SPIs defined in the terms of the business logic\. This way it will not depend on anything at all and any component will be replaceable with another implementation or a [stub/mock](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub)\.
+Основна бізнес\-логіка взаємодіятиме з усіма зовнішніми компонентами через API або SPI, визначені в термінах бізнес\-логіки\. Так вона взагалі ні від чого не залежатиме, а будь\-який компонент можна буде замінити іншою реалізацією або [stub/mock](https://stackoverflow.com/questions/3459287/whats-the-difference-between-a-mock-stub)\.
 
 <ins>Переваги</ins>:
 
-- Vendor lock\-in is ruled out\.
-- A component may be replaced through to the very end of the system’s life cycle\.
-- Stubs and mocks are supported for testing and local or early development\.
-- It is possible to provide multiple implementations of a component\.
+- Прив'язку до постачальника усунуто\.
+- Компонент можна замінити аж до самого кінця життєвого циклу системи\.
+- Для тестування та локальної або ранньої розробки підтримуються stubs і mocks\.
+- Можна надати кілька реалізацій компонента\.
 
 
 <ins>Недоліки</ins>:
 
-- Some extra effort is required to define and use the interfaces\.
-- There is performance degradation, mostly due to lost optimization opportunities\.
+- Потрібні додаткові зусилля, щоб визначити й використовувати інтерфейси\.
+- Продуктивність погіршується, переважно через втрачені можливості оптимізації\.
 
 
-## Add an Interpreter \(support Scripts\)
+<a id="add-an-interpreter-support-scripts"></a>
+
+## Додати Interpreter \(підтримати Scripts\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Interpreter.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Interpreter.png" alt="The high-level logic is rewritten as scripts which are run by an interpreter." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Interpreter.png" alt="Високорівневу логіку переписано як scripts, які виконує interpreter." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Scripts aka Interpreter](<Microkernel#interpreter-script-domain-specific-language-dsl>) \([Microkernel](<Microkernel>) \([Plugins](<Plugins>)\)\)\.
 
-<ins>Ціль</ins>: allow the system’s users to implement their own business logic\.
+<ins>Ціль</ins>: дати користувачам системи змогу реалізовувати власну бізнес\-логіку\.
 
-<ins>Передумова</ins>: the domain is representable in high\-level terms\.
+<ins>Передумова</ins>: домен можна представити високорівневими термінами\.
 
-*Interpreter* lets the users develop high\-level business logic from scratch by programming interactions of pre\-defined building blocks which are implemented in the core of the system\. That provides unparalleled flexibility at the cost of performance and design complexity\.
+*Interpreter* дозволяє користувачам розробляти високорівневу бізнес\-логіку з нуля, програмуючи взаємодії наперед визначених будівельних блоків, реалізованих у ядрі системи\. Це дає неперевершену гнучкість ціною продуктивності й складності проєктування\.
 
 <ins>Переваги</ins>:
 
-- Perfect flexibility and customizability for every user\.
-- The high\-level business logic is written in high\-level terms, making it fast to develop and easy to grasp\.
+- Ідеальна гнучкість і налаштовуваність для кожного користувача\.
+- Високорівнева бізнес\-логіка пишеться високорівневими термінами, тож її швидко розробляти й легко розуміти\.
 
 
 <ins>Недоліки</ins>:
 
-- Requires much effort to design correctly\.
-- There may be a heavy performance penalty if the API is too fine\-grained\.
-- Testability may be an issue\.
+- Потребує значних зусиль для правильного проєктування\.
+- Якщо API надто дрібнозернистий, можлива велика втрата продуктивності\.
+- Тестованість може бути проблемою\.
 
 
-| \<\< [Evolutions of a Monolith that make Services](<Evolutions of a Monolith that make Services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Shards that share data](<Evolutions of Shards that share data>) \>\> |
+| \<\< [Еволюції Monolith, що створюють Services](<Evolutions of a Monolith that make Services>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Shards, що спільно використовують дані](<Evolutions of Shards that share data>) \>\> |
 | --- | --- | --- |

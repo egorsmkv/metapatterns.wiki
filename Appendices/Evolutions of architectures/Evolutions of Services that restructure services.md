@@ -1,119 +1,125 @@
-[*Services*](<Services>) work well when each service matches a subdomain and is developed by a single team\. If those premises change, you’ll need to restructure the system:
+[*Services*](<Services>) добре працюють, коли кожен сервіс відповідає subdomain і розробляється однією командою\. Якщо ці передумови змінюються, систему доведеться перебудовувати:
 
-- A new feature request may emerge outside of any of the existing subdomains, creating a new service\.
-- A service may grow too large to be developed by a single team, calling for division\.
-- Two services may become so strongly coupled that they fare better when merged together\.
-- The entire system may need to be glued back into a [*Monolith*](<Monolith>) if domain knowledge changes or interservice communication strongly degrades performance\.
-- Alternatively, coupled services may be clustered into co\-deployed [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) to reduce operational complexity\.
+- Новий запит на функціональність може з'явитися поза будь\-яким із наявних subdomains, створюючи новий сервіс\.
+- Сервіс може вирости надто великим для розробки однією командою, що вимагатиме поділу\.
+- Два сервіси можуть стати настільки сильно зв'язаними, що їм краще бути об'єднаними\.
+- Усю систему може знадобитися склеїти назад у [*Monolith*](<Monolith>), якщо знання домену змінюється або міжсервісна комунікація сильно погіршує продуктивність\.
+- Або зв'язані сервіси можна згрупувати в спільно розгортувані [*Cells*](<Hexagonal Architecture#cell-cluster-domain>), щоб зменшити експлуатаційну складність\.
 
 
-## Add or split a service
+<a id="add-or-split-a-service"></a>
+
+## Додати або розділити сервіс
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="A service is split in half." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Split.png" alt="Сервіс розділено навпіл." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Services](<Services>)\.
 
-<ins>Ціль</ins>: get one more team to work on the project, decrease the size of an existing service\.
+<ins>Ціль</ins>: залучити до проєкту ще одну команду, зменшити розмір наявного сервісу\.
 
-<ins>Передумова</ins>: there is a loosely coupled \(new or existing\) subdomain that does not have a dedicated service \(yet\)\.
+<ins>Передумова</ins>: є слабко зв'язаний \(новий або наявний\) subdomain, який \(поки що\) не має окремого сервісу\.
 
-If you need to add a new functionality that does not naturally fit into one of the existing services, you may create a new service and maybe get a new team for it\.
+Якщо потрібно додати нову функціональність, яка природно не вкладається в один із наявних сервісів, можна створити новий сервіс і, можливо, дати йому нову команду\.
 
-If one of your services has grown too large, you should look for a way to subdivide it \(likely through a [*Sandwich*](<Sandwich>) stage with a shared [*Orchestrator*](<Orchestrator>) and [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\) to decrease the size and, correspondingly, complexity of its code and get multiple teams to work on the resulting \(sub\)services\. However, that makes sense only if the old service is not highly cohesive – otherwise [the resulting subsystem may be more complex](<Modules and complexity#coupling-and-cohesion>) than the original service\.
+Якщо один із ваших сервісів виріс надто великим, слід пошукати спосіб поділити його \(імовірно, через етап [*Sandwich*](<Sandwich>) зі спільними [*Orchestrator*](<Orchestrator>) і [*database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\), щоб зменшити розмір і, відповідно, складність його коду та залучити кілька команд до роботи над отриманими \(під\)сервісами\. Утім, це має сенс лише тоді, коли старий сервіс не має високої згуртованості; інакше [отримана підсистема може бути складнішою](<Modules and complexity#coupling-and-cohesion>) за початковий сервіс\.
 
 <ins>Переваги</ins>:
 
-- You get an extra development team\.
-- The complexity of the code decreases \(splitting an existing service\) or does not increase \(adding a new one\)\.
-- The new service is independently scalable\.
+- Ви отримуєте додаткову команду розробки\.
+- Складність коду зменшується \(коли розділяємо наявний сервіс\) або не зростає \(коли додаємо новий\)\.
+- Новий сервіс масштабується незалежно\.
 
 
 <ins>Недоліки</ins>:
 
-- You add to the operations complexity by creating a new system component and several inter\-component dependencies\.
-- There is a new point of failure, which means that bugs and outages become more likely\.
-- Performance \(or at least latency and cost efficiency\) of the system will deteriorate because interservice communication is slow\.
-- You may have a hard time debugging use cases that involve both the old and new service\.
+- Ви збільшуєте експлуатаційну складність, створюючи новий компонент системи й кілька міжкомпонентних залежностей\.
+- З'являється нова точка відмови, а отже, баги й відмови стають імовірнішими\.
+- Продуктивність \(або принаймні затримка й економічна ефективність\) системи погіршиться, бо міжсервісна комунікація повільна\.
+- Налагоджувати сценарії використання, що зачіпають і старий, і новий сервіс, може бути важко\.
 
 
-## Merge services
+<a id="merge-services"></a>
+
+## Об'єднати сервіси
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Two services are merged." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Merge.png" alt="Два сервіси об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
-<ins>Патерни</ins>: [Services](<Services>), [Monolith](<Monolith>) or [Layers](<Layers>)\.
+<ins>Патерни</ins>: [Services](<Services>), [Monolith](<Monolith>) або [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: accept the coupling of subdomains and improve performance\.
+<ins>Ціль</ins>: прийняти зв'язування subdomains і поліпшити продуктивність\.
 
-<ins>Передумова</ins>: the services use compatible technologies\.
+<ins>Передумова</ins>: сервіси використовують сумісні технології\.
 
-If you see that several services communicate with each other almost as intensely as they call their internal methods, they probably belong together\.
+Якщо ви бачите, що кілька сервісів взаємодіють між собою майже так само інтенсивно, як викликають власні внутрішні методи, вони, ймовірно, належать разом\.
 
-If your use cases have too high a latency or you pay too much for CPU and traffic, the issue may originate with the interservice communication and merging the services should help\. No services, no pain\.
+Якщо ваші сценарії використання мають надто велику затримку або ви платите забагато за CPU і трафік, проблема може походити з міжсервісної комунікації, і об'єднання сервісів має допомогти\. Немає сервісів — немає болю\.
 
-Alternatively, as domain knowledge changes \[[DDD](<Books referenced#ddd>)\], you may have to merge much of the code together only to subdivide it later along updated subdomain boundaries\. Which means you face [lots of work for no reason](https://martinfowler.com/bliki/MonolithFirst.html)\.
+Або ж, коли знання домену змінюється \[[DDD](<Books referenced#ddd>)\], вам може довестися об'єднати значну частину коду лише для того, щоб потім знову поділити його за оновленими межами subdomains\. Це означає [багато роботи без причини](https://martinfowler.com/bliki/MonolithFirst.html)\.
 
 <ins>Переваги</ins>:
 
-- Improved performance\.
-- It becomes easy for parts of the merged code to access each other and share data\.
-- The new merged *service* or *Monolith* is easier to debug than the original *Services*\.
+- Поліпшена продуктивність\.
+- Частинам об'єднаного коду стає легко звертатися одна до одної й спільно використовувати дані\.
+- Новий об'єднаний *service* або *Monolith* легше налагоджувати, ніж початкові *Services*\.
 
 
 <ins>Недоліки</ins>:
 
-- The development teams become even more interdependent\.
-- There is no good way to vary qualities by subdomain\.
-- You lose granular scalability by subdomain\.
-- The merged codebase may be too large for comfortable development\.
-- If anything fails, everything fails\.
+- Команди розробки стають ще взаємозалежнішими\.
+- Немає доброго способу варіювати якості за subdomain\.
+- Ви втрачаєте гранулярну масштабованість за subdomain\.
+- Об'єднана кодова база може бути надто великою для комфортної розробки\.
+- Якщо щось падає, падає все\.
 
 
-## Cluster services
+<a id="cluster-services"></a>
+
+## Кластеризувати сервіси
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services are grouped into Cells, reducing their interdependencies." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Сервіси згруповано в Cells, що зменшує їхні взаємозалежності." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Cell](<Hexagonal Architecture#cell-cluster-domain>) \([Hexagonal Architecture](<Hexagonal Architecture>), [Services](<Services>)\)\.
 
-<ins>Ціль</ins>: reduce operational complexity, decouple subdomains, and improve performance\.
+<ins>Ціль</ins>: зменшити експлуатаційну складність, розв'язати subdomains і поліпшити продуктивність\.
 
-<ins>Передумова</ins>: there are distinct subdomains\.
+<ins>Передумова</ins>: є виразні subdomains\.
 
-When there are too many services, none sees the big picture: which components are involved in a use case and why the system world the way it does\. Moreover, managing tens to hundreds of different services and databases is hard and error\-prone\.
+Коли сервісів надто багато, ніхто не бачить повної картини: які компоненти беруть участь у сценарії використання і чому світ системи працює саме так\. Крім того, керувати десятками чи сотнями різних сервісів і баз даних важко й помилконебезпечно\.
 
-Therefore cluster services that share a subdomain into a co\-deployed cohesive *Cell*\.
+Тому кластеризуйте сервіси, що належать до спільного subdomain, у спільно розгортувану згуртовану *Cell*\.
 
 <ins>Переваги</ins>:
 
-- Managing ten *Cells* is much easier than a hundred services\.
-- More clear and independent subdomains as their interdependencies become explicit\.
-- Lower traffic as closely communicating services are now co\-located\.
-- Lower data storage requirements as the contents of a *Cell* may [share a database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
-- No boilerplate code for versioning or [data views](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) inside a *Cell*\.
+- Керувати десятьма *Cells* значно легше, ніж сотнею сервісів\.
+- Subdomains стають чіткішими й незалежнішими, бо їхні взаємозалежності стають явними\.
+- Менше трафіку, оскільки сервіси, що тісно взаємодіють, тепер розміщені разом\.
+- Нижчі вимоги до зберігання даних, оскільки вміст *Cell* може [спільно використовувати базу даних](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- Немає boilerplate\-коду для версіонування або [data views](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) всередині *Cell*\.
 
 
 <ins>Недоліки</ins>:
 
-- The development teams that work on services that belong to a single *Cell* need to synchronize their actions\.
-- A *Cell* is usually scaled as a whole\.
+- Команди розробки, що працюють над сервісами однієї *Cell*, мають синхронізувати свої дії\.
+- *Cell* зазвичай масштабується як ціле\.
 
 
 <ins>Подальші кроки</ins>:
 
-- Complete *Cell* encapsulation through the use of [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) and [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
-- Transform any strongly coupled *Cells* into [*Sandwiches*](<Sandwich>)\.
+- Завершити інкапсуляцію *Cell* за допомогою [*Adapters*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) і [*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>)\.
+- Перетворити будь\-які сильно зв'язані *Cells* на [*Sandwiches*](<Sandwich>)\.
 
 
-| \<\< [Evolutions of Layers to gain flexibility](<Evolutions of Layers to gain flexibility>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Services that add layers](<Evolutions of Services that add layers>) \>\> |
+| \<\< [Еволюції Layers для здобуття гнучкості](<Evolutions of Layers to gain flexibility>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Services, що додають шари](<Evolutions of Services that add layers>) \>\> |
 | --- | --- | --- |

@@ -1,81 +1,85 @@
-[*Pipeline*](<Pipeline>) [inherits its set of evolutions from *Services*](<Services#evolutions>)\. Components can be added, split in two, merged or replaced\. Many systems employ a [*Middleware*](<Middleware>) \(pub/sub or pipeline framework\), [*Shared Repository*](<Shared Repository>) \(which may be a database or file system\) or [*Proxies*](<Proxy>)\.
+[*Pipeline*](<Pipeline>) [успадковує набір еволюцій від *Services*](<Services#evolutions>)\. Компоненти можна додавати, розділяти навпіл, об'єднувати або замінювати\. Багато систем використовують [*Middleware*](<Middleware>) \(pub/sub або pipeline framework\), [*Shared Repository*](<Shared Repository>) \(який може бути базою даних або файловою системою\) чи [*Proxies*](<Proxy>)\.
 
-There are a couple of *Pipeline*\-specific evolutions:
+Є кілька еволюцій, специфічних для *Pipeline*:
 
-- The first service of the *Pipeline* can be promoted to [*Front Controller*](<Orchestrator#inexact-front-controller>) which tracks status updates for every request it handles\.
-- Adding an [*Orchestrator*](<Orchestrator>) turns a [*Pipeline*](<Pipeline>) into [*Services*](<Services>)\. As the high\-level business logic moves to the orchestration layer, the services don’t need to interact directly, the interservice communication channels disappear and the system becomes identical to [*Orchestrated Services*](<Orchestrator>)\.
+- Перший сервіс *Pipeline* можна підвищити до [*Front Controller*](<Orchestrator#inexact-front-controller>), який відстежує оновлення статусу для кожного запиту, що його обробляє\.
+- Додавання [*Orchestrator*](<Orchestrator>) перетворює [*Pipeline*](<Pipeline>) на [*Services*](<Services>)\. Коли високорівнева бізнес\-логіка переходить до оркестраційного шару, сервісам не потрібно взаємодіяти напряму, канали міжсервісної комунікації зникають, а система стає ідентичною [*Orchestrated Services*](<Orchestrator>)\.
 
 
-## Promote a service to Front Controller
+<a id="promote-a-service-to-front-controller"></a>
+
+## Підвищити сервіс до Front Controller
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="The first service of a pipeline subscribes to notifications from other services and thus becomes a Front Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Перший сервіс pipeline підписується на сповіщення від інших сервісів і так стає Front Controller." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Front Controller](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) \([Polyglot Persistence](<Polyglot Persistence>), [Orchestrator](<Orchestrator>)\), [Pipeline](<Pipeline>) \([Services](<Services>)\)\.
 
-<ins>Ціль</ins>: allow for clients to query the state of their requests\.
+<ins>Ціль</ins>: дати клієнтам змогу запитувати стан своїх запитів\.
 
-<ins>Передумова</ins>: request processing steps are slow \(may depend on human action\)\.
+<ins>Передумова</ins>: кроки обробки запиту повільні \(можуть залежати від дій людини\)\.
 
-If request processing steps require heavy calculations or manual action, clients may want to query the status of their requests and analysts may want to see bottlenecks in the *Pipeline*\. Let the first service in the *Pipeline* track the state of all the running requests by subscribing to status notifications from other services\.
+Якщо кроки обробки запиту потребують важких обчислень або ручної дії, клієнти можуть хотіти запитувати статус своїх запитів, а аналітики — бачити вузькі місця в *Pipeline*\. Дозвольте першому сервісу в *Pipeline* відстежувати стан усіх запущених запитів, підписавшись на статусні сповіщення від інших сервісів\.
 
 <ins>Переваги</ins>:
 
-- The state of each running request is readily available\.
+- Стан кожного запущеного запиту легко доступний\.
 
 
 <ins>Недоліки</ins>:
 
-- The first service in the pipeline depends on every other service\.
+- Перший сервіс у pipeline залежить від усіх інших сервісів\.
 
 
 <ins>Подальші кроки</ins>:
 
-- The *Front Controller* may be further promoted to [*Orchestrator*](<Orchestrator>) if there is a need to support many complex scenarios\.
+- *Front Controller* можна далі підвищити до [*Orchestrator*](<Orchestrator>), якщо потрібно підтримувати багато складних сценаріїв\.
 
 
-## Add an Orchestrator
+<a id="add-an-orchestrator"></a>
+
+## Додати Orchestrator
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Adding an orchestrator transforms a pipeline into Orchestrated Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20use%20Orchestrator.png" alt="Додавання orchestrator перетворює pipeline на Orchestrated Services." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Orchestrator](<Orchestrator>), [Services](<Services>)\.
 
-<ins>Ціль</ins>: support many use cases\.
+<ins>Ціль</ins>: підтримати багато сценаріїв використання\.
 
-<ins>Передумова</ins>: performance degradation is acceptable\.
+<ins>Передумова</ins>: погіршення продуктивності прийнятне\.
 
-When a [*choreographed*](<Choreography>) system is extended with more and more use cases, it is very likely to fall into integration hell where nobody understands how its components interrelate\. Extract the workflow logic into a dedicated service\.
+Коли [*choreographed*](<Choreography>) система розширюється дедалі більшою кількістю сценаріїв використання, вона дуже ймовірно потрапить в інтеграційне пекло, де ніхто не розуміє, як її компоненти пов'язані між собою\. Винесіть логіку workflow в окремий сервіс\.
 
 <ins>Переваги</ins>:
 
-- New use cases are easy to add\.
-- Complex scenarios are supported\.
-- The services don’t depend on each other\.
-- There is a single client\-facing team, other teams are not under pressure from the business\.
-- It is easier to run actions in parallel\.
-- Global scenarios become debuggable\.
-- The services don’t need to be redeployed when the high\-level logic changes\.
+- Нові сценарії використання легко додавати\.
+- Підтримуються складні сценарії\.
+- Сервіси не залежать один від одного\.
+- Є одна команда, що працює з клієнтами; інші команди не перебувають під тиском бізнесу\.
+- Дії легше виконувати паралельно\.
+- Глобальні сценарії стають придатними для налагодження\.
+- Сервіси не потрібно повторно розгортати, коли змінюється високорівнева логіка\.
 
 
 <ins>Недоліки</ins>:
 
-- The number of messages in the system doubles, thus its performance may degrade\.
-- The *Orchestrator* may become a development and performance bottleneck or a single point of failure\.
+- Кількість повідомлень у системі подвоюється, тому її продуктивність може погіршитися\.
+- *Orchestrator* може стати вузьким місцем розробки й продуктивності або єдиною точкою відмови\.
 
 
 <ins>Подальші кроки</ins>:
 
-- If there are several clients that strongly vary in workflows, you can apply [*Backends for Frontends*](<Backends for Frontends (BFF)>) with an *Orchestrator* per client\.
-- If the *Orchestrator* grows too large, it can be [divided](<Orchestrator#variants-by-structure-can-be-combined>) into layers, services or both, the latter option resulting in a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
-- The *Orchestrator* can be [scaled](<Orchestrator#scaled>) and can have its own database\.
+- Якщо є кілька клієнтів, чиї workflow суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
+- Якщо *Orchestrator* стає надто великим, його можна [розділити](<Orchestrator#variants-by-structure-can-be-combined>) на шари, сервіси або і те, й інше; останній варіант дає [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- *Orchestrator* можна [масштабувати](<Orchestrator#scaled>) і він може мати власну базу даних\.
 
 
-| \<\< [Evolutions of Services that add layers](<Evolutions of Services that add layers>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Middleware](<Evolutions of a Middleware>) \>\> |
+| \<\< [Еволюції Services, що додають шари](<Evolutions of Services that add layers>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Middleware](<Evolutions of a Middleware>) \>\> |
 | --- | --- | --- |

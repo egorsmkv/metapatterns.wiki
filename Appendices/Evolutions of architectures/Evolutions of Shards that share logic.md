@@ -1,104 +1,110 @@
-Other cases are better solved by extracting the logic that manipulates multiple [*shards*](<Shards>):
+Інші випадки краще розв'язувати винесенням логіки, що маніпулює кількома [*shards*](<Shards>):
 
-- Splitting a [*service*](<Services>) \(as discussed [above](<Evolutions of Shards that share data#split-a-service-with-the-coupled-data>)\) yields a component that represents both shared data and shared logic\.
-- Adding a [*Middleware*](<Middleware>) lets the shards communicate with each other without keeping direct connections\. It also may do housekeeping: error recovery, replication, and scaling\.
-- A [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) hides the existence of the shards from clients\.
-- An [*Orchestrator*](<Orchestrator>) calls \(or messages\) multiple shards to serve a user request\. That relieves the shards of the need to coordinate their states and actions by themselves\.
+- Виділення [*service*](<Services>) \(як обговорено [вище](<Evolutions of Shards that share data#split-a-service-with-the-coupled-data>)\) дає компонент, що представляє і спільні дані, і спільну логіку\.
+- Додавання [*Middleware*](<Middleware>) дозволяє shards взаємодіяти між собою без підтримання прямих з'єднань\. Воно також може виконувати housekeeping: відновлення після помилок, реплікацію й масштабування\.
+- [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) приховує існування shards від клієнтів\.
+- [*Orchestrator*](<Orchestrator>) викликає \(або надсилає повідомлення\) кільком shards, щоб обслужити користувацький запит\. Це звільняє shards від потреби самостійно координувати свої стани й дії\.
 
 
-## Add a Middleware
+<a id="add-a-middleware"></a>
+
+## Додати Middleware
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png" alt="A middleware manages shards and lets them communicate to each other." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Middleware.png" alt="Middleware керує shards і дає їм змогу взаємодіяти між собою." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Shards](<Shards>), [Middleware](<Middleware>), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: simplify communication between shards, their deployment, and recovery\.
+<ins>Ціль</ins>: спростити комунікацію між shards, їхнє розгортання та відновлення\.
 
-<ins>Передумова</ins>: many shards need to exchange information, some may fail\.
+<ins>Передумова</ins>: багатьом shards потрібно обмінюватися інформацією, деякі можуть відмовляти\.
 
-A *Middleware* transports messages between shards, checks their health and recovers ones which have crashed\. It may manage data replication and deployment of software updates as well\.
+*Middleware* транспортує повідомлення між shards, перевіряє їхній стан і відновлює ті, що впали\. Воно також може керувати реплікацією даних і розгортанням оновлень програмного забезпечення\.
 
 <ins>Переваги</ins>:
 
-- The shards become simpler because they don’t need to track each other\.
-- There are many good third\-party implementations\.
+- Shards стають простішими, бо їм не потрібно відстежувати один одного\.
+- Є багато добрих сторонніх реалізацій\.
 
 
 <ins>Недоліки</ins>:
 
-- Performance may degrade\.
-- Components of the *Middleware* are new points of failure\.
+- Продуктивність може погіршитися\.
+- Компоненти *Middleware* стають новими точками відмови\.
 
 
-## Add a Sharding Proxy
+<a id="add-a-sharding-proxy"></a>
+
+## Додати Sharding Proxy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png" alt="A sharding proxy relieves clients from the need to find the appropriate shard." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Load%20Balancer.png" alt="Sharding proxy звільняє клієнтів від потреби знаходити відповідний shard." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Shards](<Shards>), [Sharding Proxy](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) \([Proxy](<Proxy>)\), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: simplify the code on the client side, hide your implementation from clients\.
+<ins>Ціль</ins>: спростити код на боці клієнта, приховати вашу реалізацію від клієнтів\.
 
-<ins>Передумова</ins>: each client connects directly to the shard which owns their data\.
+<ins>Передумова</ins>: кожен клієнт підключається напряму до shard, якому належать його дані\.
 
-The client application may know the address of the shard which serves it and connect to it without intermediaries\. That is the fastest means of communication, but it prevents you from changing the number of shards or other details of your implementation without updating all the clients, which may be unachievable\. An intermediary may help\.
+Клієнтський застосунок може знати адресу shard, що його обслуговує, і підключатися до нього без посередників\. Це найшвидший спосіб комунікації, але він заважає змінювати кількість shards або інші деталі реалізації без оновлення всіх клієнтів, що може бути недосяжним\. Посередник може допомогти\.
 
 <ins>Переваги</ins>:
 
-- Your system becomes isolated from its clients\.
-- You can put generic aspects into the *Proxy* instead of implementing them in the shards\.
-- *Proxies* are readily available\.
+- Ваша система стає ізольованою від своїх клієнтів\.
+- Ви можете винести загальні аспекти в *Proxy* замість того, щоб реалізовувати їх у shards\.
+- *Proxies* доступні готовими\.
 
 
 <ins>Недоліки</ins>:
 
-- The extra network hop increases latency unless you deploy the *Sharding Proxy* as an [*Ambassador*](<Proxy#on-the-client-side-ambassador>) co\-located with every client, which brings back the issue of client software updates\.
-- The *Sharding Proxy* is a single point of failure unless [*replicated*](<Shards#persistent-copy-replica>)\.
+- Додатковий network hop збільшує затримку, якщо тільки ви не розгорнете *Sharding Proxy* як [*Ambassador*](<Proxy#on-the-client-side-ambassador>), розміщений поряд із кожним клієнтом, що повертає проблему оновлень клієнтського програмного забезпечення\.
+- *Sharding Proxy* є єдиною точкою відмови, якщо його не [*replicated*](<Shards#persistent-copy-replica>)\.
 
 
-## Move the integration logic into an Orchestrator
+<a id="move-the-integration-logic-into-an-orchestrator"></a>
+
+## Перенести інтеграційну логіку в Orchestrator
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="The high-level logic of shards moves to a shared orchestrator which integrates the data stored within and processed by individual shards." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Високорівнева логіка shards переходить до спільного orchestrator, який інтегрує дані, збережені й оброблені окремими shards." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Shards](<Shards>), [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: isolate the shards from awareness of each other\.
+<ins>Ціль</ins>: ізолювати shards від знання один про одного\.
 
-<ins>Передумова</ins>: the shards are coupled via their high\-level logic\.
+<ins>Передумова</ins>: shards зв'язані через свою високорівневу логіку\.
 
-When a high\-level scenario uses multiple shards \([*Scatter\-Gather* and *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) are the simplest examples\), the way to follow is to extract all such scenarios into a dedicated stateless module\. That makes the shards independent of each other\.
+Коли високорівневий сценарій використовує кілька shards \([*Scatter\-Gather* і *MapReduce*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>) — найпростіші приклади\), варто винести всі такі сценарії в окремий stateless module\. Це робить shards незалежними один від одного\.
 
 <ins>Переваги</ins>:
 
-- The shards don’t have to be aware of each other\.
-- The high\-level logic can be written in a high\-level language by a dedicated team\.
-- The high\-level logic can be deployed independently\.
-- The main code should become much simpler\.
+- Shards не мусять знати один про одного\.
+- Високорівневу логіку може писати високорівневою мовою окрема команда\.
+- Високорівневу логіку можна розгортати незалежно\.
+- Основний код має стати значно простішим\.
 
 
 <ins>Недоліки</ins>:
 
-- Latency will increase\.
-- The *Orchestrator* becomes a single point of failure with a good chance to corrupt your data\.
+- Затримка збільшиться\.
+- *Orchestrator* стає єдиною точкою відмови з доброю ймовірністю пошкодити ваші дані\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*Shard* or *replicate* the *Orchestrator*](<Orchestrator#scaled>) to support higher load and to remain online if it fails\.
-- *Persist* the *Orchestrator* \(give it a dedicated database\) to make sure that it does not leave half\-committed transactions upon failure\.
-- *Divide* the *Orchestrator* [into *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) or a [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>) if you have multiple kinds of clients or workflows, respectively\.
+- [*Shard* або *replicate* *Orchestrator*](<Orchestrator#scaled>), щоб підтримати більше навантаження й лишатися онлайн у разі його відмови\.
+- *Persist* *Orchestrator* \(дати йому окрему базу даних\), щоб переконатися, що в разі відмови він не лишить напівзафіксованих транзакцій\.
+- *Розділити* *Orchestrator* [на *Backends for Frontends*](<Evolutions of Layers to gain flexibility#divide-the-orchestration-layer-into-backends-for-frontends>) або [*SOA*\-style layer](<Orchestrator#a-service-per-use-case-soa-style>), якщо у вас є кілька типів клієнтів або workflow відповідно\.
 
 
-| \<\< [Evolutions of Shards that share data](<Evolutions of Shards that share data>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of Layers that make more layers](<Evolutions of Layers that make more layers>) \>\> |
+| \<\< [Еволюції Shards, що спільно використовують дані](<Evolutions of Shards that share data>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Layers, що створюють більше шарів](<Evolutions of Layers that make more layers>) \>\> |
 | --- | --- | --- |

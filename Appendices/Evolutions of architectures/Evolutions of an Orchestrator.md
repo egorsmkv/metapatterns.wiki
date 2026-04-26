@@ -1,149 +1,157 @@
-Employing an [*Orchestrator*](<Orchestrator>) has two pitfalls:
+Використання [*Orchestrator*](<Orchestrator>) має дві пастки:
 
-- The system becomes slower because too much communication is involved\.
-- A single *Orchestrator* may be found to be too large and rigid\.
-
-
-There is one way to counter the first point and more ways to solve the second one:
-
-- Subdivide the *Orchestrator* by the system’s subdomains, forming [*Layered Services*](<Layered Services>) and minimizing network communication\.
-- Subdivide the *Orchestrator* by the type of client, forming [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
-- Add another [*layer*](<Layers>) of orchestration\.
-- Build a [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+- Система стає повільнішою, бо залучено забагато комунікації\.
+- Один *Orchestrator* може виявитися надто великим і негнучким\.
 
 
-## Subdivide to form Layered Services
+Є один спосіб протидіяти першому пункту й більше способів розв'язати другий:
+
+- Поділити *Orchestrator* за subdomains системи, сформувавши [*Layered Services*](<Layered Services>) і мінімізувавши мережеву комунікацію\.
+- Поділити *Orchestrator* за типом клієнта, сформувавши [*Backends for Frontends*](<Backends for Frontends (BFF)>)\.
+- Додати ще один [*layer*](<Layers>) оркестрації\.
+- Побудувати [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
+
+
+<a id="subdivide-to-form-layered-services"></a>
+
+## Поділити, щоб сформувати Layered Services
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="An orchestrator is subdivided into subdomain components which become the application layers of respective services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator поділено на subdomain components, що стають application layers відповідних services." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Orchestrated Three\-Layered Services](<Layered Services#orchestrated-three-layered-services>) \([Layered Services](<Layered Services>) \([Services](<Services>), [Layers](<Layers>)\)\)\.
 
-<ins>Ціль</ins>: simplify the *Orchestrator*, let the service teams own orchestration, decouple forces for the services, improve performance\.
+<ins>Ціль</ins>: спростити *Orchestrator*, дати командам сервісів володіти оркестрацією, розв'язати forces для сервісів, поліпшити продуктивність\.
 
-<ins>Передумова</ins>: the high\-level \([orchestration](<Orchestration>)\) logic is weakly coupled between the subdomains\.
+<ins>Передумова</ins>: високорівнева \([orchestration](<Orchestration>)\) логіка слабко зв'язана між subdomains\.
 
-If the *orchestration* logic mostly follows the subdomains, it may be possible to subdivide it accordingly\. Each service gets a part of the *Orchestrator* that mostly deals with its subdomain but may call other services when needed\. As a result, [each service orchestrates every other service](<Orchestration#mutual-orchestration>)\. Still, a large part of orchestration becomes internal to the service, meaning that fewer calls over the network are involved\.
+Якщо логіка *orchestration* здебільшого відповідає subdomains, її можна відповідно поділити\. Кожен сервіс отримує частину *Orchestrator*, яка переважно працює з його subdomain, але може викликати інші сервіси за потреби\. У результаті [кожен сервіс оркеструє кожен інший сервіс](<Orchestration#mutual-orchestration>)\. Утім, значна частина оркестрації стає внутрішньою для сервісу, а отже, залучено менше мережевих викликів\.
 
 <ins>Переваги</ins>:
 
-- You subdivide the large *Orchestrator* codebase\.
-- Performance is improved\.
-- The services become more independent in their quality attributes\.
+- Ви розділяєте велику кодову базу *Orchestrator*\.
+- Продуктивність поліпшується\.
+- Сервіси стають незалежнішими у своїх атрибутах якості\.
 
 
 <ins>Недоліки</ins>:
 
-- You lose the client\-facing *orchestration team* – now each service’s team will need to face its clients\.
-- Service teams become interdependent \(while having equal rights\), which may result in slow development and suboptimal decisions\.
-- There is no way to share code between different use cases or even take a look at all of the scenarios at once\.
+- Ви втрачаєте *orchestration team*, що працює з клієнтами: тепер кожній команді сервісу доведеться взаємодіяти зі своїми клієнтами\.
+- Команди сервісів стають взаємозалежними \(маючи рівні права\), що може спричинити повільну розробку й неоптимальні рішення\.
+- Немає способу спільно використовувати код між різними сценаріями використання або навіть одночасно побачити всі сценарії\.
 
 
 <ins>Подальші кроки</ins>:
 
-- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) or a [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) help a service access and join data that belongs to other services, further reducing the need for interservice communication\.
+- [*CQRS Views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) або [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) допомагають сервісу звертатися до даних, що належать іншим сервісам, і поєднувати їх, далі зменшуючи потребу в міжсервісній комунікації\.
 
 
-## Subdivide to form Backends for Frontends
+<a id="subdivide-to-form-backends-for-frontends"></a>
+
+## Поділити, щоб сформувати Backends for Frontends
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="An orchestrator is subdivided into Backends for Frontends." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Backends%20for%20Frontends.png" alt="Orchestrator поділено на Backends for Frontends." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Backends for Frontends](<Backends for Frontends (BFF)>), [Orchestrator](<Orchestrator>)\.
 
-<ins>Ціль</ins>: simplify the *Orchestrator*, employ a team per client type, decouple qualities for clients\.
+<ins>Ціль</ins>: спростити *Orchestrator*, залучити команду для кожного типу клієнта, розв'язати якості для клієнтів\.
 
-<ins>Передумова</ins>: clients vary in workflows and forces\.
+<ins>Передумова</ins>: клієнти відрізняються workflow і forces\.
 
-When use cases for clients vary, it makes sense for each kind of client to have a dedicated *Orchestrator*\.
+Коли сценарії використання для клієнтів відрізняються, має сенс дати кожному типу клієнта окремий *Orchestrator*\.
 
 <ins>Переваги</ins>:
 
-- The smaller *Orchestrators* are independent in qualities, technologies and teams\.
-- The smaller *Orchestrators* are … well, smaller\.
+- Менші *Orchestrators* незалежні за якостями, технологіями й командами\.
+- Менші *Orchestrators* є… ну, меншими\.
 
 
 <ins>Недоліки</ins>:
 
-- There is no good way to [share code](<Sharing functionality or data among services>) between the *Orchestrators*\.
+- Немає доброго способу [спільно використовувати код](<Sharing functionality or data among services>) між *Orchestrators*\.
 
 
 <ins>Подальші кроки</ins>:
 
-- You may want to add client\-specific [*Proxies*](<Proxy>) and, maybe, co\-locate them with the *Orchestrators* to avoid the extra network hop\.
-- Adding another shared [*Orchestrator*](<Orchestrator>) below the ones dedicated to clients creates a place for sharing functionality among the *Orchestrators*\.
-- If you are running [*Microservices*](<Services#microservices>) over a [*Service Mesh*](<Mesh#service-mesh>), [*Sidecars*](<Proxy#on-the-system-side-sidecar>) may help to share generic code\.
+- Можливо, ви захочете додати специфічні для клієнтів [*Proxies*](<Proxy>) і, можливо, розмістити їх поряд з *Orchestrators*, щоб уникнути додаткового network hop\.
+- Додавання ще одного спільного [*Orchestrator*](<Orchestrator>) під тими, що призначені для клієнтів, створює місце для спільного використання функціональності між *Orchestrators*\.
+- Якщо ви запускаєте [*Microservices*](<Services#microservices>) поверх [*Service Mesh*](<Mesh#service-mesh>), [*Sidecars*](<Proxy#on-the-system-side-sidecar>) можуть допомогти спільно використовувати узагальнений код\.
 
 
-## Add a layer of orchestration
+<a id="add-a-layer-of-orchestration"></a>
+
+## Додати шар оркестрації
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="An orchestrator is subdivided into a pair of simple and complex orchestrators." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20add%20Orchestrator.png" alt="Orchestrator поділено на пару простого й складного orchestrators." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Orchestrator](<Orchestrator>), [Layers](<Layers>)\.
 
-<ins>Ціль</ins>: implement simple use cases quickly, while still supporting complex ones\.
+<ins>Ціль</ins>: швидко реалізовувати прості сценарії використання, водночас підтримуючи складні\.
 
-<ins>Передумова</ins>: use cases vary in complexity\.
+<ins>Передумова</ins>: сценарії використання відрізняються за складністю\.
 
-You may use two or three *orchestration frameworks* \(engines\) which differ in complexity\. A simple declarative tool may be enough for the majority of user requests, reverting to custom\-tailored code for rare complex cases\.
+Можна використати два або три *orchestration frameworks* \(engines\), що відрізняються складністю\. Простого декларативного інструмента може вистачити для більшості користувацьких запитів, із поверненням до спеціально написаного коду для рідкісних складних випадків\.
 
 <ins>Переваги</ins>:
 
-- Simple scenarios are easy to write\.
-- You retain good flexibility with hand\-written code when it is needed\.
+- Прості сценарії легко писати\.
+- Ви зберігаєте добру гнучкість із handwritten code, коли він потрібен\.
 
 
 <ins>Недоліки</ins>:
 
-- Requires learning multiple technologies\.
-- More components mean more failures and more administration\.
-- Performance of complex requests may suffer from more indirection\.
+- Потрібно вивчати кілька технологій\.
+- Більше компонентів означає більше відмов і більше адміністрування\.
+- Продуктивність складних запитів може постраждати від більшої непрямості\.
 
 
 <ins>Подальші кроки</ins>:
 
-- Divide one or more of the resulting *orchestration layers* to form [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>), or [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
+- Розділити один або кілька отриманих *orchestration layers*, щоб сформувати [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
 
 
-## Form a Hierarchy
+<a id="form-a-hierarchy"></a>
+
+## Сформувати Hierarchy
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="An orchestrator is subdivided into a hierarchy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Hierarchy.png" alt="Orchestrator поділено на hierarchy." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Top\-Down Hierarchy](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) \([Hierarchy](<Hierarchy>)\)\.
 
-<ins>Ціль</ins>: simplify the *Orchestrator* and, if possible, the services\.
+<ins>Ціль</ins>: спростити *Orchestrator* і, якщо можливо, сервіси\.
 
-<ins>Передумова</ins>: the domain is hierarchical\.
+<ins>Передумова</ins>: домен ієрархічний\.
 
-If an *Orchestrator* becomes too complex, some domains \(e\.g\. IIoT or telecom\) encourage using a tree of *Orchestrators*, with each layer taking care of one aspect of the domain, serving the most generic functionality at the root\.
+Якщо *Orchestrator* стає надто складним, деякі домени \(наприклад IIoT або telecom\) заохочують використовувати дерево *Orchestrators*, де кожен шар опікується одним аспектом домену, а найузагальненіша функціональність обслуговується в корені\.
 
 <ins>Переваги</ins>:
 
-- Multiple specialized teams and technologies\.
-- Small codebase per team\.
-- Reasonable testability\.
-- Some decoupling of quality attributes\.
+- Кілька спеціалізованих команд і технологій\.
+- Невелика кодова база на команду\.
+- Прийнятна тестованість\.
+- Певне розв'язування атрибутів якості\.
 
 
 <ins>Недоліки</ins>:
 
-- Hard to debug\.
-- Poor latency in global scenarios unless several layers of the *hierarchy* are colocated\.
+- Важко налагоджувати\.
+- Погана затримка в глобальних сценаріях, якщо кілька шарів *hierarchy* не розміщені поряд\.
 
 
-| \<\< [Evolutions of a Proxy](<Evolutions of a Proxy>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Evolutions of a Sandwich](<Evolutions of a Sandwich>) \>\> |
+| \<\< [Еволюції Proxy](<Evolutions of a Proxy>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Sandwich](<Evolutions of a Sandwich>) \>\> |
 | --- | --- | --- |
