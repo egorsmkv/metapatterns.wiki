@@ -359,7 +359,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png" alt="Сервіс із балансуванням навантаження над базою даних еволюціонує в моноліт із двома спеціалізованими базами даних або в stateless-сервіс із балансуванням навантаження над репліками бази даних з одним лідером." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20-%20Evolutions.png" alt="Сервіс із балансуванням навантаження над базою даних еволюціонує в моноліт із двома спеціалізованими базами даних або в безстановий сервіс із балансуванням навантаження над репліками бази даних з одним лідером." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -507,7 +507,7 @@
 
 ### [Еволюції, що допомагають великим проєктам](<Evolutions of Layers that help large projects>)
 
-Головний недолік \(і водночас перевага\) *Layers* — значна або вся бізнес\-логіка тримається разом в одному чи двох компонентах\. Це дає просте налагодження й швидку розробку на початкових етапах, але сповільнює й ускладнює роботу зі зростанням проєкту \[[MP](<Books referenced#mp>)\]\. Єдиний спосіб для зростаючого проєкту вижити й продовжувати еволюціонувати з прийнятною швидкістю — поділити бізнес\-логіку на кілька менших, [а отже менш складних](<Modules and complexity>), компонентів, що відповідають піддоменам \(*bounded contexts* \[[DDD](<Books referenced#ddd>)\]\)\. Є кілька варіантів, застосовність яких залежить від домену:
+Головний недолік \(і водночас перевага\) *Layers* — значна або вся бізнес\-логіка тримається разом в одному чи двох компонентах\. Це дає просте налагодження й швидку розробку на початкових етапах, але сповільнює й ускладнює роботу зі зростанням проєкту \[[MP](<Books referenced#mp>)\]\. Єдиний спосіб для зростаючого проєкту вижити й продовжувати еволюціонувати з прийнятною швидкістю — поділити бізнес\-логіку на кілька менших, [а отже менш складних](<Modules and complexity>), компонентів, що відповідають піддоменам \(*обмеженим контекстам* \[[DDD](<Books referenced#ddd>)\]\)\. Є кілька варіантів, застосовність яких залежить від домену:
 
 - У [*Sandwich*](<Sandwich>) середній шар з основною бізнес\-логікою ділиться на [*Services*](<Services>), лишаючи верхній [*Orchestrator*](<Orchestrator>) і нижні шари [*бази даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) недоторканими для майбутніх еволюцій\.
 

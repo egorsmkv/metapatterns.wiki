@@ -278,7 +278,7 @@ Shards зазвичай не комунікують один з одним на�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Високорівнева логіка shards переходить до shared orchestrator, який інтегрує дані, що зберігаються й обробляються окремими shards." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20use%20Orchestrator.png" alt="Високорівнева логіка shards переходить до спільного оркестратора, який інтегрує дані, що зберігаються й обробляються окремими shards." loading="lazy" width=100%/>
 </a>
 </div>
 

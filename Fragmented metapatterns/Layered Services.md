@@ -263,7 +263,7 @@
 
 - *Three\-Layered Services*, де кожен сервіс [*оркеструє*](<Orchestration>) інші сервіси\.
 - *Two\-Layered Services*, що утворюють [*Pipeline*](<Pipeline>)\.
-- *CQRS*, що розділяє шляхи обробки read і write requests\.
+- *CQRS*, що розділяє шляхи обробки запитів читання й запису\.
 
 
 | \<\< [Фрагментовані метапатерни](<Fragmented metapatterns>) | ^ [Фрагментовані метапатерни](<Fragmented metapatterns>) ^ | [Polyglot Persistence](<Polyglot Persistence>) \>\> |

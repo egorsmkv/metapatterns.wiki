@@ -1,4 +1,4 @@
-Останній великий недолік [*Monolith*](<Monolith>) — згуртованість його коду\. Швидкий старт розробки породжує серйозну перешкоду для росту проєкту: кожному розробнику потрібно знати всю кодову базу, щоб бути продуктивним, а зміни окремих розробників перетинаються й можуть ламати одна одну\. Таку скруту зазвичай розв'язують поділом проєкту на компоненти вздовж *меж subdomains* \(які зазвичай збігаються з [*bounded contexts*](https://martinfowler.com/bliki/BoundedContext.html) \[[DDD](<Books referenced#ddd>)\]\)\. Однак це потребує багато роботи, а добрі межі й API [важко спроєктувати](https://martinfowler.com/bliki/MonolithFirst.html)\. Тому багато організацій віддають перевагу повільнішому ітеративному переходу\.
+Останній великий недолік [*Monolith*](<Monolith>) — згуртованість його коду\. Швидкий старт розробки породжує серйозну перешкоду для росту проєкту: кожному розробнику потрібно знати всю кодову базу, щоб бути продуктивним, а зміни окремих розробників перетинаються й можуть ламати одна одну\. Таку скруту зазвичай розв'язують поділом проєкту на компоненти вздовж *меж піддоменів* \(які зазвичай збігаються з [*обмеженими контекстами*](https://martinfowler.com/bliki/BoundedContext.html) \[[DDD](<Books referenced#ddd>)\]\)\. Однак це потребує багато роботи, а добрі межі й API [важко спроєктувати](https://martinfowler.com/bliki/MonolithFirst.html)\. Тому багато організацій віддають перевагу повільнішому ітеративному переходу\.
 
 - *Monolith* можна одразу розділити на [*Services*](<Services>)\.
 - Або лише нові функції можна додавати як нові сервіси\.
@@ -8,7 +8,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png" alt="У Services один компонент виконує клієнтський запит, тоді як у Pipeline немає власника use case." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith_%20Services%20and%20Pipeline.png" alt="У Services один компонент виконує клієнтський запит, тоді як у Pipeline немає власника сценарію використання." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -24,9 +24,9 @@
 
 <ins>Патерни</ins>: [Services](<Services>)\.
 
-<ins>Ціль</ins>: полегшити розробку кількома командами, поліпшити код, розв'язати якості subdomains\.
+<ins>Ціль</ins>: полегшити розробку кількома командами, поліпшити код, розв'язати якості піддоменів\.
 
-<ins>Передумова</ins>: є природний спосіб розділити бізнес\-логіку на слабко зв'язані subdomains, і межі subdomains гарантовано ніколи не зміняться в майбутньому\.
+<ins>Передумова</ins>: є природний спосіб розділити бізнес\-логіку на слабко зв'язані піддомени, і межі піддоменів гарантовано ніколи не зміняться в майбутньому\.
 
 Поділ *Monolith* на *Services* за subdomain [ризикований на ранніх етапах проєкту](https://martinfowler.com/bliki/MonolithFirst.html), поки розуміння домену розвивається \([in\-process *modules*](<Services#synchronous-modules-modular-monolith-modulith>) менш ризиковані, але дають менше переваг\)\. Утім, це правильний шлях, щойно кодова база стає незручною через свій розмір\.
 
@@ -139,7 +139,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png" alt="Діаграми Services із proxy, Services із orchestrator, Services із middleware і Services зі shared database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Services%20-%20Further%201.png" alt="Діаграми Services із proxy, Services із orchestrator, Services із middleware і Services зі спільною базою даних." loading="lazy" width=100%/>
 </a>
 </div>
 

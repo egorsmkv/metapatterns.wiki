@@ -86,7 +86,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared database розділено на бази даних, присвячені subdomains, що дає Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared database розділено на бази даних, присвячені піддоменам, що дає Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -96,7 +96,7 @@
 
 <ins>Передумова</ins>: доменні дані слабко зв'язані\.
 
-Якщо дані чітко відповідають subdomains, їх можна відповідно поділити\. Сервіси стануть [*choreographed*](<Choreography>) \(або [*orchestrated*](<Orchestration>), якщо мають [*integration layer*](<Orchestrator>)\) замість того, щоб взаємодіяти через [спільні дані](<Shared data>)\.
+Якщо дані чітко відповідають піддоменам, їх можна відповідно поділити\. Сервіси стануть [*хореографованими*](<Choreography>) \(або [*оркестрованими*](<Orchestration>), якщо мають [*інтеграційний шар*](<Orchestrator>)\) замість того, щоб взаємодіяти через [спільні дані](<Shared data>)\.
 
 <ins>Переваги</ins>:
 
@@ -107,7 +107,7 @@
 <ins>Недоліки</ins>:
 
 - Комунікація між сервісами й синхронізація їхніх даних стає головною проблемою\.
-- Joins даних із різних subdomains будуть недоступні\.
+- Joins даних із різних піддоменів будуть недоступні\.
 - Витрати, ймовірно, зростуть через передавання й дублювання даних між сервісами\.
 - Вам доведеться адмініструвати кілька баз даних\.
 

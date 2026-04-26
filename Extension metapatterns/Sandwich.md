@@ -111,7 +111,7 @@
 - [*Service\-Based Architecture*](#service-based-architecture) складається з великих сервісів, які часто спільно використовують базу даних\.
 - [*Nanoservices*](#nanoservices) — система функцій, розгорнутих у хмарі\.
 - [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) використовує різні моделі для сценаріїв читання\-запису і лише читання\.
-- [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) — ідентичні екземпляри stateless\-сервісу, які звертаються до спільної бази даних\.
+- [*Replicated Load\-Balanced Services*](#inexact-replicated-load-balanced-services-lambdas) — ідентичні екземпляри безстанового сервісу, які звертаються до спільної бази даних\.
 
 
 <a id="blackboard-system"></a>
@@ -120,7 +120,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить control, який оркеструє джерела знань, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить керування, яке оркеструє джерела знань, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -132,12 +132,12 @@
 
 - [*Blackboard*](<Shared Repository#blackboard>) — [*спільне сховище даних*](<Shared Repository>), що містить усі поточні знання про проблему, а саме вхідні дані й гіпотези\. Він поділений на рівні абстракції, що простягаються від початкових вхідних даних через кілька проміжних представлень до вихідної структури даних\. Кожен рівень зазвичай містить кілька спроб розв'язання\.
 - *Джерела знань* — незалежні спеціалізовані компоненти, які обробляють дані з нижчого рівня, щоб створити гіпотезу вищого рівня\. Наприклад, у розпізнаванні голосу джерело знань може прочитати звукову хвилю й записати літеру, яку ця хвиля кодує\. Інше джерело знань може читати літери й виводити англійські слова, ще інше — шукати французькі слова\. А фінальне збирає слова в речення\.
-- [*Control*](<Orchestrator>) — [*планувальник*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>), який призначає процесорний час для джерел знань\. Він балансує якість і швидкість спроб розв'язання на основі поточного прогресу й залишкового часу\.
+- [*Керування*](<Orchestrator>) — [*планувальник*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>), який призначає процесорний час для джерел знань\. Він балансує якість і швидкість спроб розв'язання на основі поточного прогресу й залишкового часу\.
 
 
 Ця архітектура найкраще використовує кожен шар системи:
 
-- *Control* потрібен, щоб обрізати експоненційне зростання можливих розв'язань, бо системних ресурсів недостатньо, щоб перевірити всі\.
+- *Керування* потрібне, щоб обрізати експоненційне зростання можливих розв'язань, бо системних ресурсів недостатньо, щоб перевірити всі\.
 - Незалежні *джерела знань* легко додавати або прибирати, дозволяючи розробникам пробувати різні алгоритми без змін в інших компонентах\.
 - *Blackboard* забезпечує співпрацю джерел знань, кожне з яких обмежене малою частиною загального розв'язання\.
 
@@ -148,7 +148,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Space-Based Architecture складається з таких шарів: messaging grid, processing grid, масштабовані processing units, data grid, deployment manager і постійна база даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Space-Based%20Architecture.png" alt="Space-Based Architecture складається з таких шарів: messaging grid, processing grid, масштабовані processing units, data grid, менеджер розгортання і постійна база даних." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -188,7 +188,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices утворюють Sandwich-подібну архітектуру. Верхній шар є API Gateway для оркестрованої системи або gateway для конвеєрних Nanoservices. Нижній шар є спільним сховищем даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Nanoservices.png" alt="Nanoservices утворюють Sandwich-подібну архітектуру. Верхній шар є API Gateway для оркестрованої системи або шлюзом для конвеєрних Nanoservices. Нижній шар є спільним сховищем даних." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -232,7 +232,7 @@
 
 Реплікація [*доменного*](<Layers#domain-business-rules-or-model>) [*рівня*](<Layers#distributed-tiers>) системи вздовж осі [*шардингу*](<Metapatterns#the-system-of-coordinates>) також приводить до *Sandwich*-подібної топології, хоча зі зміненими властивостями: якщо поділ початкового *Sandwich* вздовж осі [*піддоменів*](<Metapatterns#the-system-of-coordinates>) дозволяє розробку кількома командами й легку інтеграцію нової функціональності, то реплікація вздовж осі *шардингу* лише спрощує додавання або видалення екземплярів середнього рівня у міру зміни навантаження системи\.
 
-*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] — загальна назва для запуску кількох екземплярів stateless\-сервісу, які [*спільно використовують базу даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і працюють під [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) — синонім схожої конфігурації від провайдерів хмарних обчислень \(див\. [*Nanoservices*](#nanoservices)\)\.
+*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] — загальна назва для запуску кількох екземплярів безстанового сервісу, які [*спільно використовують базу даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і працюють під [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) — синонім схожої конфігурації від провайдерів хмарних обчислень \(див\. [*Nanoservices*](#nanoservices)\)\.
 
 ## Еволюції
 

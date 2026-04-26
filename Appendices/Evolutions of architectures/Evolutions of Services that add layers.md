@@ -57,7 +57,7 @@
 
 <ins>Ціль</ins>: підтримати динамічне масштабування й міжсервісну комунікацію готовими засобами; спільно використовувати бібліотеки між сервісами\.
 
-<ins>Передумова</ins>: екземпляри сервісів переважно [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
+<ins>Передумова</ins>: екземпляри сервісів переважно [без стану](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)\.
 
 Архітектура [*Microservices*](<Services#microservices>) може похвалитися динамічним масштабуванням під навантаженням завдяки своєму *Mesh*\-based *Middleware*\. Вона також дозволяє сервісам спільно використовувати бібліотеки в *Sidecars* — додаткових контейнерах, розміщених поряд із кожним екземпляром сервісу, — щоб уникнути дублювання узагальненого коду між сервісами\.
 
@@ -118,7 +118,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Узагальнені аспекти services переходять до shared proxy." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20add%20Proxy.png" alt="Узагальнені аспекти сервісів переходять до спільного proxy." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -154,7 +154,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Application logic винесено з окремих services у shared orchestrator." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services%20use%20Orchestrator.png" alt="Прикладну логіку винесено з окремих сервісів у спільний orchestrator." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -164,9 +164,9 @@
 
 <ins>Передумова</ins>: сценарії використання складаються з послідовностей високорівневих кроків \(що дуже ймовірно для системи [*subdomain services*](<Services#whole-subdomain-sub-domain-services-macroservices>)\)\.
 
-Коли сценарій використання перестрибує через кілька сервісів у танці [*choreography*](<Choreography>), його нелегко зрозуміти, бо в коді немає єдиного місця, де його видно\. Із [*Pipelined*](<Pipeline>) systems може бути ще гірше, бо сценарії використання втілені в структурі event channels між компонентами\.
+Коли сценарій використання перестрибує через кілька сервісів у танці [*хореографії*](<Choreography>), його нелегко зрозуміти, бо в коді немає єдиного місця, де його видно\. Із [*конвеєрними*](<Pipeline>) системами може бути ще гірше, бо сценарії використання втілені в структурі каналів подій між компонентами\.
 
-Винесіть високорівневу бізнес\-логіку з choreographed services або їхніх взаємозв'язків і помістіть її в окремий компонент\.
+Винесіть високорівневу бізнес\-логіку з хореографованих сервісів або їхніх взаємозв'язків і помістіть її в окремий компонент\.
 
 <ins>Переваги</ins>:
 
@@ -217,7 +217,7 @@
 - Немає boilerplate\-коду для комунікації між сервісами\.
 - Немає дублювання даних або передавання даних між сервісами\.
 - У вас є нова команда, присвячена сценаріям використання й взаємодії з клієнтами\.
-- Багато змін у *use cases* можна реалізувати й розгорнути, не торкаючись *domain* logic\.
+- Багато змін у *сценаріях використання* можна реалізувати й розгорнути, не торкаючись *доменної* логіки\.
 
 
 <ins>Недоліки</ins>:

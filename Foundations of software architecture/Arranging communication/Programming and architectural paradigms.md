@@ -25,7 +25,7 @@
 
 Майже кожен програмний проєкт надто складний, щоб програміст міг утримати в голові всі деталі його вимог і реалізації\. Попри це, ці деталі потрібно записати й запустити як код\.
 
-Старий добрий вихід із цієї проблеми називається [*divide and conquer*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. Глобальна задача ділиться на кілька підзадач, і кожна підзадача знову й знову ділиться далі — доки отримані частини або не стають достатньо простими для прямого розв'язання, або [надто заплутаними](<Modules and complexity>) для подальшого поділу\. По суті, нам потрібно розділити *керування*, *логіку* й *дані* нашого домену в єдину ієрархію компонентів помірного розміру\.
+Старий добрий вихід із цієї проблеми називається [*розділяй і володарюй*](https://en.wikipedia.org/wiki/Divide-and-conquer_algorithm)\. Глобальна задача ділиться на кілька підзадач, і кожна підзадача знову й знову ділиться далі — доки отримані частини або не стають достатньо простими для прямого розв'язання, або [надто заплутаними](<Modules and complexity>) для подальшого поділу\. По суті, нам потрібно розділити *керування*, *логіку* й *дані* нашого домену в єдину ієрархію компонентів помірного розміру\.
 
 Ми багато чули про те, що *логіку й дані* слід тримати разом: об'єкт \(або актор, або модуль, або сервіс — як би ви це не називали\) має володіти своїми даними, щоб гарантувати їхню узгодженість і приховати складність внутрішнього устрою компонента від його користувачів\. Якщо інкапсуляцію даних об'єкта порушено, код об'єкта не може ні довіряти цим даним, ні реструктуризувати їх\. З іншого боку, якщо дані прив'язані до логіки, яка з ними працює, усе разом стає корисною чорною скринькою, в яку не потрібно заглядати, щоб нею користуватися\.
 
@@ -47,19 +47,19 @@
 
 <a id="functional-decentralized-streaming-paradigm-choreography"></a>
 
-## Функціональна \(децентралізована, streaming\) парадигма — хореографія
+## Функціональна \(децентралізована, потокова\) парадигма — хореографія
 
 Іноді вам не потрібен такий рівень точного налаштування поведінки системи, яку ви будуєте: вона працює як [конвеєрна лінія](https://en.wikipedia.org/wiki/Assembly_line) з високою пропускною здатністю й малою варіативністю\. Її логіка складається з кроків, схожих на робочі станції вздовж [стрічкового конвеєра](https://en.wikipedia.org/wiki/Conveyor_belt), через який течуть однаково структуровані частини даних, так само як товари на стрічці\. У такому разі контролювати майже нічого: якщо елемент добрий, він іде далі, інакше просто випадає з лінії\. Тут *керування* міститься в графі зв'язків*,* [доменна *логіка*](<Layers#domain-business-rules-or-model>) поділена, а *дані* копіюються між компонентами\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="Діаграма pipeline з компонентами, що реалізують кроки обробки даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional.png" alt="Діаграма конвеєра з компонентами, що реалізують кроки обробки даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-Функціональний або pipeline-дизайн відомий своєю простотою й високою продуктивністю, бо більшість кроків обробки можна масштабувати\. Однак його прямолінійне застосування не має глибини, потрібної для роботи зі складними процесами, які перетворилися б на павутину зв'язків між сотнями функцій на одному рівні дизайну\. Він також неефективний для систем у стилі choose-your-own-adventure \([*керування*](<Four kinds of software#control-real-time-hardware-input>)\), де знадобилося б забагато надто коротких конвеєрів, що нівелювало б переваги парадигми\. І це може бути неправильний інструмент для малих змін у великих наборах даних, бо вам, імовірно, доведеться копіювати весь набір даних між складовими функціями\.
+Функціональний або конвеєрний дизайн відомий своєю простотою й високою продуктивністю, бо більшість кроків обробки можна масштабувати\. Однак його прямолінійне застосування не має глибини, потрібної для роботи зі складними процесами, які перетворилися б на павутину зв'язків між сотнями функцій на одному рівні дизайну\. Він також неефективний для систем у стилі choose-your-own-adventure \([*керування*](<Four kinds of software#control-real-time-hardware-input>)\), де знадобилося б забагато надто коротких конвеєрів, що нівелювало б переваги парадигми\. І це може бути неправильний інструмент для малих змін у великих наборах даних, бо вам, імовірно, доведеться копіювати весь набір даних між складовими функціями\.
 
-У розподілених системах функціональна парадигма маскується як [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), [*Data Mesh*](<Pipeline#data-mesh>) і різні [batch або stream](<Pipeline#variants-by-scheduling>) processing \[[DDIA](<Books referenced#ddia>)\] [*Pipelines*](<Pipeline#pipes-and-filters-workflow-system>)\.
+У розподілених системах функціональна парадигма маскується як [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), [*Data Mesh*](<Pipeline#data-mesh>) і різні [пакетні або потокові](<Pipeline#variants-by-scheduling>) обробні [*Pipelines*](<Pipeline#pipes-and-filters-workflow-system>) \[[DDIA](<Books referenced#ddia>)\]\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Functional%20-%20Variants.png">
@@ -69,7 +69,7 @@
 
 <a id="procedural-data-centric-paradigm-shared-data"></a>
 
-## Процедурна \(data\-centric\) парадигма — спільні дані
+## Процедурна \(орієнтована на дані\) парадигма — спільні дані
 
 Останній підхід — інтеграція через дані\. Є випадки, коли доменні дані й бізнес-логіка відрізняються за структурою: ви не можете поділити проєкт на об'єкти, бо кожна з багатьох частин його логіки має звертатися до кількох \(на перший погляд непов'язаних\) частин його даних\.
 
@@ -83,15 +83,15 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Компоненти data-centric системи покладаються на сповіщення про зміну даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Notifications.png" alt="Компоненти орієнтованої на дані системи покладаються на сповіщення про зміну даних." loading="lazy" width=100%/>
 </a>
 </div>
 
-Data-centric підхід добре працює для проєктів середнього розміру зі стабільною моделлю даних \(наприклад, бронювання місць у потягах або гра в шахи\)\. Найвідоміші розподілені data-centric архітектури включають [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
+Орієнтований на дані підхід добре працює для проєктів середнього розміру зі стабільною моделлю даних \(наприклад, бронювання місць у потягах або гра в шахи\)\. Найвідоміші розподілені архітектури, орієнтовані на дані, включають [*Services with a Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і [*Space\-Based Architecture*](<Sandwich#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Діаграми для Services with a shared database і Space-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Paradigms%20-%20Data-centric%20-%20Variants.png" alt="Діаграми для Services зі спільною базою даних і Space-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -118,7 +118,7 @@ Data-centric підхід добре працює для проєктів сер
 - Централізований \(оркестрований\) проти децентралізованого \(хореографованого\) потоку\.
 - Спільні дані \(tuple space\) проти [shared nothing](https://en.wikipedia.org/wiki/Shared-nothing_architecture) \(обмін повідомленнями\)\.
 - Команди \(актори\) проти сповіщень \(агенти\)\.
-- Комунікація one-to-one \(канали\) проти many-to-one \(поштові скриньки\) проти one-to-many \(multicast\) проти many-to-many \(gossip\)\.
+- Комунікація один-до-одного \(канали\) проти багато-до-одного \(поштові скриньки\) проти один-до-багатьох \(multicast\) проти багато-до-багатьох \(gossip\)\.
 
 
 Деякі комбінації виглядають неможливими або непрактичними, інші вузько спеціалізовані й тому нечасті, а багато інших є буденними\. Обговорення всіх них потребувало б інсайтів від людей, які використовували їх на практиці, і для цього знадобилася б окрема книга\.
@@ -131,7 +131,7 @@ Data-centric підхід добре працює для проєктів сер
 
 - Об'єктно-орієнтована система покладається на ієрархічну декомпозицію складного домену, так само як це роблять [*SOA*](<Service-Oriented Architecture (SOA)>) і [*Orchestrated*](<Orchestrator>) *\(*[*Micro*](<Services#microservices>)*\-\)*[*Services*](<Services>)\.
 - Функціональне програмування пропускає дані через послідовність трансформацій, і саме ця ідея лежить в основі [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>) та [*Data Mesh*](<Pipeline#data-mesh>)\.
-- Процедурний стиль дозволяє будь-якій частині логіки звертатися до всіх даних проєкту, нагадуючи [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) і [*Services*](<Services>) *with a* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
+- Процедурний стиль дозволяє будь-якій частині логіки звертатися до всіх даних проєкту, нагадуючи [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) і [*Services*](<Services>) *зі* [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>)\.
 
 
 Тепер розгляньмо кожен із цих підходів докладно:

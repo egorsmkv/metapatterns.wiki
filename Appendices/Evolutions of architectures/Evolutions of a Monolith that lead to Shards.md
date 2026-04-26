@@ -2,7 +2,7 @@
 
 - Самокеровані [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) — кожен екземпляр володіє частиною даних системи й може взаємодіяти з усіма іншими екземплярами \(утворюючи [*Mesh*](<Mesh>)\)\.
 - *Shards* із [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) — кожен екземпляр володіє частиною даних системи й покладається на зовнішній компонент, який вибирає shard для клієнта\.
-- [*Pool of stateless instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) із [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) — будь\-який екземпляр може обробити будь\-який запит, але база даних обмежує пропускну здатність\.
+- [*Пул екземплярів без стану*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) із [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) — будь\-який екземпляр може обробити будь\-який запит, але база даних обмежує пропускну здатність\.
 - [*Stateful instance per client*](<Shards#temporary-state-create-on-demand-actors>) із зовнішнім персистентним сховищем — кожен екземпляр володіє даними, пов'язаними зі своїм клієнтом, і працює у віртуальному середовищі \(тобто у веббраузері або [actor framework](<Services#distributed-runtime-backend-actors>)\)\.
 
 
@@ -138,7 +138,7 @@
 У більшості випадків *sharding* мало що змінює всередині застосунку, тому спільні еволюції для [*Monolith*](<Monolith>) \(до [*Layers*](<Layers>), [*Services*](<Services>) і [*Pipeline*](<Pipeline>)\) лишаються застосовними після sharding\. Зосередимося на їхній масштабованості:
 
 - [*Layers*](<Layers>) можна масштабувати \(часто дуже суттєво\) і розгортати окремо, як [показує приклад *Three\-Tier Architecture*](<Forces, asynchronicity, and distribution#distribution>)\.
-- [*Services*](<Services>) дозволяють subdomains масштабуватися незалежно за допомогою [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>)\. Вони також поліпшують продуктивність зберігання даних, бо кожен сервіс використовує власну базу даних, яку часто вибирають так, щоб вона найкраще відповідала його окремим потребам\.
+- [*Services*](<Services>) дозволяють піддоменам масштабуватися незалежно за допомогою [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>)\. Вони також поліпшують продуктивність зберігання даних, бо кожен сервіс використовує власну базу даних, яку часто вибирають так, щоб вона найкраще відповідала його окремим потребам\.
 - Гранулярне масштабування можна застосувати до [*Pipelines*](<Pipeline>), але в багатьох випадках це не має особливого сенсу, бо компоненти pipeline зазвичай легкі й не мають стану, що робить масштабування pipeline як цілого простим\.
 
 

@@ -32,7 +32,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Діаграми Services with: monolithic orchestrator, Backends for Frontends, orchestrator per use case, hierarchical orchestrator і layered orchestrator." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png" alt="Діаграми Services із: монолітним оркестратором, Backends for Frontends, оркестратором на сценарій використання, ієрархічним оркестратором і шаровим оркестратором." loading="lazy" width=100%/>
 </a>
 </div>
 

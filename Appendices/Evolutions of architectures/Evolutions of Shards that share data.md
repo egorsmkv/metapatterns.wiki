@@ -3,7 +3,7 @@
 - Якщо потрібно спільно використовувати весь набір даних, його можна винести в шар [*Shared Repository*](<Shared Repository>)\.
 - Якщо колізії даних допустимі, [*Space\-Based Architecture*](<Mesh#space-based-architecture>) обіцяє низьку затримку й динамічну масштабованість\.
 - Якщо зв'язаною стає частина даних системи, лише цю частину можна перенести до *Shared Repository*, через що кожен екземпляр керуватиме двома сховищами даних: [приватним і спільним](<Polyglot Persistence#private-and-shared-databases>)\.
-- Інший варіант — виділити [*service*](<Services>), який володітиме зв'язаними даними й завжди розгортатиметься як один екземпляр\. Решта частин системи стають зв'язаними з цим сервісом, а не одна з одною\.
+- Інший варіант — виділити [*сервіс*](<Services>), який володітиме зв'язаними даними й завжди розгортатиметься як один екземпляр\. Решта частин системи стають зв'язаними з цим сервісом, а не одна з одною\.
 
 
 <a id="move-all-the-data-to-a-shared-repository"></a>
@@ -27,7 +27,7 @@
 <ins>Переваги</ins>:
 
 - Ви можете вибрати одну з багатьох доступних спеціалізованих баз даних\.
-- Stateless instances основного застосунку стають динамічно масштабованими\.
+- Безстанові екземпляри основного застосунку стають динамічно масштабованими\.
 - Відмова одного екземпляра зачіпає небагатьох користувачів\.
 - [*Canary Release*](https://martinfowler.com/bliki/CanaryRelease.html) підтримується\.
 
@@ -42,8 +42,8 @@
 
 - [*Hexagonal Architecture*](<Hexagonal Architecture>) дозволить у майбутньому змінити базу даних\.
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) зменшує затримку, розміщуючи підмножини даних і ваш застосунок поряд\.
-- [*Polyglot Persistence*](<Polyglot Persistence>) використовує кілька спеціалізованих баз даних, часто відокремлюючи commands і queries\. Це може суттєво розвантажити основну \(write\) базу даних\.
-- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) іде ще далі, обробляючи запити читання й запису окремими *services*\.
+- [*Polyglot Persistence*](<Polyglot Persistence>) використовує кілька спеціалізованих баз даних, часто відокремлюючи команди й запити\. Це може суттєво розвантажити основну \(записувану\) базу даних\.
+- [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) іде ще далі, обробляючи запити читання й запису окремими *сервісами*\.
 
 
 <a id="use-space-based-architecture"></a>
@@ -117,7 +117,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Зв'язану бізнес-логіку й дані відокремлено від shards у shared singleton service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Зв'язану бізнес-логіку й дані відокремлено від shards у спільний singleton-сервіс." loading="lazy" width=100%/>
 </a>
 </div>
 

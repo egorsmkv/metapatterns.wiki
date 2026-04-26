@@ -25,7 +25,7 @@
 
 - Зберігання всіх доменних даних\.
 - Підтримання самоугодженості даних через атомарні транзакції для використання прикладним кодом\.
-- Комунікація між сервісами \(якщо repository підтримує сповіщення про зміну даних\)\.
+- Комунікація між сервісами \(якщо репозиторій підтримує сповіщення про зміну даних\)\.
 - Агрегація даних і аналітика \(якщо рушій бази даних підтримує складні запити\)\.
 
 
@@ -45,15 +45,15 @@
 
 ### Залежності
 
-Зазвичай кожен сервіс залежить від repository\. Якщо repository не надає сповіщень про зміни даних, сервісам може знадобитися пряме спілкування; у такому разі вони також залежатимуть один від одного через [*хореографію*](<Choreography>) або *взаємну* [*оркестрацію*](<Orchestration>)\.
+Зазвичай кожен сервіс залежить від репозиторію\. Якщо репозиторій не надає сповіщень про зміни даних, сервісам може знадобитися пряме спілкування; у такому разі вони також залежатимуть один від одного через [*хореографію*](<Choreography>) або *взаємну* [*оркестрацію*](<Orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо спільний репозиторій підтримує сповіщення, сервіси залежать лише від repository. Інакше кожен сервіс також залежить від своїх джерел подій." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо спільний репозиторій підтримує сповіщення, сервіси залежать лише від репозиторію. Інакше кожен сервіс також залежить від своїх джерел подій." loading="lazy" width=100%/>
 </a>
 </div>
 
-Залежність від технології repository і схеми даних небезпечна для довготривалих проєктів, бо обидві рано чи пізно можуть потребувати змін\. Розв'язування коду від сховища даних робиться через [ще один шар непрямості](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering), який називається [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*DAL*\), *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] або *Data Mapper* \[[PEAA](<Books referenced#peaa>)\]\. DAL, який перекладає між схемою даних і API бази даних з одного боку та SPI бізнес-логіки з іншого, може жити всередині кожного сервісу або обгортати базу даних:
+Залежність від технології репозиторію і схеми даних небезпечна для довготривалих проєктів, бо обидві рано чи пізно можуть потребувати змін\. Розв'язування коду від сховища даних робиться через [ще один шар непрямості](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering), який називається [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*DAL*\), *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] або *Data Mapper* \[[PEAA](<Books referenced#peaa>)\]\. DAL, який перекладає між схемою даних і API бази даних з одного боку та SPI бізнес-логіки з іншого, може жити всередині кожного сервісу або обгортати базу даних:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png">
@@ -119,11 +119,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database.png" alt="Кілька сервісів звертаються до shared database й опційно спілкуються одне з одним напряму." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database.png" alt="Кілька сервісів звертаються до спільної бази даних і опційно спілкуються одне з одним напряму." loading="lazy" width=93%/>
 </a>
 </div>
 
-*Shared Database* \[[EIP](<Books referenced#eip>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* або *Data Domain* \[[SAHP](<Books referenced#sahp>)\] — одна база даних, доступна кільком [services](<Services>)\. Сервіси можуть підписуватися на triggers зміни даних у самій базі або прямо повідомляти одне одного про domain events\. Останнє часто трапляється в [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>), яка складається з великих сервісів, присвячених піддоменам\.
+*Shared Database* \[[EIP](<Books referenced#eip>)\], [*Integration Database*](https://martinfowler.com/bliki/IntegrationDatabase.html)*,* або *Data Domain* \[[SAHP](<Books referenced#sahp>)\] — одна база даних, доступна кільком [сервісам](<Services>)\. Сервіси можуть підписуватися на тригери зміни даних у самій базі або прямо повідомляти одне одного про доменні події\. Останнє часто трапляється в [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>), яка складається з великих сервісів, присвячених піддоменам\.
 
 <a id="shared-file-system"></a>
 
@@ -131,11 +131,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20files.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20files.png" alt="Алгоритм обробляє batch input files і записує output files. Його output стає input для іншого алгоритму. Алгоритми утворюють pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20files.png" alt="Алгоритм обробляє пакет вхідних файлів і записує вихідні файли. Його вихід стає входом для іншого алгоритму. Алгоритми утворюють конвеєр." loading="lazy" width=100%/>
 </a>
 </div>
 
-Оскільки файлова система є різновидом shared dictionary, запис і читання файлів можна використовувати для передавання даних між застосунками\. [Data processing](<Four kinds of software#streaming-continuous-raw-data-input>) [*Pipeline*](<Pipeline>), який зберігає проміжні результати у файлах, виграє від можливості перезапустити обчислення з останнього успішного кроку, бо файли persistent \[[DDIA](<Books referenced#ddia>)\]\.
+Оскільки файлова система є різновидом спільного словника, запис і читання файлів можна використовувати для передавання даних між застосунками\. [Обробний](<Four kinds of software#streaming-continuous-raw-data-input>) [*Pipeline*](<Pipeline>), який зберігає проміжні результати у файлах, виграє від можливості перезапустити обчислення з останнього успішного кроку, бо файли постійні \[[DDIA](<Books referenced#ddia>)\]\.
 
 <a id="shared-memory"></a>
 
@@ -143,7 +143,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20memory.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20memory.png" alt="Ділянки shared memory (ring buffers) між двома процесами утворюють пару event channels." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20memory.png" alt="Ділянки спільної пам'яті (кільцеві буфери) між двома процесами утворюють пару каналів подій." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -155,7 +155,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить control, який оркеструє джерела знань, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить керування, яке оркеструє джерела знань, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -169,7 +169,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Data%20Grid.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Data%20Grid.png" alt="Шар scaled processing units, кожна з яких з'єднана з node in-memory database через data replication engine, що спілкується з persistent database через readers і writers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Data%20Grid.png" alt="Шар масштабованих processing units, кожна з яких з'єднана з вузлом бази даних у пам'яті через рушій реплікації даних, що спілкується з постійною базою даних через readers і writers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -178,10 +178,10 @@
 Головні компоненти архітектури:
 
 - *Processing Units* — [*Services*](<Services>) з бізнес-логікою\. Може бути один клас *Processing Units*, через що *SBA* схожа на [*Pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \([*Shards*](<Shards>)\), або кілька класів, і тоді архітектура стає схожою на [*Microservices*](<Services#microservices>) зі *Shared Database*\.
-- *Data Grid* \(*Replicated Cache* \[[SAHP](<Books referenced#sahp>)\]\) — in-memory база даних на основі [*Mesh*](<Mesh>)\. Кожен node *Data Grid* colocated з одним екземпляром *Processing Unit*, надаючи останній дуже швидкий доступ до даних\. Зміни даних реплікуються по grid його віртуальним *Data Replication Engine*, який зазвичай реалізований кожним node grid\.
+- *Data Grid* \(*Replicated Cache* \[[SAHP](<Books referenced#sahp>)\]\) — база даних у пам'яті на основі [*Mesh*](<Mesh>)\. Кожен вузол *Data Grid* розміщений разом з одним екземпляром *Processing Unit*, надаючи останній дуже швидкий доступ до даних\. Зміни даних реплікуються по grid його віртуальним *Data Replication Engine*, який зазвичай реалізований кожним вузлом grid\.
 - *Persistent Database* — зовнішня база даних, яку *Data Grid* реплікує \(кешує\)\. Її схема інкапсульована в *Readers* і *Writers*\.
-- *Data Readers* — компоненти, що читають будь-які дані, недоступні в *Data Grid*, із *Persistent Database*\. У більшості випадків *Readers* використовуються під час старту системи, щоб завантажити весь вміст бази даних у пам'ять nodes\.
-- *Data Writers* — компоненти, що реплікують зміни, зроблені в *Data Grid*, до persistent storage, щоб гарантувати, що оновлення не загубляться, якщо систему вимкнуть\. Може бути пара *Reader* і *Writer* на клас *Processing Units* \(піддомен\) або глобальна пара, що обробляє всі read і write requests\.
+- *Data Readers* — компоненти, що читають будь-які дані, недоступні в *Data Grid*, із *Persistent Database*\. У більшості випадків *Readers* використовуються під час старту системи, щоб завантажити весь вміст бази даних у пам'ять вузлів\.
+- *Data Writers* — компоненти, що реплікують зміни, зроблені в *Data Grid*, до постійного сховища, щоб гарантувати, що оновлення не загубляться, якщо систему вимкнуть\. Може бути пара *Reader* і *Writer* на клас *Processing Units* \(піддомен\) або глобальна пара, що обробляє всі запити читання й запису\.
 
 
 *SBA* забезпечує майже ідеальну масштабованість \(висока пропускна здатність читання й запису, бо всі дані [кешовані](<Polyglot Persistence#database-cache-cache-aside>)\) та еластичність \(нові екземпляри *Processing Units* створюються й ініціалізуються дуже швидко, бо копіюють свої дані з уже запущених одиниць без потреби звертатися до *Persistent Database*\)\. Хоча для менших наборів даних уся база даних [реплікується](<Shards#persistent-copy-replica>) на кожен вузол grid \(*Replicated Cache* mode\), *Space\-Based Architecture* також дозволяє обробляти набори даних, що не вміщуються в пам'ять одного вузла, призначаючи кожному вузлу [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) набору даних \(*Distributed Cache* mode\)\.
@@ -189,8 +189,8 @@
 Недоліки цієї архітектури:
 
 - Структурна й операційна складність\.
-- Дуже базовий dictionary-like interface *tuple space* \(без joins або інших complex operations\)\.
-- Високий traffic для data replication між nodes\.
+- Дуже базовий словникоподібний інтерфейс *tuple space* \(без joins або інших складних операцій\)\.
+- Високий трафік для реплікації даних між вузлами\.
 - Колізії даних, якщо кілька клієнтів одночасно змінюють той самий фрагмент даних\.
 
 
@@ -204,7 +204,7 @@
 </a>
 </div>
 
-База даних, яка зберігає події \(*журнал подій* для міжсервісних подій, *сховище подій* для змін внутрішнього стану\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): виробник подій записує свої події в тему в repository, а споживачі подій отримують сповіщення, щойно з'являється новий запис\.
+База даних, яка зберігає події \(*журнал подій* для міжсервісних подій, *сховище подій* для змін внутрішнього стану\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): виробник подій записує свої події в тему в репозиторії, а споживачі подій отримують сповіщення, щойно з'являється новий запис\.
 
 <a id="inexact-stamp-coupling"></a>
 
@@ -212,17 +212,17 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png" alt="Повідомлення збирає частини даних, проходячи через pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Stamp%20Coupling.png" alt="Повідомлення збирає частини даних, проходячи через конвеєр." loading="lazy" width=100%/>
 </a>
 </div>
 
 *Stamp Coupling* \[[SAHP](<Books referenced#sahp>)\] трапляється, коли одна структура даних проходить через увесь [*Pipeline*](<Pipeline>), а окремі поля структури даних призначені для окремих кроків обробки \(як адміністративні офіси колись ставили rubber stamp на паперові документи, що проходили через них\)\.
 
-[*Хореографована*](<Choreography>) система без shared databases не має способу агрегувати дані, розкидані між її кількома сервісами\. Якщо нам потрібно зібрати все відоме про користувача або purchase, ми пропускаємо query message через систему, і кожен сервіс додає до нього все, що знає про subject \(так само як поштові відділення додають свої *stamps* до листа\)\. Уніфіковане повідомлення стає різновидом віртуального \(тимчасового\) *Shared Repository*, до якого сервіси \(*Content Enrichers* за \[[EIP](<Books referenced#eip>)\]\) записують\. Це також проявляється в залежностях: усі сервіси [залежать від формату query message](<Choreography#dependencies>), як залежали б від схеми *Shared Repository*, замість залежати один від одного, як зазвичай у *Pipelines*\.
+[*Хореографована*](<Choreography>) система без спільних баз даних не має способу агрегувати дані, розкидані між її кількома сервісами\. Якщо нам потрібно зібрати все відоме про користувача або покупку, ми пропускаємо повідомлення-запит через систему, і кожен сервіс додає до нього все, що знає про суб'єкт \(так само як поштові відділення додають свої *штампи* до листа\)\. Уніфіковане повідомлення стає різновидом віртуального \(тимчасового\) *Shared Repository*, до якого сервіси \(*Content Enrichers* за \[[EIP](<Books referenced#eip>)\]\) записують\. Це також проявляється в залежностях: усі сервіси [залежать від формату повідомлення-запиту](<Choreography#dependencies>), як залежали б від схеми *Shared Repository*, замість залежати один від одного, як зазвичай у *Pipelines*\.
 
 ## [Evolutions](<Evolutions of a Shared Repository>)
 
-Коли база даних з'являється, вона навряд чи зникне\. Я бачу [такі еволюції](<Evolutions of a Shared Repository>) для покращення продуктивності data layer:
+Коли база даних з'являється, вона навряд чи зникне\. Я бачу [такі еволюції](<Evolutions of a Shared Repository>) для покращення продуктивності шару даних:
 
 - [Shard](<Shards>) базу даних\.
 
