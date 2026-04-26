@@ -1,4 +1,4 @@
-Є кілька способів поліпшити продуктивність [*layered system*](<Layers>)\. Один із них ми вже [обговорили](<Evolutions of Shards that share data#use-space-based-architecture>) для [*Shards*](<Shards>):
+Є кілька способів поліпшити продуктивність [*шарової системи*](<Layers>)\. Один із них ми вже [обговорили](<Evolutions of Shards that share data#use-space-based-architecture>) для [*Shards*](<Shards>):
 
 - [*Space\-Based Architecture*](<Mesh#space-based-architecture>) розміщує базу даних і бізнес\-логіку поряд та динамічно масштабує їх обидві\.
 
@@ -22,7 +22,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Application і domain layers об'єднано." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20Merge.png" alt="Шари application і domain об'єднано." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -57,7 +57,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Application і domain layers зашарджено незалежно." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers_%20Shard.png" alt="Шари application і domain зашарджено незалежно." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -65,7 +65,7 @@
 
 <ins>Ціль</ins>: масштабувати систему\.
 
-<ins>Передумова</ins>: деякі шари [stateless](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) або обмежені [даними одного клієнта](<Shards#temporary-state-create-on-demand-actors>)\.
+<ins>Передумова</ins>: деякі шари [не мають стану](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) або обмежені [даними одного клієнта](<Shards#temporary-state-create-on-demand-actors>)\.
 
 Можна створити кілька екземплярів шарів; їхня кількість і розгортання можуть [відрізнятися від шару до шару](<Forces, asynchronicity, and distribution#distribution>)\. Це може працювати безшовно, якщо кожен екземпляр шару, що отримує подію, здатну запустити сценарій використання, знає екземпляр наступного шару, з яким треба взаємодіяти\. Інакше вам знадобиться *Load Balancer*\.
 
@@ -93,7 +93,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Database layer поділено на спеціалізовані бази даних, що дає Polyglot Persistence." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Polyglot%20Persistence.png" alt="Шар бази даних поділено на спеціалізовані бази даних, що дає Polyglot Persistence." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -103,9 +103,9 @@
 
 <ins>Передумова</ins>: є ізольовані сценарії використання для даних або їхніх підмножин\.
 
-Якщо ви відокремили *commands* \(запити запису\) від *queries* \(запити читання\), можна обслуговувати queries через [read\-only replicas](<Polyglot Persistence#read-only-replicas>) бази даних, а основну базу даних зарезервувати для commands\.
+Якщо ви відокремили *команди* \(запити запису\) від *запитів* \(запити читання\), можна обслуговувати запити через [read\-only replicas](<Polyglot Persistence#read-only-replicas>) бази даних, а основну базу даних зарезервувати для команд\.
 
-Якщо типи ваших даних або алгоритми обробки даних відрізняються, можна розгорнути кілька [specialized databases](<Polyglot Persistence#specialized-databases>), кожна з яких відповідає окремій підмножині ваших потреб\. Це дозволяє досягти найкращої продуктивності в дуже різних випадках\.
+Якщо типи ваших даних або алгоритми обробки даних відрізняються, можна розгорнути кілька [спеціалізованих баз даних](<Polyglot Persistence#specialized-databases>), кожна з яких відповідає окремій підмножині ваших потреб\. Це дозволяє досягти найкращої продуктивності в дуже різних випадках\.
 
 <ins>Переваги</ins>:
 
@@ -122,8 +122,8 @@
 
 <ins>Подальші кроки</ins>:
 
-- Обслуговуйте запити читання й запису різними backend згідно з [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
-- Розділіть backend на [*services*](<Services>), що відповідають уже відокремленим базам даних\.
+- Обслуговуйте запити читання й запису різними бекендами згідно з [*Command\-Query Responsibility Segregation \(CQRS\)*](<Layered Services#command-query-responsibility-segregation-cqrs>)\.
+- Розділіть бекенд на [*сервіси*](<Services>), що відповідають уже відокремленим базам даних\.
 
 
 | \<\< [Еволюції Layers, що допомагають великим проєктам](<Evolutions of Layers that help large projects>) | ^ [Еволюції архітектур](<Evolutions of architectures>) ^ | [Еволюції Layers для здобуття гнучкості](<Evolutions of Layers to gain flexibility>) \>\> |

@@ -12,7 +12,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png" alt="Monolith розділено на application, domain і database layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers.png" alt="Monolith розділено на шари application, domain і database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -22,7 +22,7 @@
 
 <ins>Передумова</ins>: є природний спосіб відокремити високорівневу логіку від низькорівневих деталей реалізації та залежностей\.
 
-Більшість систем типово застосовують *layering*, бо він дає багато гнучкості за дуже малу ціну\. [Поширені набори шарів](<Layers#examples>): [UI](<Layers#interface-api-or-ui>), [tasks](<Layers#application-use-cases-or-integration>) \(оркестрація\), [domain](<Layers#domain-business-rules-or-model>) \(детальні бізнес\-правила\) та infrastructure \(база даних і бібліотеки\) або frontend, backend і data\.
+Більшість систем типово застосовують *layering*, бо він дає багато гнучкості за дуже малу ціну\. [Поширені набори шарів](<Layers#examples>): [UI](<Layers#interface-api-or-ui>), [tasks](<Layers#application-use-cases-or-integration>) \(оркестрація\), [domain](<Layers#domain-business-rules-or-model>) \(детальні бізнес\-правила\) та інфраструктура \(база даних і бібліотеки\) або фронтенд, бекенд і дані\.
 
 <ins>Переваги</ins>:
 
@@ -65,7 +65,7 @@
 - Відома база даних точно буде надійнішою за будь\-яку внутрішню реалізацію\.
 - Багато баз даних надають сильно оптимізовані алгоритми для запитування даних\.
 - Для розгортання бази даних можна вибрати інше апаратне забезпечення\.
-- Ваш \(тепер stateless\) застосунок буде легко масштабувати\.
+- Ваш \(тепер без стану\) застосунок буде легко масштабувати\.
 
 
 <ins>Недоліки</ins>:
@@ -78,7 +78,7 @@
 
 <ins>Подальші кроки</ins>:
 
-- Розгорнути кілька [*instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) вашого застосунку за [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
+- Розгорнути кілька [*екземплярів*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) вашого застосунку за [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\.
 - Продовжити перехід до [*Layers*](<Layers>), відокремивши високорівневу й низькорівневу бізнес\-логіку\.
 - [*Polyglot Persistence*](<Polyglot Persistence>) поліпшує продуктивність шару даних\.
 - [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) пропускає запити читання й запису через окремі сервіси\.
@@ -166,16 +166,16 @@
 - Шар можна розділити на два шари\.
 - Можна додати базу даних\.
 - Кілька видів *Proxies* — нормально\.
-- Якщо у вас ще немає *orchestration layer*, можна додати його\.
+- Якщо у вас ще немає *шару оркестрації*, можна додати його\.
 
 
 Це були еволюції від *Layers* до [*Layers*](<Layers>)\.
 
-Інший набір еволюцій випливає з поділу одного або кількох *layers* на [*Services*](<Services>):
+Інший набір еволюцій випливає з поділу одного або кількох *шарів* на [*Services*](<Services>):
 
 - Поділ [*Proxy*](<Proxy>) та/або [*Orchestrator*](<Orchestrator>) дає [*Backends for Frontends*](<Backends for Frontends (BFF)>), де запити від кожного виду клієнта обробляє окремий компонент\.
 - Поділ шару з основною бізнес\-логікою дає [*Services*](<Services>), можливо доповнені шарами [*Middleware*](<Middleware>), [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), [*Proxies*](<Proxy>) та/або [*Orchestrator*](<Orchestrator>)\. Якщо всі інші шари лишаються монолітними, це [*Sandwich*](<Sandwich>)\.
-- Поділ *database layer* веде до [*Polyglot Persistence*](<Polyglot Persistence>) зі спеціалізованими сховищами\.
+- Поділ *шару бази даних* веде до [*Polyglot Persistence*](<Polyglot Persistence>) зі спеціалізованими сховищами\.
 - Якщо всі шари спільно мають вимір домену й розділені вздовж нього, виникають [*Layered Services*](<Layered Services>) \(або їхній підтип [*CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>)\)\.
 - Якщо кожен шар поділено вздовж власного домену, система слідує [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), побудованій навколо повторного використання компонентів\.
 - Нарешті, деякі домени підтримують [*Hierarchy*](<Hierarchy>) — деревоподібну архітектуру, де кожен шар бере на себе частину функціональності системи\.
@@ -191,7 +191,7 @@
 
 - Розподілені системи зазвичай дозволяють [масштабування](<Shards>) одного або кількох шарів\.
 - Шар може використовувати [*Plugins*](<Plugins>) для кращої налаштовуваності\.
-- UI та infrastructure layers можна розділити й абстрагувати за правилами [*Hexagonal Architecture*](<Hexagonal Architecture>) \(або її підтипу [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\)\.
+- UI та інфраструктурні шари можна розділити й абстрагувати за правилами [*Hexagonal Architecture*](<Hexagonal Architecture>) \(або її підтипу [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\)\.
 - Систему часто можна розширити [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>), що дає різновид [*Microkernel*](<Microkernel>)\.
 
 

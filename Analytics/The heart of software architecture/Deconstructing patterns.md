@@ -1,33 +1,33 @@
-Уявіть підземелля з драконами\. Воно складається із залів, з'єднаних тунелями\. Кожен зал *cohesive*\. Тунелі — вузькі інтерфейси, які *decouple* їх\. Зал аморфний: він може мати будь\-яку форму, але не може відкриватися до іншого залу інакше як через тунель — такі правила гри\. Тунелі одночасно обмежують свободу залів і з'єднують їх\.
+Уявіть підземелля з драконами\. Воно складається із залів, з'єднаних тунелями\. Кожен зал *згуртований*\. Тунелі — вузькі інтерфейси, які *розв'язують* їх\. Зал аморфний: він може мати будь\-яку форму, але не може відкриватися до іншого залу інакше як через тунель — такі правила гри\. Тунелі одночасно обмежують свободу залів і з'єднують їх\.
 
 ## Принципи SOLID
 
 Якщо *cohesion* і *decoupling* диктують архітектуру програмного забезпечення, вони мають проявлятися в її принципах\. Погляньмо на [SOLID](https://en.wikipedia.org/wiki/SOLID):
 
-- *Single responsibility principle*, також відомий як [*do one thing and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), — загальна порада тримати непов'язану функціональність decoupled\.
+- *Single responsibility principle*, також відомий як [*do one thing and do it well*](https://en.wikipedia.org/wiki/Unix_philosophy#Do_One_Thing_and_Do_It_Well), — загальна порада тримати непов'язану функціональність розв'язаною\.
 - *Open\-closed principle* і *Liskov substitution principle* відокремлюють логіку батьківського класу або код, що його використовує, відповідно від функціональності підкласів\.
 - *Interface segregation principle* відокремлює незалежні частини інтерфейсу об'єкта\.
 - *Dependency inversion principle* відокремлює користувачів об'єкта від його реалізації\.
 
 
-Майте на увазі, що кожен із цих принципів сам по собі передбачає decoupling, який не є безкоштовним: ваше програмне забезпечення може отримати забагато рухомих частин і строгих правил, щоб лишатися простим для читання й підтримки\.
+Майте на увазі, що кожен із цих принципів сам по собі передбачає розв'язування, яке не є безкоштовним: ваше програмне забезпечення може отримати забагато рухомих частин і строгих правил, щоб лишатися простим для читання й підтримки\.
 
-> Коли ми обираємо між cohesion і decoupling, ми обираємо між одним компонентом і парою компонентів, з'єднаних обмежувальним правилом\. Що більше decoupling, то більше компонентів і правил потрібно обробляти\. Рано чи пізно кількість окремих компонентів і правил перевантажить будь\-якого розробника\.
+> Коли ми обираємо між згуртованістю і розв'язуванням, ми обираємо між одним компонентом і парою компонентів, з'єднаних обмежувальним правилом\. Що більше розв'язування, то більше компонентів і правил потрібно обробляти\. Рано чи пізно кількість окремих компонентів і правил перевантажить будь\-якого розробника\.
 
 ## Патерни Gang of Four
 
-Тепер обговорімо щось практичніше, а саме \[[GoF](<Books referenced#gof>)\] [патерни](https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_type), які здаються винахідливими, але хакерськими способами переставити ролі у вашому коді\. Вони перевизначають звичайні правила OOP, що корисно, коли потрібна додаткова гнучкість\. Наприклад, *creational patterns* втручаються в зазвичай cohesive послідовність *select type – create – initialize – use* під час роботи з об'єктом\.
+Тепер обговорімо щось практичніше, а саме \[[GoF](<Books referenced#gof>)\] [патерни](https://en.wikipedia.org/wiki/Design_Patterns#Patterns_by_type), які здаються винахідливими, але хакерськими способами переставити ролі у вашому коді\. Вони перевизначають звичайні правила OOP, що корисно, коли потрібна додаткова гнучкість\. Наприклад, *creational patterns* втручаються в зазвичай згуртовану послідовність *select type – create – initialize – use* під час роботи з об'єктом\.
 
-Деякі patterns забезпечують базовий decoupling:
+Деякі патерни забезпечують базове розв'язування:
 
-- [*Adapter*](https://refactoring.guru/design-patterns/adapter) перекладає між двома interacting components, щоб вони могли еволюціонувати незалежно\.
+- [*Adapter*](https://refactoring.guru/design-patterns/adapter) перекладає між двома взаємодійними компонентами, щоб вони могли еволюціонувати незалежно\.
 - [*Observer*](https://refactoring.guru/design-patterns/observer) відокремлює подію від реакцій, які вона спричиняє, реєструючи обробники під час виконання\.
 - [*Chain of Responsibility*](https://refactoring.guru/design-patterns/chain-of-responsibility) відокремлює виклик методу від виконання методу\. Виклик методу об'єкта клієнтом запускає відповідний метод іншого об'єкта\.
 
 
 Інші розбивають функціональність або дані класу на дві чи більше частин і жонглюють ними під час виконання:
 
-- [*Proxy*](https://refactoring.guru/design-patterns/proxy) відокремлює представлення об'єкта від реалізації, уможливлюючи lazy loading або remote access\.
+- [*Proxy*](https://refactoring.guru/design-patterns/proxy) відокремлює представлення об'єкта від реалізації, уможливлюючи ліниве завантаження або віддалений доступ\.
 - [*Flyweight*](https://refactoring.guru/design-patterns/flyweight) відокремлює незмінні дані\-члени класу, щоб економити пам'ять через об'єднання кількох екземплярів ідентичних даних\.
 - [*Strategy*](https://refactoring.guru/design-patterns/strategy) і [*Decorator*](https://refactoring.guru/design-patterns/decorator) відокремлюють вимір функціональності об'єкта, щоб дозволити зміни під час виконання або композицію поведінки об'єкта відповідно\.
 - [*State*](https://refactoring.guru/design-patterns/state) розділяє поведінку об'єкта на кілька класів на основі стану об'єкта\.
@@ -41,7 +41,7 @@
 - [*Command*](https://refactoring.guru/design-patterns/command) збирає всі дані, потрібні для виклику методу\.
 - [*Mediator*](https://refactoring.guru/design-patterns/mediator) — згуртована реалізація сценаріїв використання з кількома об'єктами\.
 - [*Composite*](https://refactoring.guru/design-patterns/composite) і [*Facade*](https://refactoring.guru/design-patterns/facade) представляють кілька об'єктів як згуртовану сутність\. *Composite* транслює виклик до свого інтерфейсу кожному об'єкту, який містить, тоді як *Facade* [оркеструє](<Orchestration>) загорнуту підсистему\.
-- [*Abstract Factory*](https://refactoring.guru/design-patterns/abstract-factory) і [*Builder*](https://refactoring.guru/design-patterns/builder) інкапсулюють *type selection* і *initialization* для кількох пов'язаних ієрархій, щоб клієнтський код отримував об'єкти з набору узгоджених типів\. Крім того, *Builder* перехресно зв'язує створені об'єкти у згуртовану підсистему, яка повертається клієнту *builder* як ціле\.
+- [*Abstract Factory*](https://refactoring.guru/design-patterns/abstract-factory) і [*Builder*](https://refactoring.guru/design-patterns/builder) інкапсулюють *вибір типу* і *ініціалізацію* для кількох пов'язаних ієрархій, щоб клієнтський код отримував об'єкти з набору узгоджених типів\. Крім того, *Builder* перехресно зв'язує створені об'єкти у згуртовану підсистему, яка повертається клієнту *builder* як ціле\.
 
 
 Решта патернів вибирає аспект або два поведінки об'єкта і переносить їх в інше місце:
@@ -49,12 +49,12 @@
 - [*Iterator*](https://refactoring.guru/design-patterns/iterator) переносить код обходу елементів контейнера з клієнтів контейнера в реалізацію контейнера, відокремлюючи його клієнтів від алгоритму ітерації\.
 - [*Visitor*](https://refactoring.guru/design-patterns/visitor) збирає дії, які клієнт має виконати над кожним видом об'єктів в ієрархії, відокремлюючи їх від класів, що утворюють ієрархію\.
 - *Interpreter* відокремлює клієнтські сценарії від решти системи, записуючи їх спеціальною мовою і запускаючи в захищеному середовищі\.
-- [*Prototype*](https://refactoring.guru/design-patterns/prototype) зв'язує *type selection* і *initialization* разом та відокремлює їх від *creation* об'єкта\.
-- [*Singleton*](https://refactoring.guru/design-patterns/singleton) зв'язує *creation* і *initialization* глобального об'єкта з кожним викликом його методів\.
-- [*Factory Method*](https://refactoring.guru/design-patterns/factory-method) відокремлює *initialization* від *type selection* і приховує обидва від користувачів класу\.
+- [*Prototype*](https://refactoring.guru/design-patterns/prototype) зв'язує *вибір типу* і *ініціалізацію* разом та відокремлює їх від *створення* об'єкта\.
+- [*Singleton*](https://refactoring.guru/design-patterns/singleton) зв'язує *створення* і *ініціалізацію* глобального об'єкта з кожним викликом його методів\.
+- [*Factory Method*](https://refactoring.guru/design-patterns/factory-method) відокремлює *ініціалізацію* від *вибору типу* і приховує обидва від користувачів класу\.
 
 
-Як бачимо, кожен патерн \[[GoF](<Books referenced#gof>)\] зводиться до зв'язування \(роблення *cohesive*\) та/або розділення \(*decoupling*\) певної функціональності або відповідальностей\.
+Як бачимо, кожен патерн \[[GoF](<Books referenced#gof>)\] зводиться до зв'язування \(роблення *згуртованим*\) та/або розділення \(*розв'язування*\) певної функціональності або відповідальностей\.
 
 ## Архітектурні метапатерни
 
@@ -62,13 +62,13 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Діаграми Monolith, Shards, Layers, Services і Pipeline з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Basic.png" alt="Діаграми Monolith, Shards, Layers, Services і Pipeline з виділеними згуртованими й розв'язаними компонентами." loading="lazy" width=100%/>
 </a>
 </div>
 
 [Базові архітектури](<Basic metapatterns>):
 
-- [*Monolith*](<Monolith>) тримає все разом для quick and dirty проєктів:
+- [*Monolith*](<Monolith>) тримає все разом для швидких і брудних проєктів:
   - Повна *cohesiveness* дає низьку latency, економну продуктивність і просте налагодження\.
 - [*Shards*](<Shards>) нарізають великомасштабний застосунок на кілька екземплярів:
   - *Decoupling* екземплярів уможливлює масштабування, але жертвує консистентністю спільних даних\.
@@ -77,7 +77,7 @@
   - *Decoupled* шари можуть відрізнятися технологіями й властивостями, але дещо повільніші й важкі для глибокого налагодження\.
 - [*Services*](<Services>) ділять складну систему на піддомени:
   - *Cohesiveness* сервісу тримає його простим і ефективним, коли йому не треба радитися з іншими сервісами\.
-  - *Decoupling* дозволяє розробку більших codebases кількома спеціалізованими командами, але глобальні сценарії використання стають складними\.
+  - *Decoupling* дозволяє розробку більших кодових баз кількома спеціалізованими командами, але глобальні сценарії використання стають складними\.
 - [*Pipeline*](<Pipeline>) розділяє обробку даних на самодостатні кроки:
   - *Decoupling* спрощує перекомпонування або розширення системи, але збільшує latency\.
 
