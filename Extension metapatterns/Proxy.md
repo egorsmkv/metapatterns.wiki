@@ -96,7 +96,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png" alt="Full proxy mediates усі повідомлення між клієнтом і сервером." loading="lazy" width=94%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Full%20Proxy.png" alt="Full proxy опосередковує всі повідомлення між клієнтом і сервером." loading="lazy" width=94%/>
 </a>
 </div>
 

@@ -422,7 +422,7 @@ Layering дає всі переваги патерна [*Layers*](<Layers>), в�
 
 Найпоширеніші модифікації системи *Services* залучають додаткові system\-wide layers, які компенсують нездатність services [спільно використовувати](<Sharing functionality or data among services>) щось між собою:
 
-- [*Middleware*](<Middleware>) відстежує всі розгорнуті service instances\. Він mediates комунікацію між ними й може керувати scaling та failure recovery\.
+- [*Middleware*](<Middleware>) відстежує всі розгорнуті service instances\. Він опосередковує комунікацію між ними й може керувати scaling та failure recovery\.
 
 
 <div align="center">

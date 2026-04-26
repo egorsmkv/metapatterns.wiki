@@ -123,7 +123,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="Orchestrator mediates кожен запит від кожного клієнта." loading="lazy" width=90%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Closed.png" alt="Orchestrator опосередковує кожен запит від кожного клієнта." loading="lazy" width=90%/>
 </a>
 </div>
 
@@ -135,7 +135,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="Orchestrator mediates багатокроковий клієнтський запит, але прозорий для простіших запитів." loading="lazy" width=92%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Orchestrator%20-%20Open.png" alt="Orchestrator опосередковує багатокроковий клієнтський запит, але прозорий для простіших запитів." loading="lazy" width=92%/>
 </a>
 </div>
 
@@ -375,7 +375,7 @@ High load systems також потребують кількох екземпл�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus розташований між fragmented task і entity layers Service-Oriented Architecture. Він mediates усі calls і messages між компонентами системи." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Enterprise%20Service%20Bus.png" alt="Enterprise Service Bus розташований між fragmented task і entity layers Service-Oriented Architecture. Він опосередковує всі calls і messages між компонентами системи." loading="lazy" width=100%/>
 </a>
 </div>
 

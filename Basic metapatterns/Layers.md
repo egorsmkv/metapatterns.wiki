@@ -326,7 +326,7 @@ Interface layer може містити кілька компонентів \(se
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png" alt="Діаграми Services, Service-Oriented Architecture і Microservices with sidecars, з components, що несуть generic code, виділеними." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Generic%20Code%20-%20Derived.png" alt="Діаграми Services, Service-Oriented Architecture і Microservices із sidecars, з components, що несуть generic code, виділеними." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -490,7 +490,7 @@ Layers мають недоліки, які можуть змусити сист�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Діаграма викликів у layered system. Один request від client перекладається Orchestrator на кілька calls до lower layers." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Layers/Layers%20to%20Layers.png" alt="Діаграма викликів у layered system. Один request від client перекладається Orchestrator на кілька викликів до lower layers." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -589,7 +589,7 @@ Layers мають недоліки, які можуть змусити сист�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Діаграми Layers with plugins, Layers with scripts і Hexagonal Architecture з layered core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Layers%20-%20Further%202.png" alt="Діаграми Layers із plugins, Layers із scripts і Hexagonal Architecture з layered core." loading="lazy" width=100%/>
 </a>
 </div>
 

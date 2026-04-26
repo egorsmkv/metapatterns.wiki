@@ -6,7 +6,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Chart показує, що unstructured code є найменш болючим рішенням для tiny project, тоді як щось велике нестерпне, якщо не decomposed into services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Pain.png" alt="Chart показує, що unstructured code є найменш болючим рішенням для tiny project, тоді як щось велике нестерпне, якщо не розкласти на services." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -335,7 +335,7 @@ Simulation працює кроками\. Кожен крок складаєть�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Orchestrator додано до monolithic system, що дозволяє higher-level client requests." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Orchestrator додано до monolithic system, що дозволяє вищорівневі клієнтські запити." loading="lazy" width=100%/>
 </a>
 </div>
 

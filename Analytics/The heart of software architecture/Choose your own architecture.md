@@ -60,7 +60,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Діаграми stateless instances with load balancer and shared database, shards behind sharding proxy, and replicas behind load balancer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png" alt="Діаграми stateless instances з load balancer і shared database, shards за sharding proxy і replicas за load balancer." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@ Fault tolerance потребує [*replicas*](<Shards#persistent-copy-replica>) 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Діаграми whole-system replicas of Services with API Gateway, actors running in distributed framework, and peer-to-peer mesh." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png" alt="Діаграми реплік усієї системи Services з API Gateway, actors, що працюють у distributed framework, і peer-to-peer mesh." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -97,7 +97,7 @@ Low latency змушує розміщувати спрощену логіку п
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Shortcuts in control flow of Model-View-Presenter, Model-View-Controller, Layers optimized through business logic injection, and Top-Down Hierarchy in control system." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-5.png" alt="Скорочення в control flow Model-View-Presenter, Model-View-Controller, Layers, оптимізованих через ін'єкцію бізнес-логіки, і Top-Down Hierarchy у control system." loading="lazy" width=100%/>
 </a>
 </div>
 
