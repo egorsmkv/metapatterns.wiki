@@ -175,7 +175,7 @@
 Нарешті, *Proxy* може бути co-located із клієнтами компонента, стаючи *Ambassador* \[[DDS](<Books referenced#dds>)\]\. Його сценарії використання включають:
 
 - Low-latency системи зі [stateful *shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>): кожен клієнт має звертатися до shard, який має його дані, і *Proxy* знає, як його обрати\.
-- [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver), що допомагають client applications використовувати оптимізований або secure protocol\.
+- [*Adapters*](#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver), що допомагають клієнтським застосункам використовувати оптимізований або secure protocol\.
 
 
 Зокрема, [*Plugin*](<Plugins>) може діяти як *Ambassador* для своєї origin subsystem\. Він ухвалює локальні рішення в деяких сценаріях, тоді як інші змушують його спілкуватися із сервісом, який він представляє\. Див\. [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\.

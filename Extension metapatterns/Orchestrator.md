@@ -90,8 +90,8 @@
 *Orchestrators* <ins>провалюються</ins> у:
 
 - *Величезних проєктах\.* Принаймні один аспект складності почне боліти\. Або кількість піддоменних сервісів і розмір їхніх API зроблять неможливим для програміста *Orchestrator* знайти правильні методи для виклику, або сам *Orchestrator* стане некерованим через кількість і довжину своїх сценаріїв використання\. Це можна вирішити, поділивши *Orchestrator* на шар сервісів \(що дає [*Backends for Frontends*](<Backends for Frontends (BFF)>) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\) чи на кілька шарів \(часто отримуючи [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\)\. Також можна піти до [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), бо вона має більш fine-grained компоненти\.
-- *Малих проєктах*\. Накладні витрати реалізації на визначення й стабілізацію service APIs і performance penalty додаткового network hop можуть переважити додаткову гнучкість від наявності *Orchestrator* як окремого системного компонента\.
-- *Low latency*\. Будь-який системний сценарій використання робитиме кілька викликів між application \(*Orchestrator*\) і сервісами, де кожна взаємодія додає затримку\.
+- *Малих проєктах*\. Накладні витрати реалізації на визначення й стабілізацію service APIs і штраф продуктивності від додаткового network hop можуть переважити додаткову гнучкість від наявності *Orchestrator* як окремого системного компонента\.
+- *Low latency*\. Будь-який системний сценарій використання робитиме кілька викликів між застосунком \(*Orchestrator*\) і сервісами, де кожна взаємодія додає затримку\.
 
 
 <a id="relations"></a>
@@ -142,7 +142,7 @@
 *Open Orchestrator* реалізує підмножину системних сценаріїв, які потребують strict data consistency, тоді як менш вимогливі запити йдуть від клієнтів напряму до нижчих сервісів, що покладаються на [*хореографію*](<Choreography>) або [*спільні дані*](<Shared data>) для комунікації\. Така система жертвує ясністю дизайну, щоб уникнути частини недоліків і *хореографії*, і *оркестрації*:
 
 - Команда розробки orchestrator, яка може бути перевантажена або повільно реагувати, не залучена до реалізації більшості сценаріїв використання\.
-- Більшість сценаріїв використання уникає performance penalty, спричиненого orchestration\.
+- Більшість сценаріїв використання уникає штрафу продуктивності, спричиненого orchestration\.
 - Відмова *Orchestrator* не вимикає всю систему\.
 - Relaxed *Orchestrator* усе ще дозволяє synchronized changes даних у кількох сервісах, чого доволі важко досягти з choreography\.
 
@@ -351,7 +351,7 @@ High load systems також потребують кількох екземпл�
 </a>
 </div>
 
-*API Gateway* \[[MP](<Books referenced#mp>)\] — компонент, який обробляє клієнтські запити \(і інкапсулює реалізацію client protocol\(s\)\) як [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(різновид [*Proxy*](<Proxy>)\), але також ділить кожен клієнтський запит на кілька запитів до внутрішніх сервісів як *API Composer* або *Process Manager* \(які є *Orchestrators*\)\. Це поширений патерн для backend solutions, бо він надає всі засоби ізолювати стабільне ядро реалізації системи від її мінливих клієнтів\. Зазвичай сторонній framework реалізує й colocates обидва його аспекти, а саме *Proxy* і *Orchestrator*, спрощуючи deployment і покращуючи latency\.
+*API Gateway* \[[MP](<Books referenced#mp>)\] — компонент, який обробляє клієнтські запити \(і інкапсулює реалізацію client protocol\(s\)\) як [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(різновид [*Proxy*](<Proxy>)\), але також ділить кожен клієнтський запит на кілька запитів до внутрішніх сервісів як *API Composer* або *Process Manager* \(які є *Orchestrators*\)\. Це поширений патерн для backend-рішень, бо він надає всі засоби ізолювати стабільне ядро реалізації системи від її мінливих клієнтів\. Зазвичай сторонній framework реалізує й розміщує разом обидва його аспекти, а саме *Proxy* і *Orchestrator*, спрощуючи розгортання і покращуючи latency\.
 
 Приклад: докладна стаття від [Microsoft](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway)\.
 

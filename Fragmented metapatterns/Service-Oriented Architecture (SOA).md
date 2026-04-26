@@ -24,7 +24,7 @@
 
 *Service\-Oriented Architecture* виглядає як [застосування modular або object\-oriented design](https://www.uber.com/en-UA/blog/microservice-architecture/) з подальшим розподілом отриманих компонентів мережею\. Система зазвичай містить три \(рідко чотири\) [*layers*](<Layers>) [*services*](<Services>), де кожен сервіс має доступ до всіх сервісів під ним \(а іноді й до деяких у своєму шарі\)\. Сервіси лишаються малими, але зі зростанням їхньої кількості стає важко пам'ятати всі доступні API methods і contracts, які високорівневий компонент міг би використати\. Інша проблема походить з ідеї reusable components: кілька застосунків, написаних для різних клієнтів із різними workflows, вимагають, щоб той самий сервіс поводився \(ледь\) по\-різному, або роздуваючи його API, або погіршуючи його зручність \(що означає, що до системи, ймовірно, додадуть новий customized duplicate service\)\. Сценарії використання повільні, бо між сервісами багато комунікації мережею\. Команди взаємозалежні, бо будь\-який сценарій використання залучає багато сервісів, кожним із яких володіє інша команда\. Тестованість погана, бо є забагато рухомих \(і незалежно оновлюваних\!\) частин\. Фундаментальна ідея повторного використання сервісів провалилася на практиці, але її дочірня архітектура, *SOA*, досі виживає в історичних середовищах\.
 
-Хоча *SOA* втратила прихильність і рідко трапляється в сучасних проєктах, її можуть невдовзі воскресити low\-code і no\-code фреймворки для serverless systems \(наприклад, [*Nanoservices*](<Services#single-function-faas-nanoservices>)\): у неї все готово - code reuse, granular deployment і elastic scaling\.
+Хоча *SOA* втратила прихильність і рідко трапляється в сучасних проєктах, її можуть невдовзі воскресити low\-code і no\-code фреймворки для serverless systems \(наприклад, [*Nanoservices*](<Services#single-function-faas-nanoservices>)\): у неї все готово - повторне використання коду, гранулярне розгортання й еластичне масштабування\.
 
 <a id="performance"></a>
 
@@ -143,7 +143,7 @@ Uber *DOMA* також [інтенсивно використовує](https://w
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="User applications працюють поверх system-wide Virtual Functional Bus, який комунікує з різними services, що працюють на різних chips у системі." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="Користувацькі застосунки працюють поверх system-wide Virtual Functional Bus, який комунікує з різними services, що працюють на різних chips у системі." loading="lazy" width=100%/>
 </a>
 </div>
 

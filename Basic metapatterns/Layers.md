@@ -155,7 +155,7 @@ Layer може бути *closed* \(*strict*\) або *open* \(*relaxed*\)\. Laye
 
 ### Synchronous layers, Layered Monolith
 
-Спочатку ви відокремлюєте high\-level logic від low\-level implementation details\. Потім малюєте інтерфейси між ними\. Layers усе ще викликатимуть один одного напряму, але код принаймні впорядковано в певну структуру, і тепер можна залучити дві\-три dedicated teams, по одній на layer\. Ціна низька: новостворені інтерфейси заважатимуть aggressive performance optimization\.
+Спочатку ви відокремлюєте high\-level logic від low\-level implementation details\. Потім малюєте інтерфейси між ними\. Layers усе ще викликатимуть один одного напряму, але код принаймні впорядковано в певну структуру, і тепер можна залучити дві\-три виділені команди, по одній на layer\. Ціна низька: новостворені інтерфейси заважатимуть агресивній оптимізації продуктивності\.
 
 | *Переваги* | *Недоліки* |
 | --- | --- |
@@ -180,7 +180,7 @@ Layer може бути *closed* \(*strict*\) або *open* \(*relaxed*\)\. Laye
 | --- | --- |
 | Структурований код | Немає можливостей optimization |
 | Дві або три команди | Проблемне налагодження |
-| Layers можуть відрізнятися latency | Деякий performance penalty |
+| Layers можуть відрізнятися latency | Деякий штраф продуктивності |
 | Layers можуть відрізнятися technologies | Потрібно вирішити error recovery |
 | Layers розгортаються незалежно |  |
 | Software security isolation |  |
@@ -195,7 +195,7 @@ Layer може бути *closed* \(*strict*\) або *open* \(*relaxed*\)\. Laye
 | --- | --- |
 | Структурований код | Немає можливостей optimization |
 | Дві або три команди | Ще гірше налагодження |
-| Layers можуть відрізнятися latency | Чіткий performance penalty |
+| Layers можуть відрізнятися latency | Чіткий штраф продуктивності |
 | Layers можуть відрізнятися technologies | Потрібно вирішити error recovery |
 | Layers розгортаються незалежно |  |
 | Повна security isolation |  |

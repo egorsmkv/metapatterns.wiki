@@ -200,11 +200,11 @@ Non-transactional розподілені бази даних можуть бут
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png" alt="Сервіс публікує повідомлення в shared event log, який і persists повідомлення до shared event store, і forwards повідомлення іншим сервісам." loading="lazy" width=95%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Shared%20Database%20-%20Event%20Log.png" alt="Сервіс публікує повідомлення в shared event log, який і зберігає повідомлення до shared event store, і пересилає повідомлення іншим сервісам." loading="lazy" width=95%/>
 </a>
 </div>
 
-База даних, яка зберігає події \(*event log* для interservice events, *event store* для internal state changes\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): event producer записує свої події в topic у repository, а event consumers отримують notification, щойно з'являється новий запис\.
+База даних, яка зберігає події \(*event log* для interservice events, *event store* для internal state changes\), [може використовуватися](<Shared data#messaging>) як [*Middleware*](<Middleware>): event producer записує свої події в topic у repository, а event consumers отримують сповіщення, щойно з'являється новий запис\.
 
 <a id="inexact-stamp-coupling"></a>
 

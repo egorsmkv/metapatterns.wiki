@@ -232,7 +232,7 @@
 
 Реплікація [*доменного*](<Layers#domain-business-rules-or-model>) [*tier*](<Layers#distributed-tiers>) системи вздовж осі [*sharding*](<Metapatterns#the-system-of-coordinates>) також приводить до *Sandwich*-подібної топології, хоча зі зміненими властивостями: якщо поділ початкового *Sandwich* вздовж осі [*subdomain*](<Metapatterns#the-system-of-coordinates>) дозволяє розробку кількома командами й легку інтеграцію нової функціональності, то реплікація вздовж осі *sharding* лише спрощує додавання або видалення екземплярів середнього tier у міру зміни навантаження системи\.
 
-*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] — загальна назва для запуску кількох екземплярів stateless сервісу, які [*спільно використовують базу даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і працюють під [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) — синонім схожого setup від cloud computing providers \(див\. [*Nanoservices*](#nanoservices)\)\.
+*Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\] — загальна назва для запуску кількох екземплярів stateless сервісу, які [*спільно використовують базу даних*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) і працюють під [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>)\. [*Lambdas*](https://jesseduffield.com/Notes-On-Lambda/) — синонім схожої конфігурації від провайдерів cloud computing \(див\. [*Nanoservices*](#nanoservices)\)\.
 
 ## Еволюції
 
