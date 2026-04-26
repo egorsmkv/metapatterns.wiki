@@ -20,7 +20,7 @@
 
 Помітні особливості *Layered Services* включають:
 
-- Незалежне масштабування шарів сервісів\. Поширено мати кілька [екземплярів](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(кількість яких відрізняється від сервісу до сервісу й динамічно змінюється під навантаженням\) шарів, що містять бізнес\-логіку, тоді як відповідні data layers \(бази даних\) обмежені одним екземпляром\.
+- Незалежне масштабування шарів сервісів\. Поширено мати кілька [екземплярів](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) \(кількість яких відрізняється від сервісу до сервісу й динамічно змінюється під навантаженням\) шарів, що містять бізнес\-логіку, тоді як відповідні шари даних \(бази даних\) обмежені одним екземпляром\.
 
 
 <div align="center">
@@ -45,7 +45,7 @@
 *Layered Services* відрізняються кількістю [шарів](<Layers>) і шаром, через який комунікують [сервіси](<Services>):
 
 - У [*Orchestrated Three\-Layered Services*](#orchestrated-three-layered-services) application layer будь\-якого сервісу може викликати той самий шар в інших сервісах\.
-- У [*Choreographed Two\-Layered Services*](#choreographed-two-layered-services) domain layers сервісів збираються в *Pipeline*\.
+- У [*Choreographed Two\-Layered Services*](#choreographed-two-layered-services) доменні шари сервісів збираються в *Pipeline*\.
 - [*Command Query Responsibility Segregation*](#command-query-responsibility-segregation-cqrs) транслює зміни з транзакційної бази даних до аналітичної\.
 
 
@@ -138,7 +138,7 @@
 </a>
 </div>
 
-Якщо немає [*оркестрації*](<Orchestration>), немає ролі для [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Хореографовані*](<Choreography>) системи складаються з сервісів, що реалізують окремі кроки обробки запиту\. Послідовність дій \(*integration logic*\), яку three\-layered systems розміщували в [*Orchestrators*](<Orchestrator>), тепер переходить у граф *event channels* між сервісами\. Це означає, що при хореографії високорівнева частина бізнес\-логіки \(сценарії використання\) існує поза кодом складових сервісів\.
+Якщо немає [*оркестрації*](<Orchestration>), немає ролі для [*application* layer](<Layers#application-use-cases-or-integration>)\. [*Хореографовані*](<Choreography>) системи складаються з сервісів, що реалізують окремі кроки обробки запиту\. Послідовність дій \(*інтеграційна логіка*\), яку three\-layered systems розміщували в [*Orchestrators*](<Orchestrator>), тепер переходить у граф *event channels* між сервісами\. Це означає, що при хореографії високорівнева частина бізнес\-логіки \(сценарії використання\) існує поза кодом складових сервісів\.
 
 ### Залежності
 
@@ -195,7 +195,7 @@
 </a>
 </div>
 
-*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] - це, по суті, поділ [шаруватого](<Layers>) застосунку або сервісу на два \(рідко більше\) [сервіси](<Services>), один із яких відповідає за доступ на запис \(обробку *commands*\) до доменних даних, тоді як інший або інші відповідають за доступ на читання \(*queries*\), тим самим [створюючи](<Pipelines in architectural patterns>) data [*pipeline*](<Pipeline>) \(див\. діаграму нижче\)\. Така архітектура має сенс, коли операції запису й читання не спираються на спільне бачення \(*model*\) домену: наприклад, записи є окремими змінами \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\), що потребують перехресних перевірок і валідації input, тоді як читання показують агреговані дані \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) і можуть довго виконуватися \(тобто [*forces*](<Forces, asynchronicity, and distribution>) для шляхів читання й запису відрізняються\)\. Якщо в коді немає чого спільно використовувати, чому б не розділити реалізації?
+*Command Query Responsibility Segregation* \(*CQRS*\) \[[MP](<Books referenced#mp>), [LDDD](<Books referenced#lddd>)\] - це, по суті, поділ [шаруватого](<Layers>) застосунку або сервісу на два \(рідко більше\) [сервіси](<Services>), один із яких відповідає за доступ на запис \(обробку *commands*\) до доменних даних, тоді як інший або інші відповідають за доступ на читання \(*queries*\), тим самим [створюючи](<Pipelines in architectural patterns>) data [*pipeline*](<Pipeline>) \(див\. діаграму нижче\)\. Така архітектура має сенс, коли операції запису й читання не спираються на спільне бачення \(*model*\) домену: наприклад, записи є окремими змінами \([*OLTP*](https://en.wikipedia.org/wiki/Online_transaction_processing)\), що потребують перехресних перевірок і валідації вводу, тоді як читання показують агреговані дані \([*OLAP*](https://en.wikipedia.org/wiki/Online_analytical_processing)\) і можуть довго виконуватися \(тобто [*forces*](<Forces, asynchronicity, and distribution>) для шляхів читання й запису відрізняються\)\. Якщо в коді немає чого спільно використовувати, чому б не розділити реалізації?
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/CQRS%20-%20pipeline%20view.png">
@@ -203,7 +203,7 @@
 </a>
 </div>
 
-Цей поділ приносить переваги й недоліки [*Services*](<Services>): commands і queries можуть відрізнятися технологіями \(зокрема схемами баз даних або навіть типами\), силами й командами ціною [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(затримки реплікації бази даних\) і зростання складності системи\. Крім того, для read\-heavy застосунків read database\(s\) легко масштабувати\.
+Цей поділ приносить переваги й недоліки [*Services*](<Services>): commands і queries можуть відрізнятися технологіями \(зокрема схемами баз даних або навіть типами\), силами й командами ціною [consistency](https://en.wikipedia.org/wiki/Eventual_consistency) \(затримки реплікації бази даних\) і зростання складності системи\. Крім того, для застосунків з інтенсивним читанням бази даних читання легко масштабувати\.
 
 *CQRS* має кілька варіацій:
 

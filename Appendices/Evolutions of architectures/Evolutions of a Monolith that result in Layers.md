@@ -1,6 +1,6 @@
 Інший недолік [*Monolith*](<Monolith>) — його… е-е… монолітність\. Увесь застосунок виставляє єдиний набір якостей, і всі його частини \(якщо вони взагалі виникають\) розгортаються разом\. Однак життя винагороджує гнучкість: частинам системи може бути корисно бути написаними різними мовами й стилями, розгортатися з різною частотою та обсягом тестування, іноді на специфічне апаратне забезпечення або пристрої кінцевих користувачів\. Вони також можуть потребувати [різної безпеки й масштабованості](<Forces, asynchronicity, and distribution#distribution>)\. Зустрічайте [*Layers*](<Layers>) — поділ за *рівнем абстрактності*:
 
-- Більшість *Monoliths* можна розділити на три або чотири [*layers*](<Layers>)\.
+- Більшість *Monoliths* можна розділити на три або чотири [*шари*](<Layers>)\.
 - Базу даних часто відокремлюють від основного застосунку\.
 - [*Proxies*](<Proxy>) \(наприклад [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>)\) — поширені доповнення до системи\.
 - [*Orchestrator*](<Orchestrator>) додає шар непрямості, щоб спростити API системи для її клієнтів\.
@@ -30,9 +30,9 @@
 - Шари можуть відрізнятися практично будь\-якою якістю:
   - Вони розгортаються й масштабуються незалежно\.
   - Вони можуть працювати на різному апаратному забезпеченні, включно з клієнтськими пристроями\.
-  - Вони можуть відрізнятися мовою програмування, парадигмою й release cycle\.
+  - Вони можуть відрізнятися мовою програмування, парадигмою й циклом релізів\.
 - Більшість змін ізольовано в одному шарі\.
-- Layering відкриває шлях до багатьох еволюцій системи\.
+- *Layering* відкриває шлях до багатьох еволюцій системи\.
 - Код [стає легше читати](<Modules and complexity>)\.
 
 
@@ -48,17 +48,17 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Дані monolithic system перенесено до database, залишивши бізнес-логіку stateless." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Database.png" alt="Дані монолітної системи перенесено до бази даних, залишивши бізнес-логіку без стану." loading="lazy" width=100%/>
 </a>
 </div>
 
 <ins>Патерни</ins>: [Layers](<Layers>), [Shared Database](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) \([Shared Repository](<Shared Repository>)\)\.
 
-<ins>Ціль</ins>: уникнути реалізації datastore\.
+<ins>Ціль</ins>: уникнути реалізації сховища даних\.
 
 <ins>Передумова</ins>: системі потрібно запитувати \(можливо, також зберігати\) великий обсяг даних\.
 
-Datastore нетривіально реалізувати\. Звичайні файли добрі для малих обсягів даних, але коли ваші потреби ростуть, має рости й ваша технологія\. Розгорніть базу даних\.
+Сховище даних нетривіально реалізувати\. Звичайні файли добрі для малих обсягів даних, але коли ваші потреби ростуть, має рости й ваша технологія\. Розгорніть базу даних\.
 
 <ins>Переваги</ins>:
 
@@ -130,7 +130,7 @@ Datastore нетривіально реалізувати\. Звичайні ф�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Orchestrator додано до monolithic system, що дозволяє вищорівневі клієнтські запити." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20add%20Orchestrator.png" alt="Orchestrator додано до монолітної системи, що дозволяє вищорівневі клієнтські запити." loading="lazy" width=100%/>
 </a>
 </div>
 

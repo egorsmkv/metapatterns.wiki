@@ -18,7 +18,7 @@
 </a>
 </div>
 
-Коли щось уже працює, можна почати осмислювати правила й код, який ви написали\. Що куди належить, що може змінюватися, які тести знадобляться? У цей момент ви чітко бачите рівні абстрактності: високорівневу [*application*](<Layers#application-use-cases-or-integration>) \(*integration*, *orchestration*\) logic, нижчорівневі [*domain*](<Layers#domain-business-rules-or-model>) \(business\) rules і узагальнену *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Тепер, коли ви краще знаєте «що» і «як», ви ділите код \(старий або переписаний з нуля\) на [*Layers*](<Layers>) або [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб зробити його структурованим і гнучким, усе ще без важких накладних витрат розробки, спричинених інтерфейсами між піддоменами\.
+Коли щось уже працює, можна почати осмислювати правила й код, який ви написали\. Що куди належить, що може змінюватися, які тести знадобляться? У цей момент ви чітко бачите рівні абстрактності: високорівневу [*application*](<Layers#application-use-cases-or-integration>) \(*integration*, *orchestration*\) логіку, нижчорівневі [*domain*](<Layers#domain-business-rules-or-model>) \(бізнес\) правила і узагальнену *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Тепер, коли ви краще знаєте «що» і «як», ви ділите код \(старий або переписаний з нуля\) на [*Layers*](<Layers>) або [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб зробити його структурованим і гнучким, усе ще без важких накладних витрат розробки, спричинених інтерфейсами між піддоменами\.
 
 ### Юність \(розробка функцій\) – фрагментовані архітектури
 
@@ -34,7 +34,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services еволюціонують у pragmatic architecture, де application layers деяких services merged, тоді як domain layer іншого service subdivided." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-4.png" alt="Layered Services еволюціонують у прагматичну архітектуру, де application layers деяких services merged, тоді як domain layer іншого service subdivided." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -48,7 +48,7 @@
 </a>
 </div>
 
-Коли активна розробка припиняється, ви втрачаєте ще більше людей і фінансування, дрейфуючи у фазу підтримки\. Ви навряд чи втримуєте найкращих програмістів: натомість отримаєте новачків або навіть аутсорсингову команду\. Вони боротимуться за збереження структури системи — з її масою хаків минулих років — проти дедалі дивніших запитів від бізнесу й клієнтів, чиї природні бажання вже задоволені\. Це спричинить додавання ще більшої кількості хаків, а компоненти будуть зв'язані або об'єднані, щоб ці хаки потрапили в реліз, повертаючи архітектуру до [*Layers*](<Layers>), хоча цього разу з надмірно роздутими *layers*\.
+Коли активна розробка припиняється, ви втрачаєте ще більше людей і фінансування, дрейфуючи у фазу підтримки\. Ви навряд чи втримуєте найкращих програмістів: натомість отримаєте новачків або навіть аутсорсингову команду\. Вони боротимуться за збереження структури системи — з її масою хаків минулих років — проти дедалі дивніших запитів від бізнесу й клієнтів, чиї природні бажання вже задоволені\. Це спричинить додавання ще більшої кількості хаків, а компоненти будуть зв'язані або об'єднані, щоб ці хаки потрапили в реліз, повертаючи архітектуру до [*Layers*](<Layers>), хоча цього разу з надмірно роздутими *шарами*\.
 
 ### Смерть \(остаточний реліз\) – Monolith
 

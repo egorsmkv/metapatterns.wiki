@@ -1,9 +1,9 @@
 Кілька архітектурних патернів містять односпрямований потік даних — [*pipeline*](https://en.wikipedia.org/wiki/Pipeline_(software))\. Строго кажучи, кожен пакет даних у pipeline має:
 
-- Рухатися системою тим самим *route* без loops\.
-- Бути того самого *type*, утворюючи *data stream*\.
-- Зберігати свою *identity* дорогою\.
-- Зберігати *temporal order*: послідовність пакетів лишається тією самою в усьому pipeline\.
+- Рухатися системою тим самим *маршрутом* без циклів\.
+- Бути того самого *типу*, утворюючи *потік даних*\.
+- Зберігати свою *ідентичність* дорогою\.
+- Зберігати *часовий порядок*: послідовність пакетів лишається тією самою в усьому pipeline\.
 
 
 Дотримання всіх цих пунктів дає *Pipes and Filters* — одну з найстаріших відомих архітектур\. Але є й інші архітектури, що відкидають одну або кілька умов:
@@ -12,49 +12,49 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipes and Filters, де data stream починається з source, проходить кілька filters і завершується в sink." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-PipesAndFilters.png" alt="Pipes and Filters, де потік даних починається з джерела, проходить кілька фільтрів і завершується в приймачі." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) — це покрокова [обробка data stream](<Four kinds of software#streaming-continuous-raw-data-input>)\. Кожен шматок даних \(video frame, рядок text або database record\) проходить через усю систему\.
+[*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) — це покрокова [обробка потоку даних](<Four kinds of software#streaming-continuous-raw-data-input>)\. Кожен шматок даних \(кадр відео, рядок тексту або запис бази даних\) проходить через усю систему\.
 
-Цю архітектуру легко будувати, і вона має широкий спектр застосувань — від апаратного забезпечення до аналітики даних\. Хоча кожен pipeline спеціалізований для одного сценарію використання, новий часто можна зібрати з того самого набору generic components; цією навичкою майстерно володіють адміністратори Linux через shell scripts\.
+Цю архітектуру легко будувати, і вона має широкий спектр застосувань — від апаратного забезпечення до аналітики даних\. Хоча кожен pipeline спеціалізований для одного сценарію використання, новий часто можна зібрати з того самого набору узагальнених компонентів; цією навичкою майстерно володіють адміністратори Linux через shell scripts\.
 
 ## [Choreographed Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Приклад доставки parcels з різними pipelines для окремих parcels і trucks of parcels." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Приклад доставки посилок із різними pipelines для окремих посилок і вантажівок із посилками." loading="lazy" width=100%/>
 </a>
 </div>
 
-Послаблення умов *type* і *identity* відкриває шлях до [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), у якій сервіс публікує сповіщення про все, що робить і що може бути цікавим іншим сервісам\. У такій системі:
+Послаблення умов *типу* й *ідентичності* відкриває шлях до [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), у якій сервіс публікує сповіщення про все, що робить і що може бути цікавим іншим сервісам\. У такій системі:
 
-- Є кілька типів events, що рухаються в різних напрямах, ніби кілька розгалужених pipelines побудовано поверх одного набору сервісів\.
-- Сервіс може агрегувати кілька incoming events, щоб пізніше, коли виконається певна умова, опублікувати одну, на вигляд unrelated, event\. Наприклад, доставка зі складу збирає окремі замовлення, доки не набере вантажівку або доки не настане вечір і нові замовлення більше не приймаються\.
+- Є кілька типів подій, що рухаються в різних напрямах, ніби кілька розгалужених pipelines побудовано поверх одного набору сервісів\.
+- Сервіс може агрегувати кілька вхідних подій, щоб пізніше, коли виконається певна умова, опублікувати одну, на вигляд непов'язану, подію\. Наприклад, доставка зі складу збирає окремі замовлення, доки не набере вантажівку або доки не настане вечір і нові замовлення більше не приймаються\.
 
 
-Ця архітектура покриває значно складніші сценарії використання, ніж [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>), бо в системі присутні кілька pipelines і тому що обробка події може мати слабо пов'язані наслідки \(як із parcel і truck\)\.
+Ця архітектура покриває значно складніші сценарії використання, ніж [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>), бо в системі присутні кілька pipelines і тому що обробка події може мати слабо пов'язані наслідки \(як із посилкою і вантажівкою\)\.
 
 ## [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="У CQRS data проходить через pipeline, утворений command backend, OLTP database, OLAP database і query backend." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="У CQRS дані проходять через pipeline, утворений command backend, OLTP database, OLAP database і query backend." loading="lazy" width=100%/>
 </a>
 </div>
 
-Коли дані з events зберігаються для майбутнього використання \(як в aggregation вище\), *type* і *temporal order* ігноруються, але *identity* даних може зберігатися\. [Система на основі *CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) розділяє шляхи для write \(*command*\) і read \(*query*\) requests, утворюючи різновид pipeline обробки даних із базою даних посередині, яка зберігає events на невизначений час\. Саме database переставляє порядок events, бо record, який вона зберігає, може бути queried будь\-коли, можливо через рік після додавання — або ніколи\.
+Коли дані з подій зберігаються для майбутнього використання \(як в агрегації вище\), *тип* і *часовий порядок* ігноруються, але *ідентичність* даних може зберігатися\. [Система на основі *CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) розділяє шляхи для запитів запису \(*command*\) і читання \(*query*\), утворюючи різновид pipeline обробки даних із базою даних посередині, яка зберігає події на невизначений час\. Саме база даних переставляє порядок подій, бо запис, який вона зберігає, можна запитати будь\-коли, можливо через рік після додавання — або ніколи\.
 
 ## [Model\-View\-Controller](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(MVC\)
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Events від mouse проходять до controller і model, а events від model - до view і display." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-MVC.png" alt="Події від миші проходять до controller і model, а події від model - до view і display." loading="lazy" width=100%/>
 </a>
 </div>
 
-[*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) повністю ігнорує обмеження *type* і *identity*\. Це coarse\-grained pattern, де input source створює багато видів events, що йдуть до main module, який щось робить і виводить інший stream of events без очевидного зв'язку з input\. Клік мишею не обов'язково спричиняє перемальовування екрана, тоді як перемальовування може відбутися за timer без дій користувача\. Фактично патерн поєднує два різні короткі pipelines\.
+[*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) повністю ігнорує обмеження *типу* й *ідентичності*\. Це coarse\-grained pattern, де джерело вводу створює багато видів подій, що йдуть до головного модуля, який щось робить і виводить інший потік подій без очевидного зв'язку з вводом\. Клік мишею не обов'язково спричиняє перемальовування екрана, тоді як перемальовування може відбутися за таймером без дій користувача\. Фактично патерн поєднує два різні короткі pipelines\.
 
 ## Підсумок
 
@@ -66,7 +66,7 @@
 - [*Model\-View\-Controller* \(*MVC*\)](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 
 
-Перші дві, як справжні pipelines, побудовані навколо обробки й трансформації даних, тоді як для інших це лише аспект реалізації: їхнє розділення input і output дає пари streams\.
+Перші дві, як справжні pipelines, побудовані навколо обробки й трансформації даних, тоді як для інших це лише аспект реалізації: їхнє розділення вводу й виводу дає пари потоків\.
 
-| \<\< [Спільне використання функціональності або даних між сервісами](<Sharing functionality or data among services>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>) \>\> |
+| \<\< [Спільне використання функціональності або даних між сервісами](<Sharing functionality or data among services>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Інверсія залежностей в архітектурних патернах](<Dependency inversion in architectural patterns>) \>\> |
 | --- | --- | --- |
