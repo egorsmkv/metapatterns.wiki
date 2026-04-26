@@ -381,7 +381,7 @@ Layering дає всі переваги патерна [*Layers*](<Layers>), в�
 - Третій layer, якщо присутній, імовірно займається high\-level tasks, спільними для всіх devices цього типу, які можуть реалізувати kernel programmers\.
 
 
-Уся система kernel, drivers і user applications утворює архітектуру [*Microkernel*](<Microkernel>), яка з'єднує resource consumers і resource providers\. Оскільки drivers не повинні координуватися між собою \(це робить kernel\), вони насправді не утворюють систему *Services* і тому не мають відповідних недоліків\.
+Уся система kernel, drivers і користувацьких застосунків утворює архітектуру [*Microkernel*](<Microkernel>), яка з'єднує resource consumers і resource providers\. Оскільки drivers не повинні координуватися між собою \(це робить kernel\), вони насправді не утворюють систему *Services* і тому не мають відповідних недоліків\.
 
 ## Еволюції
 

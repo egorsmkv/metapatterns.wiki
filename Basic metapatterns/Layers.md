@@ -17,19 +17,19 @@
 | Швидкий старт розробки | Швидко деградує зі зростанням проєкту |
 | Просте налагодження | Важко розробляти більш ніж кількома командами |
 | Добра продуктивність | Не розв'язує force conflicts між піддоменами |
-| Команди розробки можуть спеціалізуватися | Не підтримує aggressive optimizations |
+| Команди розробки можуть спеціалізуватися | Не підтримує агресивні оптимізації |
 | Бізнес\-логіка інкапсульована |  |
 | Дає змогу розв'язувати conflicting forces |  |
 | Розгортання на dedicated hardware |  |
-| Layers без бізнес\-логіки reusable |  |
+| Layers без бізнес\-логіки придатні для повторного використання |  |
 
 <ins>Посилання:</ins> \[[POSA1](<Books referenced#posa1>)\] і \[[FSA](<Books referenced#fsa>)\] докладно обговорюють layered software; \[[DDD](<Books referenced#ddd>)\] просуває layered style; більшість архітектур у Herberto Graça [Software Architecture Chronicles](https://herbertograca.com/2017/07/03/the-software-architecture-chronicles/) є layered\. У Wiki є доволі [добра стаття](https://en.wikipedia.org/wiki/Multitier_architecture)\.
 
-*Layering* системи створює інтерфейси між її рівнями абстрактності \(high\-level [use cases](#application-use-cases-or-integration), lower\-level [domain logic](#domain-business-rules-or-model), infrastructure\), водночас зберігаючи monolithic cohesiveness усередині кожного рівня\. Це дає і просте налагодження всередині кожного окремого layer \(не потрібно стрибати в іншу мову програмування або заново під'єднувати debugger до remote server\), і достатню гнучкість для dedicated team, tools, deployment і scaling policies для кожного\. Хоча layered code трохи кращий за [*Monolith*](<Monolith>) завдяки separation of concerns, один із верхніх \(business logic\) layers усе одно може вирости надто великим для ефективної розробки\.
+*Layering* системи створює інтерфейси між її рівнями абстрактності \(high\-level [use cases](#application-use-cases-or-integration), lower\-level [domain logic](#domain-business-rules-or-model), infrastructure\), водночас зберігаючи monolithic cohesiveness усередині кожного рівня\. Це дає і просте налагодження всередині кожного окремого layer \(не потрібно стрибати в іншу мову програмування або заново під'єднувати debugger до remote server\), і достатню гнучкість для виділеної команди, інструментів, розгортання й політик масштабування для кожного\. Хоча layered code трохи кращий за [*Monolith*](<Monolith>) завдяки separation of concerns, один із верхніх \(business logic\) layers усе одно може вирости надто великим для ефективної розробки\.
 
-Поділ системи на layers схильний розв'язувати conflicts of forces між її abstract і optimized частинами: top\-level business logic швидко змінюється й не потребує великої оптимізації \(бо її methods викликають нечасто\), тож її можна писати високорівневою мовою програмування\. Натомість infrastructure, яку викликають тисячі разів на секунду, має стабільні workflows, але повинна бути ретельно оптимізована й надзвичайно добре протестована\.
+Поділ системи на layers схильний розв'язувати conflicts of forces між її абстрактними й оптимізованими частинами: top\-level business logic швидко змінюється й не потребує великої оптимізації \(бо її methods викликають нечасто\), тож її можна писати високорівневою мовою програмування\. Натомість infrastructure, яку викликають тисячі разів на секунду, має стабільні workflows, але повинна бути ретельно оптимізована й надзвичайно добре протестована\.
 
-Багато патернів мають один або кілька layers, поділених за піддоменами, що дає layer of *services*\. Це не створює штрафів, доки services повністю незалежні \(початковий layer мав нульову coupling між піддоменами\), що трапляється, якщо кожен із них працює з окремою підмножиною requests \(як у [*Backends for Frontends*](<Backends for Frontends (BFF)>)\) або choreographed верхнім layer \(як у [*Polyglot Persistence*](<Polyglot Persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture>) або [*Hierarchy*](<Hierarchy>)\), що фактично зводиться до тих самих “окремих підмножин subrequests”\. Однак якщо services, що утворюють layer, мають intercommunicate, ви одразу отримуєте весь набір проблем із налагодженням, sharing data і продуктивністю, характерний для архітектури [*Services*](<Services>)\.
+Багато патернів мають один або кілька layers, поділених за піддоменами, що дає layer of *services*\. Це не створює штрафів, доки services повністю незалежні \(початковий layer мав нульову coupling між піддоменами\), що трапляється, якщо кожен із них працює з окремою підмножиною requests \(як у [*Backends for Frontends*](<Backends for Frontends (BFF)>)\) або choreographed верхнім layer \(як у [*Polyglot Persistence*](<Polyglot Persistence>), [*Hexagonal Architecture*](<Hexagonal Architecture>) або [*Hierarchy*](<Hierarchy>)\), що фактично зводиться до тих самих “окремих підмножин subrequests”\. Однак якщо services, що утворюють layer, мають взаємодіяти між собою, ви одразу отримуєте весь набір проблем із налагодженням, спільним використанням даних і продуктивністю, характерний для архітектури [*Services*](<Services>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Misc/Layers%20of%20Services.png">
@@ -44,10 +44,10 @@
 Продуктивність layered system формується двома чинниками:
 
 - Комунікація між layers повільніша, ніж усередині layer\. Компоненти layer можуть напряму звертатися до даних один одного, тоді як доступ до іншого layer залучає трансформацію даних \(бо інтерфейси зазвичай працюють із generic data structures\), serialization і часто IPC або networking\.
-- Частота й granularity подій або дій зростає, коли ми рухаємося від верхніх, більш abstract layers до lower\-level components, що interface OS або hardware\.
+- Частота й granularity подій або дій зростає, коли ми рухаємося від верхніх, більш абстрактних layers до lower\-level components, що взаємодіють з OS або hardware\.
 
 
-> Ідеальний компонент має бути replaceable і reusable\. Щойно компонент виставляє в інтерфейсі деталі своєї реалізації, як\-от workflows або data types, він стає несумісним з іншими можливими реалізаціями, а його інтерфейс може зазнати значних змін із розвитком внутрішності компонента\. Тому well\-behaving components зазвичай мають інтерфейси, описані найзагальнішими термінами, що потребує перетворення inputs у внутрішні формати й тим самим штрафує продуктивність\.
+> Ідеальний компонент має бути замінним і придатним для повторного використання\. Щойно компонент виставляє в інтерфейсі деталі своєї реалізації, як\-от workflows або data types, він стає несумісним з іншими можливими реалізаціями, а його інтерфейс може зазнати значних змін із розвитком внутрішності компонента\. Тому well\-behaving components зазвичай мають інтерфейси, описані найзагальнішими термінами, що потребує перетворення inputs у внутрішні формати й тим самим штрафує продуктивність\.
 
 Є кілька оптимізацій, щоб пропускати interlayer calls:
 
@@ -65,7 +65,7 @@
 </a>
 </div>
 
-*Aggregation*: нижній layer збирає кілька подій перед повідомленням layer над ним, щоб не бути надто chatty\. Приклад — [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) field gateway, який збирає дані з усіх sensors у будівлі й надсилає їх одним report на server\. Або передавання даних мережею, де low\-level driver збирає кілька data packets від hardware й надсилає acknowledgement для кожного, чекаючи завершення datagram або file transfer\. Він повідомляє клієнта лише один раз, коли всі дані зібрані й integrity підтверджено\.
+*Aggregation*: нижній layer збирає кілька подій перед повідомленням layer над ним, щоб не бути надто chatty\. Приклад — [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things) field gateway, який збирає дані з усіх sensors у будівлі й надсилає їх одним report на server\. Або передавання даних мережею, де low\-level driver збирає кілька data packets від hardware й надсилає acknowledgement для кожного, чекаючи завершення datagram або file transfer\. Він повідомляє клієнта лише один раз, коли всі дані зібрані й цілісність підтверджено\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-batching.png">
@@ -73,7 +73,7 @@
 </a>
 </div>
 
-*Batching*: верхній layer формує queue commands і надсилає її як одну job до layer під ним\. Це трапляється в drivers для складного low\-level hardware, як printers, або в database access як *stored procedures*\. \[[POSA4](<Books referenced#posa4>)\] описує цей підхід як патерни *Combined Method*, *Enumeration Method* і *Batch Method*\. Мови програмування й frameworks можуть реалізувати *foreach* і *map/reduce*, що дозволяють одній command працювати з кількома pieces of data\.
+*Batching*: верхній layer формує чергу команд і надсилає її як одну job до layer під ним\. Це трапляється в drivers для складного low\-level hardware, як printers, або в database access як *stored procedures*\. \[[POSA4](<Books referenced#posa4>)\] описує цей підхід як патерни *Combined Method*, *Enumeration Method* і *Batch Method*\. Мови програмування й frameworks можуть реалізувати *foreach* і *map/reduce*, що дозволяють одній command працювати з кількома pieces of data\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Performance/Layers-injection.png">
@@ -81,9 +81,9 @@
 </a>
 </div>
 
-*Strategy injection*: верхній layer встановлює event handler \(hook або [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) у нижній layer\. Мета hook — виконувати базовий pre\-processing, filtering, aggregation і decision making, щоб обробляти більшість подій автономно, ескалюючи до верхнього layer лише exceptional або important cases\. Це може допомогти в time\-critical domains, таких як high\-frequency trading\.
+*Strategy injection*: верхній layer встановлює event handler \(hook або [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) у нижній layer\. Мета hook — виконувати базовий pre\-processing, filtering, aggregation і decision making, щоб обробляти більшість подій автономно, ескалюючи до верхнього layer лише виняткові або важливі випадки\. Це може допомогти в time\-critical domains, таких як high\-frequency trading\.
 
-Layers можна масштабувати незалежно, як [показують](<Forces, asynchronicity, and distribution#distribution>) поширені web applications, що складаються з highly scalable і resource\-consuming frontend, somewhat scalable backend і unscalable data layer\. Інший приклад — OS \(нижній layer\), що запускає кілька user applications \(верхній layer\)\.
+Layers можна масштабувати незалежно, як [показують](<Forces, asynchronicity, and distribution#distribution>) поширені web applications, що складаються з highly scalable і resource\-consuming frontend, somewhat scalable backend і unscalable data layer\. Інший приклад — OS \(нижній layer\), що запускає кілька користувацьких застосунків \(верхній layer\)\.
 
 ### Залежності
 
@@ -484,8 +484,8 @@ Layers мають недоліки, які можуть змусити сист�
 Не всі layered architectures однаково layered\. [*Monolith*](<Monolith>) із [*Proxy*](<Proxy>) або database вже ступив у сферу *Layers*, але ще далекий від отримання всіх переваг\. Така система може продовжити рух кількома шляхами, які раніше [обговорювалися для *Monolith*](<Monolith#evolutions-to-layers>):
 
 - Використання *database* \(якщо ви її не використовуєте\) дає змогу покластися на ретельно оптимізовану state\-of\-the\-art subsystem для data processing і storage\.
-- [*Proxies*](<Proxy>) — такі самі reusable generic modules, які можна додавати за потреби\.
-- Реалізація [*Orchestrator*](<Orchestrator>) поверх системи може покращити programming experience і runtime performance для clients\.
+- [*Proxies*](<Proxy>) — такі самі універсальні модулі, придатні для повторного використання, які можна додавати за потреби\.
+- Реалізація [*Orchestrator*](<Orchestrator>) поверх системи може покращити досвід програмування і продуктивність під час виконання для клієнтів\.
 
 
 <div align="center">

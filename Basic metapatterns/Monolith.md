@@ -30,7 +30,7 @@
 
 ### Продуктивність
 
-З одного боку, monolithic applications дають ідеальні можливості для оптимізації продуктивності, бо кожен фрагмент коду легко доступний з будь\-якого іншого\. З іншого боку, якщо застосунок stateful, доступ до стану може [обмежити виграш продуктивності](https://stackoverflow.com/questions/16571381/degrading-performance-when-increasing-number-of-cores) від використання кількох ядер CPU\. Крім того, великі *Monoliths* можуть стати надто хаотичними, щоб програмісти могли знайти, і надто складними та крихкими, щоб реалізувати будь\-які non\-local optimizations, здатні радикально покращити продуктивність\.
+З одного боку, monolithic applications дають ідеальні можливості для оптимізації продуктивності, бо кожен фрагмент коду легко доступний з будь\-якого іншого\. З іншого боку, якщо застосунок stateful, доступ до стану може [обмежити виграш продуктивності](https://stackoverflow.com/questions/16571381/degrading-performance-when-increasing-number-of-cores) від використання кількох ядер CPU\. Крім того, великі *Monoliths* можуть стати надто хаотичними, щоб програмісти могли щось знайти, і надто складними та крихкими, щоб реалізувати будь\-які non\-local optimizations, здатні радикально покращити продуктивність\.
 
 > Є багато видів bottlenecks, які обмежують продуктивність застосунку\. Щойно ви зміните код для використання кількох ядер CPU, може виявитися, що throughput програми [обмежений](https://en.wikipedia.org/wiki/Resource_contention) швидкістю жорсткого диска або мережевого інтерфейсу\. А коли ви оновите їх обох, то цілком можете натрапити на щось тонше, наприклад OS interrupts або [CPU cache coherence](https://www.youtube.com/watch?v=wGSSUSeaLgA)\.
 
@@ -57,9 +57,9 @@
 - *Довготривалі проєкти\.* Проєкт розвиватиметься з часом, і ви вважаєте, що можете передбачити загальний напрям майбутніх змін\. Модульність дає гнучкість, яка вам точно знадобиться\.
 - *Більші codebases\.* Проєкт виростає понад середній розмір \(100 000 рядків коду\)\. Якщо не розділити його на менші компоненти, він виросте в [monolithic hell](https://livebook.manning.com/book/microservices-patterns/chapter-1/25), де розробка й налагодження сповільнюватимуться рік за роком, доки не досягнуть [terminal stage](https://news.ycombinator.com/item?id=18442941)\. Повільна розробка — це марнування грошей, і на зарплати, і на time to market\.
 - *Кілька команд\.* Над проєктом працює кілька команд\. Міжкомандна комунікація складна й схильна до помилок, а об'єднання кількох команд відоме тим, що сильно знижує продуктивність програмістів \(яка досягає піку в командах із 5 або менше людей\)\. Явні інтерфейси між компонентами формалізують взаємозалежності між командами, знижуючи communication overhead\.
-- *Fault tolerance\.* Ваш домен потребує fault tolerance, що майже неможливо для великих monolithic applications\.
-- *Resource\-limited\.* Ваш проєкт надто resource\-hungry для commodity hardware\. Навіть якщо зараз купити найкращий сервер під його потреби, завтра \(або на наступну Black Friday\) він захоче більше\.
-- *Distributed setup\.* Ваш проєкт має працювати на кількох hardware devices\. Один із типових прикладів — [web service](<Forces, asynchronicity, and distribution#distribution>) із frontend і backend\.
+- *Fault tolerance\.* Ваш домен потребує відмовостійкості, що майже неможливо для великих монолітних застосунків\.
+- *Resource\-limited\.* Ваш проєкт надто ресурсоємний для commodity hardware\. Навіть якщо зараз купити найкращий сервер під його потреби, завтра \(або на наступну Black Friday\) він захоче більше\.
+- *Distributed setup\.* Ваш проєкт має працювати на кількох апаратних пристроях\. Один із типових прикладів — [web service](<Forces, asynchronicity, and distribution#distribution>) із frontend і backend\.
 
 
 ### Зв'язки
@@ -74,7 +74,7 @@
 
 - Може бути розширений [*Proxy*](<Proxy>) або перетворений на [*Hexagonal Architecture*](<Hexagonal Architecture>) чи [*Plugins*](<Plugins>)\.
 - Дає [*Layers*](<Layers>), [*Services*](<Services>) або [*Shards*](<Shards>), якщо розділити його вздовж вимірів *abstractness*, *subdomain* або *sharding* відповідно\. Усі відомі архітектури є комбінаціями цих трьох метапатернів\.
-- Є bird's\-eye view будь\-якої архітектури\.
+- Дає погляд з висоти на будь\-яку архітектуру\.
 
 
 ## Варіанти за внутрішньою структурою
@@ -89,7 +89,7 @@
 
 Є непорозуміння, бо *software architecture* досліджує внутрішність *applications* на рівні *modules* або навіть класів, тоді як *systems architecture* має справу з *distributed systems* і оперує *deployment units*, які часто містять кілька modules або навіть applications\. Кожна гілка архітектури [називає](<Ambiguous patterns#monolith>) свою атомарну одиницю *Monolith*, тому термін закріпився і за *module that cannot be subdivided*, як у \[[GoF](<Books referenced#gof>)\] і \[[POSA1](<Shared Repository#blackboard>)\], і за *\(sub\)system which must be deployed together*, як у сучасній літературі\.
 
-Оскільки ми прагнемо побудувати єдину класифікацію для розподілених і локальних систем, нам потрібно трактувати обидва види компонентів однаково, незалежно від того, чи це [distributed services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [co\-located *Actors*](<Services#distributed-runtime-backend-actors>) або [in\-process modules](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\. Тому в межах цієї книжки ми дотримуватимемося визначення *Monolith* із \[[GoF](<Books referenced#gof>)\]: “Tight coupling leads to *monolithic* systems, where you can't change or remove a class without understanding and changing many other classes”\. Водночас нам потрібно врахувати кілька misnomers із system architecture\.
+Оскільки ми прагнемо побудувати єдину класифікацію для розподілених і локальних систем, нам потрібно трактувати обидва види компонентів однаково, незалежно від того, чи це [distributed services](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>), [co\-located *Actors*](<Services#distributed-runtime-backend-actors>) або [in\-process modules](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\. Тому в межах цієї книжки ми дотримуватимемося визначення *Monolith* із \[[GoF](<Books referenced#gof>)\]: “Tight coupling leads to *monolithic* systems, where you can't change or remove a class without understanding and changing many other classes”\. Водночас нам потрібно врахувати кілька некоректних назв із system architecture\.
 
 ### True Monolith, Big Ball of Mud
 
@@ -99,7 +99,7 @@
 </a>
 </div>
 
-Справжній *Monolith* має [нечітку внутрішню структуру](http://laputan.org/mud/)\. Якщо в нього є компоненти, вони настільки tightly coupled, що вся система поводиться як один cohesive module\. Саме це ми досліджуємо в цьому розділі\.
+Справжній *Monolith* має [нечітку внутрішню структуру](http://laputan.org/mud/)\. Якщо в нього є компоненти, вони настільки тісно зв'язані, що вся система поводиться як один згуртований модуль\. Саме це ми досліджуємо в цьому розділі\.
 
 ### \(inexact\) Lambda Monolith, Monolambda, [Lambdalith](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>)
 
@@ -139,7 +139,7 @@
 </a>
 </div>
 
-[*Distributed Monolith*](<Service-Oriented Architecture (SOA)#distributed-monolith>) \[[MP](<Books referenced#mp>)\] — це highly distributed system \(зазвичай [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) або [*Services*](<Services>)\), де всі компоненти все ще потрібно розгортати разом через їхні взаємозалежності\. Кажуть, що він має недоліки і *Monolith* \(низька fault tolerance та coupled release cycles\), і *Services* \(погана debuggability, висока latency й operational complexity\)\.
+[*Distributed Monolith*](<Service-Oriented Architecture (SOA)#distributed-monolith>) \[[MP](<Books referenced#mp>)\] — це сильно розподілена система \(зазвичай [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) або [*Services*](<Services>)\), де всі компоненти все ще потрібно розгортати разом через їхні взаємозалежності\. Кажуть, що він має недоліки і *Monolith* \(низька відмовостійкість та зв'язані release cycles\), і *Services* \(погана debuggability, висока latency й operational complexity\)\.
 
 ### \(inexact\) [Plugins](<Plugins>) and [Hexagonal Architecture](<Hexagonal Architecture>)
 
@@ -193,7 +193,7 @@
 
 [*Reactor*](https://www.dre.vanderbilt.edu/~schmidt/PDF/reactor-siemens.pdf) \[[POSA2](<Books referenced#posa2>)\] може використовувати кілька потоків, маючи їхній [*pool*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), що чекає на запит або дані\. Вхідна подія активує потік, який стає присвяченим її обробці, виконує кілька blocking calls і зрештою надсилає відповідь\. Коли обробка запиту завершена, потік повертається до pool idle threads, щоб чекати наступної події\.
 
-Це default simple & stupid implementation backend services\. Її пастки — contention за shared resources, deadlocks і велике споживання пам'яті потоками рівня ОС\.
+Це типова проста й невибаглива реалізація backend services\. Її пастки — contention за shared resources, deadlocks і велике споживання пам'яті потоками рівня ОС\.
 
 ### Proactor \(one thread, many tasks\)
 
