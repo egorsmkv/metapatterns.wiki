@@ -1,10 +1,10 @@
-Тепер, коли ми побачили patterns, розкладені на decoupling і cohesion, можна спробувати реконструювати architecture на основі потреб вашого проєкту\.
+Тепер, коли ми побачили патерни, розкладені на decoupling і cohesion, можна спробувати реконструювати архітектуру на основі потреб вашого проєкту\.
 
 ## Розмір проєкту
 
-Очікуваний розмір проєкту — один із головних визначників його architecture, бо і перерослі components, і excessive fragmentation шкодять development і maintenance\. Помірна кількість components помірного розміру — бажана зона комфорту\.
+Очікуваний розмір проєкту — один із головних визначників його архітектури, бо і перерослі компоненти, і надмірна фрагментація шкодять розробці й супроводу\. Помірна кількість компонентів помірного розміру — бажана зона комфорту\.
 
-Тому one day task, імовірно, буде [*monolithic*](<Monolith>), man\-month роботи потребує [*layering*](<Layers>), а все більше вимагає принаймні часткового поділу на *subdomain* [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) або [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>)\. Дуже великі проєкти можуть потребувати подальшого subdivision у [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(різновид [*Hierarchy*](<Hierarchy>)\)\.
+Тому задача на один день, імовірно, буде [*monolithic*](<Monolith>), людино\-місяць роботи потребує [*layering*](<Layers>), а все більше вимагає принаймні часткового поділу на *subdomain* [*modules*](<Services#synchronous-modules-modular-monolith-modulith>) або [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>)\. Дуже великі проєкти можуть потребувати подальшого поділу в [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>) \(*SOA*\) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>) \(різновид [*Hierarchy*](<Hierarchy>)\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-1.png">
@@ -12,7 +12,7 @@
 </a>
 </div>
 
-Будь\-який inherent decoupling у вашому domain — ще один фактор для initial design\. Наприклад, layer із [*domain* logic](<Layers#domain-business-rules-or-model>) дуже ймовірно містить independent subdomains, які природно утворюють modules або services майже без development або runtime cost \(див\. [*Sandwich*](<Sandwich>)\)\. Так само [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) добре підходить для hierarchical domain\. Domain, побудований навколо stepwise processing data або events, можна моделювати як [*Pipeline*](<Pipeline>), що є дуже flexible architectural style\.
+Будь\-який inherent decoupling у вашому домені — ще один фактор для initial design\. Наприклад, layer із [*domain* logic](<Layers#domain-business-rules-or-model>) дуже ймовірно містить independent subdomains, які природно утворюють modules або services майже без development або runtime cost \(див\. [*Sandwich*](<Sandwich>)\)\. Так само [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>) добре підходить для hierarchical domain\. Домен, побудований навколо покрокової обробки даних або events, можна моделювати як [*Pipeline*](<Pipeline>), що є дуже flexible architectural style\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Size-2.png">
@@ -20,15 +20,15 @@
 </a>
 </div>
 
-Кількість teams, з якою ви починаєте проєкт, також важлива\. Щоб teams були максимально efficient, вони мають бути майже independent\. Оскільки кожна team отримує ownership одного або двох components, потрібно переконатися, що architecture має достатньо modules або services для спеціалізації teams, бо все shared, ймовірно, стане bottleneck\. Наприклад, важко залучити понад 3 teams із [*layered architecture*](<Layers>), бо в будь\-якій system є лише обмежена кількість layers\. Тому велика кількість teams явно натякає на [*Services*](<Services>), [*Pipeline*](<Pipeline>), [*SOA*](<Service-Oriented Architecture (SOA)>) або [*Hierarchy*](<Hierarchy>)\.
+Кількість команд, з якою ви починаєте проєкт, також важлива\. Щоб команди були максимально ефективними, вони мають бути майже незалежними\. Оскільки кожна команда отримує ownership одного або двох компонентів, потрібно переконатися, що архітектура має достатньо modules або services для спеціалізації команд, бо все shared, ймовірно, стане bottleneck\. Наприклад, важко залучити понад 3 команди з [*layered architecture*](<Layers>), бо в будь\-якій системі є лише обмежена кількість layers\. Тому велика кількість команд явно натякає на [*Services*](<Services>), [*Pipeline*](<Pipeline>), [*SOA*](<Service-Oriented Architecture (SOA)>) або [*Hierarchy*](<Hierarchy>)\.
 
-Якщо не всі teams доступні з day one, все одно бажано спочатку встановити component boundaries для перспективної кількості teams, бо subdividing уже implemented component — жахливий досвід\. Однак зараз може бути [легше й безпечніше](https://martinfowler.com/bliki/MonolithFirst.html) лишити всі components працювати в одному process \(як [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\), щоб уникнути overhead distribution і мати менше проблем із переміщенням pieces of code за потреби \(бо new requirements часто висміюють original design\)\. Ви маєте бути здатні перетворити *modules* на [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) помірними зусиллями, коли це стане imperative\.
+Якщо не всі команди доступні з першого дня, все одно бажано спочатку встановити межі компонентів для перспективної кількості команд, бо поділ уже реалізованого компонента — жахливий досвід\. Однак зараз може бути [легше й безпечніше](https://martinfowler.com/bliki/MonolithFirst.html) лишити всі компоненти працювати в одному процесі \(як [*modules*](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>)\), щоб уникнути overhead distribution і мати менше проблем із переміщенням фрагментів коду за потреби \(бо нові вимоги часто висміюють початковий дизайн\)\. Ви маєте бути здатні перетворити *modules* на [*services*](<Services#distributed-services-service-based-architecture-space-based-architecture-microservices>) помірними зусиллями, коли це стане imperative\.
 
 ## Особливості домену
 
-Ми вже бачили вище, що hierarchical або pipelined domains уможливлюють відповідні architectures\. Але це ще не все\.
+Ми вже бачили вище, що hierarchical або pipelined domains уможливлюють відповідні архітектури\. Але це ще не все\.
 
-Іноді ви очікуєте багато complex use cases, які не можна зіставити з subdomains, бо кожен scenario залучає кілька components і тому розповзається по всій system\. Зазвичай global use cases збирають у dedicated component — [*Orchestrator*](<Orchestrator>)\. А якщо *Orchestrator* виходить з\-під контролю, його [subdivided](<Orchestrator#variants-by-structure-can-be-combined>) на layers або services\.
+Іноді ви очікуєте багато складних сценаріїв використання, які не можна зіставити з піддоменами, бо кожен сценарій залучає кілька компонентів і тому розповзається по всій системі\. Зазвичай глобальні сценарії використання збирають у dedicated component — [*Orchestrator*](<Orchestrator>)\. А якщо *Orchestrator* виходить з\-під контролю, його [ділять](<Orchestrator#variants-by-structure-can-be-combined>) на layers або services\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-1.png">
@@ -36,7 +36,7 @@
 </a>
 </div>
 
-Інші systems побудовані навколо data\. Їх не можна розділити на private databases, бо майже кожному service потрібен доступ до whole, що вимагає [*Shared Repository*](<Shared Repository>) або highly performant [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
+Інші системи побудовані навколо даних\. Їх не можна розділити на private databases, бо майже кожному сервісу потрібен доступ до цілого, що вимагає [*Shared Repository*](<Shared Repository>) або високопродуктивної [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-2.png">
@@ -44,7 +44,7 @@
 </a>
 </div>
 
-Коли ви переходите до distributed, ймовірно використаєте [*Middleware*](<Middleware>) для централізації communication між services\. І матимете різні [*Proxies*](<Proxy>), як\-от [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) і [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Можна навіть розгорнути *Proxy* для кожного виду client, якщо clients відрізняються protocols, отримавши [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(*BFF*\)\.
+Коли ви переходите до distributed, ймовірно використаєте [*Middleware*](<Middleware>) для централізації комунікації між сервісами\. І матимете різні [*Proxies*](<Proxy>), як\-от [*Firewall*](<Proxy#firewall-api-rate-limiter-api-throttling>), [*Reverse Proxy*](<Proxy#dispatcher-reverse-proxy-ingress-controller-edge-service-microgateway>) і [*Response Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Можна навіть розгорнути *Proxy* для кожного виду клієнта, якщо клієнти відрізняються протоколами, отримавши [*Backends for Frontends*](<Backends for Frontends (BFF)>) \(*BFF*\)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Features-3.png">
@@ -52,11 +52,11 @@
 </a>
 </div>
 
-## Runtime performance
+## Продуктивність у середовищі виконання
 
-Крім того, є non\-functional requirements, як\-от performance і fault tolerance\.
+Крім того, є нефункціональні вимоги, як\-от продуктивність і fault tolerance\.
 
-High throughput досягається [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) або [*replicating*](<Shards#persistent-copy-replica>) вашої business logic або навіть data\. Sharding також допомагає обробляти huge datasets, тоді як replication покращує fault tolerance\. [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) replicates увесь dataset in memory для faster access\.
+Високий throughput досягається [*sharding*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) або [*replicating*](<Shards#persistent-copy-replica>) вашої бізнес\-логіки або навіть даних\. Sharding також допомагає обробляти величезні datasets, тоді як replication покращує fault tolerance\. [*Space\-Based Architecture*](<Sandwich#space-based-architecture>) replicates увесь dataset in memory для faster access\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-1.png">
@@ -64,7 +64,7 @@ High throughput досягається [*sharding*](<Shards#persistent-slice-sha
 </a>
 </div>
 
-Або можна використати кілька specialized databases \([*Polyglot Persistence*](<Polyglot Persistence>)\) чи redesign highly loaded part системи як self\-scaling [*Pipeline*](<Pipeline>)\.
+Або можна використати кілька спеціалізованих баз даних \([*Polyglot Persistence*](<Polyglot Persistence>)\) чи перепроєктувати highly loaded частину системи як self\-scaling [*Pipeline*](<Pipeline>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-2.png">
@@ -72,7 +72,7 @@ High throughput досягається [*sharding*](<Shards#persistent-slice-sha
 </a>
 </div>
 
-Scalability under uneven load досягається через [*Function as a Service*](<Services#single-function-faas-nanoservices>) \(*Nanoservices*\), [*Service\-Mesh*](<Mesh#service-mesh>)\-based [*Microservices*](<Services#microservices>) і, більшою мірою, [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
+Масштабованість за нерівномірного навантаження досягається через [*Function as a Service*](<Services#single-function-faas-nanoservices>) \(*Nanoservices*\), [*Service\-Mesh*](<Mesh#service-mesh>)\-based [*Microservices*](<Services#microservices>) і, більшою мірою, [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-3.png">
@@ -80,7 +80,7 @@ Scalability under uneven load досягається через [*Function as a 
 </a>
 </div>
 
-Fault tolerance потребує [*replicas*](<Shards#persistent-copy-replica>) кожного component, включно з databases, в ідеалі через multiple data centers\. Якщо ви не такі багаті, задовольніться [*Actors*](<Services#actors>) або [*Mesh*](<Mesh>)\.
+Fault tolerance потребує [*replicas*](<Shards#persistent-copy-replica>) кожного компонента, включно з базами даних, в ідеалі через кілька датацентрів\. Якщо ви не такі багаті, задовольніться [*Actors*](<Services#actors>) або [*Mesh*](<Mesh>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Performance-4.png">
@@ -88,9 +88,9 @@ Fault tolerance потребує [*replicas*](<Shards#persistent-copy-replica>) 
 </a>
 </div>
 
-Low latency змушує розміщувати simplified first response logic близько до input, що веде до:
+Low latency змушує розміщувати спрощену логіку першої відповіді близько до входу, що веде до:
 
-- Родин патернів [*Model\-View\-Presenter*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) або [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) для user interaction\.
+- Родин патернів [*Model\-View\-Presenter*](<Hexagonal Architecture#model-view-presenter-mvp-model-view-adapter-mva-model-view-viewmodel-mvvm-model-1-mvc1-document-view>) або [*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) для взаємодії з користувачем\.
 - [*Layers*](<Layers>) зі [*strategy injection*](<Layers#performance>) для single hardware input\.
 - [*Hierarchy*](<Hierarchy>) для distributed [*control*](<Four kinds of software#control-real-time-hardware-input>) systems, таких як [IIoT](https://en.wikipedia.org/wiki/Industrial_internet_of_things)\.
 
@@ -103,11 +103,11 @@ Low latency змушує розміщувати simplified first response logic 
 
 ## Гнучкість
 
-Якщо продукт потребує customization, обирайте [*Plugins*](<Plugins>)\.
+Якщо продукт потребує кастомізації, обирайте [*Plugins*](<Plugins>)\.
 
-Якщо він має прожити decade, потрібна [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб мати змогу swap vendors\.
+Якщо він має прожити десятиліття, потрібна [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб мати змогу міняти постачальників\.
 
-Якщо ви mediate між resource або service providers і consumers, будуйте [*Microkernel*](<Microkernel>)\.
+Якщо ви виступаєте посередником між resource або service providers і consumers, будуйте [*Microkernel*](<Microkernel>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-1.png">
@@ -115,7 +115,7 @@ Low latency змушує розміщувати simplified first response logic 
 </a>
 </div>
 
-Коли teams розробляють services і ви хочете, щоб вони були [менш interdependent](<Indirection in commands and queries>), вставте між ними [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
+Коли команди розробляють сервіси і ви хочете, щоб вони були [менш interdependent](<Indirection in commands and queries>), вставте між ними [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>), [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Flexibility-2.png">
@@ -123,7 +123,7 @@ Low latency змушує розміщувати simplified first response logic 
 </a>
 </div>
 
-Коли ви побудували large system і справді потребуєте thorough data analytics, розгляньте implementation [*Data Mesh*](<Pipeline#data-mesh>)\.
+Коли ви побудували велику систему і справді потребуєте ґрунтовної аналітики даних, розгляньте реалізацію [*Data Mesh*](<Pipeline#data-mesh>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Data%20Mesh.png">
@@ -133,13 +133,13 @@ Low latency змушує розміщувати simplified first response logic 
 
 ## Кожен домен унікальний
 
-No one\-size\-fits\-all\. Embedded projects або single\-player games не мають databases і працюють в одному process\. High Frequency Trading обходить OS kernel, щоб заощадити microseconds\. *Middleware* і distributed databases дбають про quorum і leader election\. Huge\-scale data processing має враховувати [bit flips](https://en.wikipedia.org/wiki/Soft_error)\. Medical device ніколи не повинен crash\. Banks зберігають history forever для external audits\.
+Немає one\-size\-fits\-all\. Embedded projects або single\-player games не мають databases і працюють в одному process\. High Frequency Trading обходить OS kernel, щоб заощадити microseconds\. *Middleware* і distributed databases дбають про quorum і leader election\. Huge\-scale data processing має враховувати [bit flips](https://en.wikipedia.org/wiki/Soft_error)\. Medical device ніколи не повинен crash\. Banks зберігають history forever для external audits\.
 
-Універсальної architecture немає\. Немає silver bullet pattern\. Patterns — лише tools\. Знайте свої tools і обирайте мудро\.
+Універсальної архітектури немає\. Немає silver bullet pattern\. Patterns — лише tools\. Знайте свої tools і обирайте мудро\.
 
-## So it goes
+## Так воно і йде
 
-Software architecture лежить lifeless у моїх руках, позбавлена своїх магічних кольорів, *наче мертва ігуана*\.
+Архітектура програмного забезпечення лежить lifeless у моїх руках, позбавлена своїх магічних кольорів, *наче мертва ігуана*\.
 
 | \<\< [Деконструкція патернів](<Deconstructing patterns>) | ^ [Серце архітектури програмного забезпечення](<The heart of software architecture>) ^ | [Додатки](<Appendices>) \>\> |
 | --- | --- | --- |

@@ -1,9 +1,9 @@
-Кілька архітектурних патернів містять односпрямований потік даних — [*pipeline*](https://en.wikipedia.org/wiki/Pipeline_(software))\. Строго кажучи, кожен data packet у pipeline має:
+Кілька архітектурних патернів містять односпрямований потік даних — [*pipeline*](https://en.wikipedia.org/wiki/Pipeline_(software))\. Строго кажучи, кожен пакет даних у pipeline має:
 
 - Рухатися системою тим самим *route* без loops\.
 - Бути того самого *type*, утворюючи *data stream*\.
 - Зберігати свою *identity* дорогою\.
-- Зберігати *temporal order*: послідовність packets лишається тією самою в усьому pipeline\.
+- Зберігати *temporal order*: послідовність пакетів лишається тією самою в усьому pipeline\.
 
 
 Дотримання всіх цих пунктів дає *Pipes and Filters* — одну з найстаріших відомих архітектур\. Але є й інші архітектури, що відкидають одну або кілька умов:
@@ -16,9 +16,9 @@
 </a>
 </div>
 
-[*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) — це покрокова [обробка data stream](<Four kinds of software#streaming-continuous-raw-data-input>)\. Кожен шматок data \(video frame, рядок text або database record\) проходить через усю систему\.
+[*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>) — це покрокова [обробка data stream](<Four kinds of software#streaming-continuous-raw-data-input>)\. Кожен шматок даних \(video frame, рядок text або database record\) проходить через усю систему\.
 
-Цю архітектуру легко будувати, і вона має широкий спектр застосувань — від hardware до data analytics\. Хоча кожен pipeline спеціалізований для одного use case, новий часто можна зібрати з того самого набору generic components; цією навичкою майстерно володіють Linux admins через shell scripts\.
+Цю архітектуру легко будувати, і вона має широкий спектр застосувань — від апаратного забезпечення до аналітики даних\. Хоча кожен pipeline спеціалізований для одного сценарію використання, новий часто можна зібрати з того самого набору generic components; цією навичкою майстерно володіють адміністратори Linux через shell scripts\.
 
 ## [Choreographed Event\-Driven Architecture](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)
 
@@ -28,13 +28,13 @@
 </a>
 </div>
 
-Послаблення умов *type* і *identity* відкриває шлях до [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), у якій service публікує notifications про все, що робить і що може бути цікавим іншим services\. У такій системі:
+Послаблення умов *type* і *identity* відкриває шлях до [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>), у якій сервіс публікує сповіщення про все, що робить і що може бути цікавим іншим сервісам\. У такій системі:
 
-- Є кілька типів events, що рухаються в різних напрямах, ніби кілька branched pipelines побудовано поверх одного набору services\.
-- Service може aggregate кілька incoming events, щоб пізніше, коли виконається певна умова, опублікувати одну, на вигляд unrelated, event\. Наприклад, warehouse delivery збирає individual orders, доки не набере truckload або доки не настане вечір і нові orders більше не приймаються\.
+- Є кілька типів events, що рухаються в різних напрямах, ніби кілька розгалужених pipelines побудовано поверх одного набору сервісів\.
+- Сервіс може агрегувати кілька incoming events, щоб пізніше, коли виконається певна умова, опублікувати одну, на вигляд unrelated, event\. Наприклад, доставка зі складу збирає окремі замовлення, доки не набере вантажівку або доки не настане вечір і нові замовлення більше не приймаються\.
 
 
-Ця архітектура покриває значно складніші use cases, ніж [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>), бо в системі присутні кілька pipelines і тому що processing an event може мати loosely related consequences \(як із parcel і truck\)\.
+Ця архітектура покриває значно складніші сценарії використання, ніж [*Pipes and Filters*](<Pipeline#pipes-and-filters-workflow-system>), бо в системі присутні кілька pipelines і тому що обробка події може мати слабо пов'язані наслідки \(як із parcel і truck\)\.
 
 ## [Command Query Responsibility Segregation](<Layered Services#command-query-responsibility-segregation-cqrs>) \(CQRS\)
 
@@ -44,7 +44,7 @@
 </a>
 </div>
 
-Коли data з events зберігається для майбутнього використання \(як в aggregation вище\), *type* і *temporal order* ігноруються, але data *identity* може зберігатися\. [Система на основі *CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) розділяє шляхи для write \(*command*\) і read \(*query*\) requests, утворюючи різновид data processing pipeline з database посередині, яка зберігає events на невизначений час\. Саме database переставляє порядок events, бо record, який вона зберігає, може бути queried будь\-коли, можливо через рік після додавання — або ніколи\.
+Коли дані з events зберігаються для майбутнього використання \(як в aggregation вище\), *type* і *temporal order* ігноруються, але *identity* даних може зберігатися\. [Система на основі *CQRS*](<Layered Services#command-query-responsibility-segregation-cqrs>) розділяє шляхи для write \(*command*\) і read \(*query*\) requests, утворюючи різновид pipeline обробки даних із базою даних посередині, яка зберігає events на невизначений час\. Саме database переставляє порядок events, бо record, який вона зберігає, може бути queried будь\-коли, можливо через рік після додавання — або ніколи\.
 
 ## [Model\-View\-Controller](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) \(MVC\)
 
@@ -54,7 +54,7 @@
 </a>
 </div>
 
-[*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) повністю ігнорує обмеження *type* і *identity*\. Це coarse\-grained pattern, де input source створює багато видів events, що йдуть до main module, який щось робить і виводить інший stream of events без очевидного зв'язку з input\. Mouse click не обов'язково спричиняє screen redraw, тоді як redraw може відбутися за timer без user actions\. Фактично патерн поєднує два різні короткі pipelines\.
+[*Model\-View\-Controller*](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>) повністю ігнорує обмеження *type* і *identity*\. Це coarse\-grained pattern, де input source створює багато видів events, що йдуть до main module, який щось робить і виводить інший stream of events без очевидного зв'язку з input\. Клік мишею не обов'язково спричиняє перемальовування екрана, тоді як перемальовування може відбутися за timer без дій користувача\. Фактично патерн поєднує два різні короткі pipelines\.
 
 ## Підсумок
 
@@ -66,7 +66,7 @@
 - [*Model\-View\-Controller* \(*MVC*\)](<Hexagonal Architecture#model-view-controller-mvc-action-domain-responder-adr-resource-method-representation-rmr-model-2-mvc2-game-development-engine>)\.
 
 
-Перші дві, як справжні pipelines, побудовані навколо data processing і transformation, тоді як для інших це лише aspect of implementation: їхнє розділення input і output дає пари streams\.
+Перші дві, як справжні pipelines, побудовані навколо обробки й трансформації даних, тоді як для інших це лише аспект реалізації: їхнє розділення input і output дає пари streams\.
 
-| \<\< [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>) \>\> |
+| \<\< [Спільне використання функціональності або даних між сервісами](<Sharing functionality or data among services>) | ^ [Порівняння архітектурних патернів](<Comparison of architectural patterns>) ^ | [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>) \>\> |
 | --- | --- | --- |

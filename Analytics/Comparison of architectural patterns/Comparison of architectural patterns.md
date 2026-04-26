@@ -2,10 +2,10 @@
 
 ## Зміст:
 
-- [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>)
+- [Спільне використання функціональності або даних між сервісами](<Sharing functionality or data among services>)
 - [Pipelines в архітектурних патернах](<Pipelines in architectural patterns>)
 - [Dependency inversion в архітектурних патернах](<Dependency inversion in architectural patterns>)
 - [Indirection у commands і queries](<Indirection in commands and queries>)
 
-| \<\< [Analytics](<Analytics>) | ^ [Analytics](<Analytics>) ^ | [Спільне використання функціональності або даних між services](<Sharing functionality or data among services>) \>\> |
+| \<\< [Analytics](<Analytics>) | ^ [Analytics](<Analytics>) ^ | [Спільне використання функціональності або даних між сервісами](<Sharing functionality or data among services>) \>\> |
 | --- | --- | --- |
