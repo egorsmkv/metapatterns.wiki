@@ -102,7 +102,7 @@
 
 ## Приклади
 
-*Shared Repository* — споріднений із [*Middleware*](<Middleware>)\. Якщо *Middleware* допомагає прямій комунікації між сервісами \(*shared-nothing* messaging\), то *Shared Repository* дає їм непряму комунікацію через доступ до зовнішнього стану \(подібно до *shared memory*\), який зазвичай зберігає всі дані домену\.
+*Shared Repository* — споріднений із [*Middleware*](<Middleware>)\. Якщо *Middleware* допомагає прямій комунікації між сервісами \(*shared-nothing* обмін повідомленнями\), то *Shared Repository* дає їм непряму комунікацію через доступ до зовнішнього стану \(подібно до *shared memory*\), який зазвичай зберігає всі дані домену\.
 
 *Shared Repository* може надавати узагальнений інтерфейс \(наприклад SQL\) або спеціалізований API \(з обізнаним про домен [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) / [*ORM*](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) для бази даних\)\. *Repository* може бути чим завгодно: від тривіальної файлової системи ОС або блоку пам'яті, доступного всім компонентам, до звичайної бази даних або розподіленого [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) на основі [*Mesh*](<Mesh>):
 
@@ -147,7 +147,7 @@
 </a>
 </div>
 
-Кілька акторів \(процеси, модулі, драйвери пристроїв\) спілкуються через одну або кілька взаємно доступних структур даних \(масиви, дерева або словники\)\. Доступ до спільного об'єкта може потребувати певної синхронізації \(наприклад взяття *mutex*\) або використовувати [*атомарні змінні*](https://codescoddler.medium.com/concurrency-made-simple-the-role-of-atomic-variables-8327b9b35023)\. Попри те, що комунікація через *спільну пам'ять* є заклятим ворогом \([*shared-nothing*](https://www.scylladb.com/glossary/shared-nothing-architecture/)\) messaging, її фактично використовують для реалізації messaging: високонавантажені багатопроцесні системи \(веббраузери і високочастотний трейдинг\) покладаються на поштові скриньки у спільній пам'яті для messaging між своїми [складовими процесами](<Services#multiple-processes>)\.
+Кілька акторів \(процеси, модулі, драйвери пристроїв\) спілкуються через одну або кілька взаємно доступних структур даних \(масиви, дерева або словники\)\. Доступ до спільного об'єкта може потребувати певної синхронізації \(наприклад взяття *mutex*\) або використовувати [*атомарні змінні*](https://codescoddler.medium.com/concurrency-made-simple-the-role-of-atomic-variables-8327b9b35023)\. Попри те, що комунікація через *спільну пам'ять* є заклятим ворогом \([*shared-nothing*](https://www.scylladb.com/glossary/shared-nothing-architecture/)\) обміну повідомленнями, її фактично використовують для реалізації обміну повідомленнями: високонавантажені багатопроцесні системи \(веббраузери і високочастотний трейдинг\) покладаються на поштові скриньки у спільній пам'яті для обміну повідомленнями між своїми [складовими процесами](<Services#multiple-processes>)\.
 
 <a id="blackboard"></a>
 
@@ -262,7 +262,7 @@
 
 ## Підсумок
 
-*Shared Repository* інкапсулює дані системи, дозволяючи [data-centric](<Shared data>) розробку й запускаючи [*Service\-Based*](<Services#service-based-architecture-sba-macroservices>) архітектури через спрощення interservice interactions\. Його недоліки — заморожена схема даних і обмежена продуктивність\.
+*Shared Repository* інкапсулює дані системи, дозволяючи [орієнтовану на дані](<Shared data>) розробку й запускаючи [*Service\-Based*](<Services#service-based-architecture-sba-macroservices>) архітектури через спрощення міжсервісних взаємодій\. Його недоліки — заморожена схема даних і обмежена продуктивність\.
 
 | \<\< [Middleware](<Middleware>) | ^ [Extension metapatterns](<Extension metapatterns>) ^ | [Proxy](<Proxy>) \>\> |
 | --- | --- | --- |

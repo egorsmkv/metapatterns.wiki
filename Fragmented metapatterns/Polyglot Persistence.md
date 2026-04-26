@@ -138,7 +138,7 @@
 
 ## Приклади з похідним сховищем
 
-В інших випадках є одна база даних із можливістю запису \(*system of record* \[[DDIA](<Books referenced#ddia>)\]\), яка є головним *source of truth*, від якого виводяться інші бази даних\. Основна причина використовувати кілька баз даних - [звільнити головну базу від запитів читання](#read-only-replicas) і, можливо, підтримати додаткові якості: спеціальні види запитів, агрегацію для [*materialized*](#memory-image-materialized-view) і [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), повнотекстовий пошук для [*text indices*](#external-search-index), величезний розмір набору даних для [*historical data*](#historical-data-data-archiving) або низьку затримку для [*in\-memory cache*](#database-cache-cache-aside)\.
+В інших випадках є одна база даних із можливістю запису \(*система запису* \[[DDIA](<Books referenced#ddia>)\]\), яка є головним *джерелом істини*, від якого виводяться інші бази даних\. Основна причина використовувати кілька баз даних - [звільнити головну базу від запитів читання](#read-only-replicas) і, можливо, підтримати додаткові якості: спеціальні види запитів, агрегацію для [*materialized*](#memory-image-materialized-view) і [*CQRS views*](#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh), повнотекстовий пошук для [*text indices*](#external-search-index), величезний розмір набору даних для [*historical data*](#historical-data-data-archiving) або низьку затримку для [*in\-memory cache*](#database-cache-cache-aside)\.
 
 Оновлення похідних баз даних можуть надходити з:
 

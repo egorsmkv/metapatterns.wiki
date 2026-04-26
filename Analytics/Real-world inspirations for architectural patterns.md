@@ -1,12 +1,12 @@
-Оскільки архітектурні патерни зазвичай не залежать від технологій, їх мають переважно формувати фундаментальні принципи software engineering\. А оскільки ті самі принципи, імовірно, працюють на кожному рівні програмної системи, можна очікувати, що за подібних обставин подібні структури з'являтимуться на багатьох рівнях програмного забезпечення\. Це не завжди досяжно, бо загальносистемний масштаб \(тобто наявність кількох клієнтів і бібліотек\) та розподілена природа \(робота зі збоями окремих компонентів\) багатьох патернів системної архітектури не мають прямих відповідників у меншому однопроцесному програмному забезпеченні\. Тому ми очікуємо фрактальної природи для більш загальних патернів, тоді як вузькоспеціалізовані присутні лише в одному чи двох масштабах проєктування програмного забезпечення\.
+Оскільки архітектурні патерни зазвичай не залежать від технологій, їх мають переважно формувати фундаментальні принципи інженерії програмного забезпечення\. А оскільки ті самі принципи, імовірно, працюють на кожному рівні програмної системи, можна очікувати, що за подібних обставин подібні структури з'являтимуться на багатьох рівнях програмного забезпечення\. Це не завжди досяжно, бо загальносистемний масштаб \(тобто наявність кількох клієнтів і бібліотек\) та розподілена природа \(робота зі збоями окремих компонентів\) багатьох патернів системної архітектури не мають прямих відповідників у меншому однопроцесному програмному забезпеченні\. Тому ми очікуємо фрактальної природи для більш загальних патернів, тоді як вузькоспеціалізовані присутні лише в одному чи двох масштабах проєктування програмного забезпечення\.
 
-Ще одна думка: людині не властиво винаходити щось нове; ми значно краще імітуємо й комбінуємо те, що бачимо довкола\. Саме тому так важко знайти справжню ксенопсихологію в літературі або кіно, аж до того, що однойменний Alien — лише переросла [parasitoid wasp](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Звідси інший шлях: виявляти патерни, які ми знаємо з software engineering, у світі довкола нас, як автори \[[POSA2](<Books referenced#posa2>)\] робили десятиліття тому\.
+Ще одна думка: людині не властиво винаходити щось нове; ми значно краще імітуємо й комбінуємо те, що бачимо довкола\. Саме тому так важко знайти справжню ксенопсихологію в літературі або кіно, аж до того, що однойменний Alien — лише переросла [паразитоїдна оса](https://en.wikipedia.org/wiki/Parasitoid_wasp)\. Звідси інший шлях: виявляти патерни, які ми знаємо з інженерії програмного забезпечення, у світі довкола нас, як автори \[[POSA2](<Books referenced#posa2>)\] робили десятиліття тому\.
 
 Рушаймо\!
 
 ## [Базові метапатерни](<Basic metapatterns>)
 
-[Базові патерни](<Basic metapatterns>) закладають фундамент будь\-якої системи, прокладаючи способи *divide* її на компоненти, щоб *conquer* її [складність](<Modules and complexity>)\. Ми спостерігатимемо їх довкола:
+[Базові патерни](<Basic metapatterns>) закладають фундамент будь\-якої системи, прокладаючи способи розділити її на компоненти, щоб опанувати її [складність](<Modules and complexity>)\. Ми спостерігатимемо їх довкола:
 
 ### [Monolith](<Monolith>)
 
@@ -89,10 +89,10 @@
 [*Pipeline*](<Pipeline>) — про покрокову трансформацію даних:
 
 - Патерн отримав назву від реального трубопроводу\.
-- Схожі структури можна побачити в [cellular metabolism](https://en.wikipedia.org/wiki/Metabolism)\.
-- Це основа [functional programming](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
-- Інструменти командного рядка Linux часто майстерно компонуються в pipelines\.
-- Апаратне забезпечення повне pipelines: від [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) і [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) до обробки audio і video\.
+- Схожі структури можна побачити в [клітинному метаболізмі](https://en.wikipedia.org/wiki/Metabolism)\.
+- Це основа [функціонального програмування](<Programming and architectural paradigms#functional-decentralized-streaming-paradigm--choreography>)\.
+- Інструменти командного рядка Linux часто майстерно компонуються в конвеєри\.
+- Апаратне забезпечення повне конвеєрів: від [CPU](https://en.wikipedia.org/wiki/Instruction_pipelining) і [GPU](https://en.wikipedia.org/wiki/Graphics_pipeline) до обробки аудіо й відео\.
 - Нарешті, майстер UI проводить користувачів через послідовність екранів\.
 
 
@@ -111,10 +111,10 @@
 [*Middleware*](<Middleware>) абстрагує масштабування та/або взаємодію:
 
 - Мережа поштових відділень — це middleware: ви кидаєте лист у поштову скриньку, і він чарівним чином з'являється біля дверей адресата\.
-- [Bus depot](https://en.wikipedia.org/wiki/Bus_depot) може означати автобусний парк, що випускає стільки автобусів, скільки потрібно для трафіку, або автостанцію, куди люди приходять по поїздку незалежно від конкретної моделі транспортного засобу\.
-- Апаратне забезпечення повне іншого виду [buses](https://en.wikipedia.org/wiki/Bus_(computing)), що уніфікують засоби комунікації\.
-- TCP і UDP sockets приховують деталі underlying network\.
-- Розподілений [actor framework](<Services#actors>) дозволяє actor звертатися до іншого actor, не знаючи, де його розгорнуто\.
+- [Автобусний парк](https://en.wikipedia.org/wiki/Bus_depot) може означати парк, що випускає стільки автобусів, скільки потрібно для трафіку, або автостанцію, куди люди приходять по поїздку незалежно від конкретної моделі транспортного засобу\.
+- Апаратне забезпечення повне іншого виду [шин](https://en.wikipedia.org/wiki/Bus_(computing)), що уніфікують засоби комунікації\.
+- TCP і UDP сокети приховують деталі базової мережі\.
+- Розподілений [акторний фреймворк](<Services#actors>) дозволяє актору звертатися до іншого актора, не знаючи, де його розгорнуто\.
 
 
 ### [Shared Repository](<Shared Repository>)
@@ -127,11 +127,11 @@
 
 [*Shared Repository*](<Shared Repository>) надає сховище даних та/або сповіщення про зміну даних:
 
-- Усі в кімнаті можуть використовувати ~black~whiteboard, щоб виражати ідеї й обмінюватися ними\.
+- Усі в кімнаті можуть використовувати ~чорну~білу дошку, щоб виражати ідеї й обмінюватися ними\.
 - Інтернет\-форум працює схожим способом: люди публікують там аргументи, щоб інші їх бачили й отримували сповіщення про відповіді\.
-- RAM і кеші CPU — різновиди shared repositories\. Кеші CPU [синхронізуються через сповіщення](https://en.wikipedia.org/wiki/Cache_coherency_protocols_(examples))\.
+- RAM і кеші CPU — різновиди спільних сховищ\. Кеші CPU [синхронізуються через сповіщення](https://en.wikipedia.org/wiki/Cache_coherency_protocols_(examples))\.
 - [*Observer*](https://refactoring.guru/design-patterns/observer) \[[GoF](<Books referenced#gof>)\] — про отримання сповіщень, коли спільний об'єкт змінюється\.
-- Services або екземпляри сервісів можуть спільно використовувати базу даних\.
+- Сервіси або екземпляри сервісів можуть спільно використовувати базу даних\.
 
 
 ### [Proxy](<Proxy>)
@@ -145,9 +145,9 @@
 [*Proxy*](<Proxy>) ізолює систему від середовища, перекладаючи між внутрішніми й зовнішніми протоколами та/або реалізуючи загальні аспекти комунікації:
 
 - Вам може знадобитися перекладач, щоб розуміти іноземців, або секретар для рутинних задач\. Місцевий гід поєднує обидві ролі\.
-- Adapter робить кілька апаратних роз'ємів \(або software frameworks\) сумісними\.
-- Ваш Wi\-Fi router — proxy між ноутбуком і Internet\.
-- Compiler — різновид proxy між source code і bytecode\.
+- Adapter робить кілька апаратних роз'ємів \(або програмних фреймворків\) сумісними\.
+- Ваш Wi\-Fi маршрутизатор — proxy між ноутбуком і інтернетом\.
+- Компілятор — різновид proxy між вихідним кодом і байткодом\.
 
 
 ### [Orchestrator](<Orchestrator>)
@@ -162,7 +162,7 @@
 
 - Водій таксі оркеструє внутрішні частини свого авто\.
 - [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] надає високорівневий інтерфейс для системи, тоді як [*Mediator*](https://refactoring.guru/design-patterns/mediator) \[[GoF](<Books referenced#gof>)\] інтегрує систему, поширюючи зміни, ініційовані компонентами системи\.
-- Linker компонує робочу програму з роз'єднаних модулів\.
+- Компонувальник компонує робочу програму з роз'єднаних модулів\.
 
 
 ### [Sandwich](<Sandwich>)
@@ -177,7 +177,7 @@
 
 - Sandwich — очевидний приклад\.
 - Так ми робимо пуховики й теплоізоляцію загалом\.
-- [Cell membrane](https://en.wikipedia.org/wiki/Cell_membrane), що містить багато транспортерів і рецепторів, виглядає саме так\.
+- [Клітинна мембрана](https://en.wikipedia.org/wiki/Cell_membrane), що містить багато транспортерів і рецепторів, виглядає саме так\.
 
 
 ## [Фрагментовані метапатерни](<Fragmented metapatterns>)
@@ -195,7 +195,7 @@
 [*Polyglot Persistence*](<Polyglot Persistence>) — про наявність кількох контейнерів для даних:
 
 - Склад або вантажне судно має спеціальні зони зберігання з додатковими засобами для займистих, токсичних і заморожених товарів\.
-- Комп'ютер має кеші CPU, RAM, flash і hard drives для тимчасового або постійного зберігання даних\.
+- Комп'ютер має кеші CPU, RAM, flash і жорсткі диски для тимчасового або постійного зберігання даних\.
 - Є map, list і array, кожен зі своїми перевагами й недоліками\. Великий клас часто використовуватиме два або три види контейнерів, і не без причини\.
 
 
@@ -210,8 +210,8 @@
 [*Backends for Frontends*](<Backends for Frontends (BFF)>) — про індивідуальне ставлення до різних видів клієнтів:
 
 - Банк, імовірно, резервує кілька працівників для заможних клієнтів\.
-- Wi\-Fi router має багато інтерфейсів керування: web, mobile application, CLI і, мабуть, [TR\-069](https://en.wikipedia.org/wiki/TR-069)\.
-- Багатокористувацька гра може надавати desktop і mobile клієнтські застосунки\.
+- Wi\-Fi маршрутизатор має багато інтерфейсів керування: веб, мобільний застосунок, CLI і, мабуть, [TR\-069](https://en.wikipedia.org/wiki/TR-069)\.
+- Багатокористувацька гра може надавати настільні й мобільні клієнтські застосунки\.
 
 
 ### [Service\-Oriented Architecture](<Service-Oriented Architecture (SOA)>)
@@ -272,9 +272,9 @@
 [*Hexagonal Architecture*](<Hexagonal Architecture>) захищає внутрішній устрій системи від середовища:
 
 - Дриль або викрутка має змінні насадки\.
-- Жива клітина інкапсульована своєю [membrane](https://en.wikipedia.org/wiki/Cell_membrane) і покладається на [protein adapters](https://en.wikipedia.org/wiki/Membrane_protein) для взаємодії із середовищем\. [Різновид *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) назвали на її честь\.
-- [*OS Abstraction Layer* і *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) в embedded systems або [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) у \[[DDD](<Books referenced#ddd>)\] — усе про це\.
-- [*Impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) у functional programming тісно пов'язаний\. В обох випадках ядро системи не може напряму змінювати нічого поза собою \(будь\-яка зовнішня комунікація спирається на *adapters*\), і воно [deterministic if single\-threaded](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
+- Жива клітина інкапсульована своєю [мембраною](https://en.wikipedia.org/wiki/Cell_membrane) і покладається на [білкові адаптери](https://en.wikipedia.org/wiki/Membrane_protein) для взаємодії із середовищем\. [Різновид *Hexagonal Architecture*](<Hexagonal Architecture#cell-cluster-domain>) назвали на її честь\.
+- [*OS Abstraction Layer* і *Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) у вбудованих системах або [*Anti\-Corruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) у \[[DDD](<Books referenced#ddd>)\] — усе про це\.
+- [*Impure/pure/impure sandwich*](https://blog.ploeh.dk/2020/03/02/impureim-sandwich/) у функціональному програмуванні тісно пов'язаний\. В обох випадках ядро системи не може напряму змінювати нічого поза собою \(будь\-яка зовнішня комунікація спирається на *adapters*\), і воно [детерміноване, якщо однопотокове](http://ithare.com/chapter-vc-modular-architecture-client-side-on-debugging-distributed-systems-deterministic-logic-and-finite-state-machines/)\.
 
 
 ### [Microkernel](<Microkernel>)

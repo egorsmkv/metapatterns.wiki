@@ -131,7 +131,7 @@
 
 Клієнти відрізняються режимом доступу \(протоколом\) і робочим процесом, і є сторонній фреймворк [*API Gateway*](<Orchestrator#api-gateway>), який, здається, відповідає вашим вимогам із коробки\.
 
-Кілька *API Gateways* відповідають буквальному значенню *Backends for Frontends*: кожна UI\-команда \([backend, mobile, desktop](https://www.thoughtworks.com/insights/blog/bff-soundcloud) або [end\-device\-specific](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) команди\) отримує трохи коду на боці бекенду, щоб адаптувати API й протоколи системи до своїх потреб, будуючи новий, імовірно вищорівневий спеціалізований API зі зручним транспортом\.
+Кілька *API Gateways* відповідають буквальному значенню *Backends for Frontends*: кожна UI\-команда \([бекенд, мобільна, настільна](https://www.thoughtworks.com/insights/blog/bff-soundcloud) або [специфічна для кінцевого пристрою](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) команда\) отримує трохи коду на боці бекенду, щоб адаптувати API й протоколи системи до своїх потреб, будуючи новий, імовірно вищорівневий спеціалізований API зі зручним транспортом\.
 
 <a id="event-mediators"></a>
 

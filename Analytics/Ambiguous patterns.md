@@ -41,7 +41,7 @@
 </a>
 </div>
 
-*Microkernel* — ще один помітний випадок\. Плутанина з ним тягнеться аж до \[[POSA1](<Books referenced#posa1>)\], де [operating systems](<Microkernel#operating-system>) використано як приклади [*Plugin Architecture*](<Plugins>)\. Я вважаю, що це була невідповідність:
+*Microkernel* — ще один помітний випадок\. Плутанина з ним тягнеться аж до \[[POSA1](<Books referenced#posa1>)\], де [операційні системи](<Microkernel#operating-system>) використано як приклади [*Plugin Architecture*](<Plugins>)\. Я вважаю, що це була невідповідність:
 
 - Операційна система головно про спільне використання ресурсів виробників між споживачами, де і виробники, і споживачі можуть бути написані зовнішніми командами\. Саме *kernel* не має багато логіки: його роль — з'єднувати інші компоненти\.
 - *Plugins*, навпаки, розширюють або змінюють бізнес\-логіку ядра, яке саме є причиною існування системи і аж ніяк не “*micro\-*”, бо містить основну масу системного коду\. У багатьох таких системах *plugins* цілком необов'язкові, чого не можна сказати про драйвери OS\.
@@ -71,7 +71,7 @@
 
 \[[DEDS](<Books referenced#deds>)\] називає все service\-based *service\-based architecture*\.
 
-\[[FSA](<Books referenced#fsa>)\] розрізняє [*Microservices*](<Services#microservices>) і [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), залишаючи решту \(large [subdomain\-scale services](<Services#whole-subdomain-sub-domain-services-macroservices>)\) під назвою [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>)\.
+\[[FSA](<Books referenced#fsa>)\] розрізняє [*Microservices*](<Services#microservices>) і [*Service\-Oriented Architecture*](<Service-Oriented Architecture (SOA)>), залишаючи решту \(великі [сервіси масштабу піддомену](<Services#whole-subdomain-sub-domain-services-macroservices>)\) під назвою [*Service\-Based Architecture*](<Services#service-based-architecture-sba-macroservices>)\.
 
 Обидва визначення технічно коректні\. Одне ширше за інше\.
 
@@ -115,7 +115,7 @@
 
 - Diego Zanon у *Building Serverless Web Applications* пропонує [один шар наносервісів](<Services#inexact-nanoservices-api-layer>), кожен із яких реалізує метод публічного API системи, для використання як тонкий бекенд\.
 - [Тут](https://increment.com/software-architecture/the-rise-of-nanoservices/) nanoservices [вбудовані](<Pipeline#function-as-a-service-faas-nanoservices-pipelined>) у [*Pipeline*](<Pipeline>), подібно до [*Choreographed Event\-Driven Architecture*](<Pipeline#choreographed-broker-topology-event-driven-architecture-eda-event-collaboration>)\.
-- [Інша стаття](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) пропонує [\(re\)use them](<Service-Oriented Architecture (SOA)#nanoservices>) у стилі [*SOA*](<Service-Oriented Architecture (SOA)>)\.
+- [Інша стаття](https://medium.com/@ido.vapner/unlocking-the-power-of-nano-services-a-new-era-in-microservices-architecture-22647ea36f22) пропонує [\(повторно\) використовувати їх](<Service-Oriented Architecture (SOA)#nanoservices>) у стилі [*SOA*](<Service-Oriented Architecture (SOA)>)\.
 
 
 Крім того, є кілька джерел, які називають *nanoservice* чимось зовсім іншим:
@@ -130,5 +130,5 @@
 
 Кілька назв архітектурних патернів спричиняють плутанину, бо значення кожної змінюється від джерела до джерела\. Ця книжка прагне виявляти такі проблеми й будувати цілісне розуміння програмної та системної архітектури, подібне до *ubiquitous language* у \[[DDD](<Books referenced#ddd>)\]\.
 
-| \<\< [Indirection у commands і queries](<Indirection in commands and queries>) | ^ [Analytics](<Analytics>) ^ | [Архітектура й життєвий цикл продукту](<Architecture and product life cycle>) \>\> |
+| \<\< [Непряма взаємодія в командах і запитах](<Indirection in commands and queries>) | ^ [Analytics](<Analytics>) ^ | [Архітектура й життєвий цикл продукту](<Architecture and product life cycle>) \>\> |
 | --- | --- | --- |

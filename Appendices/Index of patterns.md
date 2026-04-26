@@ -12,7 +12,7 @@
 
 [Actors](<Shards#temporary-state-create-on-demand-actors>) \(create on demand\)
 
-[Actors](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(embedded systems\)
+[Actors](<Services#asynchronous-modules-modular-monolith-modulith-embedded-actors>) \(вбудовані системи\)
 
 [Actors](<Services#class-like-actors>) \(scope\)
 
