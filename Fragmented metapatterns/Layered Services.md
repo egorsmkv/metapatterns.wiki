@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="Діаграма Layered Services у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Layered%20Services.png" alt="Діаграма Layered Services у координатах абстрактність-піддомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -59,7 +59,7 @@
 </a>
 </div>
 
-Імовірно, найпоширеніша бекенд\-архітектура має [три шари](<Layers#domain-driven-design-ddd-layers>): [*application*](<Layers#application-use-cases-or-integration>), [*domain*](<Layers#domain-business-rules-or-model>) та *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Шар application [*оркеструє*](<Orchestration>) шар domain\.
+Імовірно, найпоширеніша бекенд\-архітектура має [три шари](<Layers#domain-driven-design-ddd-layers>): [*прикладний*](<Layers#application-use-cases-or-integration>), [*доменний*](<Layers#domain-business-rules-or-model>) та *інфраструктурний* \[[DDD](<Books referenced#ddd>)\]\. Прикладний шар [*оркеструє*](<Orchestration>) доменний шар\.
 
 Якщо таку архітектуру поділити на [сервіси](<Services>), кожен із них отримує частину кожного шару, включно з application, а це означає, що тепер є стільки *Orchestrators*, скільки сервісів\. Кожен *Orchestrator* реалізує API свого сервісу, інтегруючи \(викликаючи або надсилаючи повідомлення до\) шар domain свого сервісу й API інших сервісів, що робить усі *Orchestrators* взаємозалежними:
 
@@ -71,7 +71,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="У Layered Services взаємозалежні лише application layers сервісів." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Mutual%20Orchestration%20-%204.png" alt="У Layered Services взаємозалежні лише прикладні шари сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -134,7 +134,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Domain-level components у two-layered services беруть участь у кількох pipelines і мають доступ до баз даних свого сервісу." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Компоненти доменного рівня у двошарових сервісах беруть участь у кількох pipelines і мають доступ до баз даних свого сервісу." loading="lazy" width=100%/>
 </a>
 </div>
 

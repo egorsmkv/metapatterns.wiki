@@ -32,7 +32,7 @@
 </a>
 </div>
 
-[*Microkernel*](<Microkernel>) - це ще одне похідне від [*Plugins*](<Plugins>), із рудиментарним компонентом *core*, який виступає посередником між *споживачами* ресурсів \(*застосунками*\) і *постачальниками* ресурсів\. Мікроядро є [*Middleware*](<Middleware>) для *застосунків* і [*Orchestrator*](<Orchestrator>) для *постачальників*\.
+[*Microkernel*](<Microkernel>) - це ще одне похідне від [*Plugins*](<Plugins>), із рудиментарним компонентом ядра, який виступає посередником між *споживачами* ресурсів \(*застосунками*\) і *постачальниками* ресурсів\. Мікроядро є [*Middleware*](<Middleware>) для *застосунків* і [*Orchestrator*](<Orchestrator>) для *постачальників*\.
 
 *<ins>Включає</ins>*: operating system, software framework, virtualizer, distributed runtime, interpreter, configuration file, Saga Engine, AUTOSAR Classic Platform\.
 

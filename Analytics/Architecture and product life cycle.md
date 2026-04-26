@@ -18,7 +18,7 @@
 </a>
 </div>
 
-Коли щось уже працює, можна почати осмислювати правила й код, який ви написали\. Що куди належить, що може змінюватися, які тести знадобляться? У цей момент ви чітко бачите рівні абстрактності: високорівневу [*application*](<Layers#application-use-cases-or-integration>) \(*integration*, *orchestration*\) логіку, нижчорівневі [*domain*](<Layers#domain-business-rules-or-model>) \(бізнес\) правила і узагальнену *infrastructure* \[[DDD](<Books referenced#ddd>)\]\. Тепер, коли ви краще знаєте «що» і «як», ви ділите код \(старий або переписаний з нуля\) на [*Layers*](<Layers>) або [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб зробити його структурованим і гнучким, усе ще без важких накладних витрат розробки, спричинених інтерфейсами між піддоменами\.
+Коли щось уже працює, можна почати осмислювати правила й код, який ви написали\. Що куди належить, що може змінюватися, які тести знадобляться? У цей момент ви чітко бачите рівні абстрактності: високорівневу [*прикладну*](<Layers#application-use-cases-or-integration>) \(*інтеграційну*, *оркестраційну*\) логіку, нижчорівневі [*доменні*](<Layers#domain-business-rules-or-model>) \(бізнес\) правила і узагальнену *інфраструктуру* \[[DDD](<Books referenced#ddd>)\]\. Тепер, коли ви краще знаєте «що» і «як», ви ділите код \(старий або переписаний з нуля\) на [*Layers*](<Layers>) або [*Hexagonal Architecture*](<Hexagonal Architecture>), щоб зробити його структурованим і гнучким, усе ще без важких накладних витрат розробки, спричинених інтерфейсами між піддоменами\.
 
 ### Юність \(розробка функцій\) – фрагментовані архітектури
 
@@ -44,7 +44,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Діаграма Layers із кількома databases." loading="lazy" width=54%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-5.png" alt="Діаграма Layers із кількома базами даних." loading="lazy" width=54%/>
 </a>
 </div>
 
@@ -54,7 +54,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Діаграма monolith із кількома databases." loading="lazy" width=55%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Lifecycle-6.png" alt="Діаграма моноліту з кількома базами даних." loading="lazy" width=55%/>
 </a>
 </div>
 

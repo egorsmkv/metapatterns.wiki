@@ -16,18 +16,18 @@
 | --- | --- |
 | Деякі аспекти легко налаштовувати | Тестованість погана \(забагато комбінацій\) |
 | Налаштована система відносно легка | Продуктивність неоптимальна |
-| Підтримуються платформоспецифічні оптимізації | Проєктувати добрі plugin API важко |
+| Підтримуються платформоспецифічні оптимізації | Проєктувати добрі API плагінів важко |
 | Власні частини можна писати іншою мовою програмування або DSL |  |
 
 <ins>Посилання:</ins> \[[SAP](<Books referenced#sap>)\] і \[[FSA](<Books referenced#fsa>)\] [помилково](<Ambiguous patterns#microkernel>) називають цей патерн *Microkernel* і присвячують йому розділи\.
 
-Більшість систем потребує певного рівня налаштовуваності: від базового вибору codec у відеоплеєрі до екранів, повних інструментів і майстрів, які відкриваються після оновлення тарифного плану\. Це досягається шляхом відокремлення *core* функціональності від її розширень, які розробляє або ваша команда, або зовнішні ентузіасти, щоб змінювати поведінку системи\. Ціна гнучкості сплачується складністю дизайну: потребою передбачити, які аспекти мають бути налаштовуваними і які API будуть добрими для відомих \(і невідомих\) сценаріїв використання розширеннями\. Інтенсивна комунікація між core і *plugins* негативно впливає на продуктивність\.
+Більшість систем потребує певного рівня налаштовуваності: від базового вибору кодека у відеоплеєрі до екранів, повних інструментів і майстрів, які відкриваються після оновлення тарифного плану\. Це досягається шляхом відокремлення функціональності ядра від її розширень, які розробляє або ваша команда, або зовнішні ентузіасти, щоб змінювати поведінку системи\. Ціна гнучкості сплачується складністю дизайну: потребою передбачити, які аспекти мають бути налаштовуваними і які API будуть добрими для відомих \(і невідомих\) сценаріїв використання розширеннями\. Інтенсивна комунікація між ядром і *plugins* негативно впливає на продуктивність\.
 
 <a id="performance"></a>
 
 ### Продуктивність
 
-Використання plugins зазвичай погіршує продуктивність\. Ефект може бути незначним для in\-process plugins \(таких як strategies або codecs\), але стає помітним, якщо залучена міжпроцесна комунікація або мережа\.
+Використання plugins зазвичай погіршує продуктивність\. Ефект може бути незначним для внутрішньопроцесних plugins \(таких як strategies або codecs\), але стає помітним, якщо залучена міжпроцесна комунікація або мережа\.
 
 Єдиний випадок, коли plugin може поліпшити продуктивність системи, який я можу уявити, - це коли частина бізнес\-логіки клієнта переміщується в нижчий шар системи або в інший сервіс, утворюючи [*Ambassador Plugin*](#ambassador-plugin-logic-extension)\. Це схоже на [оптимізацію через ін'єкцію strategy для *Layers*](<Layers#performance>)\. Реальні приклади:
 
@@ -46,11 +46,11 @@
 
 ### Залежності
 
-Кожен *plugin* залежить від *API* *core* \(для *Addons*\) або *SPI* \(для *Plugins*\) щодо функціональності, яку він розширює\. Це робить API та SPI майже неможливими для зміни, лише для розширення, оскільки в полі зазвичай є багато plugins, частина з яких уже поза активною розробкою, що покладаються на будь\-який заданий метод уже опублікованих інтерфейсів\.
+Кожен *plugin* залежить від *API* ядра \(для *Addons*\) або *SPI* \(для *Plugins*\) щодо функціональності, яку він розширює\. Це робить API та SPI майже неможливими для зміни, лише для розширення, оскільки в полі зазвичай є багато plugins, частина з яких уже поза активною розробкою, що покладаються на будь\-який заданий метод уже опублікованих інтерфейсів\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Кожен plugin залежить від інтерфейсу core." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Plugins.png" alt="Кожен plugin залежить від інтерфейсу ядра." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -60,9 +60,9 @@
 
 *Plugins* <ins>добрі</ins> для:
 
-- *Лінійок продуктів\.* Спільна функціональність *core* і деякі *plugins* повторно використовуються багатьма варіантами продукту\. Налаштування під окремих клієнтів здебільшого будуються з наявних plugins\.
+- *Лінійок продуктів\.* Спільна функціональність ядра і деякі *plugins* повторно використовуються багатьма варіантами продукту\. Налаштування під окремих клієнтів здебільшого будуються з наявних plugins\.
 - *Фреймворків\.* Фреймворк - це функціональне ядро, яке налаштовують його користувачі\. Коли він постачається з набором plugins, він стає готовим до використання\.
-- *Платформоспецифічних налаштувань\. Plugins* дають змогу і забезпечити нативний look and feel \(наприклад, desktop vs mobile vs console\), і використовувати платформоспецифічне апаратне забезпечення\.
+- *Платформоспецифічних налаштувань\. Plugins* дають змогу і забезпечити нативний вигляд і поведінку \(наприклад, desktop vs mobile vs console\), і використовувати платформоспецифічне апаратне забезпечення\.
 
 
 *Plugins* <ins>погано працюють</ins> у:
@@ -76,7 +76,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Monolith з plugins; layers з plugins; Cell із plugin." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Relations/Plugins.png" alt="Monolith із plugins; layers із plugins; Cell із plugin." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -98,11 +98,11 @@
 
 Plugin може:
 
-- Надавати вхідні дані core \(як UI\-екрани та [CLI](https://en.wikipedia.org/wiki/Command-line_interface) з'єднання\)\.
-- Отримувати вихідні дані від core \(наприклад, збір статистики\)\.
-- Брати участь і у вході, і у виході \(як instrumentation для health check\)\.
-- Виконувати роль [*Controller*](<Orchestrator>) \(*Orchestrator*\) - plugin обробляє події від core і вирішує подальшу поведінку core\.
-- Бути процесором даних - plugin реалізує частину алгоритму [обробки даних](<Four kinds of software#computational-single-run-user-input>), який запускається core\. Це дає змогу платформоспецифічним оптимізаціям на кшталт SIMD або DSP\.
+- Надавати вхідні дані ядру \(як UI\-екрани та [CLI](https://en.wikipedia.org/wiki/Command-line_interface) з'єднання\)\.
+- Отримувати вихідні дані від ядра \(наприклад, збір статистики\)\.
+- Брати участь і у вході, і у виході \(як інструментування для перевірки працездатності\)\.
+- Виконувати роль [*Controller*](<Orchestrator>) \(*Orchestrator*\) - plugin обробляє події від ядра і вирішує подальшу поведінку ядра\.
+- Бути процесором даних - plugin реалізує частину алгоритму [обробки даних](<Four kinds of software#computational-single-run-user-input>), який запускається ядром\. Це дає змогу платформоспецифічним оптимізаціям на кшталт SIMD або DSP\.
 
 
 <a id="by-linkage"></a>
@@ -122,7 +122,7 @@ Plugins можуть бути *вбудованими* або вибиратис
 
 Plugins бувають різного розміру:
 
-- Маленькі функції або класи вбудовуються в core\. Здається, вони реалізують патерни проєктування [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] / *Plugins* \[[PEAA](<Books referenced#peaa>)\]\.
+- Маленькі функції або класи вбудовуються в ядро\. Здається, вони реалізують патерни проєктування [*Strategy*](https://refactoring.guru/design-patterns/strategy) \[[GoF](<Books referenced#gof>)\] / *Plugins* \[[PEAA](<Books referenced#peaa>)\]\.
 - [*Aspects*](https://en.wikipedia.org/wiki/Aspect_(computer_programming)), такі як logging і memory management, пронизують систему й доступні з багатьох місць її коду\. *Reflection* \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\], імовірно, належить сюди\.
 - Модулі під'єднуються як окремі системні компоненти\. Цей вид *Plugins* відповідає темі цієї книги й далі розвивається [*Hexagonal Architecture*](<Hexagonal Architecture>) і [*Microkernel*](<Microkernel>)\.
 
@@ -133,7 +133,7 @@ Plugins бувають різного розміру:
 
 Plugin може бути:
 
-- *Обов'язковим* \(1 екземпляр\), як частина алгоритму, яку core використовує для обчислення\.
+- *Обов'язковим* \(1 екземпляр\), як частина алгоритму, яку ядро використовує для обчислення\.
 - *Необов'язковим* \(0 або 1 екземпляр\), як розумна схема забарвлення для текстового редактора\.
 - *Підписним* \(0 або більше екземплярів\), як log output, що може йти в console, system log, log file або socket у будь\-якій комбінації, або в усі одразу\.
 
@@ -144,9 +144,9 @@ Plugin може бути:
 
 Plugins можуть бути:
 
-- Зв'язаними як binary code, що викликається з core\.
-- Написаними [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) і [інтерпретованими](<Microkernel#interpreter-script-domain-specific-language-dsl>) core\.
-- Віддаленими, доступними як stand\-alone web service або навіть апаратний компонент, до якого core має звертатися через спеціальний протокол\.
+- Зв'язаними як бінарний код, що викликається з ядра\.
+- Написаними [*domain\-specific language*](https://en.wikipedia.org/wiki/Domain-specific_language) \(*DSL*\) і [інтерпретованими](<Microkernel#interpreter-script-domain-specific-language-dsl>) ядром\.
+- Віддаленими, доступними як автономний вебсервіс або навіть апаратний компонент, до якого ядро має звертатися через спеціальний протокол\.
 
 
 <a id="examples"></a>
@@ -188,7 +188,7 @@ Plugins можуть бути:
 </a>
 </div>
 
-Сервіс може приймати *Plugins*, які [діють від імені рівноправних сервісів](https://www.uber.com/en-UA/blog/microservice-architecture/) \(є [*Ambassadors*](<Proxy#on-the-client-side-ambassador>)\) і реалізуються їхніми командами\. Це [інвертує залежності](<Dependency inversion in architectural patterns>): той, хто хоче вплинути на поведінку вашого сервісу, використовує ваш SPI, щоб ін'єктувати свій код у ваш сервіс, який в іншому залишається самодостатнім\. У результаті те, що раніше було загальносистемним робочим процесом, обмежується одним субдоменом\.
+Сервіс може приймати *Plugins*, які [діють від імені рівноправних сервісів](https://www.uber.com/en-UA/blog/microservice-architecture/) \(є [*Ambassadors*](<Proxy#on-the-client-side-ambassador>)\) і реалізуються їхніми командами\. Це [інвертує залежності](<Dependency inversion in architectural patterns>): той, хто хоче вплинути на поведінку вашого сервісу, використовує ваш SPI, щоб ін'єктувати свій код у ваш сервіс, який в іншому залишається самодостатнім\. У результаті те, що раніше було загальносистемним робочим процесом, обмежується одним піддоменом\.
 
 Хоча *Ambassador Plugin* \(також Uber [*Logic Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) може викликати сервіс, від імені якого діє, з погляду продуктивності бажано, щоб він ухвалював незалежні рішення без міжсервісних викликів \(він працює як розумний [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), що надає рішення замість даних\)\. Для рішень на основі даних *Ambassador* може потребувати непрозоро отримувати й зберігати дані \([*Data Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) у базі даних свого хоста\.
 

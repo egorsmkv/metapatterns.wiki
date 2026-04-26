@@ -275,7 +275,7 @@ Services також відрізняються способом комуніка
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="Шари integration, core і database." loading="lazy" width=84%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Service%20-%20Layered.png" alt="Шари інтеграції, ядра й бази даних." loading="lazy" width=84%/>
 </a>
 </div>
 
@@ -326,7 +326,7 @@ Services також відрізняються способом комуніка
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Кілька екземплярів кількох сервісів, з'єднаних зі своїми sidecars, які з'єднані зі спільним mesh engine. Екземпляри кожного сервісу звертаються до його єдиної бази даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Microservices.png" alt="Кілька екземплярів кількох сервісів, з'єднаних зі своїми sidecars, які з'єднані зі спільним рушієм mesh. Екземпляри кожного сервісу звертаються до його єдиної бази даних." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -414,7 +414,7 @@ Services також відрізняються способом комуніка
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Services згруповано в Cells, що зменшує їхні взаємозалежності." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Services_%20Cluster.png" alt="Сервіси згруповано в Cells, що зменшує їхні взаємозалежності." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -436,7 +436,7 @@ Services також відрізняються способом комуніка
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Масштабовані сервіси перебувають на спільному шарі sidecars, розміщеному поверх спільного mesh engine. Усі екземпляри кожного сервісу звертаються до бази даних цього сервісу." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Multifunctional%20-%20Service%20Mesh.png" alt="Масштабовані сервіси перебувають на спільному шарі sidecars, розміщеному поверх спільного рушія mesh. Усі екземпляри кожного сервісу звертаються до бази даних цього сервісу." loading="lazy" width=100%/>
 </a>
 </div>
 

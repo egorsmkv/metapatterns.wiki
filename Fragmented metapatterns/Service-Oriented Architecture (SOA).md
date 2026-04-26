@@ -42,7 +42,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Tasks залежать від entities. Entities залежать від utilities і libraries. Багато залежностей ускладнюють зміну майже будь-якого компонента." loading="lazy" width=88%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Service-Oriented%20Architecture.png" alt="Задачі залежать від сутностей. Сутності залежать від утиліт і бібліотек. Багато залежностей ускладнюють зміну майже будь-якого компонента." loading="lazy" width=88%/>
 </a>
 </div>
 
@@ -93,11 +93,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Є три сегментовані шари: tasks, services і infrastructure. Кожен компонент шару звертається до кількох компонентів у шарах під ним." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Distributed%20Monolith.png" alt="Є три сегментовані шари: задачі, сервіси й інфраструктура. Кожен компонент шару звертається до кількох компонентів у шарах під ним." loading="lazy" width=100%/>
 </a>
 </div>
 
-Якщо [*Monolith*](<Monolith>) стає надто складним і ненажерливим до ресурсів, найпростіший і дурний вихід із проблеми - розгорнути кожен із його компонентних модулів на окремому виділеному апаратному забезпеченні\. Отримані сервіси все ще комунікують синхронно й підлягають ефекту доміно під час відмови\. Таку архітектуру можна розглядати як \(сподіваємося\) проміжну структуру в переході до незалежніших і стабільніших event\-driven [*Services*](<Services>) \(або [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
+Якщо [*Monolith*](<Monolith>) стає надто складним і ненажерливим до ресурсів, найпростіший і дурний вихід із проблеми - розгорнути кожен із його компонентних модулів на окремому виділеному апаратному забезпеченні\. Отримані сервіси все ще комунікують синхронно й підлягають ефекту доміно під час відмови\. Таку архітектуру можна розглядати як \(сподіваємося\) проміжну структуру в переході до незалежніших і стабільніших керованих подіями [*Services*](<Services>) \(або [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\)\.
 
 <a id="enterprise-soa"></a>
 
@@ -105,17 +105,17 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise Service Bus з'єднує багатошарові segmented subsystems, кожна з яких використовує власний protocol." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Enterprise%20SOA.png" alt="Enterprise Service Bus з'єднує багатошарові сегментовані підсистеми, кожна з яких використовує власний протокол." loading="lazy" width=100%/>
 </a>
 </div>
 
-Кілька систем [*Services*](<Services>), кожна з яких має [*API Gateway*](<Orchestrator#api-gateway>) і іноді [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), інтегруються, створюючи нові перехресні з'єднання\. Значна частина оркестраційної логіки вилучається з *API Gateways* і повторно реалізується в [*оркеструвальному*](<Orchestrator>) [*Middleware*](<Middleware>) під назвою [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. Цей варіант дає швидку й лише помірно intrusive інтеграцію \(бо не потрібні зміни в сервісах, які реалізують основну масу бізнес\-логіки\), але єдиний [оркеструвальний](<Orchestration>) компонент \(*ESB*\) часто стає вузьким місцем для майбутньої розробки системи через свій розмір і складність\. Імовірно, якби оркестрація була інкапсульована в окремих *API Gateways*, із системою було б легше працювати \(що робить те, що зараз [маркетується WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) як [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
+Кілька систем [*Services*](<Services>), кожна з яких має [*API Gateway*](<Orchestrator#api-gateway>) і іноді [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>), інтегруються, створюючи нові перехресні з'єднання\. Значна частина оркестраційної логіки вилучається з *API Gateways* і повторно реалізується в [*оркеструвальному*](<Orchestrator>) [*Middleware*](<Middleware>) під назвою [*Enterprise Service Bus*](<Orchestrator#enterprise-service-bus-esb>) \(*ESB*\)\. Цей варіант дає швидку й лише помірно інтрузивну інтеграцію \(бо не потрібні зміни в сервісах, які реалізують основну масу бізнес\-логіки\), але єдиний [оркеструвальний](<Orchestration>) компонент \(*ESB*\) часто стає вузьким місцем для майбутньої розробки системи через свій розмір і складність\. Імовірно, якби оркестрація була інкапсульована в окремих *API Gateways*, із системою було б легше працювати \(що робить те, що зараз [маркетується WSO2](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) як [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\)\.
 
 Шари *SOA*:
 
 - *Business Process* \(*Task*\) - визначення сценаріїв використання для одного бізнес\-відділу, подібно до шару *API Gateways* у [*BFF*](<Backends for Frontends (BFF)>)\.
-- *Services* \(*Enterprise*, *Entity*\) - реалізація бізнес\-логіки субдомену, яку використовують *tasks*\.
-- *Components* \(*Application* & *Infrastructure*, *Utility*\) - зовнішні бібліотеки та внутрішні utilities, спроєктовані для спільного використання шаром *services*\.
+- *Services* \(*Enterprise*, *Entity*\) - реалізація бізнес\-логіки піддомену, яку використовують *задачі*\.
+- *Components* \(*Application* & *Infrastructure*, *Utility*\) - зовнішні бібліотеки та внутрішні утиліти, спроєктовані для спільного використання шаром *сервісів*\.
 
 
 <a id="domain-oriented-microservice-architecture-doma"></a>
@@ -124,7 +124,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="Є п'ять шарів: segmented gateways, segmented presentation, segmented product із cells, segmented business із cells і monolithic infrastructure." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/DOMA.png" alt="Є п'ять шарів: сегментовані шлюзи, сегментована презентація, сегментований продукт із cells, сегментований business із cells і монолітна інфраструктура." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -143,7 +143,7 @@ Uber *DOMA* також [інтенсивно використовує](https://w
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="Користувацькі застосунки працюють поверх system-wide Virtual Functional Bus, який комунікує з різними services, що працюють на різних чипах у системі." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/SOA%20-%20AUTOSAR.png" alt="Користувацькі застосунки працюють поверх загальносистемної Virtual Functional Bus, яка комунікує з різними сервісами, що працюють на різних чипах у системі." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -159,14 +159,14 @@ Uber *DOMA* також [інтенсивно використовує](https://w
 
 ## Еволюції
 
-*SOA* страждає від надмірного повторного використання і фрагментації\. Щоб це виправити, передусім кожен сервіс шару *components* \([*utility*](<Layers#generic-code-libraries-and-utilities>)\) слід продублювати:
+*SOA* страждає від надмірного повторного використання і фрагментації\. Щоб це виправити, передусім кожен сервіс шару *компонентів* \([*утиліт*](<Layers#generic-code-libraries-and-utilities>)\) слід продублювати:
 
-- У кожен *service*, який його використовує, даючи розробникам бізнес\-логіки повний контроль над усім кодом, який вони використовують\. Тепер їм доведеться підтримувати кілька проєктів самостійно \(замість просити інші команди змінювати їхні компоненти\)\.
+- У кожен *сервіс*, який його використовує, даючи розробникам бізнес\-логіки повний контроль над усім кодом, який вони використовують\. Тепер їм доведеться підтримувати кілька проєктів самостійно \(замість просити інші команди змінювати їхні компоненти\)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="Shared components реплікуються в services, які їх використовують." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%201.png" alt="Спільні компоненти реплікуються в сервіси, які їх використовують." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -175,7 +175,7 @@ Uber *DOMA* також [інтенсивно використовує](https://w
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="Shared components реплікуються в sidecars." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%202.png" alt="Спільні компоненти реплікуються в sidecars." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -185,13 +185,13 @@ Uber *DOMA* також [інтенсивно використовує](https://w
 
 - Або монолітний *Orchestrator* поверх усіх сервісів\.
 - Або [*Backends for Frontends*](<Backends for Frontends (BFF)>) з *Orchestrator* на кожен тип клієнта \(відділ підприємства\), якщо кожен клієнт використовує більшість сервісів\.
-- Або перейти до [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) з *Orchestrator* на кожен субдомен, якщо ваші клієнти прив'язані до субдоменів\.
+- Або перейти до [*Cells*](<Hexagonal Architecture#cell-cluster-domain>) з *Orchestrator* на кожен піддомен, якщо ваші клієнти прив'язані до піддоменів\.
 - Або комбінація наведеного вище\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Діаграми Services з orchestrator, Backends for Frontends і Cell-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/3/SOA%20-%203.png" alt="Діаграми Services з оркестратором, Backends for Frontends і Cell-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 

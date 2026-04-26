@@ -84,7 +84,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Діаграми Services із middleware, Services зі спільним репозиторієм, Services із proxy, Services з orchestrator і Sandwich з виділеними згуртованими та роз'єднаними компонентами." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Extension.png" alt="Діаграми Services із middleware, Services зі спільним репозиторієм, Services із proxy, Services з orchestrator і Sandwich з виділеними згуртованими та розв'язаними компонентами." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -93,7 +93,7 @@
 - [*Middleware*](<Middleware>) відокремлює реалізацію комунікації та/або керування екземплярами від бізнес\-логіки:
   - *Згуртований* шар комунікації надійний і уніфікований, тому його легко вивчити\.
   - *Розв'язування* комунікаційних аспектів від бізнес\-логіки спрощує останню\.
-- [*Shared Repository*](<Shared Repository>) відокремлює дані від коду, уможливлюючи [data\-centric programming](<Shared data>):
+- [*Shared Repository*](<Shared Repository>) відокремлює дані від коду, уможливлюючи [орієнтоване на дані програмування](<Shared data>):
   - *Згуртовані* дані консистентні й прості в обробці\.
   - *Розв'язану* бізнес\-логіку можна масштабувати або поділяти [незалежно](<Programming and architectural paradigms#procedural-data-centric-paradigm--shared-data>) від даних\.
 - [*Proxy*](<Proxy>) виступає посередником між системою і клієнтами, беручи на себе один або кілька аспектів їхньої комунікації:
@@ -109,7 +109,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Діаграми Layered Services, Services with Polyglot Persistence, Backends for Frontends, Service-Oriented Architecture і Top-Down Hierarchy з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Fragmented.png" alt="Діаграми Layered Services, Services with Polyglot Persistence, Backends for Frontends, Service-Oriented Architecture і Top-Down Hierarchy з виділеними згуртованими та розв'язаними компонентами." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -130,7 +130,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Діаграми Plugins, Hexagonal Architecture, Microkernel і Mesh з виділеними cohesive і decoupled components." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Implementation.png" alt="Діаграми Plugins, Hexagonal Architecture, Microkernel і Mesh з виділеними згуртованими та розв'язаними компонентами." loading="lazy" width=100%/>
 </a>
 </div>
 

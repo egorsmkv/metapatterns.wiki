@@ -23,7 +23,7 @@
 
 <ins>Посилання:</ins> Патерн Microkernel у \[[POSA1](<Books referenced#posa1>)\]\.
 
-У той час як звичайні [*Plugins*](<Plugins>) і [*Hexagonal Architecture*](<Hexagonal Architecture>) тримають бізнес\-логіку в монолітному компоненті *core*, *Microkernel* розглядає ядро як тонкий [*Middleware*](<Middleware>) \(званий *microkernel*\), що з'єднує користувацькі застосунки \(*зовнішні сервіси*\) з постачальниками ресурсів \(*внутрішніми сервісами*\)\. Відповідний *ресурс* може бути будь\-чим: від часу CPU або RAM до бізнес\-функцій\. Зовнішні сервіси комунікують із мікроядром через його *API*, тоді як внутрішні сервіси реалізують *service provider interfaces* \(*SPI*\) мікроядра \(зазвичай є різновид внутрішнього сервісу й SPI для кожного типу ресурсу\)\.
+У той час як звичайні [*Plugins*](<Plugins>) і [*Hexagonal Architecture*](<Hexagonal Architecture>) тримають бізнес\-логіку в монолітному компоненті ядра, *Microkernel* розглядає ядро як тонкий [*Middleware*](<Middleware>) \(званий *microkernel*\), що з'єднує користувацькі застосунки \(*зовнішні сервіси*\) з постачальниками ресурсів \(*внутрішніми сервісами*\)\. Відповідний *ресурс* може бути будь\-чим: від часу CPU або RAM до бізнес\-функцій\. Зовнішні сервіси комунікують із мікроядром через його *API*, тоді як внутрішні сервіси реалізують *service provider interfaces* \(*SPI*\) мікроядра \(зазвичай є різновид внутрішнього сервісу й SPI для кожного типу ресурсу\)\.
 
 З одного боку, патерн дуже специфічний і здається езотеричним\. З іншого - він незамінний у багатьох доменах і має значно більше реальних появ, ніж можна було б очікувати\. *Microkernel* знаходить своє місце там, де є різноманітні застосунки, яким потрібно використовувати кілька спільних ресурсів, причому кожен ресурс незалежний від інших і потребує складного керування\.
 
@@ -54,7 +54,7 @@
 *Microkernel* <ins>застосовний</ins> у:
 
 - *Системному програмуванні\.* Ви керуєте системними ресурсами й сервісами, які використовуватимуть недовірені клієнтські застосунки\. Сховайте реальні ресурси за довіреним proxy\-шаром\. Будьте готові змінити апаратну платформу без впливу на наявний клієнтський код\.
-- *Фреймворках, що інтегрують кілька субдоменів\.* Компонент microkernel координує кілька спеціалізованих бібліотек\. Його API є [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] для керованої функціональності\.
+- *Фреймворках, що інтегрують кілька піддоменів\.* Компонент microkernel координує кілька спеціалізованих бібліотек\. Його API є [*Facade*](https://refactoring.guru/design-patterns/facade) \[[GoF](<Books referenced#gof>)\] для керованої функціональності\.
 - *Скриптах або* [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language)*\.* Microkernel є [*Interpreter*](#interpreter-script-domain-specific-language-dsl) \[[GoF](<Books referenced#gof>)\], який дає коду ваших клієнтів змогу керувати нижчою системою\.
 
 
@@ -119,7 +119,7 @@
 </a>
 </div>
 
-У *Software Framework* або *Pluggable Component Framework* \[[DDD](<Books referenced#ddd>)\] *microkernel* \(*abstract core* \[[DDD](<Books referenced#ddd>)\]\) є [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\], що інтегрує набір бібліотек і виставляє дружній до користувача високорівневий інтерфейс\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) виглядає як досить добрий приклад\.
+У *Software Framework* або *Pluggable Component Framework* \[[DDD](<Books referenced#ddd>)\] *microkernel* \(*абстрактне ядро* \[[DDD](<Books referenced#ddd>)\]\) є [*Facade*](<Orchestrator>) \[[GoF](<Books referenced#gof>)\], що інтегрує набір бібліотек і виставляє дружній до користувача високорівневий інтерфейс\. [PAM](https://docs.oracle.com/cd/E23824_01/html/819-2145/pam-01.html) виглядає як досить добрий приклад\.
 
 <a id="virtualizer-hypervisor-container-orchestrator-distributed-runtime"></a>
 
@@ -139,11 +139,11 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Кожен скрипт працює поверх свого екземпляра interpreter. Усі interpreters спільно використовують набір бібліотек." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Interpreter.png" alt="Кожен скрипт працює поверх свого екземпляра interpreter. Усі інтерпретатори спільно використовують набір бібліотек." loading="lazy" width=100%/>
 </a>
 </div>
 
-Надані користувачами *scripts* запускаються *Interpreter* \[[GoF](<Books referenced#gof>)\], який також дає їм доступ до набору встановлених бібліотек\. *Interpreter* є microkernel, а синтаксис script або [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language), який він інтерпретує, є API мікроядра\.
+Надані користувачами *scripts* запускаються *Interpreter* \[[GoF](<Books referenced#gof>)\], який також дає їм доступ до набору встановлених бібліотек\. *Interpreter* є microkernel, а синтаксис скрипту або [*DSL*](https://en.wikipedia.org/wiki/Domain-specific_language), який він інтерпретує, є API мікроядра\.
 
 <a id="configurator-configuration-file"></a>
 
@@ -155,7 +155,7 @@
 </a>
 </div>
 
-*Configuration files* можна розглядати як короткоживучі *scripts*, що конфігурують нижчі модулі під час старту системи\. Parser конфігураційного файла є тимчасовим *microkernel*\.
+*Configuration files* можна розглядати як короткоживучі *scripts*, що конфігурують нижчі модулі під час старту системи\. Парсер конфігураційного файла є тимчасовим *microkernel*\.
 
 <a id="saga-engine"></a>
 
@@ -179,7 +179,7 @@
 </a>
 </div>
 
-[Сумнозвісний](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [автомобільний стандарт](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), хоча й просувається як [*SOA*](<Service-Oriented Architecture (SOA)#misapplied-automotive-soa>), структурований як розподілений / віртуалізований *Microkernel*\. Шар застосунків складається з мережі *software components*, розподілених по сотнях чипів, які з якоїсь таємничої причини називають *electronic control units* \(*ECU*s\)\. Шляхи комунікації між software components і значна частина коду є статичними \(автоматично згенерованими під час компіляції\)\. Software component може отримувати доступ до апаратного забезпечення свого ECU через стандартні інтерфейси\.
+[Сумнозвісний](https://www.reddit.com/r/embedded/comments/leq366/comment/gmiq6d0/) [автомобільний стандарт](https://www.autosar.org/fileadmin/standards/R20-11/CP/AUTOSAR_EXP_VFB.pdf), хоча й просувається як [*SOA*](<Service-Oriented Architecture (SOA)#misapplied-automotive-soa>), структурований як розподілений / віртуалізований *Microkernel*\. Шар застосунків складається з мережі *software components*, розподілених по сотнях чипів, які з якоїсь таємничої причини називають *electronic control units* \(*ECU*s\)\. Шляхи комунікації між програмними компонентами і значна частина коду є статичними \(автоматично згенерованими під час компіляції\)\. Програмний компонент може отримувати доступ до апаратного забезпечення свого ECU через стандартні інтерфейси\.
 
 *Microkernel* проявляється як *Virtual Functional Bus* \(*VFB*\), який, будучи *розподіленим* [*Middleware*](<Middleware>), забезпечує комунікацію між *застосунками*, віртуалізуючи кілька *Runtime Environments* \(*RTEs*\) - локальних [системних інтерфейсів](https://www.autosar.org/fileadmin/standards/R22-11/CP/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf)\.
 

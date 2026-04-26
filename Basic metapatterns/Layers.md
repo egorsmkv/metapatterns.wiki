@@ -412,7 +412,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="Чотири шари Domain-Driven Design: presentation, application, domain і infrastructure." loading="lazy" width=86%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/DDD.png" alt="Чотири шари Domain-Driven Design: презентація, застосунок, домен та інфраструктура." loading="lazy" width=86%/>
 </a>
 </div>
 
@@ -426,10 +426,10 @@
 
 Наприклад, система онлайн\-банкінгу складається з:
 
-- шару presentation, який є його фронтендом;
-- шару application, що реалізує послідовності кроків для платежу, переказу з картки на картку і перегляду історії транзакцій клієнта;
-- шар domain містить класи для різних видів карток і рахунків;
-- шару infrastructure з базою даних і бібліотеками для шифрування та міжбанківської комунікації\.
+- шару презентації, який є його фронтендом;
+- прикладного шару, що реалізує послідовності кроків для платежу, переказу з картки на картку і перегляду історії транзакцій клієнта;
+- доменного шару, який містить класи для різних видів карток і рахунків;
+- інфраструктурного шару з базою даних і бібліотеками для шифрування та міжбанківської комунікації\.
 
 
 Однак на практиці ви значно частіше зустрінете похідну [*DDD\-style Hexagonal Architecture*](<Hexagonal Architecture#ddd-style-hexagonal-architecture-onion-architecture-clean-architecture>), ніж оригінальні *DDD Layers*\.
