@@ -80,7 +80,7 @@
 
 <ins>Подальші кроки</ins>:
 
-- Можливо, ви захочете додати специфічні для клієнтів [*Proxies*](<Proxy>) і, можливо, розмістити їх поряд з *Orchestrators*, щоб уникнути додаткового network hop\.
+- Можливо, ви захочете додати специфічні для клієнтів [*Proxies*](<Proxy>) і, можливо, розмістити їх поряд з *Orchestrators*, щоб уникнути додаткового мережевого переходу\.
 - Додавання ще одного спільного [*Orchestrator*](<Orchestrator>) під тими, що призначені для клієнтів, створює місце для спільного використання функціональності між *Orchestrators*\.
 - Якщо ви запускаєте [*Microservices*](<Services#microservices>) поверх [*Service Mesh*](<Mesh#service-mesh>), [*Sidecars*](<Proxy#on-the-system-side-sidecar>) можуть допомогти спільно використовувати узагальнений код\.
 
@@ -118,7 +118,7 @@
 
 <ins>Подальші кроки</ins>:
 
-- Розділити один або кілька отриманих *orchestration layers*, щоб сформувати [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
+- Розділити один або кілька отриманих шарів оркестрації, щоб сформувати [*Layered Services*](<Layered Services>), [*Backends for Frontends*](<Backends for Frontends (BFF)>), [*Hierarchy*](<Hierarchy>) або [*Cell\-Based Architecture*](<Hierarchy#in-depth-hierarchy-cell-based-microservice-architecture-wso2-version-segmented-microservice-architecture-services-of-services-clusters-of-services>)\.
 
 
 <a id="form-a-hierarchy"></a>

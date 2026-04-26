@@ -37,7 +37,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Стандартні API використовуються між frontend і backend, а також backend і database. CQRS views і adapters захищають service від залежностей на інші services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Стандартні API використовуються між фронтендом і бекендом, а також бекендом і базою даних. CQRS views і adapters захищають сервіс від залежностей на інші сервіси." loading="lazy" width=100%/>
 </a>
 </div>
 

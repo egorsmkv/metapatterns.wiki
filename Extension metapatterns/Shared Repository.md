@@ -155,7 +155,7 @@ Non-transactional розподілені бази даних можуть бут
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить control, який оркеструє knowledge sources, що звертаються до blackboard зі shared data." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/2/Blackboard.png" alt="Blackboard System містить control, який оркеструє джерела знань, що звертаються до blackboard зі спільними даними." loading="lazy" width=100%/>
 </a>
 </div>
 

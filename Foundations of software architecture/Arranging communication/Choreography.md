@@ -72,7 +72,7 @@ Pipeline можна побудувати з downstream- або upstream-зале
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Додавання upstream-компонента в command-based pipeline." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Downstream%20Dependencies.png" alt="Додавання upstream-компонента в pipeline на основі команд." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@ Upstream-залежності походять із моделі [publish/subscr
 </a>
 </div>
 
-Останній варіант — уся pipeline використовує уніфікований формат повідомлень \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\), який часто містить одне окреме поле на кожен залучений сервіс\. Так сервіс залежить лише від заголовка повідомлення \(зі списком полів та record id\) і формату єдиного поля, яке він читає \(зберігає дані\) або записує \(отримує дані як *Content Enricher* \[[EIP](<Books referenced#eip>)\]\)\. Це добре працює для системних запитів, але прив'язує всі сервіси до схеми повідомлення способом, подібним до доступу до спільної бази даних \(це розглядається [нижче](<Shared data>)\)\. Така архітектура розв'язує сервіси настільки, що будь-який із них можна вільно додати або прибрати разом із полем\(ями\) повідомлення, які він заповнює або читає\.
+Останній варіант — уся pipeline використовує уніфікований формат повідомлень \([*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>)\), який часто містить одне окреме поле на кожен залучений сервіс\. Так сервіс залежить лише від заголовка повідомлення \(зі списком полів та ідентифікатором запису\) і формату єдиного поля, яке він читає \(зберігає дані\) або записує \(отримує дані як *Content Enricher* \[[EIP](<Books referenced#eip>)\]\)\. Це добре працює для системних запитів, але прив'язує всі сервіси до схеми повідомлення способом, подібним до доступу до спільної бази даних \(це розглядається [нижче](<Shared data>)\)\. Така архітектура розв'язує сервіси настільки, що будь-який із них можна вільно додати або прибрати разом із полем\(ями\) повідомлення, які він заповнює або читає\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Communication/Shared%20Message%20Format.png">

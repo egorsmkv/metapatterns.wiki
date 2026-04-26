@@ -143,7 +143,7 @@ Pipelined *Event\-Driven Architecture* \(часто підсилена [event so
 
 *Event\-Driven Architecture* може містити [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) як user\-facing джерело й приймач подій та [*Middleware*](<Middleware>) для application\-wide pub/sub engine\. [*Front Controller*](<Orchestrator#inexact-front-controller>) або [*Stamp Coupling*](<Shared Repository#inexact-stamp-coupling>) використовують, якщо важливо знати стан запитів, які обробляє pipeline\.
 
-Приклади: high performance web services\.
+Приклади: високопродуктивні вебсервіси\.
 
 ### Data Mesh
 

@@ -132,14 +132,14 @@ Shards зазвичай не комунікують один з одним на�
 
 > Імена не розподілені між літерами рівномірно\. Багато імен починаються з A, але мало з Q\. Якщо використовувати першу літеру імені користувача, щоб призначити його до shard, shard для користувачів з іменами на A буде значно більше навантажений, ніж той, що відповідає за літеру Q\. Тому real\-world системи покладаються на *hashing* \[[DDIA](<Books referenced#ddia>)\] — обчислення *checksum* імені користувача, що дає на вигляд випадкове число\. Потім ми ділимо checksum на загальну кількість shards і використовуємо остачу як id shard, де зберігаються дані користувача\. Наприклад, CRC16\(“Bender”\) = 52722\. Якщо маємо 10 shards, Bender потрапляє до \(52722 % 10 = 2\) третього\.
 
-Ще один випадок використання *Shards* — коли service provider виділяє цілий shard кожному клієнту, щоб забезпечити ізоляцію даних, стабільну продуктивність і безпеку\. Цей підхід протиставляється дешевшій [*Multitenancy*](https://en.wikipedia.org/wiki/Multitenancy), де кілька клієнтських організацій \(tenants\) ділять shard\. У такому разі різні shards можна кастомізувати за функціональністю, доступними ресурсами й [SLA](https://en.wikipedia.org/wiki/Service-level_agreement), щоб надавати кращий сервіс дорожчим tenants\.
+Ще один випадок використання *Shards* — коли постачальник сервісу виділяє цілий shard кожному клієнту, щоб забезпечити ізоляцію даних, стабільну продуктивність і безпеку\. Цей підхід протиставляється дешевшій [*Multitenancy*](https://en.wikipedia.org/wiki/Multitenancy), де кілька клієнтських організацій \(орендарів\) ділять shard\. У такому разі різні shards можна кастомізувати за функціональністю, доступними ресурсами й [SLA](https://en.wikipedia.org/wiki/Service-level_agreement), щоб надавати кращий сервіс дорожчим орендарям\.
 
-*Cells*, згідно з [термінологією Amazon](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), — це копії цілої системи, розгорнуті в кількох data centers, кожна з яких обслуговує локальних користувачів\. Locality покращує latency і економить інтернет\-трафік, а кілька запущених екземплярів системи забезпечують availability\. Недолік цього підходу — складність і обсяг глобального трафіку, потрібного для синхронізації *Cells*\.
+*Cells*, згідно з [термінологією Amazon](https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html), — це копії цілої системи, розгорнуті в кількох датацентрах, кожна з яких обслуговує локальних користувачів\. Локальність покращує затримку і економить інтернет\-трафік, а кілька запущених екземплярів системи забезпечують доступність\. Недолік цього підходу — складність і обсяг глобального трафіку, потрібного для синхронізації *Cells*\.
 
 Зазвичай потрібен окремий [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) — різновид *Load Balancer* — щоб маршрутизувати клієнтські запити до shard, який володіє їхніми даними\. Однак є й інші варіанти \[[DDIA](<Books referenced#ddia>)\]:
 
-- *Sharding Proxy* можна розгорнути як client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>), щоб уникнути зайвого network hop\. Цей підхід потребує способу підтримувати *Ambassadors* актуальними щодо коду вашої системи\.
-- Можна опублікувати вашу *sharding function* \[[DDS](<Books referenced#dds>)\] і кількість shards у public API, щоб клієнти самі обирали, до якого shard звертатися\. Це може працювати для internal clients, реалізованих вашою або сусідньою командою\.
+- *Sharding Proxy* можна розгорнути як client\-side [*Ambassador*](<Proxy#on-the-client-side-ambassador>), щоб уникнути зайвого мережевого переходу\. Цей підхід потребує способу підтримувати *Ambassadors* актуальними щодо коду вашої системи\.
+- Можна опублікувати вашу *sharding function* \[[DDS](<Books referenced#dds>)\] і кількість shards у публічному API, щоб клієнти самі обирали, до якого shard звертатися\. Це може працювати для внутрішніх клієнтів, реалізованих вашою або сусідньою командою\.
 - Нарешті, кожен shard може вміти пересилати клієнтські запити до будь\-якого іншого shard, перетворюючи кожен shard на *Sharding Proxy* і точку входу до отриманого [*Mesh*](<Mesh>)\. Якщо клієнт звертається не до того shard, запит усе одно буде оброблено, хоча трохи повільніше, через пересилання між shards \[[DDIA](<Books referenced#ddia>)\]\.
 
 
@@ -149,33 +149,33 @@ Shards зазвичай не комунікують один з одним на�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Replica.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Replica.png" alt="Load balancer під'єднує нового клієнта до вільної replica, яка поширює зміни клієнта до інших replicas." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Replica.png" alt="Load balancer під'єднує нового клієнта до вільної репліки, яка поширює зміни клієнта до інших реплік." loading="lazy" width=100%/>
 </a>
 </div>
 
-*Replicas* \[[DDS](<Books referenced#dds>)\] — це ідентичні копії stateful \(sub\)system\. Replication покращує throughput системи \(бо кожна replica обслуговує клієнтські запити\) і її stability \(бо збій в одній replica не впливає на інші, які можуть швидко забрати клієнтів failed replica\)\. Replicas також можна використовувати для покращення tail latency через [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/): кожен запит надсилається до кількох replicas паралельно, і ви використовуєте першу отриману відповідь\. Mission\-critical hardware [запускає три копії](https://en.wikipedia.org/wiki/Triple_modular_redundancy) і покладається на majority voting для результатів обчислень\.
+*Replicas* \[[DDS](<Books referenced#dds>)\] — це ідентичні копії stateful \(sub\)system\. Реплікація покращує пропускну здатність системи \(бо кожна репліка обслуговує клієнтські запити\) і її стабільність \(бо збій в одній репліці не впливає на інші, які можуть швидко забрати клієнтів відмовленої репліки\)\. Репліки також можна використовувати для покращення хвостової затримки через [*Request Hedging*](https://grpc.io/docs/guides/request-hedging/): кожен запит надсилається до кількох реплік паралельно, і ви використовуєте першу отриману відповідь\. Критично важливе обладнання [запускає три копії](https://en.wikipedia.org/wiki/Triple_modular_redundancy) і покладається на голосування більшості для результатів обчислень\.
 
-Складність виникає через потребу тримати дані replicas синхронізованими\. Звичайний спосіб — дозволити replicas спілкуватися між собою під час кожного data update\. Якщо комунікація синхронна, це може сильно сповільнити обробку запитів; якщо асинхронна, система страждає від data conflicts, коли кілька клієнтів одночасно змінюють те саме значення\. Код синхронізації доволі складний, тож ви, ймовірно, використаєте готовий framework [*Space\-Based Architecture*](<Mesh#space-based-architecture>) замість написання власного\.
+Складність виникає через потребу тримати дані реплік синхронізованими\. Звичайний спосіб — дозволити реплікам спілкуватися між собою під час кожного оновлення даних\. Якщо комунікація синхронна, це може сильно сповільнити обробку запитів; якщо асинхронна, система страждає від конфліктів даних, коли кілька клієнтів одночасно змінюють те саме значення\. Код синхронізації доволі складний, тож ви, ймовірно, використаєте готовий фреймворк [*Space\-Based Architecture*](<Mesh#space-based-architecture>) замість написання власного\.
 
-Ще один практичний варіант — тримати replicas лише loosely identical\. Так буває, коли ізольовані cache servers утворюють [*Caching Layer*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Оскільки клієнти схильні надсилати схожі запити, дані всередині cache більш\-менш однакові за законом великих чисел\.
+Ще один практичний варіант — тримати репліки лише приблизно ідентичними\. Так буває, коли ізольовані кеш\-сервери утворюють [*Caching Layer*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>)\. Оскільки клієнти схильні надсилати схожі запити, дані всередині кешу більш\-менш однакові за законом великих чисел\.
 
-Якщо ваш traffic read\-heavy, можна перейти до [*Polyglot Persistence*](<Polyglot Persistence>), розділивши replicas на ролі fully\-functional *leader* \[[DDIA](<Books referenced#ddia>)\] і [derived, read\-only *followers*](<Polyglot Persistence#read-only-replicas>)\. Followers обслуговують лише read requests, тоді як leader обробляє write requests, оновлює свої дані й транслює зміни всім followers\. Якщо leader помирає, одного з followers обирають новим leader\. Як уточнення цієї ідеї, код самого сервісу можна розділити на write \(*command*\) і read \(*query*\) сервіси \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
+Якщо ваш трафік переважно читацький, можна перейти до [*Polyglot Persistence*](<Polyglot Persistence>), розділивши репліки на ролі повнофункціонального *leader* \[[DDIA](<Books referenced#ddia>)\] і [derived, read\-only *followers*](<Polyglot Persistence#read-only-replicas>)\. Followers обслуговують лише запити читання, тоді як leader обробляє запити запису, оновлює свої дані й транслює зміни всім followers\. Якщо leader помирає, одного з followers обирають новим leader\. Як уточнення цієї ідеї, код самого сервісу можна розділити на сервіси запису \(*command*\) і читання \(*query*\) \([*Command Query Responsibility Segregation*](<Layered Services#command-query-responsibility-segregation-cqrs>) aka *CQRS*\)\.
 
-Нарешті, можна змішати sharding і replication, щоб переконатися, що дані кожного shard репліковані: або повністю між ідентичними компонентами \[[DDS](<Books referenced#dds>)\], або частинами по всій системі \[[DDIA](<Books referenced#ddia>)\]\. Це забезпечує fault tolerance для обсягів даних, надто великих для зберігання без sharding\.
+Нарешті, можна змішати sharding і replication, щоб переконатися, що дані кожного shard репліковані: або повністю між ідентичними компонентами \[[DDS](<Books referenced#dds>)\], або частинами по всій системі \[[DDIA](<Books referenced#ddia>)\]\. Це забезпечує відмовостійкість для обсягів даних, надто великих для зберігання без sharding\.
 
 ### Stateless: Pool, Instances, [Replicated Load\-Balanced Services](<Sandwich#inexact-replicated-load-balanced-services-lambdas>), Work Queue, Lambdas
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Load balancer під'єднує нового клієнта до вільного екземпляра stateless backend, який звертається до бази даних, спільної для всіх backend instances." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Shards%20-%20Pool.png" alt="Load balancer під'єднує нового клієнта до вільного екземпляра stateless backend, який звертається до бази даних, спільної для всіх екземплярів backend." loading="lazy" width=100%/>
 </a>
 </div>
 
-Заздалегідь визначену кількість \(*pool* \[[POSA3](<Books referenced#posa3>)\]\) екземплярів \(*workers*\) створюють під час ініціалізації системи \(*Work Queue* \[[DDS](<Books referenced#dds>)\]\)\. Коли система отримує завдання, [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) призначає його одному з idle instances, які називають *Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\], із pool\. Щойно екземпляр завершує обробку завдання, він повертається до pool, а його стан скидається\. Добре відомий приклад цього патерна — [FastCGI](https://en.wikipedia.org/wiki/FastCGI)\.
+Заздалегідь визначену кількість \(*pool* \[[POSA3](<Books referenced#posa3>)\]\) екземплярів \(*workers*\) створюють під час ініціалізації системи \(*Work Queue* \[[DDS](<Books referenced#dds>)\]\)\. Коли система отримує завдання, [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) призначає його одному з незайнятих екземплярів, які називають *Replicated Load\-Balanced Services* \[[DDS](<Books referenced#dds>)\], із пулу\. Щойно екземпляр завершує обробку завдання, він повертається до пулу, а його стан скидається\. Добре відомий приклад цього патерна — [FastCGI](https://en.wikipedia.org/wiki/FastCGI)\.
 
-Цей підхід дає змогу швидко виділяти worker для будь\-якого вхідного завдання, але використовує багато ресурсів навіть тоді, коли немає запитів для обслуговування, і система все одно може бути перевантажена під час peak load\. Крім того, заради persistence зазвичай залучено [*Shared Repository*](<Shared Repository>) \(базу даних або файлове сховище\), що обмежує масштабованість патерна\.
+Цей підхід дає змогу швидко виділяти worker для будь\-якого вхідного завдання, але використовує багато ресурсів навіть тоді, коли немає запитів для обслуговування, і система все одно може бути перевантажена під час пікового навантаження\. Крім того, заради збереження стану зазвичай залучено [*Shared Repository*](<Shared Repository>) \(базу даних або файлове сховище\), що обмежує масштабованість патерна\.
 
-Багато cloud services реалізують dynamic pools, де кількість екземплярів \([*lambdas*](https://jesseduffield.com/Notes-On-Lambda/)\) зростає і зменшується відповідно до загального навантаження: якщо всі поточні екземпляри зайняті обслуговуванням користувацьких запитів, створюються нові й додаються до pool\. Якщо частина екземплярів певний час idle, їх знищують\. Dynamic pooling часто реалізують через [*Mesh*](<Mesh>), як у [*Microservices*](<Mesh#service-mesh>) або [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
+Багато хмарних сервісів реалізують динамічні пули, де кількість екземплярів \([*lambdas*](https://jesseduffield.com/Notes-On-Lambda/)\) зростає і зменшується відповідно до загального навантаження: якщо всі поточні екземпляри зайняті обслуговуванням користувацьких запитів, створюються нові й додаються до пулу\. Якщо частина екземплярів певний час незайнята, їх знищують\. Динамічне пулювання часто реалізують через [*Mesh*](<Mesh>), як у [*Microservices*](<Mesh#service-mesh>) або [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\.
 
 ### Temporary state: Create on Demand, [Actors](<Services#actors>)
 
@@ -185,20 +185,20 @@ Shards зазвичай не комунікують один з одним на�
 </a>
 </div>
 
-Екземпляр створюють для обслуговування вхідного запиту й знищують після завершення його обробки\. Під час створення його ініціалізують усіма client\-related даними, щоб він міг взаємодіяти з клієнтом без великої допомоги від backend\. Приклади: запуск web applications у браузерах клієнтів і client\-dedicated [*actors*](<Services#class-like-actors>) у backends instant messengers\.
+Екземпляр створюють для обслуговування вхідного запиту й знищують після завершення його обробки\. Під час створення його ініціалізують усіма клієнтськими даними, щоб він міг взаємодіяти з клієнтом без великої допомоги від бекенду\. Приклади: запуск вебзастосунків у браузерах клієнтів і виділені для клієнта [*actors*](<Services#class-like-actors>) у бекендах месенджерів\.
 
-Цей підхід забезпечує ідеальну elasticity і flexibility deployment ціною повільнішого встановлення сесії, і зазвичай покладається на зовнішній shared layer для persistence: екземпляри frontend ініціалізуються з backend і надсилають свої updates до нього, а сам backend використовує базу даних\.
+Цей підхід забезпечує ідеальну еластичність і гнучкість розгортання ціною повільнішого встановлення сесії, і зазвичай покладається на зовнішній спільний шар для збереження стану: екземпляри фронтенду ініціалізуються з бекенду і надсилають свої оновлення до нього, а сам бекенд використовує базу даних\.
 
 ## Еволюції
 
-Для *Shards* є два види еволюцій: ті, що властиві зашардженому компоненту, і ті, що специфічні для патерна *Shards*\. Усі вони підсумовані нижче, а [Appendix E](<Evolutions of architectures>) подає більше деталей про другий вид\.
+Для *Shards* є два види еволюцій: ті, що властиві зашардженому компоненту, і ті, що специфічні для патерна *Shards*\. Усі вони підсумовані нижче, а [Додаток E](<Evolutions of architectures>) подає більше деталей про другий вид\.
 
 ### Еволюції зашардженого monolith
 
 Коли *Shards* застосовують до одного компонента, який є [*Monolith*](<Monolith>), отримана \(sub\)system наслідує більшість [еволюцій *Monolith*](<Monolith#evolutions>):
 
-- [*Layers*](<Layers>) дають частинам системи відрізнятися за *qualities* \([*forces*](<Forces, asynchronicity, and distribution#conflicting-forces>)\) і [deployment](<Forces, asynchronicity, and distribution#distribution>)\. Можна інтегрувати різні сторонні компоненти, а код стає краще структурованим\.
-- [*Services*](<Services>) або [*Pipeline*](<Pipeline>) допомагають розподілити роботу між кількома командами й можуть зменшити складність проєкту, якщо поділ дає loosely coupled компоненти\.
+- [*Layers*](<Layers>) дають частинам системи відрізнятися за *якостями* \([*forces*](<Forces, asynchronicity, and distribution#conflicting-forces>)\) і [розгортанням](<Forces, asynchronicity, and distribution#distribution>)\. Можна інтегрувати різні сторонні компоненти, а код стає краще структурованим\.
+- [*Services*](<Services>) або [*Pipeline*](<Pipeline>) допомагають розподілити роботу між кількома командами й можуть зменшити складність проєкту, якщо поділ дає слабко зв'язані компоненти\.
 - [*Plugins*](<Plugins>) та їхні підтипи, а саме [*Hexagonal Architecture*](<Hexagonal Architecture>) і [*Scripts*](<Microkernel#interpreter-script-domain-specific-language-dsl>), роблять систему адаптивнішою\.
 
 
@@ -208,22 +208,22 @@ Shards зазвичай не комунікують один з одним на�
 </a>
 </div>
 
-Є перевага таких трансформацій, важлива в контексті *Shards*: у багатьох випадках отримані компоненти можна масштабувати незалежно, забезпечуючи краще використання ресурсів системою \(порівняно з масштабуванням *Monolith*\)\. Однак масштабування окремих сервісів зазвичай потребує [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>), щоб розподіляти запити між scaled instances\.
+Є перевага таких трансформацій, важлива в контексті *Shards*: у багатьох випадках отримані компоненти можна масштабувати незалежно, забезпечуючи краще використання ресурсів системою \(порівняно з масштабуванням *Monolith*\)\. Однак масштабування окремих сервісів зазвичай потребує [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>), щоб розподіляти запити між масштабованими екземплярами\.
 
 ### [Еволюції, що спільно використовують дані](<Evolutions of Shards that share data>)
 
-Проблема, властива *Shards*, — координація розгорнутих екземплярів, особливо якщо їхні дані стають coupled\. Найпряміше рішення — дозволити екземплярам звертатися до shared data:
+Проблема, властива *Shards*, — координація розгорнутих екземплярів, особливо якщо їхні дані стають зв'язаними\. Найпряміше рішення — дозволити екземплярам звертатися до спільних даних:
 
-- Якщо потрібно спільно використовувати весь dataset, його можна винести в шар [*Shared Repository*](<Shared Repository>)\.
+- Якщо потрібно спільно використовувати весь набір даних, його можна винести в шар [*Shared Repository*](<Shared Repository>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png" alt="Дані shards переходять до shared database. Shards стають stateless і розгортаються за load balancer." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20to%20Shared%20DB.png" alt="Дані shards переходять до спільної бази даних. Shards стають stateless і розгортаються за load balancer." loading="lazy" width=100%/>
 </a>
 </div>
 
-- Якщо data collisions прийнятні, [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) обіцяє низьку latency і dynamic scalability\.
+- Якщо колізії даних прийнятні, [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) обіцяє низьку затримку й динамічну масштабованість\.
 
 
 <div align="center">
@@ -232,12 +232,12 @@ Shards зазвичай не комунікують один з одним на�
 </a>
 </div>
 
-- Якщо coupled стає лише частина даних системи, тільки її можна перенести до *Shared Repository*, змусивши кожен екземпляр керувати [двома сховищами даних: private і shared](<Polyglot Persistence#private-and-shared-databases>)\.
+- Якщо зв'язаною стає лише частина даних системи, тільки її можна перенести до *Shared Repository*, змусивши кожен екземпляр керувати [двома сховищами даних: private і shared](<Polyglot Persistence#private-and-shared-databases>)\.
 
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png" alt="Coupled підмножина даних системи зберігається у shared repository, тоді як основний обсяг даних зашарджений." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20add%20Shared%20DB.png" alt="Зв'язана підмножина даних системи зберігається у shared repository, тоді як основний обсяг даних зашарджений." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -246,7 +246,7 @@ Shards зазвичай не комунікують один з одним на�
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Coupled business logic і data відокремлено від shards у shared singleton service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Shards/Shards%20split%20Shared%20Service.png" alt="Зв'язану бізнес-логіку й дані відокремлено від shards у спільний singleton-сервіс." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -254,8 +254,8 @@ Shards зазвичай не комунікують один з одним на�
 
 Інші випадки краще розв'язувати винесенням логіки, яка маніпулює кількома shards:
 
-- Виділення [service](<Services>) \(як обговорено вище\) дає компонент, який представляє і shared data, і shared logic\.
-- Додавання [*Middleware*](<Middleware>) дає shards змогу комунікувати один з одним без підтримання прямих з'єднань\. Він також може виконувати housekeeping: error recovery, replication і scaling\.
+- Виділення [сервісу](<Services>) \(як обговорено вище\) дає компонент, який представляє і спільні дані, і спільну логіку\.
+- Додавання [*Middleware*](<Middleware>) дає shards змогу комунікувати один з одним без підтримання прямих з'єднань\. Він також може виконувати housekeeping: відновлення після помилок, реплікацію і масштабування\.
 
 
 <div align="center">

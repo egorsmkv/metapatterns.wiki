@@ -47,9 +47,9 @@ Hierarchy inherently додає певну незручність: traversing le
 
 Інші forces переважно штовхають до об'єднання всього коду й даних:
 
-- *Debuggability* — distributed system важко налагоджувати\. Потрібно досліджувати logs і під'єднувати debugger до кількох services, які можуть бути написані різними мовами програмування\. Налагоджувати single process, навіть розміром 10 MLoC, майже завжди легше \(крім випадків, коли він undocumented\)\.
-- *Data consistency* — коли все працює в одному thread, не треба дбати про data races, lost packets або [idempotence](https://dev.to/woovi/idempotence-what-is-and-how-to-implement-4bmc)\. [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) на вашому боці\.
-- *Data analysis* — важко збирати data з кількох sources\. Не можна використовувати SQL joins\. Проте колись у далекому майбутньому можна досягти performance limit вашої single database, теоретично зробивши data analysis різновидом bidirectional force\.
+- *Debuggability* — розподілену систему важко налагоджувати\. Потрібно досліджувати логи й під'єднувати налагоджувач до кількох сервісів, які можуть бути написані різними мовами програмування\. Налагоджувати один процес, навіть розміром 10 MLoC, майже завжди легше \(крім випадків, коли він недокументований\)\.
+- *Data consistency* — коли все працює в одному потоці, не треба дбати про гонки даних, втрачені пакети або [ідемпотентність](https://dev.to/woovi/idempotence-what-is-and-how-to-implement-4bmc)\. [CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem) на вашому боці\.
+- *Data analysis* — важко збирати дані з кількох джерел\. Не можна використовувати SQL joins\. Проте колись у далекому майбутньому можна досягти межі продуктивності вашої єдиної бази даних, теоретично зробивши аналіз даних різновидом двоспрямованої сили\.
 
 
 ## Decouplers

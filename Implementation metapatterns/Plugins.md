@@ -157,8 +157,8 @@ Plugins можуть бути:
 
 - [Справжній *Plugin*](#true-plugin-or-plug-in) надає власну низькорівневу функціональність, наприклад відеокодек або національне правило розрахунку податків\.
 - [*Ambassador Plugin*](#ambassador-plugin-logic-extension) ін'єктує частину бізнес\-логіки певного сервісу в інший сервіс\.
-- [*Extension*](#extension) змінює workflow \(сценарії використання\) своєї цілі\.
-- [*Addin*](#addin-or-add-in) - глибоко інтегрована необов'язкова частина core\-логіки системи\.
+- [*Extension*](#extension) змінює робочий процес \(сценарії використання\) своєї цілі\.
+- [*Addin*](#addin-or-add-in) - глибоко інтегрована необов'язкова частина логіки ядра системи\.
 - [*Addon*](#inexact-addon-or-add-on) - доповнення, що обгортає застосунок для поліпшення користувацького досвіду\.
 
 
@@ -168,15 +168,15 @@ Plugins можуть бути:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Plugins.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Plugins.png" alt="Кілька низькорівневих plugins викликаються сценарієм використання, що працює в системі." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Plugins.png" alt="Кілька низькорівневих плагінів викликаються сценарієм використання, що працює в системі." loading="lazy" width=100%/>
 </a>
 </div>
 
-Справжній *Plugin* реєструється в *core* системи й викликається ним, щоб надати \(як алгоритм\) або розширити \(як власний крок\) конкретну низькорівневу функціональність\. Зазвичай його створює третя сторона\.
+Справжній *Plugin* реєструється в ядрі системи й викликається ним, щоб надати \(як алгоритм\) або розширити \(як власний крок\) конкретну низькорівневу функціональність\. Зазвичай його створює третя сторона\.
 
 Налаштовуване програмне забезпечення часто виставляє кілька інтерфейсів для різних видів *Plugins*, деякі з яких є *необов'язковими* \(0 або 1 екземпляр\) або *підписними* \(кілька екземплярів\), як пояснено [раніше](#by-the-number-of-instances)\.
 
-Приклади: codecs у відеоплеєрі, правила розрахунку податків для певної країни в бухгалтерському ПЗ або filters у traffic sniffer\.
+Приклади: кодеки у відеоплеєрі, правила розрахунку податків для певної країни в бухгалтерському ПЗ або фільтри у сніфері трафіку\.
 
 <a id="ambassador-plugin-logic-extension"></a>
 
@@ -184,13 +184,13 @@ Plugins можуть бути:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="Ambassador plugin є частиною одного сервісу, розміщеною всередині іншого сервісу. Коли його викликають, він може консультуватися зі своїм origin service або ухвалювати незалежні рішення." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Ambassador%20Plugin.png" alt="Ambassador plugin є частиною одного сервісу, розміщеною всередині іншого сервісу. Коли його викликають, він може консультуватися зі своїм початковим сервісом або ухвалювати незалежні рішення." loading="lazy" width=100%/>
 </a>
 </div>
 
-Сервіс може приймати *Plugins*, які [діють від імені peer services](https://www.uber.com/en-UA/blog/microservice-architecture/) \(є [*Ambassadors*](<Proxy#on-the-client-side-ambassador>)\) і реалізуються їхніми командами\. Це [інвертує залежності](<Dependency inversion in architectural patterns>): той, хто хоче вплинути на поведінку вашого сервісу, використовує ваш SPI, щоб ін'єктувати свій код у ваш сервіс, який в іншому залишається самодостатнім\. У результаті те, що раніше було загальносистемним workflow, обмежується одним субдоменом\.
+Сервіс може приймати *Plugins*, які [діють від імені рівноправних сервісів](https://www.uber.com/en-UA/blog/microservice-architecture/) \(є [*Ambassadors*](<Proxy#on-the-client-side-ambassador>)\) і реалізуються їхніми командами\. Це [інвертує залежності](<Dependency inversion in architectural patterns>): той, хто хоче вплинути на поведінку вашого сервісу, використовує ваш SPI, щоб ін'єктувати свій код у ваш сервіс, який в іншому залишається самодостатнім\. У результаті те, що раніше було загальносистемним робочим процесом, обмежується одним субдоменом\.
 
-Хоча *Ambassador Plugin* \(також Uber [*Logic Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) може викликати сервіс, від імені якого діє, з погляду продуктивності бажано, щоб він ухвалював незалежні рішення без міжсервісних викликів \(він працює як розумний [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), що надає рішення замість даних\)\. Для рішень на основі даних *Ambassador* може потребувати непрозоро отримувати й зберігати дані \([*Data Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) у базі даних свого host\.
+Хоча *Ambassador Plugin* \(також Uber [*Logic Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) може викликати сервіс, від імені якого діє, з погляду продуктивності бажано, щоб він ухвалював незалежні рішення без міжсервісних викликів \(він працює як розумний [*Cache*](<Proxy#response-cache-read-through-cache-write-through-cache-write-behind-cache-cache-caching-layer-distributed-cache-replicated-cache>), що надає рішення замість даних\)\. Для рішень на основі даних *Ambassador* може потребувати непрозоро отримувати й зберігати дані \([*Data Extension*](https://www.uber.com/en-UA/blog/microservice-architecture/)\) у базі даних свого хоста\.
 
 *Ambassador Plugins* широко використовуються в Uber [*Domain\-Oriented Microservice Architecture*](<Service-Oriented Architecture (SOA)#domain-oriented-microservice-architecture-doma>) для роз'єднання її [*Cells*](<Hexagonal Architecture#cell-cluster-domain>)\.
 
@@ -204,7 +204,7 @@ Plugins можуть бути:
 </a>
 </div>
 
-*Extension* змінює сценарії використання, модифікуючи бізнес\-логіку застосунку, але все ще викликається *core* застосунку\. *Extension* може встановити групу низькорівневих *Plugins*, які додають до низькорівневої функціональності системи інструменти, на які *Extension* покладається\.
+*Extension* змінює сценарії використання, модифікуючи бізнес\-логіку застосунку, але все ще викликається ядром застосунку\. *Extension* може встановити групу низькорівневих *Plugins*, які додають до низькорівневої функціональності системи інструменти, на які *Extension* покладається\.
 
 Приклади: налаштування IDE\.
 
@@ -214,13 +214,13 @@ Plugins можуть бути:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Addin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Addin.png" alt="Addin розміщений всередині системи й реалізує частину її control flow." loading="lazy" width=94%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Addin.png" alt="Addin розміщений всередині системи й реалізує частину її потоку керування." loading="lazy" width=94%/>
 </a>
 </div>
 
-*Add\-in* глибоко інтегрований із *core*: систему спочатку спроєктовано так, щоб надати йому ґрунтовний доступ до її нутрощів\. Він походить від творців системи або зовнішніх команд, які беруть на себе зобов'язання щодо *core* системи\.
+*Add\-in* глибоко інтегрований із ядром: систему спочатку спроєктовано так, щоб надати йому ґрунтовний доступ до її нутрощів\. Він походить від творців системи або зовнішніх команд, які беруть на себе зобов'язання щодо ядра системи\.
 
-Приклади: складні extensions для веббраузерів або генераторів статичних сайтів\.
+Приклади: складні розширення для веббраузерів або генераторів статичних сайтів\.
 
 <a id="inexact-addon-or-add-on"></a>
 
@@ -236,7 +236,7 @@ Plugins можуть бути:
 
 Справжній *Addon* будується поверх API системи й викликає систему ззовні - це різновид зовнішнього [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або навіть [*Orchestrator*](<Orchestrator>) для системи\.
 
-Приклади: застосунки, що надають [користувацький інтерфейс](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) для command\-line tools, таких як git\.
+Приклади: застосунки, що надають [користувацький інтерфейс](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) для інструментів командного рядка, таких як git\.
 
 <a id="summary"></a>
 

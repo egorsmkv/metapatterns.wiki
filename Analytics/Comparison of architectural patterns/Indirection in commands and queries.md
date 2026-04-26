@@ -46,13 +46,13 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png" alt="Service, який injects plugin в інший service і streams data для використання plugin." loading="lazy" width=93%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Plugin.png" alt="Сервіс, який ін'єктує plugin в інший сервіс і транслює дані для використання plugin." loading="lazy" width=93%/>
 </a>
 </div>
 
-[*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) \([звані *Extensions* в Uber](https://www.uber.com/en-UA/blog/microservice-architecture/)\) використовують і логіку, і непряму взаємодію з даними\. Коли сервіс має змінити поведінку іншого сервісу, він і пише *Plugin* для цільового сервісу, і розширює потік доменних подій непрозорими полями даних, потрібними новоствореному *Plugin* для роботи без консультації з origin service\. Host \(*Plugin*’s target\) service передає додаткові поля даних до *Plugin*, який обробляє їх і зберігає потрібні дані у виділеній таблиці в базі даних свого host\.
+[*Ambassador Plugins*](<Plugins#ambassador-plugin-logic-extension>) \([звані *Extensions* в Uber](https://www.uber.com/en-UA/blog/microservice-architecture/)\) використовують і логіку, і непряму взаємодію з даними\. Коли сервіс має змінити поведінку іншого сервісу, він і пише *Plugin* для цільового сервісу, і розширює потік доменних подій непрозорими полями даних, потрібними новоствореному *Plugin* для роботи без консультації з початковим сервісом\. Хост \(цільовий сервіс *Plugin*\) передає додаткові поля даних до *Plugin*, який обробляє їх і зберігає потрібні дані у виділеній таблиці в базі даних свого хоста\.
 
-Коли сервіс із *Plugins* має ухвалити рішення, він викликає кожен зареєстрований *Plugin* як частину робочого процесу\. *Plugin* читає дані, які зберіг у базі даних host, обробляє їх відповідно до бізнес\-правил або свого origin subdomain і повертає результати — без жодних повільних і схильних до збоїв міжсервісних викликів\!
+Коли сервіс із *Plugins* має ухвалити рішення, він викликає кожен зареєстрований *Plugin* як частину робочого процесу\. *Plugin* читає дані, які зберіг у базі даних хоста, обробляє їх відповідно до бізнес\-правил або свого початкового піддомену і повертає результати — без жодних повільних і схильних до збоїв міжсервісних викликів\!
 
 ## Підсумок
 

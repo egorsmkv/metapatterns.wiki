@@ -83,7 +83,7 @@
 
 *Ін'єкція стратегії*: верхній шар встановлює обробник подій \(hook або [*Ambassador Plugin*](<Plugins#ambassador-plugin-logic-extension>)\) у нижній шар\. Мета hook — виконувати базове попереднє оброблення, фільтрування, агрегацію й ухвалення рішень, щоб обробляти більшість подій автономно, ескалюючи до верхнього шару лише виняткові або важливі випадки\. Це може допомогти в критичних до часу доменах, таких як високочастотна торгівля\.
 
-Шари можна масштабувати незалежно, як [показують](<Forces, asynchronicity, and distribution#distribution>) поширені вебзастосунки, що складаються з дуже масштабованого й ресурсомісткого frontend, частково масштабованого backend і немасштабованого шару даних\. Інший приклад — OS \(нижній шар\), що запускає кілька користувацьких застосунків \(верхній шар\)\.
+Шари можна масштабувати незалежно, як [показують](<Forces, asynchronicity, and distribution#distribution>) поширені вебзастосунки, що складаються з дуже масштабованого й ресурсомісткого фронтенду, частково масштабованого бекенду і немасштабованого шару даних\. Інший приклад — OS \(нижній шар\), що запускає кілька користувацьких застосунків \(верхній шар\)\.
 
 ### Залежності
 
@@ -121,8 +121,8 @@
 
 - *Малих і середніх проєктів\.* Відокремлення бізнес\-логіки від нижчорівневого коду має бути достатнім, щоб комфортно працювати з кодовими базами до 100 000 рядків\.
 - *Спеціалізованих команд*\. Можна мати команду на шар: одні люди, сильні в оптимізації, працюють над високонавантаженою інфраструктурою, інші спілкуються з клієнтами і пишуть бізнес\-логіку\.
-- *Розгортання на спеціальному обладнанні\.* Екземпляри frontend працюють на клієнтських пристроях, backend потребує багато RAM, шар даних вимагає великого HDD і захисту\. Немає способу об'єднати їх в один узагальнений компонент\.
-- *Гнучкого масштабування\.* Звично мати сотні або тисячі екземплярів frontend, які обслуговуються кількома процесами backend, що використовують одну базу даних\.
+- *Розгортання на спеціальному обладнанні\.* Екземпляри фронтенду працюють на клієнтських пристроях, бекенд потребує багато RAM, шар даних вимагає великого HDD і захисту\. Немає способу об'єднати їх в один узагальнений компонент\.
+- *Гнучкого масштабування\.* Звично мати сотні або тисячі екземплярів фронтенду, які обслуговуються кількома процесами бекенду, що використовують одну базу даних\.
 - *Систем реального часу\.* Компоненти обладнання й мережеві події часто потребують, щоб програмне забезпечення відповідало в межах заданого часового обмеження\. Це досяжно через відокремлення критичного до часу коду від обчислень зі звичайним пріоритетом\. Див\. [*Hexagonal Architecture*](<Hexagonal Architecture>) і [*Microkernel*](<Microkernel>) для кращих рішень\.
 
 
@@ -365,7 +365,7 @@
 
 ### Операційна система й обладнання
 
-Ваше програмне забезпечення завжди працює на *обладнанні* і зазвичай покладається на *операційну систему* \(*OS*\) для доступу до файлів і мережі та керування пам'яттю\. Хоча багато сучасних backend не зважають на такі нижчорівневі деталі й опускають їх на діаграмах, вбудоване або системне програмне забезпечення напряму комунікує зі своєю *OS* або *обладнанням*, роблячи відповідні компоненти незамінними частинами топології\.
+Ваше програмне забезпечення завжди працює на *обладнанні* і зазвичай покладається на *операційну систему* \(*OS*\) для доступу до файлів і мережі та керування пам'яттю\. Хоча багато сучасних бекендів не зважають на такі нижчорівневі деталі й опускають їх на діаграмах, вбудоване або системне програмне забезпечення напряму комунікує зі своєю *OS* або *обладнанням*, роблячи відповідні компоненти незамінними частинами топології\.
 
 Інтеграція кількох частин *обладнання* в інтелектуально поведінкову систему зазвичай є тим, заради чого пишуть [*керівне програмне забезпечення*](<Four kinds of software#control-real-time-hardware-input>)\. Такі системи [часто дотримуються](<Four kinds of software#variants>) архітектур [*Pedestal*](<Hexagonal Architecture#pedestal>), [*Actors*](<Services#class-like-actors>) або [*Hierarchy*](<Hierarchy>)\.
 
@@ -381,7 +381,7 @@
 
 - [*ECB*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) розрізняє шар, звернений до клієнта, сценарії використання і доменну логіку\.
 - [*DDD*](#domain-driven-design-ddd-layers) додає інфраструктурний шар\.
-- [*Tiers*](#three-tier-architecture) — розподілені *Layers*, що зазвичай включають frontend, backend і базу даних\.
+- [*Tiers*](#three-tier-architecture) — розподілені *Layers*, що зазвичай включають фронтенд, бекенд і базу даних\.
 - [Шарування вбудованої системи](#embedded-systems) часто відповідає його ланцюгу постачання\.
 
 
@@ -416,9 +416,9 @@
 </a>
 </div>
 
-\[[DDD](<Books referenced#ddd>)\], методологія для backend\-розробки масштабу підприємства, розширює більш узагальнений [*Entity\-Control\-Boundary*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) новим шаром *Infrastructure*, відповідальним за ролі [*комунікації*](#communication-middleware) і [*збереження*](#data-persistence), яких немає в більшості настільних застосунків\. Його шари називаються:
+\[[DDD](<Books referenced#ddd>)\], методологія для бекенд\-розробки масштабу підприємства, розширює більш узагальнений [*Entity\-Control\-Boundary*](#entity-control-boundary-ecb-entity-boundary-control-ebc-boundary-control-entity-bce) новим шаром *Infrastructure*, відповідальним за ролі [*комунікації*](#communication-middleware) і [*збереження*](#data-persistence), яких немає в більшості настільних застосунків\. Його шари називаються:
 
-- *Presentation* \([*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) — компонент, звернений до користувача \(frontend, UI\)\. Він має швидко реагувати на введення користувача\. Див\. [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
+- *Presentation* \([*User Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>)\) — компонент, звернений до користувача \(фронтенд, UI\)\. Він має швидко реагувати на введення користувача\. Див\. [*Separated Presentation*](<Hexagonal Architecture#upper-half-separated-presentation-open-host-service>)\.
 - *Application* \([*Integration*](#application-use-cases-or-integration), *Service*\) — високорівневі сценарії, що будуються поверх API шару *domain*\. Його має бути легко змінювати й розгортати\. Див\. [*Orchestrator*](<Orchestrator>)\.
 - *Domain* \([*Model*](#domain-business-rules-or-model), *Business Rules*\) — основна частина бізнес\-логіки середнього й низького рівнів\. Зазвичай має бути добре протестована й продуктивна\.
 - *Infrastructure* \(*Utility*, *Data Access*\) — утилітарні компоненти без бізнес\-логіки\. Їхня стабільність і продуктивність критичні для бізнесу, але оновлення їхнього коду рідкісні\.
@@ -426,7 +426,7 @@
 
 Наприклад, система онлайн\-банкінгу складається з:
 
-- шару presentation, який є його frontend;
+- шару presentation, який є його фронтендом;
 - шару application, що реалізує послідовності кроків для платежу, переказу з картки на картку і перегляду історії транзакцій клієнта;
 - шар domain містить класи для різних видів карток і рахунків;
 - шару infrastructure з базою даних і бібліотеками для шифрування та міжбанківської комунікації\.
@@ -451,24 +451,24 @@
 
 У цьому випадку поділ на шари розв'язує конфлікт між масштабованістю, затримкою, захистом і вартістю, як докладно обговорено в [розділі про розподіленість](<Forces, asynchronicity, and distribution#distribution>)\.
 
-> *Tiers* не мапляться на *Layers* напряму\. Наприклад, бібліотека підтримки протоколу, яку використовують для комунікації між сервісами, належить до найнижчого \(інфраструктурного\) шару, але до середнього \(backend\) рівня\. Розбіжність коріниться в різній природі \([поглядів моделі *4\+1*](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model)\) цих патернів: *Layers* показують логічну композицію системи, тоді як *Tiers* стосуються її фізичної структури \(розгортання\)\.
+> *Tiers* не мапляться на *Layers* напряму\. Наприклад, бібліотека підтримки протоколу, яку використовують для комунікації між сервісами, належить до найнижчого \(інфраструктурного\) шару, але до середнього \(бекенд\) рівня\. Розбіжність коріниться в різній природі \([поглядів моделі *4\+1*](https://en.wikipedia.org/wiki/4%2B1_architectural_view_model)\) цих патернів: *Layers* показують логічну композицію системи, тоді як *Tiers* стосуються її фізичної структури \(розгортання\)\.
 
 ### Вбудовані системи
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="Вбудована система з такими парами шарів: user interface і human-machine interface, software development kit і hardware abstraction layer, firmware і hardware." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Embedded.png" alt="Вбудована система з такими парами шарів: користувацький інтерфейс і людино-машинний інтерфейс, набір розробки програмного забезпечення і шар апаратної абстракції, прошивка й обладнання." loading="lazy" width=100%/>
 </a>
 </div>
 
 Системи bare metal і micro\-OS, що працюють на бюджетних чипах, використовують іншу термінологію, не уніфіковану між доменами\. Узагальнений приклад містить:
 
 - *Presentation* — рушій UI, який використовує *HMI*\. Він може бути сторонньою бібліотекою або входити до *SDK*\.
-- [*Human\-Machine Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(*HMI* aka *MMI*\) — UI і високорівнева бізнес\-логіка для користувацьких сценаріїв, написані [value\-added reseller](https://en.wikipedia.org/wiki/Value-added_reseller)\.
-- *Software Development Kit* \(*SDK*\) — бізнес\-логіка середнього рівня і драйвери пристроїв, написані [original equipment manufacturer](https://en.wikipedia.org/wiki/Original_equipment_manufacturer)\.
+- [*Human\-Machine Interface*](<Proxy#user-interface-presentation-layer-separated-presentation-command-line-interface-cli-graphical-user-interface-gui-frontend-human-machine-interface-hmi-man-machine-interface-mmi-operator-interface>) \(*HMI*, також *MMI*\) — UI і високорівнева бізнес\-логіка для користувацьких сценаріїв, написані [реселером із доданою вартістю](https://en.wikipedia.org/wiki/Value-added_reseller)\.
+- *Software Development Kit* \(*SDK*\) — бізнес\-логіка середнього рівня і драйвери пристроїв, написані [виробником оригінального обладнання](https://en.wikipedia.org/wiki/Original_equipment_manufacturer)\.
 - [*Hardware Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*HAL*\) — нижчорівневий код, що абстрагує регістри обладнання для повторного використання коду між апаратними платформами\.
 - *Firmware of Hardware Components* — зазвичай закритий бінарний код, наперед запрограмований у чипах виробниками чипів\.
-- Саме *Hardware*\.
+- Саме *обладнання*\.
 
 
 Варто зазначити, що в цьому підході шари утворюють тісно зв'язані пари\. Кожну пару реалізує окрема сторона ланцюга постачання, що є додатковою силою, яка формує систему в шари\.
@@ -477,7 +477,7 @@
 
 ## Еволюції
 
-Layers мають недоліки, які можуть змусити систему еволюціонувати\. Нижче наведено підсумок таких еволюцій, а більше деталей можна знайти в [Додатку E](<Evolutions of architectures>)\.
+*Layers* мають недоліки, які можуть змусити систему еволюціонувати\. Нижче наведено підсумок таких еволюцій, а більше деталей можна знайти в [Додатку E](<Evolutions of architectures>)\.
 
 ### [Еволюції, що створюють більше шарів](<Evolutions of Layers that make more layers>)
 
@@ -593,9 +593,9 @@ Layers мають недоліки, які можуть змусити сист�
 </a>
 </div>
 
-Є одна нова еволюція, яка змінює верхній шар \(*orchestration*\):
+Є одна нова еволюція, яка змінює верхній шар \(*оркестрації*\):
 
-- [Шар orchestration](<Orchestrator>) можна поділити на [*Backends for Frontends*](<Backends for Frontends (BFF)>), щоб відповідати індивідуальним потребам кількох видів клієнтів\.
+- [Шар оркестрації](<Orchestrator>) можна поділити на [*Backends for Frontends*](<Backends for Frontends (BFF)>), щоб відповідати індивідуальним потребам кількох видів клієнтів\.
 
 
 <div align="center">
