@@ -41,7 +41,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Commands спричиняють downstream-залежності. Notifications спричиняють upstream-залежності. Якщо використовується спільна message schema, кожен компонент залежить від спільного повідомлення." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/Pipeline.png" alt="Команди спричиняють downstream-залежності. Сповіщення спричиняють upstream-залежності. Якщо використовується спільна схема повідомлень, кожен компонент залежить від спільного повідомлення." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -116,7 +116,7 @@ Pipeline може бути або постійно активним, або за
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture як розгалужений pipeline, побудований із групи сервісів." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/1/Event-Driven%20Architecture.png" alt="Event-Driven Architecture як розгалужений конвеєр, побудований із групи сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -189,7 +189,7 @@ Pipeline може бути або постійно активним, або за
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Перший сервіс pipeline підписується на сповіщення від інших сервісів і таким чином стає Front Controller." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Services/Pipeline%20promote%20Front%20Controller.png" alt="Перший сервіс конвеєра підписується на сповіщення від інших сервісів і таким чином стає Front Controller." loading="lazy" width=100%/>
 </a>
 </div>
 

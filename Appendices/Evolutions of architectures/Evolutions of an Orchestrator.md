@@ -18,7 +18,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator поділено на компоненти піддоменів, що стають прикладними шарами відповідних services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Orchestrator%20to%20Layered%20Services.png" alt="Orchestrator поділено на компоненти піддоменів, що стають прикладними шарами відповідних сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 

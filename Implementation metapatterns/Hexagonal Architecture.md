@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png" alt="Діаграма Hexagonal Architecture у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hexagonal%20Architecture.png" alt="Діаграма Hexagonal Architecture у координатах абстрактність-піддомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -289,7 +289,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png" alt="Діаграми MVC з окремою парою view-controller для кожного widget, ADR і RMR, де action викликає responder, Model 2 з оркеструючим controller і game development engine." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/MVC%20-%20subtypes.png" alt="Діаграми MVC з окремою парою view-controller для кожного віджета, ADR і RMR, де action викликає responder, Model 2 з оркеструючим controller і game development engine." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -299,7 +299,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png" alt="Pedestal має керівний шар, що опосередковує апаратні drivers, які обгортають кожен апаратний компонент. Операційна система додає kernel між drivers і застосунком, що їх використовує." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Pedestal.png" alt="Pedestal має керівний шар, що опосередковує апаратні драйвери, які обгортають кожен апаратний компонент. Операційна система додає kernel між драйверами і застосунком, що їх використовує." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -349,9 +349,9 @@
 </a>
 </div>
 
-[*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(назва WSO2\), *Cluster* \[[DEDS](<Books referenced#deds>)\] або [*Domain*](https://www.uber.com/en-UA/blog/microservice-architecture/) \(назва Uber\) - це інкапсульований кластер [*Services*](<Services>), який реалізує субдомен і зазвичай розгортається як єдина одиниця\. Він змодельований за живою клітиною, вміст якої ізольований мембраною\. [Як правило](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \[[DEDS](<Books referenced#deds>)\], комунікація всередині *Cell* синхронна, що дає змогу складним [*оркестрованим*](<Orchestration>) сценаріям використання, які залучають тісно зв'язані компоненти *Cell*\. Навпаки, *Cells* зазвичай слабко зв'язані, а комунікації між ними схильні бути асинхронними \([*choreography*](<Choreography>)\)\.
+[*Cell*](https://github.com/wso2/reference-architecture/blob/master/reference-architecture-cell-based.md) \(назва WSO2\), *Cluster* \[[DEDS](<Books referenced#deds>)\] або [*Domain*](https://www.uber.com/en-UA/blog/microservice-architecture/) \(назва Uber\) - це інкапсульований кластер [*Services*](<Services>), який реалізує піддомен і зазвичай розгортається як єдина одиниця\. Він змодельований за живою клітиною, вміст якої ізольований мембраною\. [Як правило](https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography) \[[DEDS](<Books referenced#deds>)\], комунікація всередині *Cell* синхронна, що дає змогу складним [*оркестрованим*](<Orchestration>) сценаріям використання, які залучають тісно зв'язані компоненти *Cell*\. Навпаки, *Cells* зазвичай слабко зв'язані, а комунікації між ними схильні бути асинхронними \([*choreography*](<Choreography>)\)\.
 
- *Cell* може природно виникнути, коли [*піддоменний сервіс*](<Services#whole-subdomain-sub-domain-services-macroservices>) стає завеликим для комфортної розробки, що зазвичай означає, що принаймні його [*доменний* шар](<Layers#domain-business-rules-or-model>) \(уже обмежений одним субдоменом\) треба поділити на компоненти підпіддоменів\. Якщо інші шари лишаються неушкодженими, це веде до [*Sandwich*](<Sandwich>), інакше результатом є підсистема [*Services*](<Services>) або [*Pipeline*](<Pipeline>)\.
+ *Cell* може природно виникнути, коли [*піддоменний сервіс*](<Services#whole-subdomain-sub-domain-services-macroservices>) стає завеликим для комфортної розробки, що зазвичай означає, що принаймні його [*доменний* шар](<Layers#domain-business-rules-or-model>) \(уже обмежений одним піддоменом\) треба поділити на компоненти підпіддоменів\. Якщо інші шари лишаються неушкодженими, це веде до [*Sandwich*](<Sandwich>), інакше результатом є підсистема [*Services*](<Services>) або [*Pipeline*](<Pipeline>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/Cell%20-%20Basic%20-%20Subtypes.png">

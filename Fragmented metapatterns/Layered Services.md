@@ -134,7 +134,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Компоненти доменного рівня у двошарових сервісах беруть участь у кількох pipelines і мають доступ до баз даних свого сервісу." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/Two-Layered%20Services.png" alt="Компоненти доменного рівня у двошарових сервісах беруть участь у кількох конвеєрах і мають доступ до баз даних свого сервісу." loading="lazy" width=100%/>
 </a>
 </div>
 

@@ -12,7 +12,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="Shared database зашарджено так, що кожен екземпляр бази даних містить підмножину даних," loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database_%20Shard.png" alt="Спільну базу даних зашарджено так, що кожен екземпляр бази даних містить підмножину даних," loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -53,7 +53,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="Shared database перенесено до Data Grid, що дає Space-Based Architecture" loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Space-Based%20Architecture.png" alt="Спільну базу даних перенесено до Data Grid, що дає Space-Based Architecture" loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -86,7 +86,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Shared database розділено на бази даних, присвячені піддоменам, що дає Layered Services." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Services.png" alt="Спільну базу даних розділено на бази даних, присвячені піддоменам, що дає Layered Services." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -123,7 +123,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="Shared database перенесено до спеціалізованих баз даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/2/Shared%20Database%20to%20Polyglot%20Persistence.png" alt="Спільну базу даних перенесено до спеціалізованих баз даних." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -133,7 +133,7 @@
 
 <ins>Передумова</ins>: є різні типи даних або патерни доступу до даних\.
 
-Дуже ймовірно, що ви можете або використати [*specialized databases*](<Polyglot Persistence#specialized-databases>) для різних типів даних, або розгорнути [*read\-only replicas*](<Polyglot Persistence#read-only-replicas>) ваших даних для запитів\.
+Дуже ймовірно, що ви можете або використати [*спеціалізовані бази даних*](<Polyglot Persistence#specialized-databases>) для різних типів даних, або розгорнути [*репліки лише для читання*](<Polyglot Persistence#read-only-replicas>) ваших даних для запитів\.
 
 <ins>Переваги</ins>:
 

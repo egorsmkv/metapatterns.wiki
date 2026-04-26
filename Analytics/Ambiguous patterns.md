@@ -107,7 +107,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png" alt="Діаграми Nanoservices як шар API над спільною базою даних, pipeline, Space-Based Architecture, actors і Service-Based Architecture." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Ambiguous-Nanoservices.png" alt="Діаграми Nanoservices як шар API над спільною базою даних, конвеєр, Space-Based Architecture, actors і Service-Based Architecture." loading="lazy" width=100%/>
 </a>
 </div>
 

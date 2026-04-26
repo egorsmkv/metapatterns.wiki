@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="Діаграма Microkernel у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Microkernel.png" alt="Діаграма Microkernel у координатах абстрактність-піддомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -175,7 +175,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png" alt="AUTOSAR Classic визначає три сегментовані шари: застосунки, runtime environment зі спільною Virtual Functional Bus і базове програмне забезпечення з узагальненими та апаратно-специфічними сервісами." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/4/AUTOSAR%20classic.png" alt="AUTOSAR Classic визначає три сегментовані шари: застосунки, середовище виконання зі спільною Virtual Functional Bus і базове програмне забезпечення з узагальненими та апаратно-специфічними сервісами." loading="lazy" width=100%/>
 </a>
 </div>
 

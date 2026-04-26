@@ -65,7 +65,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Monolith перетворюється на Layered Services, чиї шари application частково об'єднуються, а шари domain розділяються, щоб зрештою склеїтися в Layers із кількома базами даних." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Heart/Lifecycle.png" alt="Monolith перетворюється на Layered Services, чиї прикладні шари частково об'єднуються, а доменні шари розділяються, щоб зрештою склеїтися в Layers із кількома базами даних." loading="lazy" width=100%/>
 </a>
 </div>
 

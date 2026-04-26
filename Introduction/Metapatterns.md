@@ -51,7 +51,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="Діаграма системи CQRS у координатах абстрактність-субдомен-шардинг із докладною легендою." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Intro/CQRS%20with%20notes.png" alt="Діаграма системи CQRS у координатах абстрактність-піддомен-шардинг із докладною легендою." loading="lazy" width=100%/>
 </a>
 </div>
 

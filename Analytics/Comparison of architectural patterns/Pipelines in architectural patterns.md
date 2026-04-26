@@ -24,7 +24,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Приклад доставки посилок із різними pipelines для окремих посилок і вантажівок із посилками." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-EventDrivenArchitecture.png" alt="Приклад доставки посилок із різними конвеєрами для окремих посилок і вантажівок із посилками." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -40,7 +40,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="У CQRS дані проходять через pipeline, утворений бекендом команд, базою даних OLTP, базою даних OLAP і бекендом запитів." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Pipelineliness-CQRS.png" alt="У CQRS дані проходять через конвеєр, утворений бекендом команд, базою даних OLTP, базою даних OLAP і бекендом запитів." loading="lazy" width=100%/>
 </a>
 </div>
 

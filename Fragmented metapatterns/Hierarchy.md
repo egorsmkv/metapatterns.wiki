@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Діаграма Hierarchy у координатах абстрактність-субдомен-шардинг." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Main/Hierarchy.png" alt="Діаграма Hierarchy у координатах абстрактність-піддомен-шардинг." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -141,7 +141,7 @@ Parent node зазвичай визначає один \(для поліморф
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="І Presentation-Abstraction-Control, і Hierarchical Model-View-Controller є top-down hierarchies із трьохкомпонентними вузлами, які у другому патерні спільно використовують database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Variants/3/PAC.png" alt="І Presentation-Abstraction-Control, і Hierarchical Model-View-Controller є top-down hierarchies із трьохкомпонентними вузлами, які у другому патерні спільно використовують базу даних." loading="lazy" width=100%/>
 </a>
 </div>
 

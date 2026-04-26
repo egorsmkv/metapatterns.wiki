@@ -22,7 +22,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="В operating system device drivers залежать від SPI ядра. В hierarchy дочірні вузли залежать від SPI батьківського вузла. Cell-Based Architecture використовує adapters, щоб розірвати залежності між Cells." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-2.png" alt="В операційній системі драйвери пристроїв залежать від SPI ядра. В hierarchy дочірні вузли залежать від SPI батьківського вузла. Cell-Based Architecture використовує adapters, щоб розірвати залежності між Cells." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -37,7 +37,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Стандартні API використовуються між фронтендом і бекендом, а також бекендом і базою даних. CQRS views і adapters захищають сервіс від залежностей на інші сервіси." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/DI-3.png" alt="Стандартні API використовуються між фронтендом і бекендом, а також бекендом і базою даних. CQRS views і adapters захищають сервіс від залежностей від інших сервісів." loading="lazy" width=100%/>
 </a>
 </div>
 
