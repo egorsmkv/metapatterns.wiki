@@ -4,7 +4,7 @@
 
 Якщо ми хочемо, щоб кожен модуль або сервіс продовжував працювати з моделлю, яка відповідає його потребам, потрібно захистити його від впливу моделей інших компонентів, застосувавши між ними непряму взаємодію — перекладач\.
 
-> У системі [*Services*](<Services>), присвячених піддоменам, сервіс може потребувати сутностей, визначених у піддомені іншого сервісу\. Наприклад, програмне забезпечення фінансового й рекрутингового відділів працює з працівниками, але дані працівників, потрібні кожному відділу, різні\. Крім того, вони відрізняються від записів працівників у HR department, який відповідає за додавання, редагування й видалення працівників\. Ми не хочемо, щоб бухгалтери проводили ночі в пошуках кореляції між зарплатами, гороскопами за датою народження від HR і тестами MBTI від рекрутерів\.
+> У системі [*Services*](<Services>), присвячених піддоменам, сервіс може потребувати сутностей, визначених у піддомені іншого сервісу\. Наприклад, програмне забезпечення фінансового й рекрутингового відділів працює з працівниками, але дані працівників, потрібні кожному відділу, різні\. Крім того, вони відрізняються від записів працівників у HR-відділі, який відповідає за додавання, редагування й видалення працівників\. Ми не хочемо, щоб бухгалтери проводили ночі в пошуках кореляції між зарплатами, гороскопами за датою народження від HR і тестами MBTI від рекрутерів\.
 
 ## Command \(OLTP\) systems
 
@@ -18,8 +18,8 @@
 
 У такому випадку ми застосовуємо [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) між двома сервісами або [*Orchestrator*](<Orchestrator>), коли для виконання нашої команди потрібна співпраця кількох сервісів:
 
-- [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) — це *Adapter* на боці залежного сервісу: щойно ми викликаємо інший сервіс, ми починаємо залежати від його інтерфейсу, тоді як в наших інтересах ізолюватися від його особливостей і можливих майбутніх змін\. Тому краще написати й підтримувати компонент, що перекладає чужий інтерфейс, визначений у термінах чужої доменної моделі, у терміни, зручні для нашого коду\. Навіть якщо ми підписуємося на сповіщення, нам також може знадобитися *Adapter*, щоб трансформувати їхній payload\.
-- [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) живе з іншого боку з'єднання: це *Adapter*, який команда service provider встановлює, щоб приховати деталі реалізації свого сервісу від користувачів\. Зазвичай він перекладає з доменної моделі provider у більш узагальнений \(незалежний від піддомену\) інтерфейс, придатний для сервісів, що реалізують інші піддомени\.
+- [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) — це *Adapter* на боці залежного сервісу: щойно ми викликаємо інший сервіс, ми починаємо залежати від його інтерфейсу, тоді як в наших інтересах ізолюватися від його особливостей і можливих майбутніх змін\. Тому краще написати й підтримувати компонент, що перекладає чужий інтерфейс, визначений у термінах чужої доменної моделі, у терміни, зручні для нашого коду\. Навіть якщо ми підписуємося на сповіщення, нам також може знадобитися *Adapter*, щоб трансформувати їхнє корисне навантаження\.
+- [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) живе з іншого боку з'єднання: це *Adapter*, який команда постачальника сервісу встановлює, щоб приховати деталі реалізації свого сервісу від користувачів\. Зазвичай він перекладає з доменної моделі постачальника у більш узагальнений \(незалежний від піддомену\) інтерфейс, придатний для сервісів, що реалізують інші піддомени\.
 - [*Orchestrator*](<Orchestrator>) \(який може бути [*API Composer*](<Orchestrator#api-composer-remote-facade-gateway-aggregation-composed-message-processor-scatter-gather-mapreduce>), [*Process Manager*](<Orchestrator#process-manager-orchestrator>) або [*Saga Orchestrator*](<Orchestrator#orchestrated-saga-saga-orchestrator-saga-execution-component-transaction-script-coordinator>)\) розносить команду до кількох сервісів, чекає, доки кожен виконає свою частину, і прибирає після можливих збоїв\. Він зазвичай складніший за інші перекладачі через залучену координаційну логіку\.
 
 
@@ -27,19 +27,19 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Dependency diagrams для CQRS View, Reporting Database і Query Service." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Indirection-Query.png" alt="Діаграми залежностей для CQRS View, Reporting Database і Query Service." loading="lazy" width=100%/>
 </a>
 </div>
 
 У системі часто є інший аспект комунікації, а саме збирання й аналіз інформації\. І він наштовхується на інший набір проблем, яким не допоможе простий переклад інтерфейсів\.
 
-Кожен сервіс оперує даними й зберігає їх у власному форматі та схемі, що відповідають його *domain model*, як обговорено вище\. Коли іншому сервісу потрібно аналізувати чужі дані відповідно до власної доменної моделі, він стикається з тим, що чужі формати й схеми не дозволяють ефективної обробки; у найгіршому випадку довелося б прочитати й повторно обробити весь набір даних чужого сервісу, щоб виконати запит\.
+Кожен сервіс оперує даними й зберігає їх у власному форматі та схемі, що відповідають його *доменній моделі*, як обговорено вище\. Коли іншому сервісу потрібно аналізувати чужі дані відповідно до власної доменної моделі, він стикається з тим, що чужі формати й схеми не дозволяють ефективної обробки; у найгіршому випадку довелося б прочитати й повторно обробити весь набір даних чужого сервісу, щоб виконати запит\.
 
 Рішення використовує проміжну базу даних як перекладач із бажаного способу доступу до даних, формату й схеми постачальника до споживача:
 
 - [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) живе в споживачі даних і агрегує потік змін, опублікований постачальником даних\. Так споживач може знати все потрібне про стан постачальника без міжсервісного виклику\.
 - [*Data Mesh*](<Pipeline#data-mesh>) — про те, що кожен сервіс виставляє публічний інтерфейс загального призначення для потокового передавання та/або запитування своїх даних\. Підтримка такого інтерфейсу часто потребує, щоб сервіс налаштував внутрішню [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>)\.
-- [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) агрегує потоки з кількох сервісів, щоб зібрати їхні дані разом і зробити доступними для ефективних запитів \(joins\)\.
+- [*Query Service*](<Polyglot Persistence#query-service-front-controller-data-warehouse-data-lake-aggregate-data-product-quantum-dpq-of-data-mesh>) агрегує потоки з кількох сервісів, щоб зібрати їхні дані разом і зробити доступними для ефективних запитів \(об'єднань\)\.
 
 
 ## Змішаний випадок
@@ -56,7 +56,7 @@
 
 ## Підсумок
 
-Ми бачимо, що хоча системи, доміновані командами \(*operational* або *transactional*\), і системи, доміновані запитами \(*analytical*\), відрізняються проблемами, архітектурні рішення, які вони застосовують для розв'язування компонентних сервісів, ідеально збігаються:
+Ми бачимо, що хоча системи, доміновані командами \(*операційні* або *транзакційні*\), і системи, доміновані запитами \(*аналітичні*\), відрізняються проблемами, архітектурні рішення, які вони застосовують для розв'язування компонентних сервісів, ідеально збігаються:
 
 - [*Anticorruption Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або [*CQRS View*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) використовується на боці споживача,
 - [*Open Host Service*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) або [*Reporting Database*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) [*Data Mesh*](<Pipeline#data-mesh>) — на боці постачальника,

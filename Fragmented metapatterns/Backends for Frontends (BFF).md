@@ -8,25 +8,25 @@
 
 <ins>Відомий як:</ins> Backends for Frontends \(BFF\), [Layered Microservice Architecture](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md)\.
 
-<ins>Структура:</ins> Шар integration services поверх спільного шару core services\.
+<ins>Структура:</ins> Шар інтеграційних сервісів поверх спільного шару основних сервісів\.
 
 <ins>Тип:</ins> Компонент розширення, похідний від [*Orchestrator*](<Orchestrator>) та/або [*Proxy*](<Proxy>)\.
 
 | *Переваги* | *Недоліки* |
 | --- | --- |
-| Клієнти стають незалежними в протоколах, workflow і, певною мірою, силах | Немає єдиного місця для cross\-cutting concerns |
+| Клієнти стають незалежними в протоколах, робочих процесах і, певною мірою, силах | Немає єдиного місця для наскрізних аспектів |
 | Можна залучити спеціалізовану команду й технологію на кожного клієнта | Більше роботи для DevOps\-команди |
 | Кілька *Orchestrators* менші й згуртованіші за початковий універсальний |  |
 
 <ins>Посилання:</ins> [Оригінальна стаття](https://samnewman.io/patterns/architectural/bff/), [коротша](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends) від Microsoft і [уривок](https://microservices.io/patterns/apigateway.html) з \[[MP](<Books referenced#mp>)\]\. Ось [референсні діаграми](https://github.com/wso2/reference-architecture/blob/master/api-driven-microservice-architecture.md) від WSO2 \(зверніть увагу на кілька пар *Microgateway* \+ *Integration Microservice*\)\.
 
-Якщо певні аспекти обслуговування клієнтів нашої системи сильно відрізняються за типом клієнта \(наприклад, OLAP vs OLTP, user vs admin, buyer vs seller vs customer support\), має сенс використовувати окремий компонент \(титульний *Backend for Frontend* або *BFF*\) для кожного типу клієнта, щоб інкапсулювати варіацію\. Варіації протоколів вимагають кількох [*Proxies*](<Proxy>), варіації workflow - кількох [*Orchestrators*](<Orchestrator>), а поєднання обох - [*API Gateways*](<Orchestrator#api-gateway>) або пар *Proxy \+ Orchestrator*\. Можна навіть змінювати мову програмування *BFF* окремо для кожного клієнта\. Недолік у тому, що коли клієнти отримують свої окремі *BFFs*, стає важко ділити між ними спільну функціональність, якщо тільки ви не готові додати ще один новий utility [*service*](<Services>) або [*layer*](<Layers>), який може використовувати кожен із них \(і який сильно пахнутиме [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
+Якщо певні аспекти обслуговування клієнтів нашої системи сильно відрізняються за типом клієнта \(наприклад, OLAP vs OLTP, користувач vs адміністратор, покупець vs продавець vs служба підтримки клієнтів\), має сенс використовувати окремий компонент \(титульний *Backend for Frontend* або *BFF*\) для кожного типу клієнта, щоб інкапсулювати варіацію\. Варіації протоколів вимагають кількох [*Proxies*](<Proxy>), варіації робочих процесів - кількох [*Orchestrators*](<Orchestrator>), а поєднання обох - [*API Gateways*](<Orchestrator#api-gateway>) або пар *Proxy \+ Orchestrator*\. Можна навіть змінювати мову програмування *BFF* окремо для кожного клієнта\. Недолік у тому, що коли клієнти отримують свої окремі *BFFs*, стає важко ділити між ними спільну функціональність, якщо тільки ви не готові додати ще один новий допоміжний [*сервіс*](<Services>) або [*шар*](<Layers>), який може використовувати кожен із них \(і який сильно пахнутиме [*SOA*](<Service-Oriented Architecture (SOA)>)\)\.
 
 <a id="performance"></a>
 
 ### Продуктивність
 
-Оскільки кілька *Orchestrators* у *BFF* не комунікують між собою, продуктивність патерну ідентична продуктивності [*Orchestrator*](<Orchestrator>): він також загалом сповільнює обробку запитів, але дає змогу виконувати кілька [специфічних оптимізацій](<Orchestrator#performance>), зокрема прямі канали комунікації між оркестрованими [services](<Services>)\.
+Оскільки кілька *Orchestrators* у *BFF* не комунікують між собою, продуктивність патерну ідентична продуктивності [*Orchestrator*](<Orchestrator>): він також загалом сповільнює обробку запитів, але дає змогу виконувати кілька [специфічних оптимізацій](<Orchestrator#performance>), зокрема прямі канали комунікації між оркестрованими [сервісами](<Services>)\.
 
 <a id="dependencies"></a>
 
@@ -48,7 +48,7 @@
 
 - *Кількох клієнтських протоколів\.* Розгортання [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) для кожного протоколу ховає варіацію від нижчої системи\.
 - *Кількох UI\.* Коли у вас одна команда на UI, кожна з них може [захотіти мати](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) API, з яким їй зручно працювати\.
-- *Радикально різних workflow\.* Дайте кожній клієнтській команді розробки володіти компонентом і вибирати найкращі відповідні технології та практики\.
+- *Радикально різних робочих процесів\.* Дайте кожній клієнтській команді розробки володіти компонентом і вибирати найкращі відповідні технології та практики\.
 
 
 *Backends for Frontends* <ins>варто уникати</ins>, коли:
@@ -93,7 +93,7 @@
 </a>
 </div>
 
-Виділення [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) для кожного клієнта корисне, коли клієнти відрізняються режимом доступу до системи \(протоколи / encryption / authorization\), але не workflow\.
+Виділення [*Gateway*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) для кожного клієнта корисне, коли клієнти відрізняються режимом доступу до системи \(протоколи / шифрування / авторизація\), але не робочим процесом\.
 
 <a id="orchestrators"></a>
 
@@ -117,7 +117,7 @@
 </a>
 </div>
 
-Клієнти відрізняються і режимом доступу \(protocol\), і workflow\. [*Orchestrators*](<Orchestrator>) або [*Proxies*](<Proxy>) можна повторно використовувати, якщо деякі види клієнтів мають спільними лише protocol або [*application logic*](<Layers#application-use-cases-or-integration>)\.
+Клієнти відрізняються і режимом доступу \(протоколом\), і робочим процесом\. [*Orchestrators*](<Orchestrator>) або [*Proxies*](<Proxy>) можна повторно використовувати, якщо деякі види клієнтів мають спільними лише протокол або [*прикладну логіку*](<Layers#application-use-cases-or-integration>)\.
 
 <a id="api-gateways"></a>
 
@@ -129,9 +129,9 @@
 </a>
 </div>
 
-Клієнти відрізняються режимом доступу \(protocol\) і workflow, і є сторонній фреймворк [*API Gateway*](<Orchestrator#api-gateway>), який, здається, відповідає вашим вимогам із коробки\.
+Клієнти відрізняються режимом доступу \(протоколом\) і робочим процесом, і є сторонній фреймворк [*API Gateway*](<Orchestrator#api-gateway>), який, здається, відповідає вашим вимогам із коробки\.
 
-Кілька *API Gateways* відповідають буквальному значенню *Backends for Frontends*: кожна UI\-команда \([backend, mobile, desktop](https://www.thoughtworks.com/insights/blog/bff-soundcloud) або [end\-device\-specific](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) команди\) отримує трохи коду на backend\-боці, щоб адаптувати API й протоколи системи до своїх потреб, будуючи новий, імовірно вищорівневий спеціалізований API зі зручним transport\.
+Кілька *API Gateways* відповідають буквальному значенню *Backends for Frontends*: кожна UI\-команда \([backend, mobile, desktop](https://www.thoughtworks.com/insights/blog/bff-soundcloud) або [end\-device\-specific](https://netflixtechblog.com/embracing-the-differences-inside-the-netflix-api-redesign-15fd8b3dc49d) команди\) отримує трохи коду на боці бекенду, щоб адаптувати API й протоколи системи до своїх потреб, будуючи новий, імовірно вищорівневий спеціалізований API зі зручним транспортом\.
 
 <a id="event-mediators"></a>
 

@@ -15,45 +15,45 @@
 | *Переваги* | *Недоліки* |
 | --- | --- |
 | Підтримує домени зі зв'язаними даними | Єдина точка відмови |
-| Реалізує concerns доступу до даних і синхронізації \(consistency\) | Усі сервіси залежать від схеми спільних даних |
+| Реалізує аспекти доступу до даних і синхронізації \(узгодженість\) | Усі сервіси залежать від схеми спільних даних |
 | Допомагає заощадити на обладнанні, ліцензіях, трафіку й адмініструванні | Одна технологія бази даних може не однаково добре пасувати потребам усіх сервісів |
 | Швидкий старт проєкту | Обмежує масштабованість |
 
 <ins>Посилання:</ins> \[[DDIA](<Books referenced#ddia>)\] уся про бази даних; \[[FSA](<Books referenced#fsa>)\] має розділи про *Service\-Based Architecture* і *Space\-Based Architecture*; \[[DEDS](<Books referenced#deds>)\] працює зі *Shared Event Store\.*
 
-*Shared Repository* будує комунікацію в системі навколо її даних, що природно для [data-centric доменів](<Shared data>) і кількох [екземплярів stateless сервісу](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), та часто може спростити розробку системи [*Services*](<Services>), яким потрібно обмінюватися даними\. Він покриває такі concerns:
+*Shared Repository* будує комунікацію в системі навколо її даних, що природно для [орієнтованих на дані доменів](<Shared data>) і кількох [екземплярів сервісу без стану](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>), та часто може спростити розробку системи [*Services*](<Services>), яким потрібно обмінюватися даними\. Він покриває такі аспекти:
 
 - Зберігання всіх доменних даних\.
-- Підтримання самоугодженості даних через atomic transactions для використання прикладним кодом\.
-- Комунікація між сервісами \(якщо repository підтримує notifications про зміну даних\)\.
-- Агрегація даних і analytics \(якщо database engine підтримує complex queries\)\.
+- Підтримання самоугодженості даних через атомарні транзакції для використання прикладним кодом\.
+- Комунікація між сервісами \(якщо repository підтримує сповіщення про зміну даних\)\.
+- Агрегація даних і аналітика \(якщо рушій бази даних підтримує складні запити\)\.
 
 
-Недоліки — широка зв'язаність \(важко змінити річ, яку використовують у багатьох місцях по всій системі\) і обмежена масштабованість \(навіть розподілені бази даних борються з distributed locks і потребою підтримувати дані nodes синхронізованими\)\.
+Недоліки — широка зв'язаність \(важко змінити річ, яку використовують у багатьох місцях по всій системі\) і обмежена масштабованість \(навіть розподілені бази даних борються з розподіленими блокуваннями і потребою підтримувати дані вузлів синхронізованими\)\.
 
 <a id="performance"></a>
 
 ### Продуктивність
 
-Спільна база даних із гарантіями consistency \([ACID](https://en.wikipedia.org/wiki/ACID)\), імовірно, зменшує загальне споживання ресурсів порівняно з однією базою на сервіс \(бо сервісам не потрібно реалізовувати й оновлювати [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) даних інших сервісів\), але збільшує затримку й може стати performance bottleneck системи\. Крім того, використовуючи спільну базу даних, сервіси втрачають можливість обирати технології баз даних, які найкраще пасують їхнім задачам і даним\.
+Спільна база даних із гарантіями узгодженості \([ACID](https://en.wikipedia.org/wiki/ACID)\), імовірно, зменшує загальне споживання ресурсів порівняно з однією базою на сервіс \(бо сервісам не потрібно реалізовувати й оновлювати [*CQRS views*](<Polyglot Persistence#reporting-database-cqrs-view-database-event-sourced-view-source-aligned-native-data-product-quantum-dpq-of-data-mesh>) даних інших сервісів\), але збільшує затримку й може стати вузьким місцем продуктивності системи\. Крім того, використовуючи спільну базу даних, сервіси втрачають можливість обирати технології баз даних, які найкраще пасують їхнім задачам і даним\.
 
-Інша небезпека — locking записів усередині бази даних\. Різні сервіси можуть використовувати різний порядок таблиць у транзакціях, потрапляючи в deadlocks у database engine, що проявляються як transaction timeouts\.
+Інша небезпека — блокування записів усередині бази даних\. Різні сервіси можуть використовувати різний порядок таблиць у транзакціях, потрапляючи в взаємні блокування в рушії бази даних, що проявляються як тайм-аути транзакцій\.
 
-Non-transactional розподілені бази даних можуть бути дуже швидкими, коли colocated із сервісами \(див\. [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\), але споживання ресурсів стає дуже високим через пов'язане дублювання даних \(бо кожен екземпляр кожного сервісу отримує копію всього dataset\), а simultaneous writes можуть пошкодити дані \(спричинити inconsistencies або merge conflicts\)\.
+Нетранзакційні розподілені бази даних можуть бути дуже швидкими, коли розміщені разом із сервісами \(див\. [*Space\-Based Architecture*](<Mesh#space-based-architecture>)\), але споживання ресурсів стає дуже високим через пов'язане дублювання даних \(бо кожен екземпляр кожного сервісу отримує копію всього набору даних\), а одночасні записи можуть пошкодити дані \(спричинити неузгодженості або конфлікти злиття\)\.
 
 <a id="dependencies"></a>
 
 ### Залежності
 
-Зазвичай кожен сервіс залежить від repository\. Якщо repository не надає notifications про зміни даних, сервісам може знадобитися пряме спілкування; у такому разі вони також залежатимуть один від одного через [*хореографію*](<Choreography>) або *взаємну* [*оркестрацію*](<Orchestration>)\.
+Зазвичай кожен сервіс залежить від repository\. Якщо repository не надає сповіщень про зміни даних, сервісам може знадобитися пряме спілкування; у такому разі вони також залежатимуть один від одного через [*хореографію*](<Choreography>) або *взаємну* [*оркестрацію*](<Orchestration>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо shared repository підтримує notifications, сервіси залежать лише від repository. Інакше кожен сервіс також залежить від своїх event sources." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-1.png" alt="Якщо shared repository підтримує сповіщення, сервіси залежать лише від repository. Інакше кожен сервіс також залежить від своїх джерел подій." loading="lazy" width=100%/>
 </a>
 </div>
 
-Залежність від технології repository і схеми даних небезпечна для довготривалих проєктів, бо обидві рано чи пізно можуть потребувати змін\. Розв'язування коду від data storage робиться через [ще один layer of indirection](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering), який називається [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*DAL*\), *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] або *Data Mapper* \[[PEAA](<Books referenced#peaa>)\]\. DAL, який перекладає між схемою даних і API бази даних з одного боку та SPI бізнес-логіки з іншого, може жити всередині кожного сервісу або обгортати базу даних:
+Залежність від технології repository і схеми даних небезпечна для довготривалих проєктів, бо обидві рано чи пізно можуть потребувати змін\. Розв'язування коду від сховища даних робиться через [ще один шар непрямості](https://en.wikipedia.org/wiki/Fundamental_theorem_of_software_engineering), який називається [*Database Abstraction Layer*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) \(*DAL*\), *Database Access Layer* \[[POSA4](<Books referenced#posa4>)\] або *Data Mapper* \[[PEAA](<Books referenced#peaa>)\]\. DAL, який перекладає між схемою даних і API бази даних з одного боку та SPI бізнес-логіки з іншого, може жити всередині кожного сервісу або обгортати базу даних:
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Dependencies/SharedRepository-2.png">
@@ -69,17 +69,17 @@ Non-transactional розподілені бази даних можуть бут
 
 *Shared Repository* <ins>добрий</ins> для:
 
-- *Data-centric доменів\.* Якщо більшість даних вашого домену використовується в кожному піддомені, тримати будь-яку їх частину приватною для одного сервісу буде болем у дизайні системи\. Приклади включають [систему резервування квитків](<Shared data>) і навіть гру minesweeper\.
-- *Масштабованого сервісу\.* Коли ви запускаєте кілька [екземплярів](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) сервісу, як у [*Microservices*](<Services#microservices>), екземпляри, ймовірно, будуть ідентичними й stateless, а дані сервісу винесені в базу даних, спільну для екземплярів\.
-- *Величезних datasets*\. Іноді потрібно працювати з великою кількістю даних\. Нерозумно \(тобто дорого\) stream-ити й реплікувати їх між сервісами лише заради забезпечення їхньої ізоляції\. Поділіться ними натомість\. Якщо дані не вміщуються у звичайну базу даних, якийсь тип [*Space\-Based Architecture*](<Mesh#space-based-architecture>) \(яку [саме для цього винайшли](https://en.wikipedia.org/wiki/Space-based_architecture#History)\) може стати вашим другом\.
-- *Швидких простих проєктів\.* Не over-engineer-те, якщо проєкт не проживе достатньо довго, щоб отримати користь від своєї гнучкості\. Також можна заощадити долар-другий на сховищі\.
+- *Орієнтованих на дані доменів\.* Якщо більшість даних вашого домену використовується в кожному піддомені, тримати будь-яку їх частину приватною для одного сервісу буде болем у дизайні системи\. Приклади включають [систему резервування квитків](<Shared data>) і навіть гру minesweeper\.
+- *Масштабованого сервісу\.* Коли ви запускаєте кілька [екземплярів](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) сервісу, як у [*Microservices*](<Services#microservices>), екземпляри, ймовірно, будуть ідентичними й без стану, а дані сервісу винесені в базу даних, спільну для екземплярів\.
+- *Величезних наборів даних\.* Іноді потрібно працювати з великою кількістю даних\. Нерозумно \(тобто дорого\) передавати їх потоком і реплікувати між сервісами лише заради забезпечення їхньої ізоляції\. Поділіться ними натомість\. Якщо дані не вміщуються у звичайну базу даних, якийсь тип [*Space\-Based Architecture*](<Mesh#space-based-architecture>) \(яку [саме для цього винайшли](https://en.wikipedia.org/wiki/Space-based_architecture#History)\) може стати вашим другом\.
+- *Швидких простих проєктів\.* Не переінженерюйте, якщо проєкт не проживе достатньо довго, щоб отримати користь від своєї гнучкості\. Також можна заощадити долар-другий на сховищі\.
 
 
 *Shared Repository* <ins>поганий</ins> для:
 
 - *Швидко еволюціонуючих, складних проєктів\.* Оскільки все змінюється, ви просто не зможете придумати стабільну схему, а кожна зміна схеми бази даних ламає всі сервіси\.
 - *Різних сил і алгоритмів\.* Різні сервіси можуть потребувати різних типів баз даних для ефективної роботи\.
-- *Big data з random writes\.* Ваші дані не вміщуються на одному сервері\. Якщо ви хочете уникнути write conflicts, потрібно тримати всі database nodes синхронізованими, що вбиває продуктивність\. Якщо дозволити їм усім асинхронно транслювати свої зміни, ви отримаєте collisions\. Можливо, спершу варто розв'язати й [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) дані настільки, наскільки можливо, а потім звернути увагу на езотеричні бази даних, спеціалізовані caches і навіть tailor-made [*Middleware*](<Middleware>), щоб вибратися з проблеми\.
+- *Big data з випадковими записами\.* Ваші дані не вміщуються на одному сервері\. Якщо ви хочете уникнути конфліктів запису, потрібно тримати всі вузли бази даних синхронізованими, що вбиває продуктивність\. Якщо дозволити їм усім асинхронно транслювати свої зміни, ви отримаєте колізії\. Можливо, спершу варто розв'язати й [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) дані настільки, наскільки можливо, а потім звернути увагу на езотеричні бази даних, спеціалізовані кеші і навіть спеціально створене [*Middleware*](<Middleware>), щоб вибратися з проблеми\.
 
 
 <a id="relations"></a>
@@ -102,13 +102,13 @@ Non-transactional розподілені бази даних можуть бут
 
 ## Приклади
 
-*Shared Repository* — sibling [*Middleware*](<Middleware>)\. Якщо *Middleware* допомагає прямій комунікації між сервісами \(*shared-nothing* messaging\), то *Shared Repository* дає їм непряму комунікацію через доступ до зовнішнього стану \(подібно до *shared memory*\), який зазвичай зберігає всі дані домену\.
+*Shared Repository* — споріднений із [*Middleware*](<Middleware>)\. Якщо *Middleware* допомагає прямій комунікації між сервісами \(*shared-nothing* messaging\), то *Shared Repository* дає їм непряму комунікацію через доступ до зовнішнього стану \(подібно до *shared memory*\), який зазвичай зберігає всі дані домену\.
 
-*Shared Repository* може надавати generic interface \(наприклад SQL\) або custom API \(з domain-aware [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) / [*ORM*](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) для бази даних\)\. *Repository* може бути чим завгодно: від тривіальної файлової системи ОС або блоку пам'яті, доступного всім компонентам, до звичайної бази даних або розподіленого [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) на основі [*Mesh*](<Mesh>):
+*Shared Repository* може надавати узагальнений інтерфейс \(наприклад SQL\) або спеціалізований API \(з обізнаним про домен [*Adapter*](<Proxy#adapter-anticorruption-layer-abstraction-layer-open-host-service-gateway-message-translator-api-service-cell-gateway-inexact-backend-for-frontend-database-access-layer-data-mapper-repository-driver>) / [*ORM*](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) для бази даних\)\. *Repository* може бути чим завгодно: від тривіальної файлової системи ОС або блоку пам'яті, доступного всім компонентам, до звичайної бази даних або розподіленого [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) на основі [*Mesh*](<Mesh>):
 
 - [*Shared Database*](#shared-database-integration-database-data-domain-database-of-service-based-architecture), [*Shared File System*](#shared-file-system) і [*Shared Memory*](#shared-memory) — саме те, що ви думаєте\.
-- [*Blackboard*](#blackboard) надає shared solution space для співпраці кількох алгоритмів над задачею\.
-- [*Data Grid*](#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache) — розподілена in-memory база даних, яка реплікує дані між багатьма екземплярами різних сервісів\.
+- [*Blackboard*](#blackboard) надає спільний простір рішень для співпраці кількох алгоритмів над задачею\.
+- [*Data Grid*](#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache) — розподілена база даних у пам'яті, яка реплікує дані між багатьма екземплярами різних сервісів\.
 - [*Persistent Event Log*](#persistent-event-log-shared-event-store) зберігає кожне повідомлення, надіслане між сервісами, для можливого майбутнього використання\.
 - [*Stamp Coupling*](#inexact-stamp-coupling) — підхід до збирання даних, розподілених між компонентами *Pipeline*\.
 
@@ -159,7 +159,7 @@ Non-transactional розподілені бази даних можуть бут
 </a>
 </div>
 
-[*Blackboard*](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] використовували для недетермінованих обчислень, де кілька алгоритмів конкурували й співпрацювали, поступово будуючи розв'язання з неповних inputs\. Компонент *control* \([*Orchestrator*](<Orchestrator>)\) планує роботу кількох *knowledge sources* \([*Services*](<Services>)\), які інкапсулюють алгоритми обробки даних, збережених у *blackboard* \(*Shared Repository*\), названому на честь відомого інструмента співпраці для brainstorming session\. Цей підхід, імовірно, був витіснений convolutional neural networks\.
+[*Blackboard*](https://hillside.net/plop/plop97/Proceedings/lalanda.pdf) \[[POSA1](<Books referenced#posa1>), [POSA4](<Books referenced#posa4>)\] використовували для недетермінованих обчислень, де кілька алгоритмів конкурували й співпрацювали, поступово будуючи розв'язання з неповних входів\. Компонент *керування* \([*Orchestrator*](<Orchestrator>)\) планує роботу кількох *джерел знань* \([*Services*](<Services>)\), які інкапсулюють алгоритми обробки даних, збережених у *blackboard* \(*Shared Repository*\), названому на честь відомого інструмента співпраці для мозкового штурму\. Цей підхід, імовірно, був витіснений згортковими нейронними мережами\.
 
 Приклади: кілька сценаріїв використання [згадані у Wikipedia](https://en.wikipedia.org/wiki/Blackboard_system)\.
 
@@ -173,7 +173,7 @@ Non-transactional розподілені бази даних можуть бут
 </a>
 </div>
 
-[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \(*SBA*\) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] — це [*Service Mesh*](<Mesh#service-mesh>) \([*Middleware*](<Middleware>) на основі [*Mesh*](<Mesh>) із принаймні одним [*Proxy*](<Proxy>) на екземпляр сервісу\), який також реалізує in-memory [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) \(shared dictionary\)\. Хоча він не надає повноцінного database interface, він має дуже добру продуктивність, еластичність і fault tolerance, а деякі реалізації дозволяють працювати з datasets, значно більшими за все, що можуть проковтнути звичайні бази даних\. Недоліки включають write collisions і високі operating costs \(величезний traffic для data replication і багато RAM для зберігання replicas\)\.
+[*Space\-Based Architecture*](https://en.wikipedia.org/wiki/Space-based_architecture) \(*SBA*\) \[[SAP](<Books referenced#sap>), [FSA](<Books referenced#fsa>)\] — це [*Service Mesh*](<Mesh#service-mesh>) \([*Middleware*](<Middleware>) на основі [*Mesh*](<Mesh>) із принаймні одним [*Proxy*](<Proxy>) на екземпляр сервісу\), який також реалізує [*tuple space*](https://en.wikipedia.org/wiki/Tuple_space) у пам'яті \(спільний словник\)\. Хоча він не надає повноцінного інтерфейсу бази даних, він має дуже добру продуктивність, еластичність і відмовостійкість, а деякі реалізації дозволяють працювати з наборами даних, значно більшими за все, що можуть проковтнути звичайні бази даних\. Недоліки включають колізії запису й високі операційні витрати \(величезний трафік для реплікації даних і багато оперативної пам'яті для зберігання реплік\)\.
 
 Головні компоненти архітектури:
 
@@ -184,14 +184,14 @@ Non-transactional розподілені бази даних можуть бут
 - *Data Writers* — компоненти, що реплікують зміни, зроблені в *Data Grid*, до persistent storage, щоб гарантувати, що оновлення не загубляться, якщо систему вимкнуть\. Може бути пара *Reader* і *Writer* на клас *Processing Units* \(піддомен\) або глобальна пара, що обробляє всі read і write requests\.
 
 
-*SBA* забезпечує майже ідеальну масштабованість \(висока read і write throughput, бо всі дані [cached](<Polyglot Persistence#database-cache-cache-aside>)\) та еластичність \(нові екземпляри *Processing Units* створюються й ініціалізуються дуже швидко, бо копіюють свої дані з уже запущених units без потреби звертатися до *Persistent Database*\)\. Хоча для менших datasets уся база даних [replicated](<Shards#persistent-copy-replica>) на кожен node grid \(*Replicated Cache* mode\), *Space\-Based Architecture* також дозволяє обробляти datasets, що не вміщуються в пам'ять одного node, призначаючи кожному node [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) dataset \(*Distributed Cache* mode\)\.
+*SBA* забезпечує майже ідеальну масштабованість \(висока пропускна здатність читання й запису, бо всі дані [кешовані](<Polyglot Persistence#database-cache-cache-aside>)\) та еластичність \(нові екземпляри *Processing Units* створюються й ініціалізуються дуже швидко, бо копіюють свої дані з уже запущених одиниць без потреби звертатися до *Persistent Database*\)\. Хоча для менших наборів даних уся база даних [реплікується](<Shards#persistent-copy-replica>) на кожен вузол grid \(*Replicated Cache* mode\), *Space\-Based Architecture* також дозволяє обробляти набори даних, що не вміщуються в пам'ять одного вузла, призначаючи кожному вузлу [*shard*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) набору даних \(*Distributed Cache* mode\)\.
 
 Недоліки цієї архітектури:
 
 - Структурна й операційна складність\.
 - Дуже базовий dictionary-like interface *tuple space* \(без joins або інших complex operations\)\.
 - Високий traffic для data replication між nodes\.
-- Data collisions, якщо кілька клієнтів одночасно змінюють той самий фрагмент даних\.
+- Колізії даних, якщо кілька клієнтів одночасно змінюють той самий фрагмент даних\.
 
 
 <a id="persistent-event-log-shared-event-store"></a>

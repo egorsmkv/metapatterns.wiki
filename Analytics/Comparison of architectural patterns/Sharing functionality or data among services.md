@@ -38,11 +38,11 @@
 
 Нарешті, кожен користувач компонента може отримати власну репліку\. Це робиться неявно в [*Shards*](<Shards>) і явно в [*Service Mesh*](<Mesh#service-mesh>) [*Microservices*](<Services#microservices>) для бібліотек або [*Data Grid*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>) [*Space\-Based Architecture*](<Mesh#space-based-architecture>) для даних\.
 
-Інший випадок replication — імпорт того самого коду в кілька сервісів, що трапляється в [single\-layer *Nanoservices*](<Services#inexact-nanoservices-api-layer>)\.
+Інший випадок реплікації — імпорт того самого коду в кілька сервісів, що трапляється в [одношарових *Nanoservices*](<Services#inexact-nanoservices-api-layer>)\.
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Replicated loggers у кожному instance service у Shards, у code, imported кожним Nanoservice, і в sidecars Microservices. Replicated counter у Data Grid." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Conclusion/Sharing-Duplicate.png" alt="Репліковані логери в кожному екземплярі сервісу в Shards, у коді, імпортованому кожним Nanoservice, і в sidecars Microservices. Реплікований лічильник у Data Grid." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -50,9 +50,9 @@
 
 Є чотири базові способи спільного використання функціональності або даних у системі:
 
-- Розгорнути все разом — messy, але швидко й просто\.
+- Розгорнути все разом — неохайно, але швидко й просто\.
 - Помістити потрібний компонент у спільний сервіс, доступний мережею — повільно й менш надійно\.
-- Дати іншому шару системи реалізувати й використати потрібну функцію від вашого імені — легко, але generic, тому не завжди відповідає потребам вашого коду\.
+- Дати іншому шару системи реалізувати й використати потрібну функцію від вашого імені — легко, але узагальнено, тому не завжди відповідає потребам вашого коду\.
 - Зробити копію компонента для кожного його користувача — швидко й надійно, але копії важко тримати синхронізованими\.
 
 

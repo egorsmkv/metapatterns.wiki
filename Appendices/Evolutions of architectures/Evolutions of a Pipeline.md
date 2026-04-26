@@ -1,4 +1,4 @@
-[*Pipeline*](<Pipeline>) [успадковує набір еволюцій від *Services*](<Services#evolutions>)\. Компоненти можна додавати, розділяти навпіл, об'єднувати або замінювати\. Багато систем використовують [*Middleware*](<Middleware>) \(pub/sub або pipeline framework\), [*Shared Repository*](<Shared Repository>) \(який може бути базою даних або файловою системою\) чи [*Proxies*](<Proxy>)\.
+[*Pipeline*](<Pipeline>) [успадковує набір еволюцій від *Services*](<Services#evolutions>)\. Компоненти можна додавати, розділяти навпіл, об'єднувати або замінювати\. Багато систем використовують [*Middleware*](<Middleware>) \(pub/sub або pipeline-фреймворк\), [*Shared Repository*](<Shared Repository>) \(який може бути базою даних або файловою системою\) чи [*Proxies*](<Proxy>)\.
 
 Є кілька еволюцій, специфічних для *Pipeline*:
 
@@ -55,7 +55,7 @@
 
 <ins>Передумова</ins>: погіршення продуктивності прийнятне\.
 
-Коли [*choreographed*](<Choreography>) система розширюється дедалі більшою кількістю сценаріїв використання, вона дуже ймовірно потрапить в інтеграційне пекло, де ніхто не розуміє, як її компоненти пов'язані між собою\. Винесіть логіку workflow в окремий сервіс\.
+Коли [*хореографована*](<Choreography>) система розширюється дедалі більшою кількістю сценаріїв використання, вона дуже ймовірно потрапить в інтеграційне пекло, де ніхто не розуміє, як її компоненти пов'язані між собою\. Винесіть логіку робочого процесу в окремий сервіс\.
 
 <ins>Переваги</ins>:
 
@@ -76,7 +76,7 @@
 
 <ins>Подальші кроки</ins>:
 
-- Якщо є кілька клієнтів, чиї workflow суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
+- Якщо є кілька клієнтів, чиї робочі процеси суттєво відрізняються, можна застосувати [*Backends for Frontends*](<Backends for Frontends (BFF)>) з окремим *Orchestrator* для кожного клієнта\.
 - Якщо *Orchestrator* стає надто великим, його можна [розділити](<Orchestrator#variants-by-structure-can-be-combined>) на шари, сервіси або і те, й інше; останній варіант дає [*Top\-Down Hierarchy*](<Hierarchy#top-down-hierarchy-orchestrator-of-orchestrators-presentation-abstraction-control-pac-hierarchical-model-view-controller-hmvc>)\.
 - *Orchestrator* можна [масштабувати](<Orchestrator#scaled>) і він може мати власну базу даних\.
 

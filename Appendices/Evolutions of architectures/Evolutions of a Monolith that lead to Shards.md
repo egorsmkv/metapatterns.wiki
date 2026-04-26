@@ -1,9 +1,9 @@
-Один із головних недоліків монолітної архітектури — її брак масштабованості: одного запущеного екземпляра вашої системи може не вистачити для обслуговування всіх клієнтів, скільки б ресурсів ви в нього не додавали\. Якщо це ваш випадок, варто розглянути [*Shards*](<Shards>) — *кілька екземплярів* monolith\. Є такі варіанти:
+Один із головних недоліків монолітної архітектури — її брак масштабованості: одного запущеного екземпляра вашої системи може не вистачити для обслуговування всіх клієнтів, скільки б ресурсів ви в нього не додавали\. Якщо це ваш випадок, варто розглянути [*Shards*](<Shards>) — *кілька екземплярів* моноліту\. Є такі варіанти:
 
 - Самокеровані [*Shards*](<Shards#persistent-slice-sharding-shards-partitions-multitenancy-cells-amazon-definition>) — кожен екземпляр володіє частиною даних системи й може взаємодіяти з усіма іншими екземплярами \(утворюючи [*Mesh*](<Mesh>)\)\.
 - *Shards* із [*Sharding Proxy*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) — кожен екземпляр володіє частиною даних системи й покладається на зовнішній компонент, який вибирає shard для клієнта\.
 - [*Pool of stateless instances*](<Shards#stateless-pool-instances-replicated-load-balanced-services-work-queue-lambdas>) із [*Load Balancer*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) і [*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) — будь\-який екземпляр може обробити будь\-який запит, але база даних обмежує пропускну здатність\.
-- [*Stateful instance per client*](<Shards#temporary-state-create-on-demand-actors>) із зовнішнім персистентним сховищем — кожен екземпляр володіє даними, пов'язаними зі своїм клієнтом, і працює у віртуальному середовищі \(тобто у web browser або [actor framework](<Services#distributed-runtime-backend-actors>)\)\.
+- [*Stateful instance per client*](<Shards#temporary-state-create-on-demand-actors>) із зовнішнім персистентним сховищем — кожен екземпляр володіє даними, пов'язаними зі своїм клієнтом, і працює у віртуальному середовищі \(тобто у веббраузері або [actor framework](<Services#distributed-runtime-backend-actors>)\)\.
 
 
 <a id="implement-a-mesh-of-self-managed-shards"></a>
@@ -74,7 +74,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png" alt="Monolith перетворено на stateless instances, які працюють за load balancer і звертаються до shared database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Stateless%20Shards%20with%20Shared%20DB.png" alt="Monolith перетворено на екземпляри без стану, які працюють за load balancer і звертаються до shared database." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -84,7 +84,7 @@
 
 <ins>Передумова</ins>: є персистентні дані керованого розміру\.
 
-Коли дані переходять в окремий шар \([*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) або [*Shared File System*](<Shared Repository#shared-file-system>)\), застосунок стає stateless, і його екземпляри можна створювати та знищувати динамічно залежно від навантаження\. Однак *Shared Repository* стає вузьким місцем системи, якщо не використовується [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
+Коли дані переходять в окремий шар \([*Shared Database*](<Shared Repository#shared-database-integration-database-data-domain-database-of-service-based-architecture>) або [*Shared File System*](<Shared Repository#shared-file-system>)\), застосунок стає безстанним, і його екземпляри можна створювати та знищувати динамічно залежно від навантаження\. Однак *Shared Repository* стає вузьким місцем системи, якщо не використовується [*Space\-Based Architecture*](<Shared Repository#data-grid-of-space-based-architecture-sba-replicated-cache-distributed-cache>)\.
 
 <ins>Переваги</ins>:
 
@@ -106,7 +106,7 @@
 
 <div align="center">
 <a href="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png">
-<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png" alt="Кожному користувачу виділяється тимчасовий екземпляр підсистеми, який завантажує його дані на початку session і зберігає всі зміни до database." loading="lazy" width=100%/>
+<img src="https://raw.githubusercontent.com/denyspoltorak/metapatterns/main/ArchitecturalMetapatterns/Evolutions/Monolith/Monolith%20to%20Instance%20per%20Client.png" alt="Кожному користувачу виділяється тимчасовий екземпляр підсистеми, який завантажує його дані на початку сесії і зберігає всі зміни до бази даних." loading="lazy" width=100%/>
 </a>
 </div>
 
@@ -116,12 +116,12 @@
 
 <ins>Передумова</ins>: дані кожного клієнта малі й незалежні від даних інших клієнтів\.
 
-Кожен клієнт отримує екземпляр застосунку, який попередньо завантажує його дані в пам'ять\. Так усі дані миттєво доступні, а помилка обробки одного клієнта ніколи не впливає на інших клієнтів\. Оскільки системи зазвичай мають від тисяч до мільйонів клієнтів, запускати процес на кожного клієнта неефективно\. Натомість використовують легші сутності: web app у browser або *actor* у [distributed framework](<Services#distributed-runtime-backend-actors>)\.
+Кожен клієнт отримує екземпляр застосунку, який попередньо завантажує його дані в пам'ять\. Так усі дані миттєво доступні, а помилка обробки одного клієнта ніколи не впливає на інших клієнтів\. Оскільки системи зазвичай мають від тисяч до мільйонів клієнтів, запускати процес на кожного клієнта неефективно\. Натомість використовують легші сутності: вебзастосунок у браузері або *actor* у [розподіленому фреймворку](<Services#distributed-runtime-backend-actors>)\.
 
 <ins>Переваги</ins>:
 
 - Майже ідеальна динамічна масштабованість \(обмежена шаром персистентності\)\.
-- Добра затримка, бо все відбувається в RAM\.
+- Добра затримка, бо все відбувається в оперативній пам'яті\.
 - Ізоляція відмов — одна з можливостей розподілених фреймворків\.
 - Фреймворки доступні готовими\.
 
@@ -139,7 +139,7 @@
 
 - [*Layers*](<Layers>) можна масштабувати \(часто дуже суттєво\) і розгортати окремо, як [показує приклад *Three\-Tier Architecture*](<Forces, asynchronicity, and distribution#distribution>)\.
 - [*Services*](<Services>) дозволяють subdomains масштабуватися незалежно за допомогою [*Load Balancers*](<Proxy#load-balancer-sharding-proxy-cell-router-messaging-grid-scheduler>) або [*Middleware*](<Middleware>)\. Вони також поліпшують продуктивність зберігання даних, бо кожен сервіс використовує власну базу даних, яку часто вибирають так, щоб вона найкраще відповідала його окремим потребам\.
-- Гранулярне масштабування можна застосувати до [*Pipelines*](<Pipeline>), але в багатьох випадках це не має особливого сенсу, бо компоненти pipeline зазвичай легкі й stateless, що робить масштабування pipeline як цілого простим\.
+- Гранулярне масштабування можна застосувати до [*Pipelines*](<Pipeline>), але в багатьох випадках це не має особливого сенсу, бо компоненти pipeline зазвичай легкі й не мають стану, що робить масштабування pipeline як цілого простим\.
 
 
 <div align="center">
